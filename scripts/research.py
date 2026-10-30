@@ -1,91 +1,157 @@
-
+ 
 import csv
 import hashlib
 import io
+import json
+import os
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-URL = "https://lotterypuzzle.org/data/puzzles.csv"
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
+STATE_FILE = REPORTS / "state.json"
+LATEST_FILE = REPORTS / "latest.md"
+URL = "https://lotterypuzzle.org/data/puzzles.csv"
+TARGET_ID = "71"
+TARGET_ADDRESS = "1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU"
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def read_state():
+    try:
+        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
 
 def main():
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    state = read_state()
+    now = utc_now()
+
     request = urllib.request.Request(
         URL,
         headers={"User-Agent": "BitcoinPuzzleResearchAgent/1.0"}
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        raw = response.read()
 
-    digest = hashlib.sha256(raw).hexdigest()
-    rows = list(csv.DictReader(
-        io.StringIO(raw.decode("utf-8-sig"))
-    ))
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            raw = response.read()
 
-    if not rows:
-        raise RuntimeError("No puzzle records were downloaded.")
+        digest = hashlib.sha256(raw).hexdigest()
+        text = raw.decode("utf-8-sig")
+        reader = csv.DictReader(io.StringIO(text))
 
-    ids = [row.get("id", "").strip() for row in rows]
-    solved = [
-        row for row in rows
-        if row.get("status", "").strip().lower() == "solved"
-    ]
-    unsolved = [
-        row for row in rows
-        if row.get("status", "").strip().lower() == "unsolved"
-    ]
+        if not reader.fieldnames:
+            raise ValueError("Dataset has no CSV header.")
 
-    target = next(
-        (row for row in rows
-         if row.get("id", "").strip() == "71"),
-        None
-    )
+        rows = list(reader)
+        if not rows:
+            raise ValueError("Dataset contains no records.")
 
-    lines = [
-        "# Bitcoin Puzzle Research Report",
-        "",
-        f"Run time (UTC): {datetime.now(timezone.utc).isoformat()}",
-        f"Source: {URL}",
-        f"Dataset SHA-256: `{digest}`",
-        f"Total records: {len(rows)}",
-        f"Unique record IDs: {len(set(ids))}",
-        f"Marked solved: {len(solved)}",
-        f"Marked unsolved: {len(unsolved)}",
-        "",
-        "## Puzzle #71",
-        "",
-    ]
+        # Stop if the public data format changes unexpectedly.
+        required = {"id", "status", "address"}
+        if not required.issubset(set(reader.fieldnames)):
+            raise ValueError(
+                "Unexpected CSV columns: " + ", ".join(reader.fieldnames)
+            )
 
-    if target:
-        lines += [
-            f"Catalog status: {target.get('status', 'unknown')}",
-            f"Address in catalog: {target.get('address', 'not provided')}",
-            f"Range start: {target.get('range_start_hex', 'not provided')}",
-            f"Range end: {target.get('range_end_hex', 'not provided')}",
+        ids = [row.get("id", "").strip() for row in rows]
+        duplicate_ids = sorted({
+            item for item in ids if item and ids.count(item) > 1
+        })
+
+        solved = [
+            row for row in rows
+            if row.get("status", "").strip().lower() == "solved"
         ]
-    else:
-        lines.append("Puzzle #71 was not found in this dataset.")
+        unsolved = [
+            row for row in rows
+            if row.get("status", "").strip().lower() == "unsolved"
+        ]
 
-    lines += [
-        "",
-        "## Research notes",
-        "",
-        "- This is a public-data monitoring report, not a key-finding result.",
-        "- A changed dataset hash means the downloaded file changed; it does not prove a puzzle was solved.",
-        "- Verify important claims against independent evidence and the blockchain.",
-        "- Historical solved puzzles do not reliably predict an unsolved private key.",
-        "- Never store wallet secrets or private keys in this repository.",
-        "",
-    ]
+        target = next(
+            (row for row in rows
+             if row.get("id", "").strip() == TARGET_ID),
+            None
+        )
 
-    REPORTS.mkdir(parents=True, exist_ok=True)
-    report = "\n".join(lines)
-    (REPORTS / "latest.md").write_text(report, encoding="utf-8")
+        changed = digest != state.get("last_sha256")
+        previous_success = state.get("last_success_utc", "None recorded")
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    (REPORTS / f"run-{stamp}.md").write_text(report, encoding="utf-8")
-    print(report)
+        lines = [
+            "# Bitcoin Puzzle Research Report",
+            "",
+            f"Last successful check (UTC): {now}",
+            f"Source: {URL}",
+            f"Dataset SHA-256: `{digest}`",
+            f"Dataset changed since previous successful check: {changed}",
+            f"Total records: {len(rows)}",
+            f"Unique non-empty IDs: {len(set(x for x in ids if x))}",
+            f"Duplicate IDs detected: {len(duplicate_ids)}",
+            f"Marked solved in source: {len(solved)}",
+            f"Marked unsolved in source: {len(unsolved)}",
+            f"Previous successful check (UTC): {previous_success}",
+            "",
+            "## Puzzle #71",
+            "",
+        ]
+
+        if target:
+            address = target.get("address", "").strip()
+            lines += [
+                f"Catalog status: {target.get('status', 'unknown')}",
+                f"Address in catalog: {address or 'not provided'}",
+                f"Expected address matches: {address == TARGET_ADDRESS}",
+                f"Range start: {target.get('range_start_hex', 'not provided')}",
+                f"Range end: {target.get('range_end_hex', 'not provided')}",
+            ]
+        else:
+            lines.append("Puzzle #71 was not found in the downloaded dataset.")
+
+        lines += [
+            "",
+            "## Validation and limitations",
+            "",
+            "- This program monitors public catalog data only.",
+            "- A changed file hash does not prove a puzzle was solved.",
+            "- Puzzle status and address must be independently verified.",
+            "- Duplicate IDs are flagged rather than silently removed.",
+            "- This program does not search for, derive, or store private keys.",
+            "- It does not prove that any Bitcoin reward is claimable.",
+            "",
+        ]
+
+        report = "\n".join(lines)
+        LATEST_FILE.write_text(report + "\n", encoding="utf-8")
+
+        state.update({
+            "last_success_utc": now,
+            "last_sha256": digest,
+            "last_record_count": len(rows),
+            "last_error": None,
+        })
+        STATE_FILE.write_text(
+            json.dumps(state, indent=2) + "\n",
+            encoding="utf-8"
+        )
+
+        print(report)
+
+    except Exception as exc:
+        state["last_error_utc"] = now
+        state["last_error"] = f"{type(exc).__name__}: {exc}"
+        STATE_FILE.write_text(
+            json.dumps(state, indent=2) + "\n",
+            encoding="utf-8"
+        )
+        print("Research check failed:", state["last_error"])
+        raise
+
 
 if __name__ == "__main__":
     main()
