@@ -55,8 +55,7 @@ jobs:
 
               with urllib.request.urlopen(req, timeout=20) as response:
                   token_data = json.loads(response.read())
-print("IBM IAM identity:", token_data.get("iam_id", "not returned"))
-print("IBM account:", token_data.get("account", {}).get("bss", "not returned"))
+              print("IBM IAM token request: successful.")
               token = token_data.get("access_token")
               if not token:
                   print("FAILED: IAM returned no access token.")
@@ -105,6 +104,14 @@ print("IBM account:", token_data.get("account", {}).get("bss", "not returned"))
               print("FAILED at stage:", stage)
               print("IBM HTTP status:", e.code)
               print("Response body withheld for safety.")
+              if stage == "IBM Quantum instance access":
+                  print("Required IAM action: quantum-computing.instance.read")
+                  print("Verify the instance CRN and that this API key's identity has that action on the Quantum service instance.")
+              elif stage == "IBM Quantum usage access":
+                  print("Required IAM action: quantum-computing.instance-usage.read")
+                  print("Verify that this API key's identity has usage-read access on the Quantum service instance.")
+              elif stage == "IBM IAM token request":
+                  print("Verify IQP_API_KEY is a current IBM Cloud API key.")
               sys.exit(1)
           except Exception as e:
               print("FAILED at stage:", stage)
