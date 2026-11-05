@@ -31,11 +31,36 @@ jobs:
         run: python scripts/research.py
 
       - name: Save progress and report
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports/latest.md reports/state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update research progress"
-            git push
+
+          if git diff --cached --quiet; then
+            echo "No report changes to save."
+            exit 0
           fi
+
+          git commit -m "Update research progress"
+
+          # Reconcile with any commits added after checkout. Never force-push.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "::error::Rebase conflict while saving research progress. No force-push attempted."
+              git rebase --abort || true
+              exit 1
+            fi
+
+            if git push origin HEAD:main; then
+              echo "Research progress saved successfully."
+              exit 0
+            fi
+
+            echo "Push attempt $attempt failed; will fetch and rebase again."
+          done
+
+          echo "::error::Could not push research progress after 3 safe attempts."
+          exit 1
