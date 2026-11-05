@@ -98,13 +98,26 @@ jobs:
                   method="GET",
               )
               with urllib.request.urlopen(request, timeout=20) as response:
-                  backend_data = json.loads(response.read())
-              devices = backend_data.get("devices", [])
-              print("PASS: Quantum backend listing (HTTP 200).")
-              print("Backends visible:", len(devices))
-              for device in devices[:10]:
-                  if isinstance(device, dict) and device.get("name"):
-                      print("Backend:", device["name"])
+                  status = response.status
+                  raw = response.read()
+              print("PASS: Quantum backend listing (HTTP", status, ").")
+              try:
+                  backend_data = json.loads(raw)
+                  if isinstance(backend_data, list):
+                      devices = backend_data
+                  elif isinstance(backend_data, dict):
+                      devices = backend_data.get("devices", backend_data.get("backends", []))
+                  else:
+                      devices = []
+                  if isinstance(devices, list):
+                      print("Backends visible:", len(devices))
+                      for device in devices[:10]:
+                          if isinstance(device, dict) and device.get("name"):
+                              print("Backend:", device["name"])
+                          elif isinstance(device, str):
+                              print("Backend:", device)
+              except (ValueError, TypeError):
+                  print("Backend endpoint returned HTTP success; response format not counted.")
           except urllib.error.HTTPError as error:
               failures += 1
               print("FAIL: Quantum backend listing; HTTP", error.code)
