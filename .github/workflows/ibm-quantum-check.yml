@@ -85,6 +85,9 @@ jobs:
           except urllib.error.HTTPError as error:
               failures += 1
               print("FAIL: Quantum instance access; HTTP", error.code)
+              detail = error.read().decode("utf-8", errors="replace")
+              detail = detail.replace(key, "[REDACTED]").replace(token, "[REDACTED]")
+              print("IBM error detail:", detail[:2000] or "(empty response body)")
               print("Required IAM action: quantum-computing.instance.read")
           except Exception as error:
               failures += 1
@@ -121,6 +124,9 @@ jobs:
           except urllib.error.HTTPError as error:
               failures += 1
               print("FAIL: Quantum backend listing; HTTP", error.code)
+              detail = error.read().decode("utf-8", errors="replace")
+              detail = detail.replace(key, "[REDACTED]").replace(token, "[REDACTED]")
+              print("IBM error detail:", detail[:2000] or "(empty response body)")
               print("Required IAM action: quantum-computing.device.read")
           except Exception as error:
               failures += 1
