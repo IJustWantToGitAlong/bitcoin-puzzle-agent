@@ -60,3 +60,30 @@ counts jointly to quantify that additional uncertainty.
 
 The workflow remains manual-only. The code can be tested locally with synthetic
 counts without submitting an IBM Quantum job.
+
+
+## Joint calibration and tomography bootstrap
+
+The latest workflow revision retains raw outcome counts for all nine tomography
+settings and all twelve prepared-state readout calibration circuits. After a
+manual hardware acquisition, `scripts/bell_tomography_bootstrap.py` performs
+400 deterministic-seed bootstrap replicates by default:
+
+1. Resample complete acquisition repetitions with replacement to represent
+   batch-to-batch variation.
+2. Pool the selected repetitions' counts.
+3. Resample each tomography setting and each prepared-state calibration
+   distribution as a multinomial sample.
+4. Recompute every local readout response matrix inside that replicate.
+5. Refit the physical MLE density matrix and calculate Bell fidelity, purity,
+   concurrence, and negativity.
+
+The report includes percentile 95% intervals, bootstrap convergence/failure
+counts, seed, and method notes. It explicitly states that model mismatch,
+within-batch drift, and systematic state-preparation error are not magically
+removed by resampling.
+
+The previous run artifact did not retain raw multinomial counts. It therefore
+cannot support a valid retrospective joint bootstrap. The next manually
+triggered tomography run will collect the required counts and execute the
+bootstrap automatically after the hardware results are returned.
