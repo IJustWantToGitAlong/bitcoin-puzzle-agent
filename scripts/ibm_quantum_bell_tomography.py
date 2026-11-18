@@ -210,6 +210,11 @@ def main():
 
     raw_f = [r["raw"]["bell_phi_plus_fidelity"] for r in runs]
     corr_f = [r["readout_corrected"]["bell_phi_plus_fidelity"] for r in runs]
+    raw_sd = float(np.std(raw_f, ddof=1))
+    corr_sd = float(np.std(corr_f, ddof=1))
+    t_critical_95 = {5: 2.776445, 10: 2.262157}[REPEATS]
+    raw_half_width = t_critical_95 * raw_sd / math.sqrt(REPEATS)
+    corr_half_width = t_critical_95 * corr_sd / math.sqrt(REPEATS)
     report = {
         "backend": BACKEND_NAME, "shots_per_circuit": SHOTS, "repetitions": REPEATS,
         "order_seed": SEED, "created_utc": datetime.now(timezone.utc).isoformat(),
@@ -218,8 +223,14 @@ def main():
         "circuits_per_repetition": len(entries),
         "total_shots": sum(r["tomography_shots"] + r["calibration_shots"] for r in runs),
         "mean_raw_fidelity": float(np.mean(raw_f)),
-        "sd_raw_fidelity_between_repetitions": float(np.std(raw_f, ddof=1)),
+        "sd_raw_fidelity_between_repetitions": raw_sd,
+        "raw_fidelity_95pct_t_confidence_interval": [
+            float(np.mean(raw_f) - raw_half_width), float(np.mean(raw_f) + raw_half_width)
+        ],
         "mean_readout_corrected_fidelity": float(np.mean(corr_f)),
+        "readout_corrected_fidelity_95pct_t_confidence_interval": [
+            float(np.mean(corr_f) - corr_half_width), float(np.mean(corr_f) + corr_half_width)
+        ],
         "runs": runs,
         "interpretation_note": "Linear-inversion estimates may be nonphysical; corrected values are diagnostic, not proof of entanglement by themselves.",
     }
@@ -228,7 +239,10 @@ def main():
         json.dump(report, f, indent=2)
     print(f"REPORT_WRITTEN: {path}")
     print(f"Mean raw fidelity={report['mean_raw_fidelity']:.5f}; "
-          f"mean readout-corrected={report['mean_readout_corrected_fidelity']:.5f}")
+          f"95% t CI=[{report['raw_fidelity_95pct_t_confidence_interval'][0]:.5f}, "
+          f"{report['raw_fidelity_95pct_t_confidence_interval'][1]:.5f}]")
+    print(f"Mean readout-corrected fidelity={report['mean_readout_corrected_fidelity']:.5f} "
+          f"(diagnostic; 95% t CI in JSON report)")
     return 0
 
 
