@@ -1,6 +1,9 @@
 name: IBM Quantum Bell-State Tomography
 
 on:
+  # User-authorized unattended hardware run: one conservative run per day.
+  schedule:
+    - cron: "0 17 * * *"
   workflow_dispatch:
     inputs:
       shots:
@@ -46,8 +49,9 @@ jobs:
           IQP_API_KEY: ${{ secrets.IQP_API_KEY }}
           IQP_INSTANCE_CRN: ${{ secrets.IQP_INSTANCE_CRN }}
           IQP_BACKEND: ibm_kingston
-          IQP_SHOTS: ${{ inputs.shots }}
-          IQP_REPEATS: ${{ inputs.repetitions }}
+          # Scheduled runs use the conservative authorized preset.
+          IQP_SHOTS: ${{ inputs.shots || '1024' }}
+          IQP_REPEATS: ${{ inputs.repetitions || '5' }}
           IQP_ORDER_SEED: "20261118"
         run: python scripts/ibm_quantum_bell_tomography.py
       - name: Joint calibration and tomography bootstrap
