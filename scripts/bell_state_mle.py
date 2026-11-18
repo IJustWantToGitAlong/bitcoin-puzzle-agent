@@ -40,7 +40,8 @@ def _measurement_model(basis_pair, calibrations):
         for bit0 in (0, 1):
             p0 = (I2 + (1 if bit0 == 0 else -1) * PAULI[b0]) / 2
             projectors.append(np.kron(p1, p0))
-    ideal = np.asarray(projectors)
+    # Tr(P rho) = vec(P.T) dot vec(rho) in row-major ordering.
+    ideal = np.asarray([projector.T.reshape(16) for projector in projectors])
     response = np.kron(calibrations[(1, b1)], calibrations[(0, b0)])
     return response @ ideal
 
@@ -78,7 +79,7 @@ def reconstruct_mle(distributions, calibrations, max_iterations=2500):
     initial = np.zeros(16, dtype=float)
     result = minimize(
         objective, initial, method="L-BFGS-B",
-        bounds=[(-8.0, 2.0)] * 4 + [(-3.0, 3.0)] * 12,
+        bounds=[(-8.0, 4.0)] * 16,
         options={"maxiter": max_iterations, "ftol": 1e-12, "maxls": 40},
     )
     rho = density_from_parameters(result.x)
