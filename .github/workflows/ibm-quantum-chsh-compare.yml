@@ -1,0 +1,66 @@
+name: IBM Quantum CHSH Replication and Backend Comparison
+
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: Shots per circuit (CHSH and calibration)
+        required: true
+        type: choice
+        options:
+          - "512"
+          - "1024"
+        default: "512"
+      repetitions:
+        description: Independent repetitions per backend
+        required: true
+        type: choice
+        options:
+          - "2"
+          - "3"
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  compare-backends:
+    name: CHSH on ${{ matrix.backend }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        backend:
+          - ibm_fez
+          - ibm_kingston
+          - ibm_marrakesh
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip qiskit qiskit-ibm-runtime numpy
+
+      - name: Run repeated CHSH experiment with readout calibration
+        env:
+          IQP_API_KEY: ${{ secrets.IQP_API_KEY }}
+          IQP_INSTANCE_CRN: ${{ secrets.IQP_INSTANCE_CRN }}
+          IQP_BACKEND: ${{ matrix.backend }}
+          IQP_SHOTS: ${{ inputs.shots }}
+          IQP_REPEATS: ${{ inputs.repetitions }}
+        run: python scripts/ibm_quantum_chsh_compare.py
+
+      - name: Upload backend report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chsh-report-${{ matrix.backend }}
+          path: chsh_report_${{ matrix.backend }}.json
+          if-no-files-found: warn
+          retention-days: 30
