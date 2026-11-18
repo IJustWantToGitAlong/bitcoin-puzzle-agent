@@ -36,3 +36,27 @@ It is not a loophole-free Bell test: it does not establish spacelike separation,
 event-by-event independent random setting choices, or closure of locality,
 detection, and freedom-of-choice loopholes. It complements the CHSH experiment;
 it does not replace those caveats.
+
+## Physical maximum-likelihood reconstruction
+
+The report now includes a second reconstruction in addition to the original
+linear-inversion estimates. The maximum-likelihood estimator parameterizes
+rho = T T-dagger / Tr(T T-dagger), so the fitted density matrix is Hermitian,
+positive semidefinite, and trace one by construction. It fits all nine
+four-outcome distributions using the measured basis-specific local readout
+response matrices and a multinomial likelihood.
+
+The JSON report records the MLE density matrix, Bell fidelity, purity,
+minimum eigenvalue, optimizer convergence, objective value, and repetition-
+level mean and 95% Student-t interval. Compare this result with raw linear
+inversion; do not interpret a readout-corrected linear-inversion fidelity
+above one as physical.
+
+Important limitation: the empirical readout calibration matrices are treated
+as fixed in this likelihood. The across-repetition interval captures observed
+batch-to-batch variation, but not the full uncertainty in calibration matrices
+or model mismatch. A later bootstrap should resample calibration and tomography
+counts jointly to quantify that additional uncertainty.
+
+The workflow remains manual-only. The code can be tested locally with synthetic
+counts without submitting an IBM Quantum job.
