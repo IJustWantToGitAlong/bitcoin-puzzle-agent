@@ -198,9 +198,31 @@ def main():
         raw = reconstruct(distributions, calibrations, False)
         corrected = reconstruct(distributions, calibrations, True)
         mle = reconstruct_mle(distributions, calibrations)
+        # Preserve raw multinomial counts so a later bootstrap can resample
+        # tomography and calibration uncertainty jointly. Bitstring index is
+        # q1q0, matching the tensor-product response convention above.
+        tomography_counts = {
+            b0 + b1: [int(counts_by_name[f"tom_{b0}{b1}"].get(format(i, "02b"), 0))
+                      for i in range(4)]
+            for b0 in BASES for b1 in BASES
+        }
+        calibration_counts = {}
+        for q in (0, 1):
+            for basis in BASES:
+                for true_bit in (0, 1):
+                    counts = counts_by_name[f"cal_q{q}_{basis}_{true_bit}"]
+                    observed = [0, 0]
+                    for bitstring, count in counts.items():
+                        bits = bitstring.replace(" ", "")
+                        measured_bit = int(bits[-1] if q == 0 else bits[-2])
+                        observed[measured_bit] += int(count)
+                    calibration_counts[f"q{q}_{basis}_{true_bit}"] = observed
+
         runs.append({
             "repetition": rep, "job_id": job.job_id(),
             "raw": raw, "readout_corrected": corrected, "maximum_likelihood": mle,
+            "tomography_counts_q1q0": tomography_counts,
+            "calibration_counts_observed0_1": calibration_counts,
             "tomography_shots": total_tom, "calibration_shots": total_cal,
         })
         print(f"Raw Bell fidelity={raw['bell_phi_plus_fidelity']:.5f}; "
@@ -243,7 +265,7 @@ def main():
         ],
         "all_mle_optimizers_converged": all(r["maximum_likelihood"]["converged"] for r in runs),
         "runs": runs,
-        "interpretation_note": "MLE estimates are constrained to physical density matrices. Empirical readout calibration matrices are treated as fixed; confidence intervals do not include calibration-model uncertainty. Linear-inversion estimates may be nonphysical and corrected values are diagnostic.",
+        "interpretation_note": "MLE estimates are constrained to physical density matrices. Raw multinomial tomography and calibration counts are retained for joint cluster/multinomial bootstrap analysis. Linear-inversion estimates may be nonphysical and corrected values are diagnostic.",
     }
     path = f"bell_tomography_{BACKEND_NAME}.json"
     with open(path, "w", encoding="utf-8") as f:
