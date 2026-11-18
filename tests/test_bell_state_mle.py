@@ -19,6 +19,9 @@ class PhysicalTomographyTests(unittest.TestCase):
                 model = _measurement_model(key, calibrations)
                 probabilities = np.real(model @ rho.reshape(16))
                 distributions[key] = probabilities
+        np.testing.assert_allclose(distributions["XX"], [0.5, 0.0, 0.0, 0.5], atol=1e-10)
+        np.testing.assert_allclose(distributions["YY"], [0.0, 0.5, 0.5, 0.0], atol=1e-10)
+        np.testing.assert_allclose(distributions["ZZ"], [0.5, 0.0, 0.0, 0.5], atol=1e-10)
         fit = reconstruct_mle(distributions, calibrations)
         self.assertAlmostEqual(fit["trace"], 1.0, places=8)
         self.assertGreaterEqual(fit["minimum_density_eigenvalue"], -1e-9)
