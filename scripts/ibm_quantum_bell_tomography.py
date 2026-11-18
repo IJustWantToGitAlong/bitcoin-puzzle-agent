@@ -243,7 +243,7 @@ def main():
         ],
         "all_mle_optimizers_converged": all(r["maximum_likelihood"]["converged"] for r in runs),
         "runs": runs,
-        "interpretation_note": "Linear-inversion estimates may be nonphysical; corrected values are diagnostic, not proof of entanglement by themselves.",
+        "interpretation_note": "MLE estimates are constrained to physical density matrices. Empirical readout calibration matrices are treated as fixed; confidence intervals do not include calibration-model uncertainty. Linear-inversion estimates may be nonphysical and corrected values are diagnostic.",
     }
     path = f"bell_tomography_{BACKEND_NAME}.json"
     with open(path, "w", encoding="utf-8") as f:
@@ -254,6 +254,9 @@ def main():
           f"{report['raw_fidelity_95pct_t_confidence_interval'][1]:.5f}]")
     print(f"Mean readout-corrected fidelity={report['mean_readout_corrected_fidelity']:.5f} "
           f"(diagnostic; 95% t CI in JSON report)")
+    print("Mean physical MLE fidelity={:.5f}; 95% t CI={}; all optimizers converged={}".format(
+        report["mean_mle_fidelity"], report["mle_fidelity_95pct_t_confidence_interval"],
+        report["all_mle_optimizers_converged"]))
     return 0
 
 
