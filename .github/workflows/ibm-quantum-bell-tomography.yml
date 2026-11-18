@@ -36,7 +36,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: python -m pip install --upgrade pip qiskit qiskit-ibm-runtime numpy
+        run: python -m pip install --upgrade pip qiskit qiskit-ibm-runtime numpy scipy
       - name: Run nine-basis Bell-state tomography
         env:
           IQP_API_KEY: ${{ secrets.IQP_API_KEY }}
