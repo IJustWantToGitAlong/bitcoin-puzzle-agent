@@ -1,0 +1,48 @@
+{
+  "generated_utc": "2026-11-18T23:23:10.257400+00:00",
+  "benchmark_scope": "fixed scalar=1 known-answer repetition; not a key search",
+  "known_answer": {
+    "scalar": "1 (public test vector only)",
+    "compressed_public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "hash160": "751e76e8199196d454941c45d1b3a323f1433bd6",
+    "passed": true
+  },
+  "host_cpu_count_reported": 2,
+  "measurements": [
+    {
+      "workers": 1,
+      "elapsed_seconds": 2.010048,
+      "checks": 37711,
+      "checks_per_second": 18761.239
+    },
+    {
+      "workers": 2,
+      "elapsed_seconds": 2.014206,
+      "checks": 42633,
+      "checks_per_second": 21166.158
+    }
+  ],
+  "parallel_speedup": 1.128,
+  "puzzle71_candidate_count": "1180591620717411303424",
+  "expected_checks_under_uniform_key_assumption": "590295810358705651712",
+  "projection_using_best_measured_rate": {
+    "rate_checks_per_second": 21166.158,
+    "full_interval": {
+      "seconds": 5.577732249364346e+16,
+      "days": 645570862194.9474,
+      "years_365d": 1767476693.209986
+    },
+    "expected_hit": {
+      "seconds": 2.788866124682173e+16,
+      "days": 322785431097.4737,
+      "years_365d": 883738346.604993
+    }
+  },
+  "limitations": [
+    "This repeats one fixed public test vector; it does not enumerate or search Puzzle #71 candidates.",
+    "Projection assumes measured per-candidate cost is representative across the interval.",
+    "A short benchmark is sensitive to CPU frequency, thermal limits, virtualization, and host contention.",
+    "Parallel scaling is measured only for the worker counts reported here.",
+    "No GPU throughput is measured; no wallet, secret, or transaction is accessed."
+  ]
+}
