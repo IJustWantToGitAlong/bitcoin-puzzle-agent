@@ -42,7 +42,7 @@ def _measurement_model(basis_pair, calibrations):
             projectors.append(np.kron(p1, p0))
     ideal = np.asarray(projectors)
     response = np.kron(calibrations[(1, b1)], calibrations[(0, b0)])
-    return response @ ideal.reshape(4, 16).T
+    return response @ ideal
 
 
 def reconstruct_mle(distributions, calibrations, max_iterations=2500):
@@ -69,8 +69,7 @@ def reconstruct_mle(distributions, calibrations, max_iterations=2500):
         rho = density_from_parameters(parameters)
         total = 0.0
         for key, model in models.items():
-            probabilities = np.real(np.einsum("i,ijk->k", np.ones(4), np.zeros((4,4,16)))) if False else None
-            # Each row of model is an observed outcome projector, flattened.
+            # Each row maps rho to one observed outcome probability.
             predicted = np.real(model @ rho.reshape(16))
             predicted = np.clip(predicted, 1e-12, 1.0)
             total -= float(np.dot(observations[key], np.log(predicted)))
