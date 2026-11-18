@@ -16,6 +16,7 @@ import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
+from bell_state_mle import reconstruct_mle
 
 BACKEND_NAME = os.getenv("IQP_BACKEND", "ibm_kingston")
 SHOTS = int(os.getenv("IQP_SHOTS", "1024"))
@@ -196,9 +197,10 @@ def main():
                 calibrations[(q, basis)] = local_calibration(c0, c1, q)
         raw = reconstruct(distributions, calibrations, False)
         corrected = reconstruct(distributions, calibrations, True)
+        mle = reconstruct_mle(distributions, calibrations)
         runs.append({
             "repetition": rep, "job_id": job.job_id(),
-            "raw": raw, "readout_corrected": corrected,
+            "raw": raw, "readout_corrected": corrected, "maximum_likelihood": mle,
             "tomography_shots": total_tom, "calibration_shots": total_cal,
         })
         print(f"Raw Bell fidelity={raw['bell_phi_plus_fidelity']:.5f}; "
@@ -210,11 +212,14 @@ def main():
 
     raw_f = [r["raw"]["bell_phi_plus_fidelity"] for r in runs]
     corr_f = [r["readout_corrected"]["bell_phi_plus_fidelity"] for r in runs]
+    mle_f = [r["maximum_likelihood"]["bell_phi_plus_fidelity"] for r in runs]
     raw_sd = float(np.std(raw_f, ddof=1))
     corr_sd = float(np.std(corr_f, ddof=1))
+    mle_sd = float(np.std(mle_f, ddof=1))
     t_critical_95 = {5: 2.776445, 10: 2.262157}[REPEATS]
     raw_half_width = t_critical_95 * raw_sd / math.sqrt(REPEATS)
     corr_half_width = t_critical_95 * corr_sd / math.sqrt(REPEATS)
+    mle_half_width = t_critical_95 * mle_sd / math.sqrt(REPEATS)
     report = {
         "backend": BACKEND_NAME, "shots_per_circuit": SHOTS, "repetitions": REPEATS,
         "order_seed": SEED, "created_utc": datetime.now(timezone.utc).isoformat(),
@@ -231,6 +236,12 @@ def main():
         "readout_corrected_fidelity_95pct_t_confidence_interval": [
             float(np.mean(corr_f) - corr_half_width), float(np.mean(corr_f) + corr_half_width)
         ],
+        "mean_mle_fidelity": float(np.mean(mle_f)),
+        "sd_mle_fidelity_between_repetitions": mle_sd,
+        "mle_fidelity_95pct_t_confidence_interval": [
+            float(np.mean(mle_f) - mle_half_width), float(np.mean(mle_f) + mle_half_width)
+        ],
+        "all_mle_optimizers_converged": all(r["maximum_likelihood"]["converged"] for r in runs),
         "runs": runs,
         "interpretation_note": "Linear-inversion estimates may be nonphysical; corrected values are diagnostic, not proof of entanglement by themselves.",
     }
