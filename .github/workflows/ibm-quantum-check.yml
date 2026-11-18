@@ -9,132 +9,25 @@ permissions:
 jobs:
   connection-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 10
 
     steps:
-      - name: Diagnose IBM Quantum access
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install IBM Quantum dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install requests qiskit-ibm-runtime
+
+      - name: Run IBM Quantum diagnostic
         env:
           IQP_API_KEY: ${{ secrets.IQP_API_KEY }}
           IQP_INSTANCE_CRN: ${{ secrets.IQP_INSTANCE_CRN }}
-        run: |
-          python - <<'PY'
-          import json
-          import os
-          import sys
-          import urllib.error
-          import urllib.parse
-          import urllib.request
-
-          key = os.environ.get("IQP_API_KEY", "")
-          crn = os.environ.get("IQP_INSTANCE_CRN", "")
-
-          if not key or not crn:
-              print("FAILED: IQP_API_KEY or IQP_INSTANCE_CRN secret is missing.")
-              sys.exit(1)
-
-          # Test 1: Exchange the API key for a short-lived IAM bearer token.
-          form = urllib.parse.urlencode({
-              "grant_type": "urn:ibm:params:oauth:grant-type:apikey",
-              "apikey": key,
-          }).encode()
-
-          token_request = urllib.request.Request(
-              "https://iam.cloud.ibm.com/identity/token",
-              data=form,
-              headers={"Content-Type": "application/x-www-form-urlencoded"},
-              method="POST",
-          )
-
-          try:
-              with urllib.request.urlopen(token_request, timeout=20) as response:
-                  token_data = json.loads(response.read())
-              token = token_data.get("access_token")
-              if not token:
-                  print("FAIL: IAM returned no access token.")
-                  sys.exit(1)
-              print("PASS: IBM IAM authentication.")
-          except urllib.error.HTTPError as error:
-              print("FAIL: IBM IAM authentication; HTTP", error.code)
-              print("Check that IQP_API_KEY is a valid, active IBM Cloud API key.")
-              sys.exit(1)
-          except Exception as error:
-              print("FAIL: IBM IAM authentication;", type(error).__name__)
-              sys.exit(1)
-
-          headers = {
-              "Accept": "application/json",
-              "Authorization": "Bearer " + token,
-              "Service-CRN": crn,
-              "IBM-API-Version": "2026-04-15",
-          }
-
-          failures = 0
-
-          # Test 2: This endpoint requires quantum-computing.instance.read.
-          try:
-              request = urllib.request.Request(
-                  "https://quantum.cloud.ibm.com/api/v1/instance",
-                  headers=headers,
-                  method="GET",
-              )
-              with urllib.request.urlopen(request, timeout=20) as response:
-                  instance = json.loads(response.read())
-              print("PASS: Quantum instance access (HTTP 200).")
-              if "plan_id" in instance:
-                  print("Instance plan:", instance["plan_id"])
-          except urllib.error.HTTPError as error:
-              failures += 1
-              print("FAIL: Quantum instance access; HTTP", error.code)
-              detail = error.read().decode("utf-8", errors="replace")
-              detail = detail.replace(key, "[REDACTED]").replace(token, "[REDACTED]")
-              print("IBM error detail:", detail[:2000] or "(empty response body)")
-              print("Required IAM action: quantum-computing.instance.read")
-          except Exception as error:
-              failures += 1
-              print("FAIL: Quantum instance access;", type(error).__name__)
-
-          # Test 3: This endpoint requires quantum-computing.device.read.
-          try:
-              request = urllib.request.Request(
-                  "https://quantum.cloud.ibm.com/api/v1/backends",
-                  headers=headers,
-                  method="GET",
-              )
-              with urllib.request.urlopen(request, timeout=20) as response:
-                  status = response.status
-                  raw = response.read()
-              print("PASS: Quantum backend listing (HTTP", status, ").")
-              try:
-                  backend_data = json.loads(raw)
-                  if isinstance(backend_data, list):
-                      devices = backend_data
-                  elif isinstance(backend_data, dict):
-                      devices = backend_data.get("devices", backend_data.get("backends", []))
-                  else:
-                      devices = []
-                  if isinstance(devices, list):
-                      print("Backends visible:", len(devices))
-                      for device in devices[:10]:
-                          if isinstance(device, dict) and device.get("name"):
-                              print("Backend:", device["name"])
-                          elif isinstance(device, str):
-                              print("Backend:", device)
-              except (ValueError, TypeError):
-                  print("Backend endpoint returned HTTP success; response format not counted.")
-          except urllib.error.HTTPError as error:
-              failures += 1
-              print("FAIL: Quantum backend listing; HTTP", error.code)
-              detail = error.read().decode("utf-8", errors="replace")
-              detail = detail.replace(key, "[REDACTED]").replace(token, "[REDACTED]")
-              print("IBM error detail:", detail[:2000] or "(empty response body)")
-              print("Required IAM action: quantum-computing.device.read")
-          except Exception as error:
-              failures += 1
-              print("FAIL: Quantum backend listing;", type(error).__name__)
-
-          if failures:
-              print("RESULT: Authentication passed, but", failures, "Quantum access test(s) failed.")
-              sys.exit(1)
-
-          print("RESULT: IBM IAM authentication, instance access, and backend access all passed.")
-          PY
+        run: python scripts/ibm_quantum_check.py
