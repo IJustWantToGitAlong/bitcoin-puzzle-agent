@@ -25,7 +25,7 @@ def base58_decode(text):
         value = value * 58 + ALPHABET.index(char)
     body = value.to_bytes((value.bit_length() + 7) // 8, "big") if value else b""
     leading_zeroes = len(text) - len(text.lstrip("1"))
-    return b"\\x00" * leading_zeroes + body
+    return b"\x00" * leading_zeroes + body
 
 
 def decode_p2pkh(address):
@@ -86,7 +86,7 @@ def main():
     report = build_report()
     Path("reports").mkdir(exist_ok=True)
     Path("reports/puzzle71_analysis.json").write_text(
-        json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     lines = [
         "# Bitcoin Puzzle #71: reproducible feasibility note",
@@ -114,7 +114,7 @@ def main():
         "- The catalog's nominal prize is not assumed to be the live spendable balance.",
         ""
     ]
-    Path("reports/puzzle71_analysis.md").write_text("\\n".join(lines), encoding="utf-8")
+    Path("reports/puzzle71_analysis.md").write_text("\n".join(lines), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
