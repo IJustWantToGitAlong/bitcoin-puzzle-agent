@@ -1,0 +1,31 @@
+{
+  "generated_utc": "2026-11-18T23:18:45.454464+00:00",
+  "puzzle_id": 71,
+  "address": "1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
+  "address_type": "mainnet P2PKH",
+  "base58check_valid": true,
+  "hash160": "f6f5431d25bbf7b12e8add9af5e3475c44a0a5b8",
+  "published_hash160_matches": true,
+  "range_start_hex": "0x400000000000000000",
+  "range_end_hex": "0x7fffffffffffffffff",
+  "range_start_decimal": "1180591620717411303424",
+  "range_end_decimal": "2361183241434822606847",
+  "candidate_count_exact": "1180591620717411303424",
+  "search_bits": 70,
+  "expected_hash160_checks_under_uniform_key_assumption": "590295810358705651712",
+  "nominal_catalog_reward_btc": 7.1,
+  "search_class": "address-only",
+  "method_assessment": {
+    "classical": "Candidate scalar -> secp256k1 public key -> compressed-key HASH160 -> compare. Expected about 2^69 candidate checks under a uniform-key assumption.",
+    "kangaroo_bsgs": "Not directly applicable while only HASH160/address is known; these bounded discrete-log methods require the actual public curve point.",
+    "quantum_grover": "Theoretical quadratic query reduction for an unstructured address-preimage search, but each oracle call requires a large reversible secp256k1-plus-HASH160 circuit and fault-tolerant resources.",
+    "quantum_shor": "Would address the elliptic-curve discrete logarithm if the public key became available, but practical execution requires a large fault-tolerant quantum computer. The current two-qubit IBM experiments are not cryptanalytic capability."
+  },
+  "safety_and_scope": [
+    "This report validates public challenge metadata only.",
+    "No candidate private keys are generated or searched.",
+    "No private key material is stored.",
+    "No transaction is constructed or signed.",
+    "Nominal catalog reward is not asserted to equal current spendable on-chain balance."
+  ]
+}
