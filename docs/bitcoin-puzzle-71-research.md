@@ -42,3 +42,34 @@ Pollard kangaroo and baby-step giant-step solve a bounded elliptic-curve discret
 - [Method distinction: address HASH160 vs known public key](https://lotterypuzzle.org/method/)
 - [Exact range arithmetic](https://lotterypuzzle.org/tools/range/?n=71)
 - [Puzzle glossary](https://lotterypuzzle.org/glossary/)
+
+## GPU feasibility checkpoint (external claims, not our measurements)
+
+The CPU benchmark is not the final word on GPU throughput, so the project records
+two public, third-party GPU performance claims as optimistic scenarios:
+
+- [secp256-cuda](https://github.com/reusteur73/secp256-cuda) reports 54.8 million
+  keys/s on a GTX 1080 Ti.
+- [cuda-vanity-secp256k1](https://github.com/FlareCO/cuda-vanity-secp256k1)
+  reports about 2.19 billion keys/s on an RTX 3090.
+
+If those rates transferred directly to this exact candidate-check workload,
+the RTX 3090 figure would imply roughly 17,083 years for the full interval and
+8,541 years to the expected hit under a uniform-key assumption. These are
+optimistic extrapolations, not measured Puzzle #71 search rates: the projects
+use different optimizations, batching, GLV transformations, and throughput
+counting conventions. The machine and sustained rate have not been independently
+verified by this repository.
+
+The reproducible scenario calculation is
+`scripts/puzzle71_gpu_feasibility.py`; it deliberately does not generate
+candidate keys or run a search. A real benchmark requires an NVIDIA GPU and
+CUDA-capable host. GitHub-hosted `ubuntu-latest` is not a GPU runner; GitHub
+supports routing GPU jobs to a suitably configured self-hosted runner with a
+custom `gpu` label. See
+[GitHub's self-hosted runner label documentation](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow).
+
+**Next gate:** identify the available GPU (exact model and VRAM), then run a
+short, fixed-public-vector validation/benchmark on that machine. Do not install
+a CUDA workload on the standard hosted runner or interpret a vanity benchmark's
+headline rate as proof that Puzzle #71 is solvable.
