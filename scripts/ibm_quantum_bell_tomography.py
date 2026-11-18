@@ -100,7 +100,8 @@ def local_calibration(counts0, counts1, qubit):
 
 def reconstruct(distributions, calibrations, mitigate):
     rho = np.zeros((4, 4), dtype=complex)
-    coeffs = {}
+    coeff_sums = {}
+    coeff_counts = {}
     conditions = []
     for b0 in BASES:
         for b1 in BASES:
@@ -117,9 +118,10 @@ def reconstruct(distributions, calibrations, mitigate):
             z0 = sum(p[i] * (1 if (i & 1) == 0 else -1) for i in range(4))
             z1 = sum(p[i] * (1 if (i & 2) == 0 else -1) for i in range(4))
             zz = sum(p[i] * (1 if ((i & 1) == (i >> 1 & 1)) else -1) for i in range(4))
-            coeffs["I" + b1] = z1
-            coeffs[b0 + "I"] = z0
-            coeffs[b0 + b1] = zz
+            for key, value in (("I" + b1, z1), (b0 + "I", z0), (b0 + b1, zz)):
+                coeff_sums[key] = coeff_sums.get(key, 0.0) + value
+                coeff_counts[key] = coeff_counts.get(key, 0) + 1
+    coeffs = {key: value / coeff_counts[key] for key, value in coeff_sums.items()}
     rho = 0.25 * np.kron(PAULI["I"], PAULI["I"])
     for key, value in coeffs.items():
         rho += 0.25 * value * np.kron(PAULI[key[1]], PAULI[key[0]])
