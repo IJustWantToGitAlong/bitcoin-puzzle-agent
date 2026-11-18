@@ -1,9 +1,10 @@
 name: IBM Quantum Bell-State Tomography
 
 on:
-  # User-authorized unattended hardware run: one conservative run per day.
+  # IBM Open Plan is limited to 10 minutes per 28-day rolling window.
+  # Preserve the free allocation: one conservative scheduled run per month.
   schedule:
-    - cron: "0 17 * * *"
+    - cron: "0 17 1 * *"
   workflow_dispatch:
     inputs:
       shots:
@@ -15,7 +16,7 @@ on:
           - "2048"
         default: "1024"
       repetitions:
-        description: Repeated tomography batches on Kingston
+        description: Repeated tomography batches on Kingston (scheduled run uses 5)
         required: true
         type: choice
         options:
