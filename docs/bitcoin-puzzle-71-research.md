@@ -14,34 +14,26 @@ The local verifier in `scripts/puzzle71_analysis.py` independently checks the Ba
 
 ## Algorithm selection
 
-### Address-only search
+### Address-only problem
 
-The available target is a P2PKH address (a HASH160 commitment), not the secp256k1 public point. A candidate scalar would have to be mapped to a public key, compressed, hashed with HASH160, and compared. Under the usual uniform-key assumption, the expected number of checks before a hit is half the interval, (2^{69}).
+The published target is a P2PKH address (a HASH160 commitment), not the secp256k1 public point. A public-key discrete-log algorithm such as Shor, Pollard kangaroo, or baby-step giant-step is not directly applicable to a HASH160-only record. If a public point becomes available, the problem class changes and can be reassessed. Until then, the public-key reveal condition is a separate hypothesis to monitor.
 
-### Why kangaroo and BSGS are not the current route
+### Classical and quantum complexity (high-level)
 
-Pollard kangaroo and baby-step giant-step solve a bounded elliptic-curve discrete logarithm when the public point (P=kG) is known. An address-only HASH160 does not provide (P). A P2PKH spend reveals the public key in the spending input, but absent such a reveal, applying a discrete-log solver is a category error.
+- The interval contains 2^70 possibilities. Generic classical search has 2^69 expected checks under the uniform-key assumption.
+- Ideal one-target Grover search over that interval has query complexity approximately (π/4)·2^35, or **about 27 billion oracle calls**. This is only a query-count result. A reversible oracle must compute the public-key mapping and address hash; arithmetic, hashing, uncomputation, error correction, and depth add substantial costs. No complete practical resource estimate for this exact address-only oracle was found.
+- Shor's algorithm solves the elliptic-curve discrete logarithm when the public curve point is known. It is a different path from Grover's address-hash search. The public address does not contain the public point.
+- Today's two-qubit Bell-state and CHSH experiments characterize correlations/noise; they do not expose the puzzle public key or provide a cryptanalytic advantage.
 
-### Quantum algorithms
+## Recent 2026 fault-tolerant resource estimates
 
-- Grover search offers a theoretical quadratic reduction for generic unstructured search, but its oracle must reversibly implement secp256k1 public-key derivation and HASH160. This is far beyond the project's two-qubit IBM demonstrations and requires large fault-tolerant resources.
-- Shor's algorithm attacks the elliptic-curve discrete logarithm if a public key is known. It likewise requires a large fault-tolerant quantum computer, not today's small noisy devices.
-- The Bell-state and CHSH experiments are quantum-hardware characterization experiments. They do not expose the puzzle key or supply a practical Bitcoin cryptanalysis advantage.
+These are **logical-circuit estimates**, not demonstrations on physical hardware:
 
-## Research plan
+- Babbush et al., *Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities* (March 2026), report Shor estimates for the 256-bit elliptic-curve discrete-log problem around fewer than 1,200 logical qubits and fewer than 90 million Toffoli gates, or fewer than 1,450 logical qubits and fewer than 70 million Toffolis. The work validates resource claims using a zero-knowledge proof and does not reveal the complete circuit. Physical estimates are architecture/error-rate assumptions, not current device measurements. [arXiv](https://arxiv.org/abs/2603.28846)
+- Initio Intelligence's October 2026 paper gives a logical resource frontier for secp256k1 of 1,380–2,022 logical qubits and 24.9–28.25 million Toffolis/run. At 1,457 qubits, the reported designs use 27.519 million Toffolis with a certified success lower bound of 74.69%, or 28.048 million with 78.92%; the lower cost per certified success is about 35.54 million Toffolis. The complete logical circuit is published, but Fourier rotations, classical feed-forward, physical error correction, and physical runtime are outside its Toffoli accounting. This is a research estimate, not a hardware execution. [Paper](https://initiointelligence.com/papers/shor-secp256k1-frontier.pdf)
+- Schrottenloher, *Optimized Point Addition Circuits for Elliptic Curve Discrete Logarithms* (June 2026), presents a detailed circuit architecture with secp256k1 resource counts competitive with recent estimates. It is a preprint, not a quantum-hardware execution. [arXiv](https://arxiv.org/abs/2606.02235)
 
-1. Keep the public catalog monitor and checksum/range verifier.
-2. Track independently whether the address remains unsolved and whether its public key becomes visible on-chain.
-3. If the public point is ever revealed, reassess bounded discrete-log methods with exact interval/window accounting.
-4. Before any classical GPU experiment, benchmark a harmless test workload and calculate full-range and expected-hit time at measured throughput. Do not confuse a small window's completion with full puzzle coverage.
-5. Keep any candidate work reproducible, range-partitioned, and independently verifiable. Do not store wallet secrets or sign a spend as part of research.
-
-## External references
-
-- [Puzzle #71 record and range](https://lotterypuzzle.org/puzzles/71/)
-- [Method distinction: address HASH160 vs known public key](https://lotterypuzzle.org/method/)
-- [Exact range arithmetic](https://lotterypuzzle.org/tools/range/?n=71)
-- [Puzzle glossary](https://lotterypuzzle.org/glossary/)
+These results materially improve published fault-tolerant resource estimates compared with older textbook constructions, but do not change the address-only distinction: Shor requires a public point; Puzzle #71's catalog entry currently provides only HASH160.
 
 ## GPU feasibility checkpoint (external claims, not our measurements)
 
