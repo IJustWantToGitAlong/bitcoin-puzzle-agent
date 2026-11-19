@@ -17,6 +17,14 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 - `schemas/quantum-experiment-result.schema.json` and `scripts/quantum_result_adapter.py`: normalize raw counts, metrics, device metadata, and quota/billing status into a provider-neutral result record.
 - The tomography workflow runs the bootstrap and schema validation after a manually confirmed hardware acquisition. Existing older artifacts without raw counts cannot be retrospectively bootstrapped.
 
+## Research reports and provider access
+
+- `reports/ibm-quantum-hardware-usage-review.md`: CHSH backend comparison, logged QPU shots, and free-quota caution.
+- `reports/ibm-quantum-bell-tomography-summary.md`: three physical tomography acquisitions and joint-bootstrap results.
+- `docs/quantum-provider-access.md`: current no-cost and sponsored QPU access matrix.
+- `docs/quantum-result-schema.md`: provider-neutral experiment record and adapter.
+- `reports/puzzle71_gpu_feasibility.json`: optimistic third-party GPU throughput scenarios (not project benchmarks).
+
 ## Safety and interpretation
 
 The quantum experiments characterize small-device quantum correlations; they do not solve the Bitcoin puzzle. The Bitcoin research workflow validates public challenge metadata only. No private keys are stored, and no transactions are constructed or signed.
