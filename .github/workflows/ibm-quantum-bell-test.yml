@@ -3,6 +3,12 @@ name: IBM Quantum Bell-State Hardware Test
 on:
   workflow_dispatch:
     inputs:
+      confirm_free_quota:
+        description: I checked IBM usage and confirm this job fits the remaining free runtime
+        required: true
+        type: boolean
+        default: false
+    inputs:
       backend:
         description: IBM Quantum backend
         required: true
@@ -18,6 +24,7 @@ permissions:
 
 jobs:
   bell-state-test:
+    if: ${{ inputs.confirm_free_quota == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
