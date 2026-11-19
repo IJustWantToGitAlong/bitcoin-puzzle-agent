@@ -4,7 +4,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from puzzle71_analysis import (
-    ADDRESS, END, EXPECTED_HASH160, START, build_report, decode_p2pkh
+    ADDRESS, END, EXPECTED_HASH160, START, build_report, decode_p2pkh, render_markdown
 )
 
 
@@ -16,6 +16,12 @@ class Puzzle71AnalysisTests(unittest.TestCase):
         self.assertEqual(END - START + 1, 1 << 70)
         self.assertEqual(START, 1 << 70)
         self.assertEqual(END, (1 << 71) - 1)
+
+    def test_markdown_closes_inline_code_for_large_counts(self):
+        report = build_report()
+        markdown = render_markdown(report)
+        self.assertIn(f"- Exact candidate count: \\u0060{1 << 70} = 2^70\\u0060", markdown)
+        self.assertIn(f"- Expected candidate checks under uniformity: \\u0060{1 << 69} = 2^69\\u0060", markdown)
 
     def test_report_classifies_address_only(self):
         report = build_report()
