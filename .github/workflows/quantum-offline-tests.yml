@@ -1,0 +1,52 @@
+name: Quantum Offline Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/bell_state_mle.py"
+      - "scripts/bell_tomography_bootstrap.py"
+      - "scripts/quantum_statistics.py"
+      - "scripts/quantum_result_adapter.py"
+      - "schemas/**"
+      - "tests/test_bell_state_mle.py"
+      - "tests/test_bell_tomography_bootstrap.py"
+      - "tests/test_quantum_statistics.py"
+      - "tests/test_quantum_result_adapter.py"
+      - ".github/workflows/quantum-offline-tests.yml"
+  pull_request:
+    paths:
+      - "scripts/bell_state_mle.py"
+      - "scripts/bell_tomography_bootstrap.py"
+      - "scripts/quantum_statistics.py"
+      - "scripts/quantum_result_adapter.py"
+      - "schemas/**"
+      - "tests/test_bell_state_mle.py"
+      - "tests/test_bell_tomography_bootstrap.py"
+      - "tests/test_quantum_statistics.py"
+      - "tests/test_quantum_result_adapter.py"
+      - ".github/workflows/quantum-offline-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install offline test dependencies
+        run: python -m pip install --upgrade pip numpy scipy jsonschema
+      - name: Test physical MLE estimator
+        run: python -m unittest discover -s tests -p 'test_bell_state_mle.py' -v
+      - name: Test bootstrap entanglement metrics
+        run: python -m unittest discover -s tests -p 'test_bell_tomography_bootstrap.py' -v
+      - name: Test confidence intervals
+        run: python -m unittest discover -s tests -p 'test_quantum_statistics.py' -v
+      - name: Test provider-neutral result adapter
+        run: python -m unittest discover -s tests -p 'test_quantum_result_adapter.py' -v
