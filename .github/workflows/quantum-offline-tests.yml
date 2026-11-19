@@ -16,6 +16,8 @@ on:
       - ".github/workflows/quantum-offline-tests.yml"
       - ".github/workflows/ibm-quantum-*.yml"
       - "scripts/validate_workflows.py"
+      - ".github/workflows/ibm-quantum-*.yml"
+      - "scripts/validate_workflows.py"
   pull_request:
     paths:
       - "scripts/bell_state_mle.py"
