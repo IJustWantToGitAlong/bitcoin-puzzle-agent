@@ -109,14 +109,14 @@ def render_markdown(report):
         "- The catalog's nominal prize is not assumed to be the live spendable balance.",
         ""
     ]
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def main():
     report = build_report()
     Path("reports").mkdir(exist_ok=True)
     Path("reports/puzzle71_analysis.json").write_text(
-        json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     Path("reports/puzzle71_analysis.md").write_text(render_markdown(report), encoding="utf-8")
     print(json.dumps(report, indent=2))
