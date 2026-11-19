@@ -4,8 +4,8 @@ Generated (UTC): 2026-11-19T05:15:59.504211+00:00
 - Address: `1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU` (Base58Check valid mainnet P2PKH)
 - HASH160: `f6f5431d25bbf7b12e8add9af5e3475c44a0a5b8`
 - Inclusive interval: `0x400000000000000000` to `0x7fffffffffffffffff`
-- Exact candidate count: `1180591620717411303424 = 2^70
-- Expected candidate checks under uniformity: `590295810358705651712 = 2^69
+- Exact candidate count: `1180591620717411303424 = 2^70`
+- Expected candidate checks under uniformity: `590295810358705651712 = 2^69`
 - Nominal catalog reward: 7.1 BTC (not a live-balance assertion)
 
 ## Which algorithms fit?
