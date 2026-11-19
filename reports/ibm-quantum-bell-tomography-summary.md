@@ -44,4 +44,4 @@ Readout-corrected linear inversion is diagnostic only: it can produce nonphysica
 - The artifact does not contain QPU runtime seconds or account usage before/after the run. The account's remaining IBM Open Plan quota is **not verified** here. No additional hardware job is authorized by this report.
 - Older artifacts do not contain the raw counts/calibration data needed for the joint bootstrap; they cannot be retroactively analyzed with the same method.
 
-The next engineering milestone is a portable provider-neutral experiment result schema and adapter, so the same valid Bell experiment can be compared across architectures without conflating simulator, physical device, cost, or quota metadata.
+The provider-neutral result schema and IBM adapter are now implemented and tested on the actual third-acquisition artifact. The next milestone is a second gate-model provider adapter, only after free physical-QPU access and quota/billing are verified, to compare the same Bell experiment across architectures.
