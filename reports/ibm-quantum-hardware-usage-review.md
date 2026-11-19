@@ -1,0 +1,45 @@
+# IBM Quantum hardware usage review
+
+**Review date:** 2026-11-19 · **Scope:** completed manual runs from Nov 18 · **No new QPU jobs submitted**
+
+## CHSH higher-power validation
+
+Run: [44412262914](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/44412262914). Ten repetitions per backend; 1,024 shots per CHSH setting and per calibration state. Each repetition contains four CHSH settings and four calibration circuits.
+
+| Backend | Mean raw CHSH S | 95% repetition-level t CI | Mean readout-mitigated S (exploratory) |
+|---|---:|---:|---:|
+| ibm_fez | 2.5176 | 2.4831–2.5521 | 2.7035 |
+| ibm_marrakesh | 2.6248 | 2.5993–2.6503 | 2.8748 |
+| ibm_kingston | 2.6861 | 2.6570–2.7153 | 2.8130 |
+
+Each raw confidence interval is above the classical bound 2. The Marrakesh readout-mitigated mean exceeds the Tsirelson bound 2√2; that is an unphysical correction diagnostic, not a stronger quantum result. Readout mitigation is exploratory and raw results remain primary.
+
+## Lower-shot replication and other tests
+
+- CHSH backend comparison: [run 44408171581](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/44408171581), two repetitions/backend, 512 shots/setting and calibration. Raw mean S: Fez 2.5410, Kingston 2.6973, Marrakesh 2.7266. Two repetitions are too few for a stable confidence interval; treat as a consistency check.
+- CHSH test: [run 44407191996](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/44407191996), 512 shots per each of four settings.
+- Bell-state test: [run 44406414658](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/44406414658), 256 shots.
+- Small hardware test: [run 44403589179](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/44403589179), 128 shots.
+- Tomography: three acquisitions, each 10 repetitions ×21 circuits ×1,024 shots =215,040; total 645,120 shots. See [durable tomography report](ibm-quantum-bell-tomography-summary.md).
+
+## Logged hardware workload
+
+The completed experiments account for approximately **917,888 QPU shots** across at least **69 submitted QPU jobs**. This is a shot count, not QPU runtime; provider runtime depends on circuit execution, scheduling, and device details.
+
+| Experiment | Shot count |
+|---|---:|
+| Three tomography acquisitions | 645,120 |
+| CHSH higher-power, 3 backends ×10 reps | 245,760 |
+| CHSH comparison, 3 backends ×2 reps | 24,576 |
+| CHSH test, 4 settings ×512 | 2,048 |
+| Bell-state test | 256 |
+| Small hardware test | 128 |
+| **Total** | **917,888** |
+
+## Quota caution and action
+
+IBM Open Plan currently documents 10 minutes of QPU runtime per 28-day rolling window. This account's runtime before/after these experiments is not accessible from GitHub logs, and the possible promotional allocation is not assumed active. Given the volume of jobs, the remaining free quota is **unknown and could be exhausted**.
+
+No additional hardware run should be submitted until the IBM account dashboard confirms remaining runtime and any active credits. To prevent accidental dispatch, all QPU workflows are now manual-only and require a quota-confirmation checkbox; the tomography workflow defaults to 5 repetitions, and the higher-power CHSH workflow defaults to 5 repetitions at 512 shots. This is an acknowledgement gate, not an API-based quota check.
+
+These CHSH runs are finite-sample, preselected measurement experiments without a loophole-free protocol. They show Bell-state correlations on hardware; they do not demonstrate quantum advantage, device-independent security, cryptanalytic capability, or progress toward Puzzle #71.
