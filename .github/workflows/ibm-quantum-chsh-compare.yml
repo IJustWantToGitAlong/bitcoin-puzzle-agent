@@ -3,6 +3,12 @@ name: IBM Quantum CHSH Replication and Backend Comparison
 on:
   workflow_dispatch:
     inputs:
+      confirm_free_quota:
+        description: I checked IBM usage and confirm this job fits the remaining free runtime
+        required: true
+        type: boolean
+        default: false
+    inputs:
       shots:
         description: Shots per circuit (CHSH and calibration)
         required: true
@@ -25,6 +31,7 @@ permissions:
 
 jobs:
   compare-backends:
+    if: ${{ inputs.confirm_free_quota == true }}
     name: CHSH on ${{ matrix.backend }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
