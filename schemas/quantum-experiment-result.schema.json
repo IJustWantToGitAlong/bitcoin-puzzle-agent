@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/blob/main/schemas/quantum-experiment-result.schema.json",
+  "title": "Portable Quantum Experiment Result",
+  "description": "Provider-neutral record; it does not imply hardware access is free or results are independently validated.",
+  "type": "object",
+  "required": ["schema_version", "experiment_id", "provider", "device", "experiment", "execution", "results"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "experiment_id": {"type": "string", "minLength": 1},
+    "source_commit": {"type": ["string", "null"]},
+    "provider": {"type": "string", "minLength": 1},
+    "device": {
+      "type": "object",
+      "required": ["name", "architecture", "technology", "is_physical"],
+      "properties": {
+        "name": {"type": "string"},
+        "architecture": {"enum": ["gate_model", "annealing", "analog", "simulator", "other"]},
+        "technology": {"type": "string"},
+        "is_physical": {"type": "boolean"},
+        "qubit_count": {"type": ["integer", "null"], "minimum": 1},
+        "region": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "experiment": {
+      "type": "object",
+      "required": ["name", "family", "description"],
+      "properties": {
+        "name": {"type": "string"},
+        "family": {"type": "string"},
+        "description": {"type": "string"},
+        "repetitions": {"type": ["integer", "null"], "minimum": 1},
+        "circuits_per_repetition": {"type": ["integer", "null"], "minimum": 1},
+        "shots_per_circuit": {"type": ["integer", "null"], "minimum": 1},
+        "total_shots": {"type": ["integer", "null"], "minimum": 0},
+        "qubits_used": {"type": ["integer", "null"], "minimum": 1},
+        "measurement_settings": {"type": "array", "items": {"type": "string"}
+        }
+      },
+      "additionalProperties": true
+    },
+    "execution": {
+      "type": "object",
+      "required": ["execution_type", "job_ids", "billing", "quota"],
+      "properties": {
+        "execution_type": {"enum": ["hardware", "simulator", "unknown"]},
+        "started_at": {"type": ["string", "null"], "format": "date-time"},
+        "completed_at": {"type": ["string", "null"], "format": "date-time"},
+        "job_ids": {"type": "array", "items": {"type": "string"}},
+        "qpu_runtime_seconds": {"type": ["number", "null"], "minimum": 0},
+        "billing": {
+          "type": "object",
+          "required": ["amount_usd", "status", "verified"],
+          "properties": {
+            "amount_usd": {"type": ["number", "null"], "minimum": 0},
+            "status": {"enum": ["free_plan", "covered_by_credits", "paid", "unknown"]},
+            "verified": {"type": "boolean"},
+            "notes": {"type": "string"}
+          },
+          "additionalProperties": true
+        },
+        "quota": {
+          "type": "object",
+          "required": ["plan", "limit_minutes", "window_days", "usage_verified"],
+          "properties": {
+            "plan": {"type": ["string", "null"]},
+            "limit_minutes": {"type": ["number", "null"], "minimum": 0},
+            "window_days": {"type": ["integer", "null"], "minimum": 1},
+            "usage_verified": {"type": "boolean"},
+            "usage_minutes_before": {"type": ["number", "null"], "minimum": 0},
+            "usage_minutes_after": {"type": ["number", "null"], "minimum": 0},
+            "verified_at": {"type": ["string", "null"], "format": "date-time"}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "sdk_versions": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+        "compiler": {"type": ["string", "null"]},
+        "optimization_level": {"type": ["integer", "null"]},
+        "circuit_hashes": {"type": "array", "items": {"type": "string"}},
+        "calibration_timestamp": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "additionalProperties": true
+    },
+    "results": {
+      "type": "object",
+      "required": ["raw_counts", "metrics"],
+      "properties": {
+        "raw_counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["circuit_id", "repetition", "role", "counts"],
+            "properties": {
+              "circuit_id": {"type": "string"},
+              "repetition": {"type": "integer", "minimum": 1},
+              "job_id": {"type": ["string", "null"]},
+              "role": {"enum": ["measurement", "calibration", "other"]},
+              "basis": {"type": ["string", "null"]},
+              "qubit": {"type": ["integer", "null"], "minimum": 0},
+              "prepared_bit": {"type": ["integer", "null"], "enum": [0, 1]},
+              "counts": {
+                "type": "object",
+                "propertyNames": {"pattern": "^[01]+$"},
+                "additionalProperties": {"type": "integer", "minimum": 0}
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "samples": {"type": "array", "items": {"type": "object"}},
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "unit", "estimator"],
+            "properties": {
+              "name": {"type": "string"},
+              "value": {"type": "number"},
+              "unit": {"type": "string"},
+              "estimator": {"type": "string"},
+              "confidence_level": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "confidence_interval": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+              "notes": {"type": "string"}
+            },
+            "additionalProperties": true
+          }
+        },
+        "summary": {"type": "object", "additionalProperties": true}
+      },
+      "additionalProperties": true
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "provider_metadata": {"type": "object", "additionalProperties": true}
+  },
+  "additionalProperties": true
+}
