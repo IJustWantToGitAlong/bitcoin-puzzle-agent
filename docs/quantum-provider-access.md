@@ -36,17 +36,26 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 
 ## Verified official references
 
-- IBM plans and Open Plan quota: https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview
-- IBM March 2026 Open Plan promotion and ibm_kingston availability: https://www.ibm.com/quantum/blog/open-plan-updates
+- IBM Open Plan quota and plans: https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview
+- IBM Open Plan promotion / ibm_kingston: https://www.ibm.com/quantum/blog/open-plan-updates
 - IBM Quantum Credits eligibility: https://www.ibm.com/quantum/quantum-credits
-- IonQ Cloud access and research credits: https://www.ionq.com/quantum-cloud and https://ionq.com/programs/research-credits/call-for-proposals
-- D-Wave Leap developer access and trial: https://www.dwavesys.com/solutions-and-products/developer/
-- D-Wave Voyager program: https://www.dwavequantum.com/quantum-voyager/
-- Amazon Braket getting started / simulator and hardware cost distinction: https://aws.amazon.com/braket/getting-started/
-- Azure Quantum overview and provider pricing: https://learn.microsoft.com/en-us/azure/quantum/overview-azure-quantum and https://learn.microsoft.com/en-us/azure/quantum/azure-quantum-credits
-- AQT Testbed User Program: https://aqt.lbl.gov/
-- CloudBank quantum access / ACCESS Explore: https://www.cloudbank.org/training/quantum-computing-cloudbank
+- IonQ Research Credits: https://ionq.com/programs/research-credits/call-for-proposals
+- D-Wave Leap API/trial limitation: https://docs.dwavequantum.com/en/latest/leap_sapi/
+- D-Wave LaunchPad: https://www.dwavequantum.com/quantum-launchpad/
+- D-Wave Voyager: https://www.dwavequantum.com/quantum-voyager/
+- Amazon Braket Getting Started: https://aws.amazon.com/braket/getting-started/
+- Amazon Braket pricing: https://aws.amazon.com/braket/pricing/
+- Azure Quantum overview: https://learn.microsoft.com/en-us/azure/quantum/overview-azure-quantum
+- Azure provider pricing: https://learn.microsoft.com/en-us/azure/quantum/pricing
+- Azure Quantum credit FAQ: https://learn.microsoft.com/en-us/azure/quantum/credits-faq
+- AQT User Program: https://aqt.lbl.gov/about-aqt/collaborate-with-us/
+- CloudBank ACCESS allocation guide: https://www.cloudbank.org/training/access-cloudbank-research
 - Haiqu Academic Program: https://www.haiqu.ai/academic
+- Google Willow Early Access: https://quantumai.google/willowearlyaccess
+- Google Hardware access: https://quantumai.google/cirq/google/access
+- NERSC IBM QIC call: https://www.nersc.gov/news-and-events/news/2026-cfp-ibm-quantum-innovation-center
+- NERSC QuEra call: https://www.nersc.gov/news-and-events/news/nersc-issues-2026-call-for-proposals-for-neutral-atom-based-quantum-computing
+- Sandia QSCOUT: https://www.sandia.gov/quantum/quantum-information-sciences/projects/qscout/
 
 ## Execution policy
 
