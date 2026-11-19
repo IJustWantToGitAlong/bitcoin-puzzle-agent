@@ -1,0 +1,31 @@
+{
+  "generated_utc": "2026-11-19T05:16:05.615668+00:00",
+  "classification": "external GPU feasibility scenarios; not project measurements",
+  "candidate_count": "1180591620717411303424",
+  "assumption": "Reported address-generation rate is treated as if it were sustained Puzzle #71 candidate HASH160 checks per second. This is an optimistic comparability assumption, not a validated equivalence.",
+  "scenarios": [
+    {
+      "name": "GTX 1080 Ti (third-party report)",
+      "checks_per_second": 54800000,
+      "source": "https://github.com/reusteur73/secp256-cuda",
+      "source_note": "Repository README reports 54.8 M keys/s in endomorphism mode.",
+      "full_interval_years": 682676.8421496367,
+      "expected_hit_years_uniform_assumption": 341338.42107481835
+    },
+    {
+      "name": "RTX 3090 (third-party report)",
+      "checks_per_second": 2190000000,
+      "source": "https://github.com/FlareCO/cuda-vanity-secp256k1",
+      "source_note": "Repository README reports about 2.19 Gkey/s for its optimized vanity pipeline.",
+      "full_interval_years": 17082.50728301374,
+      "expected_hit_years_uniform_assumption": 8541.25364150687
+    }
+  ],
+  "conclusion": "Even the cited RTX 3090 claim implies millennia for the 2^70 interval. A local GPU benchmark may refine the estimate but does not make this interval practically searchable with one consumer GPU.",
+  "limitations": [
+    "Third-party performance claims are self-reported and not independently reproduced by this repository.",
+    "Workloads, key-generation algorithms, batching, GLV use, and counting conventions may differ.",
+    "Thermal throttling, power limits, driver versions, and sustained performance are not modeled.",
+    "No GPU hardware is accessed; no candidate scalars, private keys, or Puzzle #71 search are generated."
+  ]
+}
