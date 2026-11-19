@@ -8,7 +8,6 @@ on:
         required: true
         type: boolean
         default: false
-    inputs:
       shots:
         description: Shots per circuit (CHSH and calibration)
         required: true
