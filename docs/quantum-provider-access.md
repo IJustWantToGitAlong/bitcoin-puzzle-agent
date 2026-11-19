@@ -9,7 +9,7 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 | Provider / program | Free physical QPU? | Eligibility / status | Practical route |
 |---|---|---|---|
 | **IBM Quantum Open Plan** | Yes, up to 10 minutes per 28-day rolling window | Individual account. The 180-minute promotion after 20 minutes of usage and opt-in is not assumed active on this account. | Primary gate-model target. Check the usage dashboard before every job; default to 1,024 shots and 5 repetitions. |
-| **IBM Quantum Credits** | Yes, if awarded | Institutional program; application must be led by a faculty member or permanent research staff at an eligible institution. Utility-scale (>~30 qubits) research, typically 5–10 hours. | Only if an eligible PI/research institution is available. |
+| **IBM Quantum Credits** | Yes, if awarded | Institutional program; application must be led by a faculty member or research lead at an eligible institution. Utility-scale (>~30 qubits) research, typically 5–10 hours. | Only if an eligible PI/research institution is available. |
 | **IonQ Quantum Cloud** | No general free-QPU entitlement with ordinary signup | Simulator is free. Research Credits up to $10,000 require a verifiable graduate student/faculty member at an accredited institution in a supported country; application and approval required. | Apply only with legitimate academic eligibility; award can be used direct or via cloud partner. |
 | **D-Wave Leap self-signup** | No arbitrary-job QPU access established | Current Trial/Developer self-signup permits demos; Trial projects do not receive API tokens for arbitrary solver submissions. | Use official demos only, not a project adapter. |
 | **D-Wave Quantum LaunchPad** | Yes, for accepted applicants | Exclusive application; accepted applicants receive a 3-month trial, real annealing/hybrid access, and expert support. Professional/educational email and project proposal required; acceptance not guaranteed. | Potential application only for a valid annealing/hybrid optimization experiment. It is not a Shor implementation. |
@@ -58,6 +58,10 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 - NERSC QIS@Perlmutter GPU program: https://www.nersc.gov/what-we-do/resources/quantum-computing-access/qis-perlmutter
 - NERSC QuEra call: https://www.nersc.gov/news-and-events/news/nersc-issues-2026-call-for-proposals-for-neutral-atom-based-quantum-computing
 - Sandia QSCOUT: https://www.sandia.gov/quantum/quantum-information-sciences/projects/qscout/
+
+## Classical research compute (not QPU)
+
+NERSC QIS@Perlmutter is a separate quantum-information research allocation for classical HPC: its 2026 call advertises up to 20,000 GPU node-hours for selected projects, with proposals accepted on a rolling basis after the March 1 full-consideration date. It is not free personal GPU access, does not include QPU time, and requires an appropriate open-research scope and institutional agreement when applicable. It is not an appropriate allocation route for Puzzle #71 key search; only general quantum-algorithm/resource-estimation work on toy instances would be within this project's research scope.
 
 ## Execution policy
 
