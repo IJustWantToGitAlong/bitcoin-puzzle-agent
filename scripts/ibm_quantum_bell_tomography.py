@@ -17,10 +17,11 @@ from qiskit import QuantumCircuit
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 from bell_state_mle import reconstruct_mle
+from quantum_statistics import mean_t_confidence_interval
 
 BACKEND_NAME = os.getenv("IQP_BACKEND", "ibm_kingston")
 SHOTS = int(os.getenv("IQP_SHOTS", "1024"))
-REPEATS = int(os.getenv("IQP_REPEATS", "10"))
+REPEATS = int(os.getenv("IQP_REPEATS", "5"))
 SEED = int(os.getenv("IQP_ORDER_SEED", "20261118"))
 BASES = ("X", "Y", "Z")
 PAULI = {
@@ -238,10 +239,9 @@ def main():
     raw_sd = float(np.std(raw_f, ddof=1))
     corr_sd = float(np.std(corr_f, ddof=1))
     mle_sd = float(np.std(mle_f, ddof=1))
-    t_critical_95 = {5: 2.776445, 10: 2.262157}[REPEATS]
-    raw_half_width = t_critical_95 * raw_sd / math.sqrt(REPEATS)
-    corr_half_width = t_critical_95 * corr_sd / math.sqrt(REPEATS)
-    mle_half_width = t_critical_95 * mle_sd / math.sqrt(REPEATS)
+    raw_ci = mean_t_confidence_interval(raw_f)
+    corr_ci = mean_t_confidence_interval(corr_f)
+    mle_ci = mean_t_confidence_interval(mle_f)
     report = {
         "backend": BACKEND_NAME, "shots_per_circuit": SHOTS, "repetitions": REPEATS,
         "order_seed": SEED, "created_utc": datetime.now(timezone.utc).isoformat(),
@@ -252,16 +252,16 @@ def main():
         "mean_raw_fidelity": float(np.mean(raw_f)),
         "sd_raw_fidelity_between_repetitions": raw_sd,
         "raw_fidelity_95pct_t_confidence_interval": [
-            float(np.mean(raw_f) - raw_half_width), float(np.mean(raw_f) + raw_half_width)
+            float(raw_ci[0]), float(raw_ci[1])
         ],
         "mean_readout_corrected_fidelity": float(np.mean(corr_f)),
         "readout_corrected_fidelity_95pct_t_confidence_interval": [
-            float(np.mean(corr_f) - corr_half_width), float(np.mean(corr_f) + corr_half_width)
+            float(corr_ci[0]), float(corr_ci[1])
         ],
         "mean_mle_fidelity": float(np.mean(mle_f)),
         "sd_mle_fidelity_between_repetitions": mle_sd,
         "mle_fidelity_95pct_t_confidence_interval": [
-            float(np.mean(mle_f) - mle_half_width), float(np.mean(mle_f) + mle_half_width)
+            float(mle_ci[0]), float(mle_ci[1])
         ],
         "all_mle_optimizers_converged": all(r["maximum_likelihood"]["converged"] for r in runs),
         "runs": runs,
