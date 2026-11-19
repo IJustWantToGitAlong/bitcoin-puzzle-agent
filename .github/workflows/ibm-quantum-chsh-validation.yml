@@ -3,28 +3,35 @@ name: IBM Quantum CHSH Higher-Power Validation
 on:
   workflow_dispatch:
     inputs:
+      confirm_free_quota:
+        description: I checked IBM usage and confirm this job fits the remaining free runtime
+        required: true
+        type: boolean
+        default: false
+    inputs:
       shots:
         description: Shots per circuit (each CHSH setting and each calibration state)
         required: true
         type: choice
         options:
+          - "512"
           - "1024"
-          - "2048"
-        default: "1024"
+        default: "512"
       repetitions:
         description: Independent repetitions per backend
         required: true
         type: choice
         options:
+          - "5"
           - "10"
-          - "15"
-        default: "10"
+        default: "5"
 
 permissions:
   contents: read
 
 jobs:
   validate-backends:
+    if: ${{ inputs.confirm_free_quota == true }}
     name: CHSH validation on ${{ matrix.backend }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
