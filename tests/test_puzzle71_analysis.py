@@ -20,8 +20,8 @@ class Puzzle71AnalysisTests(unittest.TestCase):
     def test_markdown_closes_inline_code_for_large_counts(self):
         report = build_report()
         markdown = render_markdown(report)
-        self.assertIn(f"- Exact candidate count: \\u0060{1 << 70} = 2^70\\u0060", markdown)
-        self.assertIn(f"- Expected candidate checks under uniformity: \\u0060{1 << 69} = 2^69\\u0060", markdown)
+        self.assertIn(f"- Exact candidate count: `{1 << 70} = 2^70`", markdown)
+        self.assertIn(f"- Expected candidate checks under uniformity: `{1 << 69} = 2^69`", markdown)
 
     def test_report_classifies_address_only(self):
         report = build_report()
