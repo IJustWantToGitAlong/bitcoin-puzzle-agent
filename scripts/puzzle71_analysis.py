@@ -82,21 +82,16 @@ def build_report():
     }
 
 
-def main():
-    report = build_report()
-    Path("reports").mkdir(exist_ok=True)
-    Path("reports/puzzle71_analysis.json").write_text(
-        json.dumps(report, indent=2) + "\n", encoding="utf-8"
-    )
+def render_markdown(report):
     lines = [
         "# Bitcoin Puzzle #71: reproducible feasibility note",
         "",
         f"Generated (UTC): {report['generated_utc']}",
-        f"- Address: \u0060{ADDRESS}\u0060 (Base58Check valid mainnet P2PKH)",
-        f"- HASH160: \u0060{report['hash160']}\u0060",
-        f"- Inclusive interval: \u0060{report['range_start_hex']}\u0060 to \u0060{report['range_end_hex']}\u0060",
-        f"- Exact candidate count: \u0060{report['candidate_count_exact']} = 2^70",
-        f"- Expected candidate checks under uniformity: \u0060{report['expected_hash160_checks_under_uniform_key_assumption']} = 2^69",
+        f"- Address: \\u0060{ADDRESS}\\u0060 (Base58Check valid mainnet P2PKH)",
+        f"- HASH160: \\u0060{report['hash160']}\\u0060",
+        f"- Inclusive interval: \\u0060{report['range_start_hex']}\\u0060 to \\u0060{report['range_end_hex']}\\u0060",
+        f"- Exact candidate count: \\u0060{report['candidate_count_exact']} = 2^70\\u0060",
+        f"- Expected candidate checks under uniformity: \\u0060{report['expected_hash160_checks_under_uniform_key_assumption']} = 2^69\\u0060",
         f"- Nominal catalog reward: {NOMINAL_REWARD_BTC:.1f} BTC (not a live-balance assertion)",
         "",
         "## Which algorithms fit?",
@@ -114,7 +109,16 @@ def main():
         "- The catalog's nominal prize is not assumed to be the live spendable balance.",
         ""
     ]
-    Path("reports/puzzle71_analysis.md").write_text("\n".join(lines), encoding="utf-8")
+    return "\\n".join(lines)
+
+
+def main():
+    report = build_report()
+    Path("reports").mkdir(exist_ok=True)
+    Path("reports/puzzle71_analysis.json").write_text(
+        json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+    )
+    Path("reports/puzzle71_analysis.md").write_text(render_markdown(report), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
