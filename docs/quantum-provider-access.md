@@ -15,7 +15,7 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 | **D-Wave Quantum LaunchPad** | Yes, for accepted applicants | Exclusive application; accepted applicants receive a 3-month trial, real annealing/hybrid access, and expert support. Professional/educational email and project proposal required; acceptance not guaranteed. | Potential application only for a valid annealing/hybrid optimization experiment. It is not a Shor implementation. |
 | **D-Wave Voyager** | Yes, for accepted institutional groups | Universities, non-commercial research labs, or industry associations; program is for teaching/workshops/hackathons. | Requires qualifying group; not a personal account entitlement. |
 | **Amazon Braket** | No general Free Tier QPU entitlement | Local simulator is free; AWS Free Tier advertises managed simulator time (1 hour/month for 12 months). QPUs are billed per task and shots; current price includes $0.30/task plus device shot charges. | QPU only with awarded research credits or explicit spend approval. CloudBank/AWS research credits require application. |
-| **Azure Quantum** | Conditional student/educator credits; no general personal entitlement verified | Microsoft advertises $500 per participating hardware provider for students in its education program and up to $10,000 project grants. Workspace/subscription, provider, and regional eligibility vary; generic Azure Free Trial credits do not cover QPU usage, and Azure infrastructure/storage may still be billed. | Treat as eligible only if the user qualifies and the credits are visibly applied in the workspace; verify provider and billing controls before any job. |
+| **Azure Quantum** | **Potential first-workspace hardware credits; conditional and not account-verified** | Microsoft public materials describe $500 Azure Quantum credits for first-time workspaces / participating hardware providers; eligibility, provider/region availability and offer status must be checked in the actual workspace. Pay-as-you-go subscription may be required; Azure storage/infrastructure can incur charges. Older Microsoft guidance says credits expire after 6 months. Additional research credits up to $10,000 are application-based. | Only consider a QPU when the workspace visibly shows the credit, the target is included, and all storage/infrastructure charges and billing safeguards are understood. No dispatch from this project until verified. |
 | **Azure Quantum research credits** | Yes, if awarded | Additional research credits up to $10,000 for eligible organizations/projects; approval and provider terms apply. | Sponsored route; do not assume an award. |
 | **AQT Testbed** | Historically no-cost for accepted published research | User Program is restructuring and has no usual open call. Non-proprietary work intended for publication; academia, industry, and government collaborations. | Contact aqt@lbl.gov or its current form to ask whether a project can be considered. |
 | **CloudBank / ACCESS** | Potentially, through an awarded allocation | U.S.-based researchers at eligible institutions; Explore up to $10,000/year, Discover $37,500, Accelerate/Maximize $75,000. Requires cost estimate and PI/co-PI CV/resume; grant info if applicable. Community requests are generally $500–$1,000 (maximum $2,500) and require an eligible PI. Unaffiliated researchers should contact CloudBank for eligibility. | Sponsored multi-cloud route only with a qualifying PI; no automatic personal entitlement. |
@@ -73,3 +73,22 @@ NERSC QIS@Perlmutter is a separate quantum-information research allocation for c
 5. No account-limit evasion, duplicate accounts, paid fallbacks, or automatic spending. Never ask the user to paste API keys into chat; use repository secrets or a secure provider credential mechanism.
 6. For annealing hardware, design only mathematically valid Ising/QUBO or hybrid optimization experiments and compare against classical baselines. Do not conflate annealing with universal gate-model quantum algorithms.
 7. Pursue academic/research programs only with truthful eligibility and project claims. The project must not claim to solve Bitcoin Puzzle #71 or imply near-term cryptanalytic capability without evidence.
+
+
+## Update: Microsoft Azure Quantum credits (checked 20 Nov 2026)
+
+Microsoft's public Azure Quantum materials have described a **$500 Azure Quantum hardware-credit offer for first-time workspace users**, including credits for participating providers. This is distinct from the Azure Free Account credit. Because the offer documentation is older and provider/region availability varies, treat it as a **potential** no-cost QPU route, not as guaranteed account entitlement.
+
+- Official Microsoft public offer/blog: https://azure.microsoft.com/en-us/blog/quantum/2022/03/21/explore-azure-quantums-diverse-and-growing-hardware-portfolio-for-free/
+- Microsoft Quantum overview: https://quantum.microsoft.com/en-us/insights/blogs/azure-quantum-unlocks-the-next-generation-of-hybrid-quantum-computing
+- Azure provider pricing and targets: https://learn.microsoft.com/en-us/azure/quantum/pricing
+- Azure QPU availability and account requirements: https://learn.microsoft.com/en-us/azure/quantum/azure-quantum-common-issues
+
+**Practical verification steps (user-held account only):**
+
+1. Create/sign into Azure; create an Azure Quantum workspace only if the user is comfortable with the required subscription/billing setup. Workspace creation can require a pay-as-you-go subscription.
+2. In the workspace's Credits/Providers view, confirm the actual $500 Quantum Credits balance, which provider(s) it applies to, expiry date, and supported target in the selected region. If credits do not appear, stop.
+3. Review the selected target's current price, quota, and storage/infrastructure billing. Credits may cover QPU charges while storage or Azure infrastructure remains billable; budgets/alerts are not hard spending caps.
+4. Do not launch a job if any charge can fall outside confirmed credits or the billing safeguards are unclear. Keep credentials in Azure/GitHub secret storage, never chat.
+
+This route is **not authorized for automatic dispatch yet**: no Azure workspace, credit balance, provider authorization, quota, or billing protections have been verified for this account.
