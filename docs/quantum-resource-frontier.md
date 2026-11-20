@@ -20,6 +20,8 @@ A Sept. 2026 record-and-replay point-addition preprint reports circuits around 1
 
 A March 2026 preprint provides a reversible P2PKH hash pipeline (SHA-256 then RIPEMD-160) with a reported peak of 1,153 logical qubits and 200,960 T gates for one forward hash. Its oracle takes a compressed public key as input; it **does not include secp256k1 scalar multiplication**. The paper's generic 160-bit one-target HASH160-preimage scenario is a different domain from Puzzle #71's 70-bit scalar interval.
 
+For its generic single-target 160-bit P2PKH-preimage case, that preprint estimates 1,346 logical qubits, approximately 9.5×10^23 Grover iterations, 17 million physical qubits, and 1.5×10^23 seconds (about 5×10^15 years) under its surface-code model (physical error rate 10^-3 and 1 μs code cycle). These are model-dependent estimates and are not transferable to #71's 70-bit interval; that interval has fewer query iterations but its oracle must also reversibly perform elliptic-curve scalar multiplication. The preprint is supported by BTQ Technologies, so its assumptions and implementation should be independently reviewed.
+
 Our ideal-query estimator for the restricted interval gives about 26.986 billion Grover phase-oracle iterations for one marked item in 2^70. This is only query complexity. A Puzzle #71 oracle must reversibly calculate the fixed-base secp256k1 scalar multiplication, compressed-key encoding, HASH160, phase marking, and uncompute; its full gate count/depth/physical cost remains unknown. The number of oracle queries cannot be interpreted as runtime.
 
 ## Relevance to Puzzle #71
