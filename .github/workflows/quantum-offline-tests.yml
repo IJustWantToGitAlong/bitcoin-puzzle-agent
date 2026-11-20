@@ -11,6 +11,7 @@ on:
       - "scripts/validate_workflows.py"
       - "scripts/puzzle71_analysis.py"
       - "scripts/grover_query_estimator.py"
+      - "scripts/grover_toy_simulator.py"
       - "schemas/**"
       - "tests/test_bell_state_mle.py"
       - "tests/test_bell_tomography_bootstrap.py"
@@ -18,6 +19,7 @@ on:
       - "tests/test_quantum_result_adapter.py"
       - "tests/test_puzzle71_analysis.py"
       - "tests/test_grover_query_estimator.py"
+      - "tests/test_grover_toy_simulator.py"
       - ".github/workflows/quantum-offline-tests.yml"
       - ".github/workflows/ibm-quantum-*.yml"
   pull_request:
@@ -29,6 +31,7 @@ on:
       - "scripts/validate_workflows.py"
       - "scripts/puzzle71_analysis.py"
       - "scripts/grover_query_estimator.py"
+      - "scripts/grover_toy_simulator.py"
       - "schemas/**"
       - "tests/test_bell_state_mle.py"
       - "tests/test_bell_tomography_bootstrap.py"
@@ -36,6 +39,7 @@ on:
       - "tests/test_quantum_result_adapter.py"
       - "tests/test_puzzle71_analysis.py"
       - "tests/test_grover_query_estimator.py"
+      - "tests/test_grover_toy_simulator.py"
       - ".github/workflows/quantum-offline-tests.yml"
       - ".github/workflows/ibm-quantum-*.yml"
   workflow_dispatch:
@@ -60,6 +64,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_puzzle71_analysis.py' -v
       - name: Test ideal Grover query estimator
         run: python -m unittest discover -s tests -p 'test_grover_query_estimator.py' -v
+      - name: Test ideal toy Grover simulator
+        run: python -m unittest discover -s tests -p 'test_grover_toy_simulator.py' -v
       - name: Test physical MLE estimator
         run: python -m unittest discover -s tests -p 'test_bell_state_mle.py' -v
       - name: Test bootstrap entanglement metrics
