@@ -1,0 +1,18 @@
+{
+  "generated_utc": "2026-11-20T19:08:49.707611+00:00",
+  "classification": "ideal toy simulation; not Puzzle #71 cryptographic-oracle simulation or QPU measurement",
+  "search": {
+    "qubits": 4,
+    "domain_size": 16,
+    "marked_indices": [3]
+  },
+  "iterations": 3,
+  "theoretical_success_probability": 0.9613189697265625,
+  "simulated_success_probability": 0.9613189697265625,
+  "state_probability_sum": 1.0,
+  "classical_expected_queries": "8",
+  "limitations": [
+    "The toy oracle flips one generic index; it does not compute secp256k1, HASH160, or any private-key predicate.",
+    "Only a small ideal state vector is simulated. No physical noise, compilation, or hardware is modeled."
+  ]
+}
