@@ -1,6 +1,6 @@
 # Quantum hardware provider access strategy
 
-Last checked: 2026-11-19. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
+Last checked: 2026-11-20. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
 
 This project should pursue every legitimate no-cost or sponsored route to real QPU time. A free developer account is not necessarily free hardware access. The system must distinguish physical QPU execution from simulators and must never submit a job to a billable target unless the user has explicitly approved that cost.
 
@@ -8,7 +8,7 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 
 | Provider / program | Free physical QPU? | Eligibility / status | Practical route |
 |---|---|---|---|
-| **IBM Quantum Open Plan** | Yes, up to 10 minutes per 28-day rolling window | Individual account. The 180-minute promotion after 20 minutes of usage and opt-in is not assumed active on this account. | Primary gate-model target. Check the usage dashboard before every job; default to 1,024 shots and 5 repetitions. |
+| **IBM Quantum Open Plan** | Yes, up to 10 minutes per 28-day rolling window; eligible users may opt in to one-time 180 minutes for 12 months | Individual account. Promotion requires a non-trial account and 20 minutes of runtime within a 12-month period; opt-in required. It is not assumed active on this account. | Primary gate-model target. Check usage dashboard, promotion status, and remaining runtime before every job; default to 1,024 shots and 5 repetitions. |
 | **IBM Quantum Credits** | Yes, if awarded | Institutional program; application must be led by a faculty member or research lead at an eligible institution. Utility-scale (>~30 qubits) research, typically 5–10 hours. | Only if an eligible PI/research institution is available. |
 | **IonQ Quantum Cloud** | No general free-QPU entitlement with ordinary signup | Simulator is free. Research Credits up to $10,000 require a verifiable graduate student/faculty member at an accredited institution in a supported country; application and approval required. | Apply only with legitimate academic eligibility; award can be used direct or via cloud partner. |
 | **D-Wave Leap self-signup** | Limited physical-QPU demos (one minute of solver access/month reported by official support); no arbitrary-job API access | Self-signup Trial/Developer accounts can run selected QPU demos but do not receive API tokens for custom solver submissions. | Use official demos only; this is not a custom experiment route. LaunchPad is a separate application. |
