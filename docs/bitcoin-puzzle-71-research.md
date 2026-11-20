@@ -87,3 +87,7 @@ custom `gpu` label. See
 short, fixed-public-vector validation/benchmark on that machine. Do not install
 a CUDA workload on the standard hosted runner or interpret a vanity benchmark's
 headline rate as proof that Puzzle #71 is solvable.
+## Public pool progress snapshot (20 November 2026)
+
+The catalog check at 05:02 UTC still marks #71 unsolved and its dataset hash is unchanged. A separate third-party pool dashboard, queried today, reports **351,572 / 33,554,432 ranges (1.047766%)** and a self-reported aggregate rate of **167.3 billion keys/s**. Treat these as that pool's reported statistics, not independently verified search coverage or a measured project benchmark; do not combine with other pools' progress because overlap and accounting may differ. Source: [btcpuzzle.info](https://btcpuzzle.info/).
+
