@@ -26,6 +26,10 @@ Our ideal-query estimator for the restricted interval gives about 26.986 billion
 
 An **optimistic component-only sensitivity scenario** uses the ECDSA.Fail paper's Shor-compatible 16-bit windowed-addition variant (1,684,161 mean executed Toffolis/call, 1,162 logical qubits, empirical success 0.99809 on 100,000 random inputs) as a cost proxy for each of five windows in a 70-bit fixed-base scalar multiplication. Compute/uncompute gives 16,841,610 EC Toffolis per phase oracle; multiplying by the ideal Grover query count yields **4.5449×10^17 EC Toffolis**. Separately, the cited hash paper's 200,960 relative-phase T-gates per forward P2PKH hash gives 401,920 T-gates per compute/uncompute oracle and **1.0846×10^16 T-gates** across Grover iterations. Its standard-Toffoli synthesis penalty adds 266,970 T-gates per forward hash; with that penalty the scenario is 935,860 T-gates per oracle and **2.5255×10^16 T-gates** across iterations. These are separate resource metrics and must not be combined. This is a sensitivity scenario—not a full oracle, physical estimate, or lower-bound proof. It omits table lookup, compare, diffuser, extra workspace, depth, fault tolerance, routing, measurements, and runtime; it also assumes the point-add component transfers and ignores its empirical failure rate.
 
+## Ideal toy Grover simulation
+
+The project also runs an exact small-state amplitude-amplification simulation: 4 qubits, a 16-state domain, one generic marked index, and 3 iterations. The simulator and query estimator agree at **96.1319%** success, and the state-vector probability sum remains 1.0. This validates the toy algorithm's amplitude update and query math only; it does not implement a cryptographic oracle, simulate Puzzle #71, model noise, or measure a QPU. See [`reports/grover_toy_simulation.json`](../reports/grover_toy_simulation.json).
+
 ## Relevance to Puzzle #71
 
 - The puzzle publishes a HASH160 address, not the public curve point. Shor's ECDLP estimates above apply when the public point is known; they do not directly solve the address-only record.
