@@ -1,6 +1,6 @@
 # IBM Quantum hardware usage review
 
-**Review date:** 2026-11-19 · **Scope:** completed manual runs from Nov 18 · **No new QPU jobs submitted**
+**Review date:** 2026-11-20 · **Scope:** completed manual runs from Nov 18 · **No new QPU jobs submitted**
 
 ## CHSH higher-power validation
 
@@ -43,3 +43,10 @@ IBM Open Plan currently documents 10 minutes of QPU runtime per 28-day rolling w
 No additional hardware run should be submitted until the IBM account dashboard confirms remaining runtime and any active credits. To prevent accidental dispatch, all QPU workflows are now manual-only and require a quota-confirmation checkbox; the tomography workflow defaults to 5 repetitions, and the higher-power CHSH workflow defaults to 5 repetitions at 512 shots. This is an acknowledgement gate, not an API-based quota check.
 
 These CHSH runs are finite-sample, preselected measurement experiments without a loophole-free protocol. They show Bell-state correlations on hardware; they do not demonstrate quantum advantage, device-independent security, cryptanalytic capability, or progress toward Puzzle #71.
+
+
+## IBM Open Plan promotion verified (20 Nov 2026)
+
+IBM's current plan documentation confirms the standard Open Plan allocation is up to 10 minutes per 28-day rolling window. Eligible non-trial accounts that log 20 minutes of runtime within any 12-month period may opt in to a one-time 180-minute allocation for the next 12 months. The promotion is not assumed active for this account: its runtime history, eligibility, opt-in state, and remaining RUs are not visible in GitHub logs. See the [IBM plans overview](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview) and [Open Plan update](https://www.ibm.com/quantum/blog/open-plan-updates).
+
+The current repository has **no scheduled QPU dispatch**. Hardware workflows remain manual-only pending quota verification. No additional QPU jobs were submitted during this review.
