@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-20T19:06:14.124036+00:00",
+  "generated_utc": "2026-11-20T19:07:25.677402+00:00",
   "classification": "theoretical query-count and component-only sensitivity model; not a full circuit, simulation, or search",
   "puzzle71_restricted_domain": {
     "search_bits": 70,
@@ -32,6 +32,11 @@
     "t_gates_per_forward_p2pkh_hash": 200960,
     "hash_t_gates_per_phase_oracle_compute_uncompute": 401920,
     "total_hash_t_gates_for_grover_iterations": 10846243428385280,
+    "standard_t_synthesis_penalty_per_forward_hash": 266970,
+    "standard_hash_t_gates_per_phase_oracle_compute_uncompute": 935860,
+    "total_standard_hash_t_gates_for_grover_iterations": 25255188532266740,
+    "point_add_source": "https://arxiv.org/abs/2609.09582",
+    "hash_source": "https://arxiv.org/abs/2603.25519",
     "point_add_empirical_success_rate_reported": 0.99809,
     "point_add_validation_inputs_reported": 100000,
     "physical_runtime": null,
