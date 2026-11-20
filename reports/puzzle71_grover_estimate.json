@@ -1,0 +1,41 @@
+{
+  "generated_utc": "2026-11-20T19:00:21.053528+00:00",
+  "classification": "theoretical query-count calculation only; not a circuit, simulation, or search",
+  "puzzle71_restricted_domain": {
+    "search_bits": 70,
+    "candidate_domain_size": "1180591620717411303424",
+    "marked_items_assumed": 1,
+    "search_size": "1180591620717411303424",
+    "marked_items": 1,
+    "theta_radians": 2.9103830456733704e-11,
+    "optimal_iterations_assuming_known_M": 26986075409,
+    "single_run_success_probability": 1.0,
+    "classical_expected_queries_random_order": 5.902958103587057e+20,
+    "quantum_expected_phase_oracle_queries_with_restart": 26986075409.0,
+    "ideal_query_ratio_classical_over_quantum": 21874088818.481506,
+    "model": "ideal black-box query model; one phase-oracle query per Grover iteration; M known",
+    "oracle_required_for_this_target": "reversibly compute fixed-base secp256k1 scalar multiplication for a 70-bit input, compressed public-key encoding, SHA-256 then RIPEMD-160 HASH160, compare to the public target, apply phase, and uncompute",
+    "oracle_gate_cost": null,
+    "oracle_depth": null,
+    "physical_runtime": null,
+    "physical_qubits": null
+  },
+  "generic_160_bit_HASH160_preimage_comparison": {
+    "search_size": "1461501637330902918203684832716283019655932542976",
+    "marked_items": 1,
+    "theta_radians": 8.271806125530277e-25,
+    "optimal_iterations_assuming_known_M": 949488118409084608184320,
+    "single_run_success_probability": 1.0,
+    "classical_expected_queries_random_order": 7.307508186654515e+47,
+    "quantum_expected_phase_oracle_queries_with_restart": 9.494881184090846e+23,
+    "ideal_query_ratio_classical_over_quantum": 7.69626080092357e+23,
+    "model": "ideal black-box query model; one phase-oracle query per Grover iteration; M known",
+    "warning": "different domain and oracle: generic hash preimage over 160-bit domain; not the restricted Puzzle #71 scalar interval"
+  },
+  "limitations": [
+    "Assumes exactly one marked input and known marked-item count.",
+    "Grover query count excludes reversible oracle gates, oracle uncomputation, diffuser cost, error correction, routing, measurements, and physical runtime.",
+    "No candidate scalar/private key was generated, stored, enumerated, or tested.",
+    "This is not evidence of quantum advantage on hardware and does not imply practical feasibility."
+  ]
+}
