@@ -1,0 +1,46 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+from grover_query_estimator import estimate_grover_search, build_puzzle71_report
+
+
+class GroverQueryEstimatorTests(unittest.TestCase):
+    def test_four_item_one_target_search(self):
+        estimate = estimate_grover_search(4, 1)
+        self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 1)
+        self.assertAlmostEqual(estimate["single_run_success_probability"], 1.0, places=12)
+
+    def test_sixteen_item_one_target_search(self):
+        estimate = estimate_grover_search(16, 1)
+        self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 3)
+        self.assertGreater(estimate["single_run_success_probability"], 0.95)
+        self.assertLess(estimate["single_run_success_probability"], 1.0)
+
+    def test_puzzle71_query_count_and_classical_comparison(self):
+        report = build_puzzle71_report()["puzzle71_restricted_domain"]
+        self.assertEqual(report["candidate_domain_size"], str(1 << 70))
+        self.assertEqual(report["optimal_iterations_assuming_known_M"], 26986075409)
+        self.assertGreater(report["single_run_success_probability"], 0.999999999)
+        self.assertAlmostEqual(report["classical_expected_queries_random_order"], float(1 << 69))
+        self.assertGreater(report["ideal_query_ratio_classical_over_quantum"], 2.1e10)
+        self.assertIsNone(report["oracle_gate_cost"])
+        self.assertIsNone(report["physical_runtime"])
+
+    def test_multiple_marked_items(self):
+        estimate = estimate_grover_search(64, 4)
+        self.assertEqual(estimate["marked_items"], 4)
+        self.assertGreater(estimate["single_run_success_probability"], 0.95)
+
+    def test_invalid_domains(self):
+        with self.assertRaises(ValueError):
+            estimate_grover_search(1, 1)
+        with self.assertRaises(ValueError):
+            estimate_grover_search(8, 0)
+        with self.assertRaises(ValueError):
+            estimate_grover_search(8, 8)
+
+
+if __name__ == "__main__":
+    unittest.main()
