@@ -27,13 +27,31 @@ The published target is a P2PKH address (a HASH160 commitment), not the secp256k
 
 ## Recent 2026 fault-tolerant resource estimates
 
-These are **logical-circuit estimates**, not demonstrations on physical hardware:
+These are **logical-circuit estimates**, not demonstrations on physical hardware. Resource tradeoffs matter: a narrow circuit can have a much larger non-Clifford gate count than a gate-optimized circuit.
 
-- Babbush et al., *Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities* (March 2026), report Shor estimates for the 256-bit elliptic-curve discrete-log problem around fewer than 1,200 logical qubits and fewer than 90 million Toffoli gates, or fewer than 1,450 logical qubits and fewer than 70 million Toffolis. The work validates resource claims using a zero-knowledge proof and does not reveal the complete circuit. Physical estimates are architecture/error-rate assumptions, not current device measurements. [arXiv](https://arxiv.org/abs/2603.28846)
-- Initio Intelligence's October 2026 paper gives a logical resource frontier for secp256k1 of 1,380–2,022 logical qubits and 24.9–28.25 million Toffolis/run. At 1,457 qubits, the reported designs use 27.519 million Toffolis with a certified success lower bound of 74.69%, or 28.048 million with 78.92%; the lower cost per certified success is about 35.54 million Toffolis. The reported gate counts are logical-resource estimates, not physical error-correction or runtime measurements. This is a company research result, not a hardware execution. [Research summary](https://initiointelligence.com/research/shor-secp256k1-frontier)
-- A June 2026 preprint on optimized point-addition circuits is another resource-estimation direction; this project does not implement or reproduce cryptanalytic circuit details.
+- Babbush et al., *Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities* (published in PRX Quantum, Aug. 2026), report Shor estimates for secp256k1 of ≤1,200 logical qubits / ≤90 million Toffolis or ≤1,450 / ≤70 million. Their resource claims are validated by a zero-knowledge proof; the circuit details are not disclosed. The physical estimates are architecture/error-rate assumptions, not device measurements. [PRX Quantum](https://doi.org/10.1103/j3xf-bw18)
+- Schrottenloher's explicit point-addition architecture (June 2026) reports 1,192 logical qubits and about 69.4M Toffolis in its space-optimized design, or 1,446 qubits and about 58.8M in its gate-optimized design. [arXiv](https://arxiv.org/abs/2606.02235)
+- Initio Intelligence's October 2026 frontier reports 24.87–28.25M Toffolis across 1,380–2,022 logical qubits. At 1,457 qubits, reported designs use 27.52M gates with 74.69% certified success, or 28.05M with 78.92%. These counts exclude Clifford, Fourier synthesis, and physical error correction. This is a corporate research result, not a QPU execution. [Paper](https://initiointelligence.com/papers/shor-secp256k1-frontier.pdf)
+- Luo et al. (July 2026) report a **835-logical-qubit** space-optimized construction using (2^{30.63}), about **1.27 billion Toffolis**. It uses mid-circuit measurement/feed-forward and trades gate count for width. It is the smallest width in this comparison, not the lowest gate count. [arXiv](https://arxiv.org/abs/2607.13816)
+- Häner et al. (Sept. 2026) compile a trapped-ion architecture-aware estimate: about 1,457 logical qubits, 39M Toffolis, 19,397 physical qubits, and 25.7 days. They report 63.3% heuristic success and a 40.7% conservative bound. The assumed error correction, transport, factories, and system-scale device are not validated together experimentally. [arXiv](https://arxiv.org/abs/2609.05625)
 
-These results materially improve published fault-tolerant resource estimates compared with older textbook constructions, but do not change the address-only distinction: Shor requires a public point; Puzzle #71's catalog entry currently provides only HASH160.
+A separate September 2026 record-and-replay preprint reports ~1.15k–1.42k logical qubits and ~1.30–1.36M mean Toffolis for **one window-selected point-addition component**, not a complete Shor algorithm. It reports no failures in 100,000 sampled inputs for a repair, but also identifies structured counterexamples; all-input correctness is not established. [arXiv](https://arxiv.org/abs/2609.28882)
+
+## Restricted-domain Grover query calculation
+
+The new reproducible estimator, `scripts/grover_query_estimator.py`, calculates ideal query counts without creating or testing candidates:
+
+- One marked item in (N=2^{70}), assuming (M=1) is known: **26,986,075,409 Grover phase-oracle iterations** and ideal single-run success probability numerically 1.0.
+- Classical random-order expected checks: (N/2=2^{69}).
+- Ideal black-box query ratio: about **21.87 billion×** fewer quantum phase-oracle queries.
+
+This is **not a runtime or gate-cost estimate**. The oracle for the restricted scalar interval must reversibly compute fixed-base secp256k1 multiplication, compressed-key encoding, SHA-256 and RIPEMD-160 HASH160, compare, phase-mark, and uncompute. Oracle Toffoli count, depth, physical qubits, and runtime are unknown. Grover's count excludes oracle synthesis, diffuser cost, fault tolerance, routing, and measurements.
+
+For comparison, generic one-target search over a 160-bit HASH160-preimage domain is about (9.49\times10^{23}) ideal queries, but that is a different domain and oracle. A March 2026 preprint reports a 1,153-logical-qubit P2PKH hash pipeline for hashing a compressed public key; **it does not include the elliptic-curve scalar multiplication required by this puzzle**. Its physical-cost assumptions are not independently validated. [Paper](https://arxiv.org/abs/2603.25519)
+
+The full resource frontier and query-model report are in [`docs/quantum-resource-frontier.md`](quantum-resource-frontier.md) and [`reports/puzzle71_grover_estimate.json`](../reports/puzzle71_grover_estimate.json).
+
+These estimates do not change the address-only distinction: Shor applies when the public curve point is known; the published #71 record currently supplies only HASH160. No candidate-scalar search has been run or is planned.
 
 ## GPU feasibility checkpoint (external claims, not our measurements)
 
