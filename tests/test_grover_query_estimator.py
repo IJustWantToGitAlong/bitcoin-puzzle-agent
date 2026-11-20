@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-from grover_query_estimator import estimate_grover_search, build_puzzle71_report
+from grover_query_estimator import estimate_grover_search, build_puzzle71_report, build_component_sensitivity
 
 
 class GroverQueryEstimatorTests(unittest.TestCase):
@@ -40,6 +40,20 @@ class GroverQueryEstimatorTests(unittest.TestCase):
         estimate = estimate_grover_search(64, 4)
         self.assertEqual(estimate["marked_items"], 4)
         self.assertGreater(estimate["single_run_success_probability"], 0.95)
+
+    def test_component_sensitivity_is_labeled_and_arithmetic_is_exact(self):
+        scenario = build_component_sensitivity(26986075409)
+        self.assertEqual(scenario["windowed_additions_per_scalar_multiplier"], 5)
+        self.assertEqual(scenario["ec_toffoli_per_phase_oracle_compute_uncompute"], 16841610)
+        self.assertEqual(scenario["total_ec_toffoli_for_grover_iterations"], 454488957468968490)
+        self.assertEqual(scenario["total_hash_t_gates_for_grover_iterations"], 10846243428385280)
+        self.assertIsNone(scenario["physical_runtime"])
+
+    def test_invalid_component_sensitivity_inputs(self):
+        with self.assertRaises(ValueError):
+            build_component_sensitivity(0)
+        with self.assertRaises(ValueError):
+            build_component_sensitivity(10, window_bits=0)
 
     def test_invalid_domains(self):
         with self.assertRaises(ValueError):
