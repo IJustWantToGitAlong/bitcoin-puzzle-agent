@@ -47,6 +47,9 @@ class GroverQueryEstimatorTests(unittest.TestCase):
         self.assertEqual(scenario["ec_toffoli_per_phase_oracle_compute_uncompute"], 16841610)
         self.assertEqual(scenario["total_ec_toffoli_for_grover_iterations"], 454488957468968490)
         self.assertEqual(scenario["total_hash_t_gates_for_grover_iterations"], 10846243428385280)
+        self.assertEqual(scenario["standard_hash_t_gates_per_phase_oracle_compute_uncompute"], 935860)
+        self.assertEqual(scenario["total_standard_hash_t_gates_for_grover_iterations"], 25255188532266740)
+        self.assertEqual(scenario["point_add_source"], "https://arxiv.org/abs/2609.09582")
         self.assertIsNone(scenario["physical_runtime"])
 
     def test_invalid_component_sensitivity_inputs(self):
