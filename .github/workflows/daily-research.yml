@@ -52,13 +52,18 @@ jobs:
           python -m unittest discover -s tests -p 'test_grover_query_estimator.py' -v
           python scripts/grover_query_estimator.py
 
+      - name: Simulate ideal toy Grover amplitude amplification
+        run: |
+          python -m unittest discover -s tests -p 'test_grover_toy_simulator.py' -v
+          python scripts/grover_toy_simulator.py
+
       - name: Save progress and benchmark report
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json
+          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json
 
           if git diff --cached --quiet; then
             echo "No report changes to save."
