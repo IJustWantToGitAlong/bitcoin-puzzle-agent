@@ -1,10 +1,12 @@
 {
-  "generated_utc": "2026-11-20T19:08:49.707611+00:00",
+  "generated_utc": "2026-11-20T19:28:05.272849+00:00",
   "classification": "ideal toy simulation; not Puzzle #71 cryptographic-oracle simulation or QPU measurement",
   "search": {
     "qubits": 4,
     "domain_size": 16,
-    "marked_indices": [3]
+    "marked_indices": [
+      3
+    ]
   },
   "iterations": 3,
   "theoretical_success_probability": 0.9613189697265625,
