@@ -1,0 +1,40 @@
+# Quantum resource frontier for secp256k1 and HASH160
+
+**Research snapshot: 20 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
+
+## Shor / ECDLP (public curve point required)
+
+| Work | Logical qubits | Toffoli estimate | Scope / caveat |
+|---|---:|---:|---|
+| Babbush et al., PRX Quantum (2026) | ≤1,200 or ≤1,450 | ≤90M or ≤70M | Published resource estimates validated with a zero-knowledge proof; detailed circuit is not disclosed. Superconducting physical estimate is under 500,000 qubits under stated assumptions. |
+| Schrottenloher (2026) | 1,192 space-optimized; 1,446 gate-optimized | 2^26.11 (~69.4M); 2^25.78 (~58.8M) | Explicit, reproducible logical point-addition architecture; estimates are whole Shor algorithm. |
+| Initio frontier (Oct. 2026) | 1,380–2,022 | 24.87M–28.25M/run | Corporate research/preprint; complete circuits and success bounds, but Toffoli count excludes Clifford, Fourier synthesis, and physical error correction. At 1,457 qubits, 27.52M gates with 74.69% certified success, or 28.05M with 78.92%. |
+| Luo et al. (July 2026) | **835** | **2^30.63 (~1.27B)** | New low-width space-optimized construction using mid-circuit measurement/feed-forward. It trades fewer qubits for substantially more Toffolis than gate-optimized estimates; the 835 figure is not the current minimum gate count. |
+| Häner et al. trapped-ion architecture (Sept. 2026) | ~1,457 logical | ~39M | Architecture-aware estimate: 19,397 physical qubits and ~25.7 days; 63.3% heuristic success vs. 40.7% conservative bound. Assumptions about Q102, factories, transport, error correction, and system-scale hardware remain unvalidated. |
+
+## Component-level circuit results (not whole Shor runs)
+
+A Sept. 2026 record-and-replay point-addition preprint reports circuits around 1,151 logical qubits and 1.299M mean executed Toffolis for an individual window-selected point addition; a repair is reported around 1,419 qubits and 1.356M mean executed Toffolis with no detected failures on a further 100,000 sampled inputs. The authors still identify structured counterexamples and explicitly do not establish all-input correctness. Do not multiply these component figures into a whole Shor estimate without a correct circuit, operation count, and comparable accounting.
+
+## Hash oracle / Grover
+
+A March 2026 preprint provides a reversible P2PKH hash pipeline (SHA-256 then RIPEMD-160) with a reported peak of 1,153 logical qubits and 200,960 T gates for one forward hash. Its oracle takes a compressed public key as input; it **does not include secp256k1 scalar multiplication**. The paper's generic 160-bit one-target HASH160-preimage scenario is a different domain from Puzzle #71's 70-bit scalar interval.
+
+Our ideal-query estimator for the restricted interval gives about 26.986 billion Grover phase-oracle iterations for one marked item in 2^70. This is only query complexity. A Puzzle #71 oracle must reversibly calculate the fixed-base secp256k1 scalar multiplication, compressed-key encoding, HASH160, phase marking, and uncompute; its full gate count/depth/physical cost remains unknown. The number of oracle queries cannot be interpreted as runtime.
+
+## Relevance to Puzzle #71
+
+- The puzzle publishes a HASH160 address, not the public curve point. Shor's ECDLP estimates above apply when the public point is known; they do not directly solve the address-only record.
+- If a public point were known and the scalar were restricted to a 70-bit interval, classical bounded-DLP methods such as Pollard kangaroo would become relevant at roughly square-root interval work. That does not apply to the address-only target because the public point is absent.
+- The 70-bit Grover query count is lower than the generic 160-bit hash-preimage query count, but it has a more expensive combined oracle. No full combined-oracle resource estimate has been validated.
+- We have not run candidate-scalar search, generated/stored private keys, synthesized the full oracle, or executed these algorithms on a QPU.
+
+## Sources
+
+- Babbush et al., *Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations*, PRX Quantum (2026), https://doi.org/10.1103/j3xf-bw18
+- Schrottenloher, *Optimized Point Addition Circuits for Elliptic Curve Discrete Logarithms*, https://arxiv.org/abs/2606.02235
+- Luo et al., *Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition*, https://arxiv.org/abs/2607.13816
+- Häner et al., *Computing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits*, https://arxiv.org/abs/2609.05625
+- Initio Intelligence, *A Qubit–Gate Frontier for Shor's Algorithm on secp256k1*, https://initiointelligence.com/papers/shor-secp256k1-frontier.pdf
+- Long et al., *Efficient Record-and-Replay Arithmetic for Quantum Elliptic-Curve Point Addition*, https://arxiv.org/abs/2609.28882
+- Dallaire-Demers, *Kardashev scale Quantum Computing for Bitcoin Mining*, https://arxiv.org/abs/2603.25519 (funded/supported by BTQ Technologies; model and assumptions should be independently reviewed)
