@@ -51,13 +51,56 @@ def estimate_grover_search(search_size: int, marked_items: int = 1) -> dict:
     }
 
 
+
+def build_component_sensitivity(iterations: int, domain_bits: int = 70,
+                                window_bits: int = 16,
+                                mean_toffoli_per_windowed_addition: int = 1_684_161,
+                                t_gates_per_forward_hash: int = 200_960) -> dict:
+    """Illustrative component-only cost model, not a full oracle estimate.
+
+    Assumes a fixed-base scalar multiplier uses ceil(domain_bits/window_bits)
+    windowed point additions, then compute/uncompute doubles arithmetic and
+    hash costs. The component figures are empirical/preprint claims and omit
+    comparison, diffuser, error correction, routing, and other overhead.
+    """
+    if not all(isinstance(x, int) and x > 0 for x in
+               (iterations, domain_bits, window_bits,
+                mean_toffoli_per_windowed_addition, t_gates_per_forward_hash)):
+        raise ValueError("all component-sensitivity inputs must be positive integers")
+    windows = (domain_bits + window_bits - 1) // window_bits
+    ec_toffoli_per_phase_oracle = 2 * windows * mean_toffoli_per_windowed_addition
+    hash_t_per_phase_oracle = 2 * t_gates_per_forward_hash
+    return {
+        "scope": "component-only optimistic sensitivity scenario; not a complete Grover oracle or physical estimate",
+        "domain_bits": domain_bits,
+        "window_bits_assumed": window_bits,
+        "windowed_additions_per_scalar_multiplier": windows,
+        "mean_toffoli_per_windowed_point_addition": mean_toffoli_per_windowed_addition,
+        "ec_toffoli_per_phase_oracle_compute_uncompute": ec_toffoli_per_phase_oracle,
+        "total_ec_toffoli_for_grover_iterations": iterations * ec_toffoli_per_phase_oracle,
+        "t_gates_per_forward_p2pkh_hash": t_gates_per_forward_hash,
+        "hash_t_gates_per_phase_oracle_compute_uncompute": hash_t_per_phase_oracle,
+        "total_hash_t_gates_for_grover_iterations": iterations * hash_t_per_phase_oracle,
+        "point_add_empirical_success_rate_reported": 0.99809,
+        "point_add_validation_inputs_reported": 100_000,
+        "physical_runtime": None,
+        "physical_qubits": None,
+        "limitations": [
+            "Assumes each 16-bit window needs one point addition and that the published component count transfers to this oracle.",
+            "The point-add circuit has empirical validation, not an all-input correctness proof; repeated oracle errors are not modeled.",
+            "Hash T gates and point-add Toffolis are different resource metrics and are not combined.",
+            "Lookup, compare, diffuser, additional ancillas, depth, error correction, routing, measurements, and physical runtime are omitted.",
+        ],
+    }
+
 def build_puzzle71_report() -> dict:
     domain = 1 << 70
     single_target = estimate_grover_search(domain, 1)
     generic_hash160 = estimate_grover_search(1 << 160, 1)
+    component_sensitivity = build_component_sensitivity(single_target["optimal_iterations_assuming_known_M"])
     return {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "classification": "theoretical query-count calculation only; not a circuit, simulation, or search",
+        "classification": "theoretical query-count and component-only sensitivity model; not a full circuit, simulation, or search",
         "puzzle71_restricted_domain": {
             "search_bits": 70,
             "candidate_domain_size": str(domain),
@@ -69,6 +112,7 @@ def build_puzzle71_report() -> dict:
             "physical_runtime": None,
             "physical_qubits": None,
         },
+        "component_sensitivity_scenario": component_sensitivity,
         "generic_160_bit_HASH160_preimage_comparison": {
             **generic_hash160,
             "warning": "different domain and oracle: generic hash preimage over 160-bit domain; not the restricted Puzzle #71 scalar interval",
