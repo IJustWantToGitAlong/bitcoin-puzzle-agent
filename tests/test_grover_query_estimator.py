@@ -12,6 +12,13 @@ class GroverQueryEstimatorTests(unittest.TestCase):
         self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 1)
         self.assertAlmostEqual(estimate["single_run_success_probability"], 1.0, places=12)
 
+    def test_two_item_tie_uses_random_guess_without_oracle(self):
+        estimate = estimate_grover_search(2, 1)
+        self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 0)
+        self.assertAlmostEqual(estimate["single_run_success_probability"], 0.5)
+        self.assertIsNone(estimate["quantum_expected_phase_oracle_queries_with_restart"])
+        self.assertIsNone(estimate["ideal_query_ratio_classical_over_quantum"])
+
     def test_sixteen_item_one_target_search(self):
         estimate = estimate_grover_search(16, 1)
         self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 3)
@@ -24,6 +31,7 @@ class GroverQueryEstimatorTests(unittest.TestCase):
         self.assertEqual(report["optimal_iterations_assuming_known_M"], 26986075409)
         self.assertGreater(report["single_run_success_probability"], 0.999999999)
         self.assertAlmostEqual(report["classical_expected_queries_random_order"], float(1 << 69))
+        self.assertEqual(report["classical_expected_queries_exact"], str(1 << 69))
         self.assertGreater(report["ideal_query_ratio_classical_over_quantum"], 2.1e10)
         self.assertIsNone(report["oracle_gate_cost"])
         self.assertIsNone(report["physical_runtime"])
