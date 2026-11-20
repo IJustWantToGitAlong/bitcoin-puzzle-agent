@@ -55,7 +55,8 @@ def estimate_grover_search(search_size: int, marked_items: int = 1) -> dict:
 def build_component_sensitivity(iterations: int, domain_bits: int = 70,
                                 window_bits: int = 16,
                                 mean_toffoli_per_windowed_addition: int = 1_684_161,
-                                t_gates_per_forward_hash: int = 200_960) -> dict:
+                                t_gates_per_forward_hash: int = 200_960,
+                                standard_t_synthesis_penalty_per_forward_hash: int = 266_970) -> dict:
     """Illustrative component-only cost model, not a full oracle estimate.
 
     Assumes a fixed-base scalar multiplier uses ceil(domain_bits/window_bits)
@@ -65,11 +66,13 @@ def build_component_sensitivity(iterations: int, domain_bits: int = 70,
     """
     if not all(isinstance(x, int) and x > 0 for x in
                (iterations, domain_bits, window_bits,
-                mean_toffoli_per_windowed_addition, t_gates_per_forward_hash)):
+                mean_toffoli_per_windowed_addition, t_gates_per_forward_hash,
+                standard_t_synthesis_penalty_per_forward_hash)):
         raise ValueError("all component-sensitivity inputs must be positive integers")
     windows = (domain_bits + window_bits - 1) // window_bits
     ec_toffoli_per_phase_oracle = 2 * windows * mean_toffoli_per_windowed_addition
     hash_t_per_phase_oracle = 2 * t_gates_per_forward_hash
+    standard_hash_t_per_phase_oracle = 2 * (t_gates_per_forward_hash + standard_t_synthesis_penalty_per_forward_hash)
     return {
         "scope": "component-only optimistic sensitivity scenario; not a complete Grover oracle or physical estimate",
         "domain_bits": domain_bits,
@@ -81,6 +84,11 @@ def build_component_sensitivity(iterations: int, domain_bits: int = 70,
         "t_gates_per_forward_p2pkh_hash": t_gates_per_forward_hash,
         "hash_t_gates_per_phase_oracle_compute_uncompute": hash_t_per_phase_oracle,
         "total_hash_t_gates_for_grover_iterations": iterations * hash_t_per_phase_oracle,
+        "standard_t_synthesis_penalty_per_forward_hash": standard_t_synthesis_penalty_per_forward_hash,
+        "standard_hash_t_gates_per_phase_oracle_compute_uncompute": standard_hash_t_per_phase_oracle,
+        "total_standard_hash_t_gates_for_grover_iterations": iterations * standard_hash_t_per_phase_oracle,
+        "point_add_source": "https://arxiv.org/abs/2609.09582",
+        "hash_source": "https://arxiv.org/abs/2603.25519",
         "point_add_empirical_success_rate_reported": 0.99809,
         "point_add_validation_inputs_reported": 100_000,
         "physical_runtime": None,
