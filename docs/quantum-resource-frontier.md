@@ -7,7 +7,7 @@
 | Work | Logical qubits | Toffoli estimate | Scope / caveat |
 |---|---:|---:|---|
 | Babbush et al., PRX Quantum (2026) | ≤1,200 or ≤1,450 | ≤90M or ≤70M | Published resource estimates validated with a zero-knowledge proof; detailed circuit is not disclosed. Superconducting physical estimate is under 500,000 qubits under stated assumptions. |
-| Schrottenloher (2026) | 1,192 space-optimized; 1,446 gate-optimized | 2^26.11 (~69.4M); 2^25.78 (~58.8M) | Explicit, reproducible logical point-addition architecture; estimates are whole Shor algorithm. |
+| Schrottenloher (2026) | 1,192 space-optimized; 1,446 gate-optimized | 2^26.11 (~69.4M); 2^25.78 (~58.8M) | Explicit, reproducible logical point-addition architecture; estimates are whole Shor algorithm. The component circuits are approximate (reported failure bound ≤2^-13.3 on 10,000 random inputs); windowed addition adds 16 qubits and 3×2^16 Toffolis. |
 | Initio frontier (Oct. 2026) | 1,380–2,022 | 24.87M–28.25M/run | Corporate research/preprint; complete circuits and success bounds, but Toffoli count excludes Clifford, Fourier synthesis, and physical error correction. At 1,457 qubits, 27.52M gates with 74.69% certified success, or 28.05M with 78.92%. |
 | Luo et al. (July 2026) | **835** | **2^30.63 (~1.27B)** | New low-width space-optimized construction using mid-circuit measurement/feed-forward. It trades fewer qubits for substantially more Toffolis than gate-optimized estimates; the 835 figure is not the current minimum gate count. |
 | Häner et al. trapped-ion architecture (Sept. 2026) | ~1,457 logical | ~39M | Architecture-aware estimate: 19,397 physical qubits and ~25.7 days; 63.3% heuristic success vs. 40.7% conservative bound. Assumptions about Q102, factories, transport, error correction, and system-scale hardware remain unvalidated. |
@@ -15,6 +15,8 @@
 ## Component-level circuit results (not whole Shor runs)
 
 A Sept. 2026 record-and-replay point-addition preprint reports circuits around 1,151 logical qubits and 1.299M mean executed Toffolis for an individual window-selected point addition; a repair is reported around 1,419 qubits and 1.356M mean executed Toffolis with no detected failures on a further 100,000 sampled inputs. The authors still identify structured counterexamples and explicitly do not establish all-input correctness. Do not multiply these component figures into a whole Shor estimate without a correct circuit, operation count, and comparable accounting.
+
+The companion ECDSA.Fail paper reports that later submissions after its cutoff reduced the point-addition Q×T score to 1.259 billion, and a separate low-width circuit reached 813 qubits. These are **point-addition benchmark** results, not whole-Shor or Grover-oracle costs; details and correctness evidence differ by submission.
 
 ## Hash oracle / Grover
 
