@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-11-20T19:03:42.000000+00:00",
-  "classification": "theoretical query-count calculation only; not a circuit, simulation, or search",
+  "generated_utc": "2026-11-20T19:06:14.124036+00:00",
+  "classification": "theoretical query-count and component-only sensitivity model; not a full circuit, simulation, or search",
   "puzzle71_restricted_domain": {
     "search_bits": 70,
     "candidate_domain_size": "1180591620717411303424",
@@ -20,6 +20,28 @@
     "oracle_depth": null,
     "physical_runtime": null,
     "physical_qubits": null
+  },
+  "component_sensitivity_scenario": {
+    "scope": "component-only optimistic sensitivity scenario; not a complete Grover oracle or physical estimate",
+    "domain_bits": 70,
+    "window_bits_assumed": 16,
+    "windowed_additions_per_scalar_multiplier": 5,
+    "mean_toffoli_per_windowed_point_addition": 1684161,
+    "ec_toffoli_per_phase_oracle_compute_uncompute": 16841610,
+    "total_ec_toffoli_for_grover_iterations": 454488957468968490,
+    "t_gates_per_forward_p2pkh_hash": 200960,
+    "hash_t_gates_per_phase_oracle_compute_uncompute": 401920,
+    "total_hash_t_gates_for_grover_iterations": 10846243428385280,
+    "point_add_empirical_success_rate_reported": 0.99809,
+    "point_add_validation_inputs_reported": 100000,
+    "physical_runtime": null,
+    "physical_qubits": null,
+    "limitations": [
+      "Assumes each 16-bit window needs one point addition and that the published component count transfers to this oracle.",
+      "The point-add circuit has empirical validation, not an all-input correctness proof; repeated oracle errors are not modeled.",
+      "Hash T gates and point-add Toffolis are different resource metrics and are not combined.",
+      "Lookup, compare, diffuser, additional ancillas, depth, error correction, routing, measurements, and physical runtime are omitted."
+    ]
   },
   "generic_160_bit_HASH160_preimage_comparison": {
     "search_size": "1461501637330902918203684832716283019655932542976",
