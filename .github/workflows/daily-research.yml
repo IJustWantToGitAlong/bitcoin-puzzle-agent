@@ -47,6 +47,11 @@ jobs:
           python -m unittest discover -s tests -p 'test_puzzle71_gpu_feasibility.py' -v
           python scripts/puzzle71_gpu_feasibility.py
 
+      - name: Estimate Grover oracle component sensitivity
+        run: |
+          python -m unittest discover -s tests -p 'test_puzzle71_grover_oracle_component_sensitivity.py' -v
+          python scripts/puzzle71_grover_oracle_component_sensitivity.py --output reports/puzzle71_grover_oracle_component_sensitivity.json
+
       - name: Estimate ideal Grover query counts (theory only)
         run: |
           python -m unittest discover -s tests -p 'test_grover_query_estimator.py' -v
@@ -69,7 +74,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/portable_bell_qasm
+          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/portable_bell_qasm
 
           if git diff --cached --quiet; then
             echo "No report changes to save."
