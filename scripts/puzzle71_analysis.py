@@ -76,7 +76,7 @@ def build_report():
         "nominal_catalog_reward_btc": NOMINAL_REWARD_BTC,
         "search_class": "address-only",
         "method_assessment": {
-            "classical": "Candidate scalar -> secp256k1 public key -> compressed-key HASH160 -> compare. Exact expected checks under a uniform-key assumption are (N+1)/2 = 2^69 + 0.5, approximately 2^69."
+            "classical": "Candidate scalar -> secp256k1 public key -> compressed-key HASH160 -> compare. Exact expected checks under a uniform-key assumption are (N+1)/2 = 2^69 + 0.5, approximately 2^69.",
             "kangaroo_bsgs": "Not directly applicable while only HASH160/address is known; these bounded discrete-log methods require the actual public curve point.",
             "quantum_grover": "Theoretical quadratic query reduction for an unstructured address-preimage search, but each oracle call requires a large reversible secp256k1-plus-HASH160 circuit and fault-tolerant resources.",
             "quantum_shor": "Would address the elliptic-curve discrete logarithm if the public key became available, but practical execution requires a large fault-tolerant quantum computer. The current two-qubit IBM experiments are not cryptanalytic capability.",
