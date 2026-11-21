@@ -30,6 +30,44 @@ Once an account and a free physical-QPU balance are verified, run this exact cir
 
 Open Quantum currently advertises $50 of Spark credits claimable every 90 days without a credit card, valid on Public Compute only; Spark expires after 90 days. It supports IonQ, Rigetti, IQM, and AQT through a unified SDK. The job-preparation quote is the exact cost before submission. Set Public Compute + Standard priority and `auto_approve_quote=False`, and stop if the quote exceeds the remaining Spark balance. The account must not have purchased Full credits that could be consumed as fallback. No credentials are included in this repository and no job is submitted by this circuit generator.
 
+## Normalize a downloaded result
+
+The second adapter, `scripts/openquantum_result_adapter.py`, converts an exported counts map for every circuit/repetition into the portable JSON result schema. It validates the complete 21-circuit suite, bitstring widths, and shot totals. It does **not** compute tomography metrics or infer device/billing/quota status.
+
+Expected input shape (fill with the actual downloaded counts and job IDs):
+
+```json
+{
+  "jobs": [
+    {
+      "circuit_id": "tomo_xx",
+      "repetition": 1,
+      "job_id": "provider-job-id",
+      "counts": {"00": 500, "11": 524}
+    }
+  ]
+}
+```
+
+After generating the manifest and saving the full counts file, run:
+
+```bash
+python scripts/openquantum_result_adapter.py \
+  --input openquantum_counts.json \
+  --manifest reports/portable_bell_qasm/manifest.json \
+  --output openquantum_result.json \
+  --device "aqt:ibex-q1" \
+  --technology trapped-ion \
+  --shots 512 \
+  --execution-type hardware \
+  --physical \
+  --execution-plan public \
+  --queue-priority standard \
+  --source-commit "$GITHUB_SHA"
+```
+
+The adapter leaves the billing status unknown unless `--billing-verified` and `--credits-spent` are supplied explicitly. Credits are not converted to USD. Device total qubit count is left null unless `--device-qubit-count` is provided. Raw bitstring ordering is preserved; confirm it against the backend before tomography.
+
 ## Limitations
 
 - QASM is not transpiled to any device's native gate set.
