@@ -7,6 +7,8 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 - `scripts/research.py`: monitors the public puzzle catalog.
 - `scripts/puzzle71_analysis.py`: validates the published address, Base58Check checksum, HASH160, and exact 2^70 interval; writes reproducible analysis reports.
 - `docs/bitcoin-puzzle-71-research.md`: explains the address-only search class, why kangaroo/BSGS are not currently applicable, and realistic quantum limits.
+- `scripts/grover_query_estimator.py` and `scripts/grover_toy_simulator.py`: ideal query counts and small generic state-vector simulation (not a cryptographic oracle).
+- `scripts/puzzle71_grover_oracle_component_sensitivity.py` and `reports/puzzle71_grover_oracle_component_sensitivity.json`: updated literature-based point-addition and HASH160 component sensitivities, with correctness caveats.
 - The scheduled workflow runs the metadata verifier and its unit tests. It does not generate or search private keys or sign transactions.
 
 ## IBM Quantum experiments
@@ -27,6 +29,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 - `docs/quantum-provider-access.md`: current no-cost and sponsored QPU access matrix, including Open Quantum's $50 Spark credits (Public Compute only, 90-day expiry) and explicit quote/credit safeguards.
 - `docs/quantum-result-schema.md`: provider-neutral experiment record and adapter.
 - `reports/puzzle71_gpu_feasibility.json`: optimistic third-party GPU throughput scenarios (not project benchmarks).
+- `reports/puzzle71_benchmark.json`: fixed public-vector CPU throughput benchmark, with exact uniform random-order expectation `(N+1)/2`; not a candidate search.
 
 ## Safety and interpretation
 
