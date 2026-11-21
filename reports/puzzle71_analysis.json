@@ -13,7 +13,7 @@
   "candidate_count_exact": "1180591620717411303424",
   "search_bits": 70,
   "expected_hash160_checks_under_uniform_key_assumption": "590295810358705651712.5",
-  "expected_hash160_checks_formula": "(N+1)/2,
+  "expected_hash160_checks_formula": "(N+1)/2",
   "nominal_catalog_reward_btc": 7.1,
   "search_class": "address-only",
   "method_assessment": {
