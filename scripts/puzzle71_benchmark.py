@@ -8,6 +8,7 @@ import hashlib
 import json
 import multiprocessing as mp
 import os
+from fractions import Fraction
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +19,19 @@ TEST_SCALAR = 1
 EXPECTED_COMPRESSED_PUBKEY = "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
 EXPECTED_HASH160 = "751e76e8199196d454941c45d1b3a323f1433bd6"
 PUZZLE71_CANDIDATES = 1 << 70
+
+
+def expected_candidate_checks(candidate_count):
+    """Exact random-order expected position of one uniformly located target."""
+    return Fraction(candidate_count + 1, 2)
+
+
+def format_expected_checks(value):
+    if value.denominator == 1:
+        return str(value.numerator)
+    if value.denominator == 2:
+        return f"{value.numerator // 2}.5"
+    return f"{value.numerator}/{value.denominator}"
 
 
 def one_check():
@@ -99,7 +113,7 @@ def main():
     measurements = [measure(args.seconds, n) for n in worker_counts]
     best = max(m["checks_per_second"] for m in measurements)
     single = next(m["checks_per_second"] for m in measurements if m["workers"] == 1)
-    expected = PUZZLE71_CANDIDATES // 2
+    expected = expected_candidate_checks(PUZZLE71_CANDIDATES)
 
     def projection(checks):
         seconds = checks / best
@@ -122,7 +136,8 @@ def main():
         "measurements": measurements,
         "parallel_speedup": round(best / single, 3) if single else None,
         "puzzle71_candidate_count": str(PUZZLE71_CANDIDATES),
-        "expected_checks_under_uniform_key_assumption": str(expected),
+        "expected_checks_under_uniform_key_assumption": format_expected_checks(expected),
+        "expected_checks_formula": "(N+1)/2",
         "projection_using_best_measured_rate": {
             "rate_checks_per_second": best,
             "full_interval": projection(PUZZLE71_CANDIDATES),
