@@ -40,11 +40,15 @@ class PortableBellQasmTests(unittest.TestCase):
         manifest = build_portable_bell_circuits()
         cal0 = next(c for c in manifest["circuits"] if c["circuit_id"] == "cal_q0_y_1")
         cal1 = next(c for c in manifest["circuits"] if c["circuit_id"] == "cal_q1_z_0")
-        self.assertIn("x q[0];", cal0["qasm"])
-        self.assertIn("sdg q[0];\nh q[0];", cal0["qasm"])
+        cal_x = next(c for c in manifest["circuits"] if c["circuit_id"] == "cal_q0_x_0")
+        cal_y0 = next(c for c in manifest["circuits"] if c["circuit_id"] == "cal_q1_y_0")
+        self.assertIn("x q[0];\nh q[0];\ns q[0];\nsdg q[0];\nh q[0];", cal0["qasm"])
         self.assertIn("measure q[0] -> c[0];", cal0["qasm"])
         self.assertNotIn("x q[1];", cal1["qasm"])
         self.assertIn("measure q[1] -> c[0];", cal1["qasm"])
+        self.assertIn("h q[0];\nh q[0];", cal_x["qasm"])
+        self.assertIn("h q[1];\ns q[1];\nsdg q[1];\nh q[1];", cal_y0["qasm"])
+        self.assertEqual(cal1["classical_bit_map"], {"0": 1})
         self.assertEqual(cal1["classical_bit_map"], {"0": 1})
 
     def test_write_bundle_is_complete_and_json_round_trips(self):
