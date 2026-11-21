@@ -6,6 +6,7 @@ synthesize a cryptographic oracle or estimate physical hardware runtime.
 """
 import json
 import math
+from fractions import Fraction
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,7 +16,7 @@ def estimate_grover_search(search_size: int, marked_items: int = 1) -> dict:
 
     The optimal fixed-iteration count assumes M is known. With unknown M,
     quantum counting/adaptive schedules add overhead. Classical expected queries
-    are for a random order without replacement (N/(M+1)).
+    are for a random order without replacement: E[first marked position]=(N+1)/(M+1).
     """
     if not isinstance(search_size, int) or search_size < 2:
         raise ValueError("search_size must be an integer >= 2")
@@ -26,10 +27,11 @@ def estimate_grover_search(search_size: int, marked_items: int = 1) -> dict:
     # Nearest integer to the usual optimal fixed-iteration expression.
     iterations = max(0, round(math.pi / (4 * theta) - 0.5))
     success_probability = math.sin((2 * iterations + 1) * theta) ** 2
-    divisor = marked_items + 1
-    classical_expected = search_size / divisor
-    classical_exact = (str(search_size // divisor) if search_size % divisor == 0
-                       else f"{search_size}/{divisor}")
+    classical_fraction = Fraction(search_size + 1, marked_items + 1)
+    classical_expected = float(classical_fraction)
+    classical_exact = (str(classical_fraction.numerator)
+                       if classical_fraction.denominator == 1
+                       else f"{classical_fraction.numerator}/{classical_fraction.denominator}")
     # A zero-iteration random guess can succeed without a phase-oracle query;
     # expected oracle queries alone then omit external verification.
     quantum_expected_iterations = (iterations / success_probability
@@ -44,6 +46,7 @@ def estimate_grover_search(search_size: int, marked_items: int = 1) -> dict:
         "optimal_iterations_assuming_known_M": iterations,
         "single_run_success_probability": success_probability,
         "classical_expected_queries_random_order": classical_expected,
+        "classical_expected_queries_formula": "(N+1)/(M+1)",
         "classical_expected_queries_exact": classical_exact,
         "quantum_expected_phase_oracle_queries_with_restart": quantum_expected_iterations,
         "ideal_query_ratio_classical_over_quantum": ratio,
