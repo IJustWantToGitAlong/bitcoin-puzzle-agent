@@ -4,6 +4,7 @@ This module validates the published P2PKH address and interval arithmetic. It
 does not derive, store, or scan candidate private keys and never signs spends.
 """
 import hashlib
+from fractions import Fraction
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,6 +50,13 @@ def build_report():
         raise AssertionError("Puzzle #71 interval constants failed exact arithmetic.")
     if decoded_hash160 != EXPECTED_HASH160:
         raise AssertionError("Address HASH160 does not match the independently published target.")
+    expected_checks = Fraction(count + 1, 2)
+    if expected_checks.denominator == 1:
+        expected_checks_exact = str(expected_checks.numerator)
+    elif expected_checks.denominator == 2:
+        expected_checks_exact = f"{expected_checks.numerator // 2}.5"
+    else:
+        expected_checks_exact = f"{expected_checks.numerator}/{expected_checks.denominator}"
     return {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "puzzle_id": TARGET_ID,
@@ -63,11 +71,12 @@ def build_report():
         "range_end_decimal": str(END),
         "candidate_count_exact": str(count),
         "search_bits": 70,
-        "expected_hash160_checks_under_uniform_key_assumption": str(count // 2),
+        "expected_hash160_checks_under_uniform_key_assumption": expected_checks_exact,
+        "expected_hash160_checks_formula": "(N+1)/2",
         "nominal_catalog_reward_btc": NOMINAL_REWARD_BTC,
         "search_class": "address-only",
         "method_assessment": {
-            "classical": "Candidate scalar -> secp256k1 public key -> compressed-key HASH160 -> compare. Expected about 2^69 candidate checks under a uniform-key assumption.",
+            "classical": "Candidate scalar -> secp256k1 public key -> compressed-key HASH160 -> compare. Exact expected checks under a uniform-key assumption are (N+1)/2 = 2^69 + 0.5, approximately 2^69."
             "kangaroo_bsgs": "Not directly applicable while only HASH160/address is known; these bounded discrete-log methods require the actual public curve point.",
             "quantum_grover": "Theoretical quadratic query reduction for an unstructured address-preimage search, but each oracle call requires a large reversible secp256k1-plus-HASH160 circuit and fault-tolerant resources.",
             "quantum_shor": "Would address the elliptic-curve discrete logarithm if the public key became available, but practical execution requires a large fault-tolerant quantum computer. The current two-qubit IBM experiments are not cryptanalytic capability.",
@@ -91,7 +100,7 @@ def render_markdown(report):
         f"- HASH160: `{report['hash160']}`",
         f"- Inclusive interval: `{report['range_start_hex']}` to `{report['range_end_hex']}`",
         f"- Exact candidate count: `{report['candidate_count_exact']} = 2^70`",
-        f"- Expected candidate checks under uniformity: `{report['expected_hash160_checks_under_uniform_key_assumption']} = 2^69`",
+        f"- Expected candidate checks under uniformity: `{report['expected_hash160_checks_under_uniform_key_assumption']}` (exact; approximately `2^69`)", 
         f"- Nominal catalog reward: {NOMINAL_REWARD_BTC:.1f} BTC (not a live-balance assertion)",
         "",
         "## Which algorithms fit?",
