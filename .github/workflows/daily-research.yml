@@ -61,6 +61,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_portable_bell_qasm.py' -v
           python scripts/portable_bell_qasm.py --output-dir reports/portable_bell_qasm
+          python -m unittest discover -s tests -p 'test_openquantum_result_adapter.py' -v
 
       - name: Save progress and benchmark report
         shell: bash
