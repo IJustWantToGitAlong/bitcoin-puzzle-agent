@@ -39,6 +39,7 @@ class OpenQuantumResultAdapterTests(unittest.TestCase):
         )
         validate_schema(result, "schemas/quantum-experiment-result.schema.json")
         self.assertTrue(result["device"]["is_physical"])
+        self.assertIsNone(result["device"]["qubit_count"])
         self.assertEqual(result["experiment"]["repetitions"], 2)
         self.assertEqual(result["experiment"]["circuits_per_repetition"], 21)
         self.assertEqual(result["experiment"]["total_shots"], 21 * 2 * 512)
@@ -65,6 +66,11 @@ class OpenQuantumResultAdapterTests(unittest.TestCase):
         self.assertEqual(result["execution"]["billing"]["status"], "covered_by_credits")
         self.assertIsNone(result["execution"]["billing"]["amount_usd"])
         self.assertEqual(result["provider_metadata"]["credits_spent"], 17.5)
+        with self.assertRaises(ValueError):
+            normalize_openquantum_counts(
+                self.input, self.manifest, "aqt:ibex-q1", 512,
+                execution_type="hardware", is_physical=True, billing_verified=True,
+            )
 
     def test_incomplete_repetition_rejected(self):
         broken = {"jobs": self.jobs[:-1]}
