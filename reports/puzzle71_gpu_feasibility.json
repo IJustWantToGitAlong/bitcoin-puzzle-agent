@@ -2,6 +2,8 @@
   "generated_utc": "2026-11-21T18:30:08.865559+00:00",
   "classification": "external GPU feasibility scenarios; not project measurements",
   "candidate_count": "1180591620717411303424",
+  "expected_checks_under_uniform_key_assumption": "590295810358705651712.5",
+  "expected_checks_formula": "(N+1)/2,
   "assumption": "Reported address-generation rate is treated as if it were sustained Puzzle #71 candidate HASH160 checks per second. This is an optimistic comparability assumption, not a validated equivalence.",
   "scenarios": [
     {
