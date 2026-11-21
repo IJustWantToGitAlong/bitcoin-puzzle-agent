@@ -35,7 +35,7 @@ jobs:
           python scripts/puzzle71_analysis.py
 
       - name: Install benchmark dependency
-        run: python -m pip install "coincurve==21.0.0"
+        run: python -m pip install "coincurve==21.0.0" jsonschema
 
       - name: Test and benchmark fixed public test vector
         run: |
