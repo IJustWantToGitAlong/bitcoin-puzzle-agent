@@ -37,15 +37,18 @@ def build_report():
     rows = []
     for scenario in SCENARIOS:
         rate = scenario["checks_per_second"]
+        expected_checks = (CANDIDATES + 1) / 2
         rows.append({
             **scenario,
             "full_interval_years": years(CANDIDATES, rate),
-            "expected_hit_years_uniform_assumption": years(CANDIDATES // 2, rate),
+            "expected_hit_years_uniform_assumption": years(expected_checks, rate),
         })
     return {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "classification": "external GPU feasibility scenarios; not project measurements",
         "candidate_count": str(CANDIDATES),
+        "expected_checks_under_uniform_key_assumption": f"{CANDIDATES // 2}.5",
+        "expected_checks_formula": "(N+1)/2",
         "assumption": "Reported address-generation rate is treated as if it were sustained Puzzle #71 candidate HASH160 checks per second. This is an optimistic comparability assumption, not a validated equivalence.",
         "scenarios": rows,
         "conclusion": "Even the cited RTX 3090 claim implies millennia for the 2^70 interval. A local GPU benchmark may refine the estimate but does not make this interval practically searchable with one consumer GPU.",
