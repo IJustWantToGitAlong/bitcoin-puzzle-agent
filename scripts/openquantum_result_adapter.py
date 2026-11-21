@@ -99,16 +99,18 @@ def normalize_openquantum_counts(
     job_ids = []
     for repetition, circuit_id, job_id, counts in parsed:
         metadata = by_id[circuit_id]
-        raw_counts.append({
+        normalized_record = {
             "circuit_id": circuit_id,
             "repetition": repetition,
             "job_id": job_id,
             "role": metadata["role"],
             "basis": metadata.get("basis"),
             "qubit": metadata.get("qubit"),
-            "prepared_bit": metadata.get("prepared_bit"),
             "counts": counts,
-        })
+        }
+        if "prepared_bit" in metadata:
+            normalized_record["prepared_bit"] = metadata["prepared_bit"]
+        raw_counts.append(normalized_record)
         if job_id not in job_ids:
             job_ids.append(job_id)
 
