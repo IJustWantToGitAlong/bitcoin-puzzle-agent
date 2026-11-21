@@ -11,11 +11,15 @@ class GroverQueryEstimatorTests(unittest.TestCase):
         estimate = estimate_grover_search(4, 1)
         self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 1)
         self.assertAlmostEqual(estimate["single_run_success_probability"], 1.0, places=12)
+        self.assertAlmostEqual(estimate["classical_expected_queries_random_order"], 2.5)
+        self.assertEqual(estimate["classical_expected_queries_exact"], "5/2")
 
     def test_two_item_tie_uses_random_guess_without_oracle(self):
         estimate = estimate_grover_search(2, 1)
         self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 0)
         self.assertAlmostEqual(estimate["single_run_success_probability"], 0.5)
+        self.assertAlmostEqual(estimate["classical_expected_queries_random_order"], 1.5)
+        self.assertEqual(estimate["classical_expected_queries_exact"], "3/2")
         self.assertIsNone(estimate["quantum_expected_phase_oracle_queries_with_restart"])
         self.assertIsNone(estimate["ideal_query_ratio_classical_over_quantum"])
 
@@ -30,8 +34,9 @@ class GroverQueryEstimatorTests(unittest.TestCase):
         self.assertEqual(report["candidate_domain_size"], str(1 << 70))
         self.assertEqual(report["optimal_iterations_assuming_known_M"], 26986075409)
         self.assertGreater(report["single_run_success_probability"], 0.999999999)
-        self.assertAlmostEqual(report["classical_expected_queries_random_order"], float(1 << 69))
-        self.assertEqual(report["classical_expected_queries_exact"], str(1 << 69))
+        self.assertAlmostEqual(report["classical_expected_queries_random_order"], float(((1 << 70) + 1) / 2))
+        self.assertEqual(report["classical_expected_queries_formula"], "(N+1)/(M+1)")
+        self.assertEqual(report["classical_expected_queries_exact"], f"{(1 << 70) + 1}/2")
         self.assertGreater(report["ideal_query_ratio_classical_over_quantum"], 2.1e10)
         self.assertIsNone(report["oracle_gate_cost"])
         self.assertIsNone(report["physical_runtime"])
@@ -39,6 +44,8 @@ class GroverQueryEstimatorTests(unittest.TestCase):
     def test_multiple_marked_items(self):
         estimate = estimate_grover_search(64, 4)
         self.assertEqual(estimate["marked_items"], 4)
+        self.assertAlmostEqual(estimate["classical_expected_queries_random_order"], 13.0)
+        self.assertEqual(estimate["classical_expected_queries_exact"], "13")
         self.assertGreater(estimate["single_run_success_probability"], 0.95)
 
     def test_component_sensitivity_is_labeled_and_arithmetic_is_exact(self):
