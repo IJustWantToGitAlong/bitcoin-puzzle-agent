@@ -7,7 +7,7 @@
 - HASH160: `f6f5431d25bbf7b12e8add9af5e3475c44a0a5b8`
 - Inclusive scalar interval: `0x400000000000000000` through `0x7fffffffffffffffff`
 - Exact interval size: `2^70 = 1,180,591,620,717,411,303,424`
-- Expected candidate HASH160 checks under a uniformly located key: `2^69`
+- Exact expected candidate HASH160 checks under a uniformly located key: `(2^70+1)/2 = 2^69+0.5`, approximately `2^69`
 - Nominal catalog reward: 7.1 BTC. This is a catalog figure, not a live UTXO or spendability guarantee.
 
 The local verifier in `scripts/puzzle71_analysis.py` independently checks the Base58Check checksum, mainnet P2PKH version, decoded HASH160, and exact inclusive interval arithmetic. Its test is run by the scheduled research workflow.
@@ -20,7 +20,7 @@ The published target is a P2PKH address (a HASH160 commitment), not the secp256k
 
 ### Classical and quantum complexity (high-level)
 
-- The interval contains 2^70 possibilities. Generic classical search has 2^69 expected checks under the uniform-key assumption.
+- The interval contains 2^70 possibilities. Under uniform-key location and a random sequential order, the exact expected number of checks is `(N+1)/2 = 2^69+0.5`, approximately 2^69.
 - Ideal one-target Grover search over that interval has query complexity approximately (π/4)·2^35, or **about 27 billion oracle calls**. This is only a query-count result. A reversible oracle must compute the public-key mapping and address hash; arithmetic, hashing, uncomputation, error correction, and depth add substantial costs. No complete practical resource estimate for this exact address-only oracle was found.
 - Shor's algorithm solves the elliptic-curve discrete logarithm when the public curve point is known. It is a different path from Grover's address-hash search. The public address does not contain the public point.
 - Today's two-qubit Bell-state and CHSH experiments characterize correlations/noise; they do not expose the puzzle public key or provide a cryptanalytic advantage.
