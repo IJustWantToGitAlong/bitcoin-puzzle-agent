@@ -49,14 +49,14 @@ Expected input shape (fill with the actual downloaded counts and job IDs):
 }
 ```
 
-After generating the manifest and saving the full counts file, run:
+After generating the manifest and saving the full counts file, replace `YOUR_LIVE_BACKEND_ID` with the exact short code discovered from the Open Quantum portal/API; do not assume a stale device ID.
 
 ```bash
 python scripts/openquantum_result_adapter.py \
   --input openquantum_counts.json \
   --manifest reports/portable_bell_qasm/manifest.json \
   --output openquantum_result.json \
-  --device "aqt:ibex-q1" \
+  --device "YOUR_LIVE_BACKEND_ID" \
   --technology trapped-ion \
   --shots 512 \
   --execution-type hardware \
