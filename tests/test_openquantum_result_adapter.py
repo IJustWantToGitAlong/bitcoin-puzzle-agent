@@ -45,6 +45,10 @@ class OpenQuantumResultAdapterTests(unittest.TestCase):
         self.assertEqual(result["experiment"]["total_shots"], 21 * 2 * 512)
         self.assertEqual(len(result["results"]["raw_counts"]), 42)
         self.assertEqual(len(result["execution"]["job_ids"]), 42)
+        tomography_record = next(r for r in result["results"]["raw_counts"] if r["role"] == "measurement")
+        calibration_record = next(r for r in result["results"]["raw_counts"] if r["role"] == "calibration")
+        self.assertNotIn("prepared_bit", tomography_record)
+        self.assertIn(calibration_record["prepared_bit"], (0, 1))
         self.assertEqual(result["results"]["metrics"], [])
         self.assertTrue(result["results"]["summary"]["tomography_metrics_pending"])
 
