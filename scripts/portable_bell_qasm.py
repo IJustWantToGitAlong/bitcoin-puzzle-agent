@@ -10,6 +10,17 @@ from pathlib import Path
 BASES = ("X", "Y", "Z")
 
 
+def _basis_eigenstate_preparation(basis: str, qubit: int, bit: int) -> list[str]:
+    """Prepare the eigenstate labelled by bit in the requested Pauli basis."""
+    if basis == "X":
+        return ([f"x q[{qubit}];"] if bit else []) + [f"h q[{qubit}];"]
+    if basis == "Y":
+        return ([f"x q[{qubit}];"] if bit else []) + [f"h q[{qubit}];", f"s q[{qubit}];"]
+    if basis == "Z":
+        return [f"x q[{qubit}];"] if bit else []
+    raise ValueError(f"Unsupported Pauli basis: {basis!r}")
+
+
 def _basis_rotation(basis: str, qubit: int) -> list[str]:
     if basis == "X":
         return [f"h q[{qubit}];"]
@@ -54,9 +65,7 @@ def build_portable_bell_circuits() -> dict:
         for basis in BASES:
             for prepared_bit in (0, 1):
                 circuit_id = f"cal_q{qubit}_{basis.lower()}_{prepared_bit}"
-                body = []
-                if prepared_bit:
-                    body.append(f"x q[{qubit}];")
+                body = _basis_eigenstate_preparation(basis, qubit, prepared_bit)
                 body.extend(_basis_rotation(basis, qubit))
                 body.append(f"measure q[{qubit}] -> c[0];")
                 circuits.append({
