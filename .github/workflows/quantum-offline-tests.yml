@@ -14,7 +14,6 @@ on:
       - "scripts/grover_toy_simulator.py"
       - "scripts/portable_bell_qasm.py"
       - "scripts/openquantum_result_adapter.py"
-      - "scripts/portable_bell_qasm.py"
       - "schemas/**"
       - "tests/test_bell_state_mle.py"
       - "tests/test_bell_tomography_bootstrap.py"
@@ -25,7 +24,6 @@ on:
       - "tests/test_grover_toy_simulator.py"
       - "tests/test_portable_bell_qasm.py"
       - "tests/test_openquantum_result_adapter.py"
-      - "tests/test_portable_bell_qasm.py"
       - ".github/workflows/quantum-offline-tests.yml"
       - ".github/workflows/ibm-quantum-*.yml"
   pull_request:
@@ -39,6 +37,7 @@ on:
       - "scripts/grover_query_estimator.py"
       - "scripts/grover_toy_simulator.py"
       - "scripts/portable_bell_qasm.py"
+      - "scripts/openquantum_result_adapter.py"
       - "schemas/**"
       - "tests/test_bell_state_mle.py"
       - "tests/test_bell_tomography_bootstrap.py"
@@ -48,6 +47,7 @@ on:
       - "tests/test_grover_query_estimator.py"
       - "tests/test_grover_toy_simulator.py"
       - "tests/test_portable_bell_qasm.py"
+      - "tests/test_openquantum_result_adapter.py"
       - ".github/workflows/quantum-offline-tests.yml"
       - ".github/workflows/ibm-quantum-*.yml"
   workflow_dispatch:
