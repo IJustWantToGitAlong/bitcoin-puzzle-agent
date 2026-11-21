@@ -37,12 +37,12 @@ python scripts/openquantum_result_adapter.py \\
   --input openquantum_counts.json \\
   --manifest reports/portable_bell_qasm/manifest.json \\
   --output openquantum_result.json \\
-  --device "aqt:ibex-q1" --technology trapped-ion --shots 512 \\
+  --device "YOUR_LIVE_BACKEND_ID" --technology trapped-ion --shots 512 \\
   --execution-type hardware --physical \\
   --execution-plan public --queue-priority standard
 ```
 
-This adapter validates the full circuit set, bitstring widths, and shot totals.
+Replace `YOUR_LIVE_BACKEND_ID` with a device code from live backend discovery. This adapter validates the full circuit set, bitstring widths, and shot totals.
 It does not calculate tomography metrics or infer billing/quota; credit usage
 must be supplied and explicitly verified. No hardware dispatch is implemented.
 
