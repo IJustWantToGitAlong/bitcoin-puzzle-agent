@@ -6,6 +6,9 @@ from scripts.puzzle71_gpu_feasibility import CANDIDATES, SCENARIOS, build_report
 class GpuFeasibilityTests(unittest.TestCase):
     def test_exact_candidate_count(self):
         self.assertEqual(CANDIDATES, 1 << 70)
+        report = build_report()
+        self.assertEqual(report["expected_checks_under_uniform_key_assumption"], f"{CANDIDATES // 2}.5")
+        self.assertEqual(report["expected_checks_formula"], "(N+1)/2")
 
     def test_expected_hit_is_half_full_interval(self):
         rate = SCENARIOS[0]["checks_per_second"]
