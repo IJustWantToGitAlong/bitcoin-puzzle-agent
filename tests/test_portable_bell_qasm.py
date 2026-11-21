@@ -91,7 +91,6 @@ class PortableBellQasmTests(unittest.TestCase):
         self.assertIn("h q[0];\nh q[0];", cal_x["qasm"])
         self.assertIn("h q[1];\ns q[1];\nsdg q[1];\nh q[1];", cal_y0["qasm"])
         self.assertEqual(cal1["classical_bit_map"], {"0": 1})
-        self.assertEqual(cal1["classical_bit_map"], {"0": 1})
 
     def test_ideal_tomography_correlations_match_bell_state(self):
         manifest = build_portable_bell_circuits()
