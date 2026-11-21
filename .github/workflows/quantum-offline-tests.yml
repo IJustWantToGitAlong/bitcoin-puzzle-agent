@@ -77,7 +77,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install offline test dependencies
-        run: python -m pip install --upgrade pip numpy scipy jsonschema pyyaml
+        run: python -m pip install --upgrade pip numpy scipy jsonschema pyyaml coincurve
       - name: Validate workflow YAML and quota gates
         run: python scripts/validate_workflows.py
       - name: Test Puzzle #71 public metadata verifier
