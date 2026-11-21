@@ -1,6 +1,6 @@
 # Quantum hardware provider access strategy
 
-Last checked: 2026-11-20. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
+Last checked: 2026-11-21. Re-checked official Open Quantum account/credit documentation and IBM Open Plan quota pages. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
 
 This project should pursue every legitimate no-cost or sponsored route to real QPU time. A free developer account is not necessarily free hardware access. The system must distinguish physical QPU execution from simulators and must never submit a job to a billable target unless the user has explicitly approved that cost.
 
@@ -8,7 +8,7 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 
 | Provider / program | Free physical QPU? | Eligibility / status | Practical route |
 |---|---|---|---|
-| **IBM Quantum Open Plan** | Yes, up to 10 minutes per 28-day rolling window; eligible users may opt in to one-time 180 minutes for 12 months | Individual account. Promotion requires a non-trial account and 20 minutes of runtime within a 12-month period; opt-in required. It is not assumed active on this account. | Primary gate-model target. Check usage dashboard, promotion status, and remaining runtime before every job; default to 1,024 shots and 5 repetitions. |
+| **Open Quantum (Quantum Rings)** | **Yes: $50 of free Public Compute credits, claimable every 90 days; no credit card according to official docs** | Individual signup; no separate vendor accounts. Credits are advertised for physical QPUs from IonQ, Rigetti, IQM, and AQT. Confirm the credit appears in the dashboard and that the selected QPU/task cost is covered before submitting. Provider, region, credit expiry/refresh details, and current availability are account/live-target dependent. | **Best newly verified alternative route.** Prefer a small Bell circuit on a physical target such as AQT IBEX Q1; cost preview first, use only confirmed credits, no paid fallback. API: Open Quantum SDK/OpenQASM; credential method uses client ID and client secret. |
 | **IBM Quantum Credits** | Yes, if awarded | Institutional program; application must be led by a faculty member or research lead at an eligible institution. Utility-scale (>~30 qubits) research, typically 5–10 hours. | Only if an eligible PI/research institution is available. |
 | **IonQ Quantum Cloud** | No general free-QPU entitlement with ordinary signup | Simulator is free. Research Credits up to $10,000 require a verifiable graduate student/faculty member at an accredited institution in a supported country; application and approval required. | Apply only with legitimate academic eligibility; award can be used direct or via cloud partner. |
 | **D-Wave Leap self-signup** | Limited physical-QPU demos (one minute of solver access/month reported by official support); no arbitrary-job API access | Self-signup Trial/Developer accounts can run selected QPU demos but do not receive API tokens for custom solver submissions. | Use official demos only; this is not a custom experiment route. LaunchPad is a separate application. |
@@ -28,8 +28,9 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 
 ## Current priorities
 
-1. **IBM Open Plan:** continue only the small Bell-state characterization experiment. Hardware workflow is manual-only and requires a quota-confirmation checkbox; it will not auto-submit jobs.
-2. **Azure Quantum credits:** potentially the most accessible additional gate-model route for a first-time account, but verify credit balance, supported provider/region, and storage billing first.
+1. **Open Quantum:** first alternative gate-model access route to verify in the user's own dashboard. Claim the $50 Public Compute credit, verify target is physical, and confirm cost fits before any QPU dispatch.
+2. **IBM Open Plan:** continue only small Bell-state characterization after the IBM dashboard confirms available runtime/credits; the workflow remains manual-only.
+3. **Azure Quantum credits:** still potentially accessible, but verify credit balance, supported provider/region, and storage billing first.
 3. **D-Wave LaunchPad:** a possible application if we can justify a scientifically meaningful annealing/hybrid optimization experiment. It cannot run Shor.
 4. **AQT / QSCOUT / CloudBank / NERSC:** pursue only through legitimate research routes. AQT is restructuring, QSCOUT's announced discontinuation period has passed, and 2026 NERSC calls have deadlines in the past; availability must be confirmed.
 5. **Google / IBM Credits / IonQ Research Credits / Haiqu:** institution-dependent; do not claim eligibility without an actual sponsor/affiliation.
@@ -49,6 +50,11 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 - Azure Quantum overview: https://learn.microsoft.com/en-us/azure/quantum/overview-azure-quantum
 - Azure provider pricing: https://learn.microsoft.com/en-us/azure/quantum/pricing
 - Azure Quantum credit FAQ: https://learn.microsoft.com/en-us/azure/quantum/credits-faq
+- Open Quantum platform: https://www.openquantum.com/about
+- Open Quantum product/credit page: https://www.quantumrings.com/openquantum
+- Open Quantum SDK docs: https://docs.openquantum.com/
+- Open Quantum QPU backend list: https://docs.openquantum.com/getting-started/overview/
+- AQT/Quantum Rings partnership: https://www.aqt.eu/quantum-rings-and-aqt-partner-to-bring-the-ibex-q1-trapped-ion-quantum-computer-to-open-quantum-platform/
 - AQT User Program: https://aqt.lbl.gov/about-aqt/collaborate-with-us/
 - CloudBank ACCESS allocation guide: https://www.cloudbank.org/training/access-cloudbank-research
 - CloudBank eligibility and community requests: https://www.cloudbank.org/training/cloudbank-community
@@ -91,3 +97,18 @@ Microsoft's March 2023 public blog states **all users are eligible for $500 in A
 4. Do not launch a job if any charge can fall outside confirmed credits or the billing safeguards are unclear. Keep credentials in Azure/GitHub secret storage, never chat.
 
 This route is **not authorized for automatic dispatch yet**: no Azure workspace, credit balance, provider authorization, quota, or billing protections have been verified for this account.
+
+## New access route: Open Quantum Public Compute (checked 21 Nov 2026)
+
+Official Open Quantum/Quantum Rings documentation advertises **$50 of free quantum compute credits claimable every 90 days**, with no credit card required. The Public Compute network exposes physical QPUs from IonQ, Rigetti, IQM, and AQT through a single SDK/web portal; Public Compute is advertised as half the cost of Private Compute. This is a vendor/platform offer and must be verified in the user's live account before any job.
+
+**Practical account verification:**
+
+1. Create a free account at https://www.openquantum.com/ and claim the credit from the dashboard.
+2. Confirm the credit balance, refresh/expiry policy, and that the selected target is a **physical QPU** rather than a simulator.
+3. Open the cost preview for a small Bell-state circuit. Confirm total cost is within the free balance and no paid/overage billing is enabled. Stop if credits are missing or a charge can occur.
+4. The SDK documents `openquantum-sdk` and client-credentials authentication. The platform exposes client ID/secret; store them in GitHub Actions secrets (suggested names `OPENQUANTUM_CLIENT_ID` and `OPENQUANTUM_CLIENT_SECRET`) only after account setup. Never paste credentials into chat or commit them.
+5. Select a device from live backend discovery rather than hard-coding a stale ID. AQT IBEX Q1 is a 12-qubit trapped-ion target; IonQ, IQM, and Rigetti provide separate architectures for cross-device comparison.
+6. First experiment should be a small Bell-state circuit (e.g., 256–512 shots) and a schema-normalized report, not a cryptographic circuit.
+
+The access route is promising but **not yet cleared for project dispatch**: no user account, claimed credits, credentials, live target status, cost preview, or billing configuration has been verified. Do not create an automatic workflow or submit a job until these are confirmed.
