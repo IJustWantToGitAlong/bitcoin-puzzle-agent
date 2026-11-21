@@ -8,7 +8,7 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 
 | Provider / program | Free physical QPU? | Eligibility / status | Practical route |
 |---|---|---|---|
-| **Open Quantum (Quantum Rings)** | **Yes: $50 of free Public Compute credits, claimable every 90 days; no credit card according to official docs** | Individual signup; no separate vendor accounts. Credits are advertised for physical QPUs from IonQ, Rigetti, IQM, and AQT. Confirm the credit appears in the dashboard and that the selected QPU/task cost is covered before submitting. Provider, region, credit expiry/refresh details, and current availability are account/live-target dependent. | **Best newly verified alternative route.** Prefer a small Bell circuit on a physical target such as AQT IBEX Q1; cost preview first, use only confirmed credits, no paid fallback. API: Open Quantum SDK/OpenQASM; credential method uses client ID and client secret. |
+| **Open Quantum (Quantum Rings)** | **Yes: $50 free Spark credits for new accounts, refreshed every 90 days; no credit card required** | Individual signup; no institution or vendor accounts required. Spark credits expire after 90 days and are accepted only on Public Compute. Providers include IonQ, Rigetti, IQM, and AQT. Verify live target, balance, and quote. No region is specified in the offer. Public Compute is shared and advertised at about half retail price. | **Best newly verified individual alternative.** Start with a small Bell circuit on a physical target such as AQT IBEX Q1. Use the quote/prepare stage, explicitly Public Compute + Standard priority, set `auto_approve_quote=False` (SDK default is `True`), and abort if the quote exceeds Spark balance. Never buy Full credits or allow purchased-credit fallback. SDK/OpenQASM; Client ID + Secret. |
 | **IBM Quantum Credits** | Yes, if awarded | Institutional program; application must be led by a faculty member or research lead at an eligible institution. Utility-scale (>~30 qubits) research, typically 5–10 hours. | Only if an eligible PI/research institution is available. |
 | **IonQ Quantum Cloud** | No general free-QPU entitlement with ordinary signup | Simulator is free. Research Credits up to $10,000 require a verifiable graduate student/faculty member at an accredited institution in a supported country; application and approval required. | Apply only with legitimate academic eligibility; award can be used direct or via cloud partner. |
 | **D-Wave Leap self-signup** | Limited physical-QPU demos (one minute of solver access/month reported by official support); no arbitrary-job API access | Self-signup Trial/Developer accounts can run selected QPU demos but do not receive API tokens for custom solver submissions. | Use official demos only; this is not a custom experiment route. LaunchPad is a separate application. |
@@ -31,9 +31,9 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 1. **Open Quantum:** first alternative gate-model access route to verify in the user's own dashboard. Claim the $50 Public Compute credit, verify target is physical, and confirm cost fits before any QPU dispatch.
 2. **IBM Open Plan:** continue only small Bell-state characterization after the IBM dashboard confirms available runtime/credits; the workflow remains manual-only.
 3. **Azure Quantum credits:** still potentially accessible, but verify credit balance, supported provider/region, and storage billing first.
-3. **D-Wave LaunchPad:** a possible application if we can justify a scientifically meaningful annealing/hybrid optimization experiment. It cannot run Shor.
-4. **AQT / QSCOUT / CloudBank / NERSC:** pursue only through legitimate research routes. AQT is restructuring, QSCOUT's announced discontinuation period has passed, and 2026 NERSC calls have deadlines in the past; availability must be confirmed.
-5. **Google / IBM Credits / IonQ Research Credits / Haiqu:** institution-dependent; do not claim eligibility without an actual sponsor/affiliation.
+4. **D-Wave LaunchPad:** a possible application if we can justify a scientifically meaningful annealing/hybrid optimization experiment. It cannot run Shor.
+5. **AQT / QSCOUT / CloudBank / NERSC:** pursue only through legitimate research routes. AQT is restructuring, QSCOUT's announced discontinuation period has passed, and 2026 NERSC calls have deadlines in the past; availability must be confirmed.
+6. **Google / IBM Credits / IonQ Research Credits / Haiqu:** institution-dependent; do not claim eligibility without an actual sponsor/affiliation.
 
 ## Verified official references
 
@@ -53,7 +53,11 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 - Open Quantum platform: https://www.openquantum.com/about
 - Open Quantum product/credit page: https://www.quantumrings.com/openquantum
 - Open Quantum SDK docs: https://docs.openquantum.com/
-- Open Quantum QPU backend list: https://docs.openquantum.com/getting-started/overview/
+- Open Quantum credits/pricing: https://docs.openquantum.com/concepts/credits/
+- Open Quantum SDK authentication: https://docs.openquantum.com/core-sdk/authentication/
+- Open Quantum SDK keys: https://docs.openquantum.com/portal/sdk-keys/
+- Open Quantum job submission: https://docs.openquantum.com/core-sdk/job-submission/
+- Open Quantum backend discovery: https://docs.openquantum.com/core-sdk/backend-discovery/
 - AQT/Quantum Rings partnership: https://www.aqt.eu/quantum-rings-and-aqt-partner-to-bring-the-ibex-q1-trapped-ion-quantum-computer-to-open-quantum-platform/
 - AQT User Program: https://aqt.lbl.gov/about-aqt/collaborate-with-us/
 - CloudBank ACCESS allocation guide: https://www.cloudbank.org/training/access-cloudbank-research
@@ -104,11 +108,11 @@ Official Open Quantum/Quantum Rings documentation advertises **$50 of free quant
 
 **Practical account verification:**
 
-1. Create a free account at https://www.openquantum.com/ and claim the credit from the dashboard.
-2. Confirm the credit balance, refresh/expiry policy, and that the selected target is a **physical QPU** rather than a simulator.
-3. Open the cost preview for a small Bell-state circuit. Confirm total cost is within the free balance and no paid/overage billing is enabled. Stop if credits are missing or a charge can occur.
-4. The SDK documents `openquantum-sdk` and client-credentials authentication. The platform exposes client ID/secret; store them in GitHub Actions secrets (suggested names `OPENQUANTUM_CLIENT_ID` and `OPENQUANTUM_CLIENT_SECRET`) only after account setup. Never paste credentials into chat or commit them.
-5. Select a device from live backend discovery rather than hard-coding a stale ID. AQT IBEX Q1 is a 12-qubit trapped-ion target; IonQ, IQM, and Rigetti provide separate architectures for cross-device comparison.
-6. First experiment should be a small Bell-state circuit (e.g., 256–512 shots) and a schema-normalized report, not a cryptographic circuit.
+1. Create a free account at https://www.openquantum.com/ and claim the $50 Spark credits in the dashboard. Spark credits expire after 90 days and are valid only on Public Compute.
+2. Confirm the Spark balance and expiry, and that the selected target is a **physical QPU** rather than a simulator.
+3. Use live backend discovery to select an online QPU. Open the job-preparation quote for a small Bell circuit; check the exact credit cost before submitting.
+4. Safeguards: explicitly choose Public Compute + Standard priority, set `auto_approve_quote=False` (the SDK default is `True`), and abort if the quote exceeds remaining Spark credits. Do not buy Full credits; Public Compute can consume purchased Full credits after Spark if present, so verify the account has no Full-credit balance. No paid fallback.
+5. Create an SDK key in the portal; the Client Secret is displayed once at creation and each account can hold up to two keys. Store only in secure secrets (suggested GitHub names `OPENQUANTUM_CLIENT_ID`, `OPENQUANTUM_CLIENT_SECRET`); never paste credentials into chat or commit them. The SDK can read these environment variables.
+6. First experiment should be the portable Bell QASM suite at 256–512 shots/circuit, then normalize the raw counts and uncertainty. No cryptographic circuit.
 
-The access route is promising but **not yet cleared for project dispatch**: no user account, claimed credits, credentials, live target status, cost preview, or billing configuration has been verified. Do not create an automatic workflow or submit a job until these are confirmed.
+The access route is **not yet cleared for project dispatch**: no user account, claimed Spark credits, credentials, live target status, cost preview, or account credit configuration has been verified. Do not create an automatic workflow or submit a job until these are confirmed.
