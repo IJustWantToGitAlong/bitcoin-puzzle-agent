@@ -14,14 +14,17 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 - Hardware experiments are manual only; the tomography workflow requires an explicit free-quota confirmation and defaults to 5 repetitions at 1,024 shots. It no longer has an automatic QPU schedule.
 - `scripts/ibm_quantum_bell_tomography.py`: nine-basis Bell-state tomography and physical MLE; now retains raw tomography and calibration counts.
 - `scripts/bell_tomography_bootstrap.py`: resamples acquisition repetitions and multinomial outcomes, recomputes readout calibration matrices per replicate, and reports bootstrap intervals for fidelity, concurrence, and negativity.
-- `schemas/quantum-experiment-result.schema.json` and `scripts/quantum_result_adapter.py`: normalize raw counts, metrics, device metadata, and quota/billing status into a provider-neutral result record.
+- `schemas/quantum-experiment-result.schema.json` and `scripts/quantum_result_adapter.py`: normalize IBM raw counts, metrics, device metadata, and quota/billing status into a provider-neutral result record.
+- `scripts/portable_bell_qasm.py`: generate a 21-circuit OpenQASM 2.0 Bell-tomography/calibration suite that is provider-neutral and does not dispatch jobs.
+- `scripts/openquantum_result_adapter.py`: validate downloaded Open Quantum count records and normalize them to the same schema; raw counts only, no tomography metrics until a common analysis step is run.
+- `docs/open-quantum-portable-experiment.md`: experiment bundle, safe account setup, and normalization instructions.
 - The tomography workflow runs the bootstrap and schema validation after a manually confirmed hardware acquisition. Existing older artifacts without raw counts cannot be retrospectively bootstrapped.
 
 ## Research reports and provider access
 
 - `reports/ibm-quantum-hardware-usage-review.md`: CHSH backend comparison, logged QPU shots, and free-quota caution.
 - `reports/ibm-quantum-bell-tomography-summary.md`: three physical tomography acquisitions and joint-bootstrap results.
-- `docs/quantum-provider-access.md`: current no-cost and sponsored QPU access matrix.
+- `docs/quantum-provider-access.md`: current no-cost and sponsored QPU access matrix, including Open Quantum's $50 Spark credits (Public Compute only, 90-day expiry) and explicit quote/credit safeguards.
 - `docs/quantum-result-schema.md`: provider-neutral experiment record and adapter.
 - `reports/puzzle71_gpu_feasibility.json`: optimistic third-party GPU throughput scenarios (not project benchmarks).
 
