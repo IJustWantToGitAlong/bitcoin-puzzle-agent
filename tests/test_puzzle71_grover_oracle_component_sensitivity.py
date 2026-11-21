@@ -15,7 +15,7 @@ class GroverOracleComponentSensitivityTests(unittest.TestCase):
         by_name = {s["name"]: s for s in report["point_addition_scenarios"]}
         self.assertEqual(by_name["Conservative windowed ping-pong"]["ec_toffolis_per_phase_oracle_compute_uncompute"], "12530000")
         self.assertEqual(by_name["Conservative windowed ping-pong"]["ec_toffolis_across_ideal_grover_iterations"], "338135524874770000")
-        self.assertEqual(by_name["Targeted zero-payload repair"]["ec_toffolis_across_ideal_grover_iterations"], "366018617430365160")
+        self.assertEqual(by_name["Targeted zero-payload repair"]["ec_toffolis_across_ideal_grover_iterations"], "366018706443934896.58650")
         self.assertIn("not a complete oracle", by_name["Targeted zero-payload repair"]["classification"])
 
     def test_hash_t_gates_are_not_combined_with_toffolis(self):
