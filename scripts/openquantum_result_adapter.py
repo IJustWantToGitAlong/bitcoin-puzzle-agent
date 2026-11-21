@@ -21,6 +21,7 @@ def normalize_openquantum_counts(
     credits_spent=None,
     billing_verified=False,
     source_commit=None,
+    device_qubit_count=None,
 ):
     if not isinstance(shots_per_circuit, int) or shots_per_circuit < 1:
         raise ValueError("shots_per_circuit must be a positive integer")
@@ -32,6 +33,10 @@ def normalize_openquantum_counts(
         raise ValueError("simulator results cannot be marked physical")
     if credits_spent is not None and (not isinstance(credits_spent, (int, float)) or credits_spent < 0):
         raise ValueError("credits_spent must be a non-negative number or None")
+    if billing_verified and credits_spent is None:
+        raise ValueError("billing_verified requires credits_spent metadata")
+    if device_qubit_count is not None and (not isinstance(device_qubit_count, int) or device_qubit_count < 1):
+        raise ValueError("device_qubit_count must be a positive integer or None")
 
     circuits = manifest.get("circuits", [])
     circuit_count = int(manifest.get("circuit_count", len(circuits)))
@@ -127,7 +132,7 @@ def normalize_openquantum_counts(
             "architecture": "gate_model" if execution_type == "hardware" else "simulator",
             "technology": technology,
             "is_physical": bool(is_physical),
-            "qubit_count": 2,
+            "qubit_count": device_qubit_count,
         },
         "experiment": {
             "name": "Two-qubit Bell-state tomography",
@@ -205,6 +210,7 @@ def main():
     parser.add_argument("--device", required=True)
     parser.add_argument("--provider", default="Open Quantum (Quantum Rings)")
     parser.add_argument("--technology", default="unknown")
+    parser.add_argument("--device-qubit-count", type=int)
     parser.add_argument("--shots", required=True, type=int)
     parser.add_argument("--execution-type", choices=("hardware", "simulator"), default="hardware")
     parser.add_argument("--physical", action="store_true", help="Explicitly confirm that this was a physical QPU")
@@ -223,7 +229,7 @@ def main():
         provider=args.provider, technology=args.technology,
         execution_plan=args.execution_plan, queue_priority=args.queue_priority,
         credits_spent=args.credits_spent, billing_verified=args.billing_verified,
-        source_commit=args.source_commit,
+        source_commit=args.source_commit, device_qubit_count=args.device_qubit_count,
     )
     from scripts.quantum_result_adapter import validate_schema
     validate_schema(result, "schemas/quantum-experiment-result.schema.json")
