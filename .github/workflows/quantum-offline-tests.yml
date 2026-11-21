@@ -10,6 +10,7 @@ on:
       - "scripts/quantum_result_adapter.py"
       - "scripts/validate_workflows.py"
       - "scripts/puzzle71_analysis.py"
+      - "scripts/puzzle71_grover_oracle_component_sensitivity.py"
       - "scripts/grover_query_estimator.py"
       - "scripts/grover_toy_simulator.py"
       - "scripts/portable_bell_qasm.py"
@@ -20,6 +21,7 @@ on:
       - "tests/test_quantum_statistics.py"
       - "tests/test_quantum_result_adapter.py"
       - "tests/test_puzzle71_analysis.py"
+      - "tests/test_puzzle71_grover_oracle_component_sensitivity.py"
       - "tests/test_grover_query_estimator.py"
       - "tests/test_grover_toy_simulator.py"
       - "tests/test_portable_bell_qasm.py"
@@ -70,6 +72,8 @@ jobs:
         run: python scripts/validate_workflows.py
       - name: Test Puzzle #71 public metadata verifier
         run: python -m unittest discover -s tests -p 'test_puzzle71_analysis.py' -v
+      - name: Test Grover oracle component sensitivity
+        run: python -m unittest discover -s tests -p 'test_puzzle71_grover_oracle_component_sensitivity.py' -v
       - name: Test ideal Grover query estimator
         run: python -m unittest discover -s tests -p 'test_grover_query_estimator.py' -v
       - name: Test ideal toy Grover simulator
