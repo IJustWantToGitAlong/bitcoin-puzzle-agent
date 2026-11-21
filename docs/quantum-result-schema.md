@@ -14,7 +14,7 @@ The record explicitly distinguishes:
 - **Raw evidence vs summaries:** raw counts/samples and estimator outputs are separate; metrics identify their estimator and uncertainty method.
 - **Reproducibility:** provider/device, job IDs, experiment family, shots, repetitions, SDK/compiler, optimization, and circuit hashes are recorded when known. Unknown fields remain null/empty.
 
-The first adapter normalizes IBM's nine-basis Bell-state tomography artifact:
+The IBM adapter normalizes nine-basis Bell-state tomography artifacts:
 
 ```bash
 python scripts/quantum_result_adapter.py \
@@ -27,6 +27,24 @@ python scripts/quantum_result_adapter.py \
 It preserves each repetition's tomography and calibration counts and includes
 raw, readout-corrected, physical-MLE, and joint-bootstrap metrics. Synthetic
 adapter/schema tests run before hardware acquisition.
+
+The portable Open Quantum circuit bundle and result normalizer are documented
+in `docs/open-quantum-portable-experiment.md`. Generate the 21 QASM circuits
+with `scripts/portable_bell_qasm.py`, then normalize a downloaded counts file:
+
+```bash
+python scripts/openquantum_result_adapter.py \\
+  --input openquantum_counts.json \\
+  --manifest reports/portable_bell_qasm/manifest.json \\
+  --output openquantum_result.json \\
+  --device "aqt:ibex-q1" --technology trapped-ion --shots 512 \\
+  --execution-type hardware --physical \\
+  --execution-plan public --queue-priority standard
+```
+
+This adapter validates the full circuit set, bitstring widths, and shot totals.
+It does not calculate tomography metrics or infer billing/quota; credit usage
+must be supplied and explicitly verified. No hardware dispatch is implemented.
 
 **Portability is not pooling:** comparable experiments can be run independently
 on different devices and statistically compared; qubits from separate providers
