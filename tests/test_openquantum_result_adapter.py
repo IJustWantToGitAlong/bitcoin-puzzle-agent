@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from portable_bell_qasm import build_portable_bell_circuits
-from openquantum_result_adapter import normalize_openquantum_counts
+from openquantum_result_adapter import canonicalize_counts, normalize_openquantum_counts
 from quantum_result_adapter import validate_schema
 
 
@@ -51,6 +51,58 @@ class OpenQuantumResultAdapterTests(unittest.TestCase):
         self.assertIn(calibration_record["prepared_bit"], (0, 1))
         self.assertEqual(result["results"]["metrics"], [])
         self.assertTrue(result["results"]["summary"]["tomography_metrics_pending"])
+
+    def test_provider_bit_order_is_preserved_and_logical_counts_are_canonical(self):
+        changed = json.loads(json.dumps(self.input))
+        tomo = next(j for j in changed["jobs"] if j["circuit_id"] == "tomo_zz" and j["repetition"] == 1)
+        tomo["counts"] = {"10": 512}
+        cal = next(j for j in changed["jobs"] if j["circuit_id"] == "cal_q1_z_0" and j["repetition"] == 1)
+        cal["counts"] = {"1": 512}
+        result = normalize_openquantum_counts(
+            changed, self.manifest, "aqt:ibex-q1", 512,
+            execution_type="hardware", is_physical=True,
+        )
+        tomography_record = next(r for r in result["results"]["raw_counts"] if r["circuit_id"] == "tomo_zz" and r["repetition"] == 1)
+        self.assertEqual(tomography_record["counts"], {"10": 512})
+        self.assertEqual(tomography_record["counts_logical"], {"01": 512})
+        self.assertEqual(tomography_record["classical_bit_map"], {"0": 0, "1": 1})
+        self.assertEqual(tomography_record["bitstring_order"], "classical_bit_0_rightmost")
+        calibration_record = next(r for r in result["results"]["raw_counts"] if r["circuit_id"] == "cal_q1_z_0" and r["repetition"] == 1)
+        self.assertEqual(calibration_record["classical_bit_map"], {"0": 1})
+        self.assertEqual(calibration_record["counts_logical"], {"1": 512})
+
+    def test_explicit_leftmost_bit_order(self):
+        changed = json.loads(json.dumps(self.input))
+        tomo = next(j for j in changed["jobs"] if j["circuit_id"] == "tomo_zz" and j["repetition"] == 1)
+        tomo["counts"] = {"10": 512}
+        result = normalize_openquantum_counts(
+            changed, self.manifest, "aqt:ibex-q1", 512,
+            execution_type="hardware", is_physical=True,
+            bitstring_order="classical_bit_0_leftmost",
+        )
+        record = next(r for r in result["results"]["raw_counts"] if r["circuit_id"] == "tomo_zz" and r["repetition"] == 1)
+        self.assertEqual(record["counts_logical"], {"10": 512})
+
+    def test_canonicalizer_rejects_unsupported_or_incomplete_mapping(self):
+        with self.assertRaises(ValueError):
+            canonicalize_counts({"10": 512}, {"0": 0, "1": 1}, "unknown")
+        with self.assertRaises(ValueError):
+            canonicalize_counts({"10": 512}, {"0": 0}, "classical_bit_0_rightmost")
+
+    def test_boolean_counts_and_nonfinite_credit_values_are_rejected(self):
+        changed = json.loads(json.dumps(self.input))
+        changed["jobs"][0]["counts"] = {"00": True}
+        with self.assertRaises(ValueError):
+            normalize_openquantum_counts(
+                changed, self.manifest, "aqt:ibex-q1", 512,
+                execution_type="hardware", is_physical=True,
+            )
+        with self.assertRaises(ValueError):
+            normalize_openquantum_counts(
+                self.input, self.manifest, "aqt:ibex-q1", 512,
+                execution_type="hardware", is_physical=True,
+                credits_spent=float("nan"),
+            )
 
     def test_billing_not_assumed_without_explicit_verification(self):
         result = normalize_openquantum_counts(
