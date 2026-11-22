@@ -4,7 +4,53 @@ This adapter consumes downloaded job counts only. It never submits hardware jobs
 """
 import argparse
 import json
+import math
 from pathlib import Path
+
+
+BITSTRING_ORDERS = ("classical_bit_0_rightmost", "classical_bit_0_leftmost")
+
+
+def canonicalize_counts(counts, classical_bit_map, bitstring_order):
+    """Convert provider strings to logical-qubit-index ascending strings.
+
+    Example: with c0 mapped to q0 and c1 to q1, raw ``10`` under the
+    documented c0-rightmost convention becomes logical ``01`` (q0=0, q1=1).
+    Raw counts remain unchanged in the result record.
+    """
+    if bitstring_order not in BITSTRING_ORDERS:
+        raise ValueError(f"unsupported bitstring_order: {bitstring_order!r}")
+    if not isinstance(classical_bit_map, dict) or not classical_bit_map:
+        raise ValueError("classical_bit_map must be a non-empty object")
+    mapping = {}
+    for cbit, qubit in classical_bit_map.items():
+        try:
+            cindex = int(cbit)
+        except (TypeError, ValueError):
+            raise ValueError(f"invalid classical bit index: {cbit!r}") from None
+        if str(cindex) != str(cbit) or cindex < 0:
+            raise ValueError(f"invalid classical bit index: {cbit!r}")
+        if isinstance(qubit, bool) or not isinstance(qubit, int) or qubit < 0:
+            raise ValueError(f"invalid mapped qubit index: {qubit!r}")
+        mapping[cindex] = qubit
+    if len(set(mapping.values())) != len(mapping):
+        raise ValueError("classical_bit_map must map to distinct qubits")
+    width = len(next(iter(counts))) if counts else len(mapping)
+    if set(mapping) != set(range(width)):
+        raise ValueError("classical_bit_map must cover every measured classical bit")
+    logical_qubits = sorted(mapping.values())
+    canonical = {}
+    for raw, count in counts.items():
+        if not isinstance(raw, str) or len(raw) != width or any(bit not in "01" for bit in raw):
+            raise ValueError(f"invalid raw bitstring: {raw!r}")
+        cbit_values = {
+            cindex: raw[width - 1 - cindex] if bitstring_order == "classical_bit_0_rightmost" else raw[cindex]
+            for cindex in range(width)
+        }
+        qbit_values = {qubit: cbit_values[cindex] for cindex, qubit in mapping.items()}
+        logical = "".join(qbit_values[qubit] for qubit in logical_qubits)
+        canonical[logical] = canonical.get(logical, 0) + count
+    return canonical
 
 
 def normalize_openquantum_counts(
@@ -22,8 +68,9 @@ def normalize_openquantum_counts(
     billing_verified=False,
     source_commit=None,
     device_qubit_count=None,
+    bitstring_order="classical_bit_0_rightmost",
 ):
-    if not isinstance(shots_per_circuit, int) or shots_per_circuit < 1:
+    if isinstance(shots_per_circuit, bool) or not isinstance(shots_per_circuit, int) or shots_per_circuit < 1:
         raise ValueError("shots_per_circuit must be a positive integer")
     if execution_type not in ("hardware", "simulator"):
         raise ValueError("execution_type must be hardware or simulator")
@@ -31,12 +78,15 @@ def normalize_openquantum_counts(
         raise ValueError("hardware results must be explicitly marked physical")
     if execution_type == "simulator" and is_physical:
         raise ValueError("simulator results cannot be marked physical")
-    if credits_spent is not None and (not isinstance(credits_spent, (int, float)) or credits_spent < 0):
+    if credits_spent is not None and (isinstance(credits_spent, bool) or not isinstance(credits_spent, (int, float)) or not math.isfinite(credits_spent) or credits_spent < 0):
         raise ValueError("credits_spent must be a non-negative number or None")
     if billing_verified and credits_spent is None:
         raise ValueError("billing_verified requires credits_spent metadata")
-    if device_qubit_count is not None and (not isinstance(device_qubit_count, int) or device_qubit_count < 1):
+    if device_qubit_count is not None and (isinstance(device_qubit_count, bool) or not isinstance(device_qubit_count, int) or device_qubit_count < 1):
         raise ValueError("device_qubit_count must be a positive integer or None")
+
+    if bitstring_order not in BITSTRING_ORDERS:
+        raise ValueError(f"bitstring_order must be one of {BITSTRING_ORDERS}")
 
     circuits = manifest.get("circuits", [])
     circuit_count = int(manifest.get("circuit_count", len(circuits)))
@@ -57,7 +107,7 @@ def normalize_openquantum_counts(
         if circuit_id not in by_id:
             raise ValueError(f"unknown circuit_id: {circuit_id!r}")
         repetition = record.get("repetition")
-        if not isinstance(repetition, int) or repetition < 1:
+        if isinstance(repetition, bool) or not isinstance(repetition, int) or repetition < 1:
             raise ValueError("repetition must be a positive integer")
         key = (repetition, circuit_id)
         if key in seen:
@@ -75,20 +125,22 @@ def normalize_openquantum_counts(
         for bitstring, count in counts.items():
             if not isinstance(bitstring, str) or len(bitstring) != expected_width or any(bit not in "01" for bit in bitstring):
                 raise ValueError(f"invalid bitstring width/content for {circuit_id}: {bitstring!r}")
-            if not isinstance(count, int) or count < 0:
+            if isinstance(count, bool) or not isinstance(count, int) or count < 0:
                 raise ValueError(f"count must be a non-negative integer for {circuit_id}")
             if count:
                 clean_counts[bitstring] = count
         if sum(clean_counts.values()) != shots_per_circuit:
             raise ValueError(f"shot count mismatch for {circuit_id}: {sum(clean_counts.values())} != {shots_per_circuit}")
-        parsed.append((repetition, circuit_id, job_id, clean_counts))
+        classical_bit_map = metadata.get("classical_bit_map")
+        logical_counts = canonicalize_counts(clean_counts, classical_bit_map, bitstring_order)
+        parsed.append((repetition, circuit_id, job_id, clean_counts, logical_counts))
 
     if not parsed:
         raise ValueError("no job records provided")
     repetitions = max(item[0] for item in parsed)
     expected_ids = set(by_id)
     for rep in range(1, repetitions + 1):
-        observed = {circuit_id for r, circuit_id, _, _ in parsed if r == rep}
+        observed = {circuit_id for r, circuit_id, _, _, _ in parsed if r == rep}
         if observed != expected_ids:
             missing = sorted(expected_ids - observed)
             extra = sorted(observed - expected_ids)
@@ -97,7 +149,7 @@ def normalize_openquantum_counts(
     parsed.sort(key=lambda item: (item[0], list(by_id).index(item[1])))
     raw_counts = []
     job_ids = []
-    for repetition, circuit_id, job_id, counts in parsed:
+    for repetition, circuit_id, job_id, counts, logical_counts in parsed:
         metadata = by_id[circuit_id]
         normalized_record = {
             "circuit_id": circuit_id,
@@ -107,6 +159,9 @@ def normalize_openquantum_counts(
             "basis": metadata.get("basis"),
             "qubit": metadata.get("qubit"),
             "counts": counts,
+            "counts_logical": logical_counts,
+            "classical_bit_map": metadata.get("classical_bit_map"),
+            "bitstring_order": bitstring_order,
         }
         if "prepared_bit" in metadata:
             normalized_record["prepared_bit"] = metadata["prepared_bit"]
@@ -188,7 +243,8 @@ def normalize_openquantum_counts(
         },
         "limitations": [
             "Raw counts are preserved; tomography metrics and uncertainty have not yet been calculated.",
-            "Bitstring ordering is preserved exactly as downloaded; provider-specific mapping must be verified before analysis.",
+            "Raw provider bitstrings are preserved in counts; counts_logical is reordered to ascending logical-qubit index using classical_bit_map and bitstring_order.",
+            "Open Quantum documents c0 as the rightmost count-string bit; verify this mapping on each backend with an asymmetric state before interpreting physical results.",
             "QPU runtime, account quota, and credit balance are not inferred from job outputs.",
             "Billing/credit status is unknown unless explicit verification metadata is supplied.",
             "No hardware job is submitted by this adapter.",
@@ -199,6 +255,7 @@ def normalize_openquantum_counts(
             "queue_priority": queue_priority,
             "credits_spent": credits_spent,
             "billing_verified": bool(billing_verified),
+            "bitstring_order": bitstring_order,
         },
     }
     return result
@@ -220,6 +277,7 @@ def main():
     parser.add_argument("--queue-priority", choices=("standard", "priority", "instant"), default="standard")
     parser.add_argument("--credits-spent", type=float)
     parser.add_argument("--billing-verified", action="store_true")
+    parser.add_argument("--bitstring-order", choices=BITSTRING_ORDERS, default="classical_bit_0_rightmost", help="Documented Open Quantum count-string convention")
     parser.add_argument("--source-commit")
     args = parser.parse_args()
 
@@ -232,6 +290,7 @@ def main():
         execution_plan=args.execution_plan, queue_priority=args.queue_priority,
         credits_spent=args.credits_spent, billing_verified=args.billing_verified,
         source_commit=args.source_commit, device_qubit_count=args.device_qubit_count,
+        bitstring_order=args.bitstring_order,
     )
     from scripts.quantum_result_adapter import validate_schema
     validate_schema(result, "schemas/quantum-experiment-result.schema.json")
