@@ -1,5 +1,8 @@
+import os
+import sys
 import unittest
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from odd_signed_window_recode import recode_odd_window, build_report
 
 
