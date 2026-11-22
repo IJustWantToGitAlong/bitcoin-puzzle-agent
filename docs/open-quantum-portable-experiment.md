@@ -66,7 +66,11 @@ python scripts/openquantum_result_adapter.py \
   --source-commit "$GITHUB_SHA"
 ```
 
-The adapter leaves the billing status unknown unless `--billing-verified` and `--credits-spent` are supplied explicitly. Credits are not converted to USD. Device total qubit count is left null unless `--device-qubit-count` is provided. Raw bitstring ordering is preserved; confirm it against the backend before tomography.
+The adapter leaves the billing status unknown unless `--billing-verified` and `--credits-spent` are supplied explicitly. Credits are not converted to USD. Device total qubit count is left null unless `--device-qubit-count` is provided. Raw provider strings are preserved in `counts`; `counts_logical` is also emitted in ascending logical-qubit-index order using `classical_bit_map` and the selected `bitstring_order`. The default `classical_bit_0_rightmost` matches Open Quantum's documented Qiskit convention (classical bit 0 is the rightmost character). Verify it on each physical backend with an asymmetric state before relying on the normalized counts.
+
+
+
+Open Quantum's official format guide confirms that OpenQASM 2 and 3 are accepted on gate-based backends: https://docs.openquantum.com/concepts/input-formats/. Its Cirq plugin documentation describes returned count strings as little-endian with classical bit 0 on the right and recommends testing an asymmetric state on each new backend: https://docs.openquantum.com/cirq-plugin/supported-operations/.
 
 ## Limitations
 
