@@ -89,6 +89,9 @@ class OpenQuantumResultAdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             canonicalize_counts({"10": 512}, {"0": 0}, "classical_bit_0_rightmost")
 
+        with self.assertRaises(ValueError):
+            canonicalize_counts({"10": 512}, {"0": 0, 0: 1}, "classical_bit_0_rightmost")
+
     def test_boolean_counts_and_nonfinite_credit_values_are_rejected(self):
         changed = json.loads(json.dumps(self.input))
         changed["jobs"][0]["counts"] = {"00": True}
