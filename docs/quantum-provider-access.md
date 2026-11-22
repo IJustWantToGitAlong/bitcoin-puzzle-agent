@@ -1,6 +1,6 @@
 # Quantum hardware provider access strategy
 
-Last checked: 2026-11-21. Re-checked official Open Quantum account/credit documentation and IBM Open Plan quota pages. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
+Last checked: 2026-11-22. Re-checked official Open Quantum QASM format, result bit ordering, account/credit documentation, and IBM Open Plan quota pages. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
 
 This project should pursue every legitimate no-cost or sponsored route to real QPU time. A free developer account is not necessarily free hardware access. The system must distinguish physical QPU execution from simulators and must never submit a job to a billable target unless the user has explicitly approved that cost.
 
@@ -8,7 +8,7 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 
 | Provider / program | Free physical QPU? | Eligibility / status | Practical route |
 |---|---|---|---|
-| **Open Quantum (Quantum Rings)** | **Yes: $50 free Spark credits for new accounts, refreshed every 90 days; no credit card required** | Individual signup; no institution or vendor accounts required. Spark credits expire after 90 days and are accepted only on Public Compute. Providers include IonQ, Rigetti, IQM, and AQT. Verify live target, balance, and quote. No region is specified in the offer. Public Compute is shared and advertised at about half retail price. | **Best newly verified individual alternative.** Start with a small Bell circuit on a physical target such as AQT IBEX Q1. Use the quote/prepare stage, explicitly Public Compute + Standard priority, set `auto_approve_quote=False` (SDK default is `True`), and abort if the quote exceeds Spark balance. Never buy Full credits or allow purchased-credit fallback. SDK/OpenQASM; Client ID + Secret. |
+| **Open Quantum (Quantum Rings)** | **Yes: $50 free Spark credits for new accounts, refreshed every 90 days; no credit card required** | Individual signup; no institution or vendor accounts required. Spark credits expire after 90 days and are accepted only on Public Compute. Providers include IonQ, Rigetti, IQM, and AQT. OpenQASM 2/3 is accepted by gate-based targets; Open Quantum documents count strings as Qiskit-style little-endian (classical bit 0 rightmost). Verify live target, balance, quote, and bit ordering on each target with an asymmetric state. No region is specified in the offer. Public Compute is shared and advertised at about half retail price. | **Best newly verified individual alternative.** Start with a small Bell circuit on a physical target such as AQT IBEX Q1. Use the quote/prepare stage, explicitly Public Compute + Standard priority, set `auto_approve_quote=False` (SDK default is `True`), and abort if the quote exceeds Spark balance. Never buy Full credits or allow purchased-credit fallback. SDK/OpenQASM; Client ID + Secret. |
 | **IBM Quantum Credits** | Yes, if awarded | Institutional program; application must be led by a faculty member or research lead at an eligible institution. Utility-scale (>~30 qubits) research, typically 5–10 hours. | Only if an eligible PI/research institution is available. |
 | **IonQ Quantum Cloud** | No general free-QPU entitlement with ordinary signup | Simulator is free. Research Credits up to $10,000 require a verifiable graduate student/faculty member at an accredited institution in a supported country; application and approval required. | Apply only with legitimate academic eligibility; award can be used direct or via cloud partner. |
 | **D-Wave Leap self-signup** | Limited physical-QPU demos (one minute of solver access/month reported by official support); no arbitrary-job API access | Self-signup Trial/Developer accounts can run selected QPU demos but do not receive API tokens for custom solver submissions. | Use official demos only; this is not a custom experiment route. LaunchPad is a separate application. |
@@ -116,3 +116,12 @@ Official Open Quantum/Quantum Rings documentation advertises **$50 of free quant
 6. First experiment should be the portable Bell QASM suite at 256–512 shots/circuit, then normalize the raw counts and uncertainty. No cryptographic circuit.
 
 The access route is **not yet cleared for project dispatch**: no user account, claimed Spark credits, credentials, live target status, cost preview, or account credit configuration has been verified. Do not create an automatic workflow or submit a job until these are confirmed.
+
+
+### Open Quantum format and result-order verification
+
+Official documentation checked 2026-11-22:
+
+- [Input formats](https://docs.openquantum.com/concepts/input-formats/) confirms OpenQASM 2 and 3 are supported on gate-based hardware.
+- [Cirq supported operations](https://docs.openquantum.com/cirq-plugin/supported-operations/) states platform bitstrings use little-endian order with classical bit 0 at the rightmost character and recommends verifying with an asymmetric state on each new backend.
+- The portable adapter now preserves raw provider counts, classical-bit-to-qubit mapping, and order metadata, and emits a second logical-qubit-ascending count map. This transformation is not hardware validation; the backend's actual ordering still must be confirmed.
