@@ -30,6 +30,8 @@ def canonicalize_counts(counts, classical_bit_map, bitstring_order):
             raise ValueError(f"invalid classical bit index: {cbit!r}") from None
         if str(cindex) != str(cbit) or cindex < 0:
             raise ValueError(f"invalid classical bit index: {cbit!r}")
+        if cindex in mapping:
+            raise ValueError(f"duplicate classical bit index: {cindex}")
         if isinstance(qubit, bool) or not isinstance(qubit, int) or qubit < 0:
             raise ValueError(f"invalid mapped qubit index: {qubit!r}")
         mapping[cindex] = qubit
