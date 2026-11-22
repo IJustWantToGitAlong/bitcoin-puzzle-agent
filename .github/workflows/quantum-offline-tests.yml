@@ -37,6 +37,8 @@ on:
       - ".github/workflows/ibm-quantum-*.yml"
   pull_request:
     paths:
+      - "scripts/odd_signed_window_recode.py"
+      - "tests/test_odd_signed_window_recode.py"
       - "scripts/bell_state_mle.py"
       - "scripts/bell_tomography_bootstrap.py"
       - "scripts/quantum_statistics.py"
