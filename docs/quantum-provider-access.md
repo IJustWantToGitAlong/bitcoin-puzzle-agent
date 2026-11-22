@@ -102,7 +102,7 @@ Microsoft's March 2023 public blog states **all users are eligible for $500 in A
 
 This route is **not authorized for automatic dispatch yet**: no Azure workspace, credit balance, provider authorization, quota, or billing protections have been verified for this account.
 
-## New access route: Open Quantum Public Compute (checked 21 Nov 2026)
+## New access route: Open Quantum Public Compute (checked 22 Nov 2026)
 
 Official Open Quantum/Quantum Rings documentation advertises **$50 of free quantum compute credits claimable every 90 days**, with no credit card required. The Public Compute network exposes physical QPUs from IonQ, Rigetti, IQM, and AQT through a single SDK/web portal; Public Compute is advertised as half the cost of Private Compute. This is a vendor/platform offer and must be verified in the user's live account before any job.
 
