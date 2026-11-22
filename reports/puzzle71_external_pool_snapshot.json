@@ -22,15 +22,15 @@
       "keys_checked_reported": "586301862240000000",
       "coverage_percent_reported": 0.0497,
       "coverage_percent_calculated": 0.0496616994353832,
-      gpu_count_reported": 24,
+      "gpu_count_reported": 24,
       "gpu_model_reported": "RTX 4090",
       "rate_keys_per_second_reported": 144000000000,
-      gpu_hours_reported": 27143,
-      funding_usd_reported": 10000,
-      spent_usd_reported": 9500,
-      remaining_usd_reported": 500,
-      batch_end_date_reported": "2026-11-24",
-      underlying_data_updated": "2026-10-06"
+      "gpu_hours_reported": 27143,
+      "funding_usd_reported": 10000,
+      "spent_usd_reported": 9500,
+      "remaining_usd_reported": 500,
+      "batch_end_date_reported": "2026-11-24",
+      "underlying_data_updated": "2026-10-06"
     }
   ],
   "interpretation": [
