@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2026-11-22T18:10:25.210908+00:00",
+  "classification": "generic window-recoding algebra and toy-group simulation; not an elliptic-curve circuit or key search",
+  "window_width": 16,
+  "windows_tested": 65536,
+  "distinct_sign_address_pairs": 65536,
+  "address_count_per_sign": 32768,
+  "odd_digit_min": -65535,
+  "odd_digit_max": 65535,
+  "all_digits_odd": true,
+  "all_encodings_unique": true,
+  "toy_group": {
+    "order": 65537,
+    "base": 12345,
+    "half_base": 38941
+  },
+  "fixed_translation_identity_checks": 65536,
+  "identity": "digit * (2^-1 * base) == centered * base + (2^-1 * base) mod toy_group_order",
+  "fixed_offset_per_window": "half_base = (2^-1 mod order) * base",
+  "limitations": [
+    "The toy group is the additive cyclic group Z/order, not an elliptic-curve group.",
+    "The result verifies recoding algebra and bijectivity only; it does not compile gates or estimate a complete oracle.",
+    "The published 15,204 CCX saving is reported for Curve25519's full scalar schedule and is not transferred to secp256k1.",
+    "A secp256k1 adaptation must be compiled and evaluated with its actual table, lookup, uncompute, and correctness constraints."
+  ]
+}
