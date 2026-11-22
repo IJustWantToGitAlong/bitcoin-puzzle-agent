@@ -32,6 +32,22 @@ An updated **component-only sensitivity report** now uses the four operating poi
 
 The project also runs an exact small-state amplitude-amplification simulation: 4 qubits, a 16-state domain, one generic marked index, and 3 iterations. The simulator and query estimator agree at **96.1319%** success, and the state-vector probability sum remains 1.0. This validates the toy algorithm's amplitude update and query math only; it does not implement a cryptographic oracle, simulate Puzzle #71, model noise, or measure a QPU. See [`reports/grover_toy_simulation.json`](../reports/grover_toy_simulation.json).
 
+## Odd-only signed-window recoding: transferable optimization hypothesis (22 Nov 2026)
+
+Luo and Costello's preprint on Curve25519 describes a window-recoding technique that uses the freedom to translate Shor's period-finding output by a fixed offset. For a width-w window value a, define the centered digit a_tilde = a - 2^(w-1) and odd digit a_hat = 2*a_tilde + 1. With half-base H = (2^(-1) mod n)*P_i,
+
+    [a_hat]H = [a_tilde]P_i + H.
+
+The extra H is fixed for each window and independent of the input digit, so the full scalar computation differs by a fixed output translation. The sign/address encoding is bijective: sign is the inverse of the original MSB; the low w-1 bits form the address, reversed across the address range when the digit is negative. This can simplify odd-only lookup tables and removes zero-digit handling in that encoding.
+
+**Toy verification in this repository:** all 65,536 width-16 inputs were checked for a unique sign/address pair, an odd digit in the range [-(2^16-1),2^16-1], and the fixed-translation identity in the toy additive group Z/65537Z. This is algebra simulation, not an elliptic-curve circuit or a hardware result. See the reports/odd_signed_window_recode.json report and scripts/odd_signed_window_recode.py implementation.
+
+The preprint reports **15,204 CCX fewer gates** for its Curve25519 scalar schedule; that result is not transferable as a secp256k1 saving. The paper's 8-torsion coset offset is also not directly available on secp256k1, whose standardized base-point subgroup has cofactor 1. Only the odd-window fixed-translation recoding is a candidate for adaptation.
+
+**Falsifiable next hypothesis:** adapting this recoding to a secp256k1 16-bit window may reduce lookup/control overhead while preserving the period-finding distribution. It should be accepted only after an exact table/lookup/unlookup circuit is compiled, resource deltas are measured with the same accounting conventions, and full sign/address reversibility and exceptional-case correctness are verified. No benefit is assumed.
+
+Source: Luo & Costello, *Elliptic Curve Arithmetic for Quantum Cryptanalysis: A Study of Curve25519*, IACR ePrint 2026/2688, 30 Oct 2026, https://eprint.iacr.org/2026/2688. The paper's abstract and Sections 4.2–5 describe the odd-digit translation and the limited 15,204-CCX result.
+
 ## Relevance to Puzzle #71
 
 - The puzzle publishes a HASH160 address, not the public curve point. Shor's ECDLP estimates above apply when the public point is known; they do not directly solve the address-only record.
