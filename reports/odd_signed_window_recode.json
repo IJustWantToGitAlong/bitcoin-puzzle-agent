@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-22T18:10:25.210908+00:00",
+  "generated_utc": "2026-11-22T18:16:46.741523+00:00",
   "classification": "generic window-recoding algebra and toy-group simulation; not an elliptic-curve circuit or key search",
   "window_width": 16,
   "windows_tested": 65536,
@@ -20,7 +20,17 @@
   "limitations": [
     "The toy group is the additive cyclic group Z/order, not an elliptic-curve group.",
     "The result verifies recoding algebra and bijectivity only; it does not compile gates or estimate a complete oracle.",
-    "The published 15,204 CCX saving is reported for Curve25519's full scalar schedule and is not transferred to secp256k1.",
+    "Published full-circuit gate savings are Curve25519-specific benchmarks and are not transferred to secp256k1.",
     "A secp256k1 adaptation must be compiled and evaluated with its actual table, lookup, uncompute, and correctness constraints."
-  ]
+  ],
+  "centered_signed_half_table": {
+    "full_unsigned_table_entries": 65536,
+    "signed_half_table_entries": 32768,
+    "table_reduction_fraction": 0.5,
+    "distinct_sign_address_zero_codes": 65536,
+    "fixed_offset_identity_checks": 65536,
+    "identity": "centered * base == value * base - 2^(width-1) * base mod toy_group_order",
+    "fixed_offset_per_window": "2^(width-1) * base",
+    "zero_digit_requires_enable_control": true
+  }
 }
