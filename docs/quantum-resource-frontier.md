@@ -42,7 +42,7 @@ The extra H is fixed for each window and independent of the input digit, so the 
 
 **Toy verification in this repository:** all 65,536 width-16 inputs were checked for a unique sign/address pair, an odd digit in the range [-(2^16-1),2^16-1], and the fixed-translation identity in the toy additive group Z/65537Z. This is algebra simulation, not an elliptic-curve circuit or a hardware result. See the reports/odd_signed_window_recode.json report and scripts/odd_signed_window_recode.py implementation.
 
-The preprint reports **15,204 CCX fewer gates** for its Curve25519 scalar schedule; that result is not transferable as a secp256k1 saving. The paper's 8-torsion coset offset is also not directly available on secp256k1, whose standardized base-point subgroup has cofactor 1. Only the odd-window fixed-translation recoding is a candidate for adaptation.
+The preprint reports **15,204 CCX fewer gates** for its Curve25519 scalar schedule; that result is not transferable as a secp256k1 saving. The paper's 8-torsion coset offset is also not directly available on secp256k1, whose standardized base-point subgroup has cofactor 1. SEC 2 specifies h=1 for secp256k1: https://www.secg.org/sec2-v2.pdf. Only the odd-window fixed-translation recoding is a candidate for adaptation.
 
 **Falsifiable next hypothesis:** adapting this recoding to a secp256k1 16-bit window may reduce lookup/control overhead while preserving the period-finding distribution. It should be accepted only after an exact table/lookup/unlookup circuit is compiled, resource deltas are measured with the same accounting conventions, and full sign/address reversibility and exceptional-case correctness are verified. No benefit is assumed.
 
