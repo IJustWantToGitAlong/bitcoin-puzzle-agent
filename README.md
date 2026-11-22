@@ -18,7 +18,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 - `scripts/bell_tomography_bootstrap.py`: resamples acquisition repetitions and multinomial outcomes, recomputes readout calibration matrices per replicate, and reports bootstrap intervals for fidelity, concurrence, and negativity.
 - `schemas/quantum-experiment-result.schema.json` and `scripts/quantum_result_adapter.py`: normalize IBM raw counts, metrics, device metadata, and quota/billing status into a provider-neutral result record.
 - `scripts/portable_bell_qasm.py`: generate a 21-circuit OpenQASM 2.0 Bell-tomography/calibration suite that is provider-neutral and does not dispatch jobs.
-- `scripts/openquantum_result_adapter.py`: validate downloaded Open Quantum count records and normalize them to the same schema; raw counts only, no tomography metrics until a common analysis step is run.
+- `scripts/openquantum_result_adapter.py`: validate downloaded Open Quantum count records and normalize them to the same schema; preserves raw provider strings and emits `counts_logical` in ascending logical-qubit order with classical-bit mapping/order metadata. No tomography metrics until a common analysis step is run.
 - `docs/open-quantum-portable-experiment.md`: experiment bundle, safe account setup, and normalization instructions.
 - The tomography workflow runs the bootstrap and schema validation after a manually confirmed hardware acquisition. Existing older artifacts without raw counts cannot be retrospectively bootstrapped.
 
