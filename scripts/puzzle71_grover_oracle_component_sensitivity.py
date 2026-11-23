@@ -9,7 +9,11 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from scripts.grover_query_estimator import estimate_grover_search
+# Support both direct execution from the workflow and package imports in tests.
+if __package__ in (None, ""):
+    from grover_query_estimator import estimate_grover_search
+else:
+    from scripts.grover_query_estimator import estimate_grover_search
 
 SEARCH_BITS = 70
 WINDOW_WIDTH = 16
