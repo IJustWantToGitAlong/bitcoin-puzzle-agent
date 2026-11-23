@@ -65,3 +65,10 @@ Source: Luo & Costello, *Elliptic Curve Arithmetic for Quantum Cryptanalysis: A 
 - Long et al., *ECDSA.Fail: Open Autoresearch for Optimizing Elliptic-Curve Point Addition in Shor's Algorithm*, https://arxiv.org/abs/2609.09582
 - Long et al., *Efficient Record-and-Replay Arithmetic for Quantum Elliptic-Curve Point Addition*, https://arxiv.org/abs/2609.28882
 - Dallaire-Demers, *Kardashev scale Quantum Computing for Bitcoin Mining*, https://arxiv.org/abs/2603.25519 (funded/supported by BTQ Technologies; model and assumptions should be independently reviewed)
+
+
+## External formally verified point-addition benchmark snapshot (23 Nov 2026)
+
+The Yukon **ecdsa.fail Lean** challenge now reports a best promoted, Lean-kernel-verified controlled secp256k1 point-addition circuit with 1,543 logical wires, 2,022,300 Toffolis, and 1,472,251 X-basis measurements, for a Q×T score of 3,120,408,900. The challenge requires a proof certificate and replay/kernel validation; its scoring metric is a uniform bound on distinct wires multiplied by Toffoli gates. This is a **single controlled point-addition circuit**, not a full Shor ECDLP execution or a Puzzle #71 attack. It should be tracked separately from literature resource estimates and from the ECDSA.Fail record-and-replay paper, whose accounting and correctness evidence are different. Snapshot link: https://www.yukon.org/ecdsafail-lean.
+
+The separate **CurveSmash** challenge reports 301 published computations with 1 accepted and a best published computation of 123.216767 log₂(T) for the secp256k1 discrete-log target. That is a published circuit-computation/resource score, not an executed scalar recovery. Challenge page: https://www.yukon.org/curvesmash. We have not submitted to either challenge, imported challenge code, or performed scalar search.
