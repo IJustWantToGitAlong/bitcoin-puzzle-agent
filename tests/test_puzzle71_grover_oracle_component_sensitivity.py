@@ -1,4 +1,9 @@
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from scripts.puzzle71_grover_oracle_component_sensitivity import build_report
 
@@ -24,6 +29,23 @@ class GroverOracleComponentSensitivityTests(unittest.TestCase):
         self.assertEqual(hash_component["total_relative_phase_t_gates_across_ideal_grover_iterations"], "10846243428385280")
         self.assertEqual(hash_component["total_standard_synthesis_t_gates_across_ideal_grover_iterations"], "25255188532266740")
         self.assertNotIn("combined_gate_total", report)
+
+    def test_cli_runs_when_invoked_as_workflow_script(self):
+        script_path = Path(__file__).resolve().parents[1] / "scripts" / "puzzle71_grover_oracle_component_sensitivity.py"
+        repo_root = script_path.parents[1]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "sensitivity.json"
+            completed = subprocess.run(
+                [sys.executable, str(script_path), "--output", str(output_path)],
+                cwd=repo_root,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(completed.returncode, 0, msg=completed.stderr)
+            report = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["ideal_grover_iterations"], 26986075409)
+            self.assertEqual(len(report["point_addition_scenarios"]), 4)
 
     def test_correctness_caveats_are_preserved(self):
         report = build_report()
