@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "two-qubit Bell-state tomography with basis-dependent readout calibration",
+  "circuit_count": 21,
+  "tomography_circuit_count": 9,
+  "calibration_circuit_count": 12,
+  "limitations": [
+    "OpenQASM 2 circuit generation only; no provider transpilation is performed.",
+    "This bundle is provider-neutral but device-native gates, connectivity, and measurement semantics must be checked.",
+    "No hardware job is submitted and no physical results are claimed."
+  ],
+  "circuits": [
+    {
+      "circuit_id": "tomo_xx",
+      "role": "measurement",
+      "basis": "XX",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_xx.qasm"
+    },
+    {
+      "circuit_id": "tomo_xy",
+      "role": "measurement",
+      "basis": "XY",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_xy.qasm"
+    },
+    {
+      "circuit_id": "tomo_xz",
+      "role": "measurement",
+      "basis": "XZ",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_xz.qasm"
+    },
+    {
+      "circuit_id": "tomo_yx",
+      "role": "measurement",
+      "basis": "YX",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_yx.qasm"
+    },
+    {
+      "circuit_id": "tomo_yy",
+      "role": "measurement",
+      "basis": "YY",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_yy.qasm"
+    },
+    {
+      "circuit_id": "tomo_yz",
+      "role": "measurement",
+      "basis": "YZ",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_yz.qasm"
+    },
+    {
+      "circuit_id": "tomo_zx",
+      "role": "measurement",
+      "basis": "ZX",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_zx.qasm"
+    },
+    {
+      "circuit_id": "tomo_zy",
+      "role": "measurement",
+      "basis": "ZY",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_zy.qasm"
+    },
+    {
+      "circuit_id": "tomo_zz",
+      "role": "measurement",
+      "basis": "ZZ",
+      "qubits_measured": [
+        0,
+        1
+      ],
+      "classical_bit_map": {
+        "0": 0,
+        "1": 1
+      },
+      "qasm_file": "qasm/tomo_zz.qasm"
+    },
+    {
+      "circuit_id": "cal_q0_x_0",
+      "role": "calibration",
+      "basis": "X",
+      "qubit": 0,
+      "prepared_bit": 0,
+      "qubits_measured": [
+        0
+      ],
+      "classical_bit_map": {
+        "0": 0
+      },
+      "qasm_file": "qasm/cal_q0_x_0.qasm"
+    },
+    {
+      "circuit_id": "cal_q0_x_1",
+      "role": "calibration",
+      "basis": "X",
+      "qubit": 0,
+      "prepared_bit": 1,
+      "qubits_measured": [
+        0
+      ],
+      "classical_bit_map": {
+        "0": 0
+      },
+      "qasm_file": "qasm/cal_q0_x_1.qasm"
+    },
+    {
+      "circuit_id": "cal_q0_y_0",
+      "role": "calibration",
+      "basis": "Y",
+      "qubit": 0,
+      "prepared_bit": 0,
+      "qubits_measured": [
+        0
+      ],
+      "classical_bit_map": {
+        "0": 0
+      },
+      "qasm_file": "qasm/cal_q0_y_0.qasm"
+    },
+    {
+      "circuit_id": "cal_q0_y_1",
+      "role": "calibration",
+      "basis": "Y",
+      "qubit": 0,
+      "prepared_bit": 1,
+      "qubits_measured": [
+        0
+      ],
+      "classical_bit_map": {
+        "0": 0
+      },
+      "qasm_file": "qasm/cal_q0_y_1.qasm"
+    },
+    {
+      "circuit_id": "cal_q0_z_0",
+      "role": "calibration",
+      "basis": "Z",
+      "qubit": 0,
+      "prepared_bit": 0,
+      "qubits_measured": [
+        0
+      ],
+      "classical_bit_map": {
+        "0": 0
+      },
+      "qasm_file": "qasm/cal_q0_z_0.qasm"
+    },
+    {
+      "circuit_id": "cal_q0_z_1",
+      "role": "calibration",
+      "basis": "Z",
+      "qubit": 0,
+      "prepared_bit": 1,
+      "qubits_measured": [
+        0
+      ],
+      "classical_bit_map": {
+        "0": 0
+      },
+      "qasm_file": "qasm/cal_q0_z_1.qasm"
+    },
+    {
+      "circuit_id": "cal_q1_x_0",
+      "role": "calibration",
+      "basis": "X",
+      "qubit": 1,
+      "prepared_bit": 0,
+      "qubits_measured": [
+        1
+      ],
+      "classical_bit_map": {
+        "0": 1
+      },
+      "qasm_file": "qasm/cal_q1_x_0.qasm"
+    },
+    {
+      "circuit_id": "cal_q1_x_1",
+      "role": "calibration",
+      "basis": "X",
+      "qubit": 1,
+      "prepared_bit": 1,
+      "qubits_measured": [
+        1
+      ],
+      "classical_bit_map": {
+        "0": 1
+      },
+      "qasm_file": "qasm/cal_q1_x_1.qasm"
+    },
+    {
+      "circuit_id": "cal_q1_y_0",
+      "role": "calibration",
+      "basis": "Y",
+      "qubit": 1,
+      "prepared_bit": 0,
+      "qubits_measured": [
+        1
+      ],
+      "classical_bit_map": {
+        "0": 1
+      },
+      "qasm_file": "qasm/cal_q1_y_0.qasm"
+    },
+    {
+      "circuit_id": "cal_q1_y_1",
+      "role": "calibration",
+      "basis": "Y",
+      "qubit": 1,
+      "prepared_bit": 1,
+      "qubits_measured": [
+        1
+      ],
+      "classical_bit_map": {
+        "0": 1
+      },
+      "qasm_file": "qasm/cal_q1_y_1.qasm"
+    },
+    {
+      "circuit_id": "cal_q1_z_0",
+      "role": "calibration",
+      "basis": "Z",
+      "qubit": 1,
+      "prepared_bit": 0,
+      "qubits_measured": [
+        1
+      ],
+      "classical_bit_map": {
+        "0": 1
+      },
+      "qasm_file": "qasm/cal_q1_z_0.qasm"
+    },
+    {
+      "circuit_id": "cal_q1_z_1",
+      "role": "calibration",
+      "basis": "Z",
+      "qubit": 1,
+      "prepared_bit": 1,
+      "qubits_measured": [
+        1
+      ],
+      "classical_bit_map": {
+        "0": 1
+      },
+      "qasm_file": "qasm/cal_q1_z_1.qasm"
+    }
+  ]
+}
