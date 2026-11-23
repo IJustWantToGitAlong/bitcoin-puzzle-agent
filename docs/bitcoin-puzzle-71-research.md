@@ -87,13 +87,11 @@ custom `gpu` label. See
 short, fixed-public-vector validation/benchmark on that machine. Do not install
 a CUDA workload on the standard hosted runner or interpret a vanity benchmark's
 headline rate as proof that Puzzle #71 is solvable.
-## Public pool progress snapshot (22 November 2026)
+## Public pool progress snapshot (23 November 2026)
 
 Puzzle #71 remains marked unsolved. Two independent third-party dashboards report different progress figures; **they are not additive** because their coverage overlap and accounting cannot be established.
 
-- **btcpuzzle.info pool:** 352,670 / 33,554,432 ranges (1.051039% reported); current reported rate 150.1 billion keys/s; 24-hour average 185.70 billion keys/s; 53 workers active in the last hour. One range is 2^45 keys, so the range counter corresponds to 12,408,472,504,568,381,440 keys if all counted ranges are complete. Source: [Puzzle #71 pool page](https://btcpuzzle.info/puzzles/71).
-- **p71.org compute dashboard:** 586,301,862,240,000,000 keys reported checked (0.049662% of 2^70); 24 RTX 4090 GPUs at 144 billion keys/s; 27,143 GPU-hours; $10,000 funded with $9,500 spent/$500 left, batch reported to end 24 Nov. The underlying dashboard data says updated 6 Oct, despite its live readout, so treat this as a dated/self-reported dataset rather than a verified current measurement. Source: [compute dashboard](https://p71.org/compute).
+- **btcpuzzle.info pool:** 353,098 / 33,554,432 ranges (1.052314%); current reported rate 153.7 billion keys/s; 24-hour average 170.22 billion keys/s; 55 workers active in the last hour. One range is 2^45 keys, so the range counter corresponds to 12,423,531,415,822,401,536 keys if all counted ranges are complete. Source: [Puzzle #71 pool page](https://btcpuzzle.info/puzzles/71).
+- **p71.org compute dashboard:** 598,763,443,104,000,000 keys reported checked (0.050717% calculated from 2^70); 24 RTX 4090 GPUs at 144 billion keys/s; 27,720 GPU-hours; $10,000 funded with $9,702 spent/$298 left, batch reported to end 24 Nov. The underlying dashboard data says updated 6 Oct, despite its live readout, so treat this as a dated/self-reported dataset rather than verified current execution. Source: [compute dashboard](https://p71.org/compute).
 
 These are third-party reports, not our own benchmarks or independently audited search results. Different pools may scan overlapping keyspace; **do not sum their percentages or rates**. This repository does not search candidate scalars.
-
-
