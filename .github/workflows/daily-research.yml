@@ -4,6 +4,29 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 */12 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/research.py"
+      - "scripts/puzzle71_analysis.py"
+      - "scripts/puzzle71_benchmark.py"
+      - "scripts/puzzle71_gpu_feasibility.py"
+      - "scripts/puzzle71_grover_oracle_component_sensitivity.py"
+      - "scripts/grover_query_estimator.py"
+      - "scripts/grover_toy_simulator.py"
+      - "scripts/odd_signed_window_recode.py"
+      - "scripts/portable_bell_qasm.py"
+      - "scripts/openquantum_result_adapter.py"
+      - "tests/test_puzzle71_analysis.py"
+      - "tests/test_puzzle71_benchmark.py"
+      - "tests/test_puzzle71_gpu_feasibility.py"
+      - "tests/test_puzzle71_grover_oracle_component_sensitivity.py"
+      - "tests/test_grover_query_estimator.py"
+      - "tests/test_grover_toy_simulator.py"
+      - "tests/test_odd_signed_window_recode.py"
+      - "tests/test_portable_bell_qasm.py"
+      - "tests/test_openquantum_result_adapter.py"
+      - ".github/workflows/daily-research.yml"
 
 permissions:
   contents: write
