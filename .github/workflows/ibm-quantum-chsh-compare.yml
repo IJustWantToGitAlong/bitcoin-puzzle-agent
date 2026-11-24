@@ -65,7 +65,7 @@ jobs:
           set -euo pipefail
           budget_jobs=$((3 * BUDGET_REPETITIONS))
           budget_shots=$((3 * BUDGET_REPETITIONS * 8 * BUDGET_SHOTS_PER_CIRCUIT))
-          python scripts/ibm_quantum_budget.py reserve --workflow "$GITHUB_WORKFLOW" --run-id "$GITHUB_RUN_ID" --jobs "$budget_jobs" --shots "$budget_shots"
+          python scripts/ibm_quantum_budget.py reserve --workflow "$GITHUB_WORKFLOW" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --jobs "$budget_jobs" --shots "$budget_shots"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports/ibm_quantum_budget.json
