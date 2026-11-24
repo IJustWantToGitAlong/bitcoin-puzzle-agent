@@ -22,16 +22,16 @@ class ClassicalECDLPFrontierTests(unittest.TestCase):
         ratio = Decimal(
             report["published_crossover"]["free_schedule_threshold_over_secp256k1_metric"]
         )
-        self.assertEqual(ratio, Decimal("5465000.000000"))
-        self.assertEqual(FREE_SCHEDULE_THRESHOLD, 43_720_000)
+        self.assertEqual(ratio, Decimal("5464729.000000"))
+        self.assertEqual(FREE_SCHEDULE_THRESHOLD, 43_717_832)
 
     def test_paper_schedule_threshold_is_distinct(self):
         report = build_report()
         ratio = Decimal(
             report["published_crossover"]["paper_schedule_threshold_over_secp256k1_metric"]
         )
-        self.assertEqual(ratio, Decimal("7865000.000000"))
-        self.assertEqual(PAPER_SCHEDULE_THRESHOLD, 62_920_000)
+        self.assertEqual(ratio, Decimal("7864277.500000"))
+        self.assertEqual(PAPER_SCHEDULE_THRESHOLD, 62_914_220)
 
     def test_address_only_scope_is_not_misrepresented(self):
         relevance = build_report()["puzzle_71_relevance"]
