@@ -3,6 +3,8 @@
 This is deliberately opt-in via workflow_dispatch and capped at 128 shots.
 It never prints credentials.
 """
+
+from ibm_quantum_budget import require_reservation
 import os
 import sys
 
@@ -12,6 +14,7 @@ from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 
 
 def main() -> int:
+    require_reservation()
     api_key = os.environ.get("IQP_API_KEY", "").strip()
     instance = os.environ.get("IQP_INSTANCE_CRN", "").strip()
     backend_name = os.environ.get("IQP_BACKEND", "ibm_fez").strip()
