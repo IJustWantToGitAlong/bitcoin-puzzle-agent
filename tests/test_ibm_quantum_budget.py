@@ -137,12 +137,21 @@ class IBMQuantumBudgetTests(unittest.TestCase):
         env = {
             "GITHUB_ACTIONS": "true",
             "GITHUB_RUN_ID": "123",
+            "GITHUB_RUN_ATTEMPT": "1",
             "GITHUB_WORKFLOW": "IBM small test",
         }
         self.assertEqual(require_reservation(self.path, env=env, now=NOW)["shots"], 128)
         env["GITHUB_RUN_ID"] = "999"
         with self.assertRaisesRegex(BudgetError, "No matching committed"):
             require_reservation(self.path, env=env, now=NOW)
+
+    def test_workflow_rerun_attempt_is_blocked(self):
+        self.write(enabled_ledger())
+        with self.assertRaisesRegex(BudgetError, "reruns are blocked"):
+            reserve_budget(
+                self.path, run_id="123", workflow="IBM small test",
+                jobs=1, shots=128, run_attempt=2, now=NOW,
+            )
 
     def test_local_script_execution_is_blocked(self):
         self.write(enabled_ledger())
