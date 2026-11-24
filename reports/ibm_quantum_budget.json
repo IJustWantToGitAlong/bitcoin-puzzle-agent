@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "enabled": false,
+    "billing_cycle_start_utc": null,
+    "billing_cycle_end_utc": null,
+    "verified_at_utc": null,
+    "verified_remaining_runtime_seconds": 0,
+    "monthly_runtime_budget_seconds": 600,
+    "runtime_reservation_seconds": 600,
+    "verification_max_age_hours": 24,
+    "max_jobs_per_cycle": 1,
+    "max_total_shots_per_cycle": 256,
+    "max_jobs_per_run": 1,
+    "max_total_shots_per_run": 256,
+    "last_reservation_run_id": null,
+    "last_reservation_at_utc": null
+  },
+  "reservations": [],
+  "notes": [
+    "Hardware submissions are disabled until an owner verifies the IBM Quantum usage dashboard and enters the actual IBM billing-cycle dates and remaining runtime.",
+    "The guard reserves the full 600-second Open Plan allowance before any QPU submission. It therefore permits at most one small hardware workflow per verified billing cycle.",
+    "The default workload cap is one QPU job and 256 total measurement shots per billing cycle. Larger tomography and CHSH matrix workflows are blocked unless the policy is deliberately revised after usage review.",
+    "Reservations are never automatically refunded, including after failed or cancelled runs. Reconcile against IBM's usage dashboard before changing this ledger.",
+    "Do not use calendar-month resets: IBM billing cycles may not align with calendar months."
+  ]
+}
