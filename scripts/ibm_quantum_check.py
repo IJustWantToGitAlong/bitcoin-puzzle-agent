@@ -106,7 +106,7 @@ def main():
 
     # 4. Read the official usage balance. This is a usage query only and
     # does not submit a quantum job or consume QPU runtime.
-    print("\\n[4/5] Reading IBM Quantum usage balance...")
+    print("\n[4/5] Reading IBM Quantum usage balance...")
     try:
         usage = service.usage()
         if isinstance(usage, dict):
@@ -137,7 +137,7 @@ def main():
         print("No quantum job was submitted.")
 
     # 5. Ask the supported client to discover backends.
-    print("\\n[5/5] Discovering available quantum backends...")
+    print("\n[5/5] Discovering available quantum backends...")
     try:
         backends = service.backends()
         print("PASS: Backend discovery completed.")
