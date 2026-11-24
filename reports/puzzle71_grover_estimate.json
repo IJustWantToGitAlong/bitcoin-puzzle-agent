@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-24T18:52:15.513468+00:00",
+  "generated_utc": "2026-11-24T18:57:11.265223+00:00",
   "classification": "theoretical query-count and component-only sensitivity model; not a full circuit, simulation, or search",
   "puzzle71_restricted_domain": {
     "search_bits": 70,
@@ -10,6 +10,10 @@
     "theta_radians": 2.9103830456733704e-11,
     "optimal_iterations_assuming_known_M": 26986075409,
     "single_run_success_probability": 1.0,
+    "single_run_success_probability_exact_expression": "sin^2((2r+1)*asin(sqrt(M/N))) with r the nearest integer to pi/(4*theta)-1/2",
+    "single_run_success_probability_lower_bound_exact": "1180591620717411303422/1180591620717411303423",
+    "single_run_success_probability_lower_bound_formula": "max(0, (N-2M)/(N-M)); follows from nearest-integer Grover angle and arcsin(x) <= x/sqrt(1-x^2)",
+    "single_run_success_probability_float_note": "IEEE-754 double precision can round a probability extremely close to 1 to exactly 1.0; use the exact expression and rational lower bound for interpretation.",
     "classical_expected_queries_random_order": 5.902958103587057e+20,
     "classical_expected_queries_formula": "(N+1)/(M+1)",
     "classical_expected_queries_exact": "1180591620717411303425/2",
@@ -55,6 +59,10 @@
     "theta_radians": 8.271806125530277e-25,
     "optimal_iterations_assuming_known_M": 949488118409084608184320,
     "single_run_success_probability": 1.0,
+    "single_run_success_probability_exact_expression": "sin^2((2r+1)*asin(sqrt(M/N))) with r the nearest integer to pi/(4*theta)-1/2",
+    "single_run_success_probability_lower_bound_exact": "1461501637330902918203684832716283019655932542974/1461501637330902918203684832716283019655932542975",
+    "single_run_success_probability_lower_bound_formula": "max(0, (N-2M)/(N-M)); follows from nearest-integer Grover angle and arcsin(x) <= x/sqrt(1-x^2)",
+    "single_run_success_probability_float_note": "IEEE-754 double precision can round a probability extremely close to 1 to exactly 1.0; use the exact expression and rational lower bound for interpretation.",
     "classical_expected_queries_random_order": 7.307508186654515e+47,
     "classical_expected_queries_formula": "(N+1)/(M+1)",
     "classical_expected_queries_exact": "1461501637330902918203684832716283019655932542977/2",
