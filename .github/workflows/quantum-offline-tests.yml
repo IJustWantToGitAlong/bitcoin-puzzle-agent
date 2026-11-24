@@ -41,6 +41,12 @@ on:
       - "scripts/verify_external_shor_ecdlp_snapshot.py"
       - "tests/test_external_shor_ecdlp_snapshot.py"
       - "reports/external_shor_ecdlp_snapshot.json"
+      - "scripts/classical_ecdlp_frontier.py"
+      - "tests/test_classical_ecdlp_frontier.py"
+      - "reports/classical_ecdlp_frontier.json"
+      - "scripts/classical_ecdlp_frontier.py"
+      - "tests/test_classical_ecdlp_frontier.py"
+      - "reports/classical_ecdlp_frontier.json"
       - ".github/workflows/quantum-offline-tests.yml"
       - ".github/workflows/daily-research.yml"
       - ".github/workflows/ibm-quantum-*.yml"
@@ -105,6 +111,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_ibm_quantum_budget.py' -v
       - name: Verify external full-Shor ECDLP benchmark snapshot
         run: python -m unittest discover -s tests -p 'test_external_shor_ecdlp_snapshot.py' -v
+      - name: Test classical ECDLP crossover arithmetic
+        run: python -m unittest discover -s tests -p 'test_classical_ecdlp_frontier.py' -v
       - name: Test Puzzle #71 public metadata verifier
         run: python -m unittest discover -s tests -p 'test_puzzle71_analysis.py' -v
       - name: Test fixed-vector CPU benchmark math
