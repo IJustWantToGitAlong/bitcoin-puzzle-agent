@@ -29,7 +29,7 @@ The verification timestamp is valid for 24 hours. If it expires, submissions fai
 
 - All hardware workflows share the GitHub Actions concurrency group `ibm-qpu-monthly-budget`.
 - The workflow reserves budget in the ledger and pushes that reservation to `main` before the experiment script starts.
-- The experiment script independently checks for a matching reservation and refuses to initialize Qiskit without one.
+- The experiment script independently checks for a matching reservation and refuses to initialize Qiskit without one. Workflow attempts after the first are blocked, so rerunning a failed job cannot submit duplicate hardware work.
 - The ledger reserves the full configured runtime allowance. The reservation is not automatically refunded if a workflow fails or is cancelled, because the runner cannot reliably infer whether IBM accepted a job immediately before failure.
 - Matrix workflows declare their total jobs and shots; large tomography/CHSH runs exceed the conservative default and are blocked before hardware submission.
 
