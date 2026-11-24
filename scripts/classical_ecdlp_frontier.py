@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Any
 
 SECP256K1_P = (1 << 256) - (1 << 32) - 977
-FREE_SCHEDULE_THRESHOLD = 43_720_000
-PAPER_SCHEDULE_THRESHOLD = 62_920_000
+FREE_SCHEDULE_THRESHOLD = 43_717_832
+PAPER_SCHEDULE_THRESHOLD = 62_914_220
 
 
 def _log2(value: Decimal) -> Decimal:
@@ -56,7 +56,7 @@ def build_report() -> dict[str, Any]:
                 "decomposition_counting_theorem": "Lean theorem countingRate_all is proved for every m; the challenge statement file contains a sorry placeholder, but Verify.lean type-checks the independent proof against that statement.",
                 "index_calculus_reduction": "Lean modules formalize relation-lattice/recovery components with named analytic hypotheses for coverage, group order/factorization, and sparse linear algebra cost.",
                 "full_end_to_end_complexity_claim": "paper proof and numerical/toy checks; not one unconditional Lean theorem covering every analytic input",
-                "crossover_schedule": "Lean checks the arithmetic of explicit schedules, but not the engine theorem, free-schedule assumption R1, or base-case lemma",
+                "crossover_schedule": "Lean theorems L173.E0Q_arith_free and L173.E0Q_arith_paper check exact schedule arithmetic; they do not prove the engine theorem, free-schedule assumption R1, or base-case lemma",
             },
             "secp256k1": {
                 "field_prime_hex": hex(SECP256K1_P),
@@ -65,12 +65,16 @@ def build_report() -> dict[str, Any]:
                 "log2_log2_p": str(log2_log2_p),
             },
             "published_crossover": {
-                "v2_free_schedule_log2_log2_p_threshold": FREE_SCHEDULE_THRESHOLD,
-                "v2_paper_schedule_log2_log2_p_threshold": PAPER_SCHEDULE_THRESHOLD,
+                "v2_free_schedule_log2_log2_p_threshold_exact": FREE_SCHEDULE_THRESHOLD,
+                "v2_free_schedule_threshold_rounded_in_readme": 43_720_000,
+                "v2_paper_schedule_log2_log2_p_threshold_exact": PAPER_SCHEDULE_THRESHOLD,
+                "v2_paper_schedule_threshold_rounded_in_readme": 62_920_000,
                 "free_schedule_threshold_over_secp256k1_metric": str(free_ratio),
                 "paper_schedule_threshold_over_secp256k1_metric": str(paper_ratio),
                 "free_schedule_equivalent_log2_p_threshold": f"2^{FREE_SCHEDULE_THRESHOLD:,}",
+                "paper_schedule_equivalent_log2_p_threshold": f"2^{PAPER_SCHEDULE_THRESHOLD:,}",
                 "free_schedule_equivalent_p_threshold": f"2^(2^{FREE_SCHEDULE_THRESHOLD:,})",
+                "paper_schedule_equivalent_p_threshold": f"2^(2^{PAPER_SCHEDULE_THRESHOLD:,})",
                 "interpretation": "The asymptotic guarantee is millions of times beyond secp256k1 even in the log2(log2(p)) metric; it has no practical impact on 256-bit curves.",
             },
             "puzzle_71_relevance": {
