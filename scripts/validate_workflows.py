@@ -39,6 +39,22 @@ def validate_workflows(root=Path(".github/workflows")):
                 raise ValueError(f"{path}: no job condition checks confirm_free_quota")
             if "schedule" in data.get("on", {}):
                 raise ValueError(f"{path}: hardware workflow must not have a schedule trigger")
+            if data.get("permissions", {}).get("contents") != "write":
+                raise ValueError(f"{path}: budget reservation requires contents: write")
+            concurrency = data.get("concurrency", {})
+            if concurrency.get("group") != "ibm-qpu-monthly-budget" or concurrency.get("cancel-in-progress") != "false":
+                raise ValueError(f"{path}: missing shared non-cancelling QPU concurrency group")
+            guarded_steps = [
+                step
+                for job in jobs.values()
+                for step in job.get("steps", [])
+                if "ibm_quantum_budget.py reserve" in str(step.get("run", ""))
+            ]
+            if not guarded_steps:
+                raise ValueError(f"{path}: no shared IBM QPU budget reservation step found")
+            if any("matrix" in job.get("strategy", {}) for job in jobs.values()):
+                if not any(job.get("strategy", {}).get("max-parallel") == "1" for job in jobs.values()):
+                    raise ValueError(f"{path}: matrix QPU submissions must be serialized")
     if not qpu_workflows:
         raise RuntimeError("No IBM QPU workflows were checked")
     print(f"PASS: parsed {len(workflow_paths)} workflow YAML files; quota gates verified in {len(qpu_workflows)} IBM QPU workflows.")
