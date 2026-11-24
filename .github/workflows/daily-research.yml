@@ -29,6 +29,9 @@ on:
       - "scripts/verify_external_shor_ecdlp_snapshot.py"
       - "tests/test_external_shor_ecdlp_snapshot.py"
       - "reports/external_shor_ecdlp_snapshot.json"
+      - "scripts/classical_ecdlp_frontier.py"
+      - "tests/test_classical_ecdlp_frontier.py"
+      - "reports/classical_ecdlp_frontier.json"
       - ".github/workflows/daily-research.yml"
 
 permissions:
@@ -104,13 +107,18 @@ jobs:
           python -m unittest discover -s tests -p 'test_external_shor_ecdlp_snapshot.py' -v
           python scripts/verify_external_shor_ecdlp_snapshot.py --output reports/external_shor_ecdlp_snapshot_validation.json
 
+      - name: Evaluate classical ECDLP asymptotic crossover (theory only)
+        run: |
+          python -m unittest discover -s tests -p 'test_classical_ecdlp_frontier.py' -v
+          python scripts/classical_ecdlp_frontier.py --output reports/classical_ecdlp_frontier.json
+
       - name: Save progress and benchmark report
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json
+          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json reports/classical_ecdlp_frontier.json
 
           if git diff --cached --quiet; then
             echo "No report changes to save."
