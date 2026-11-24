@@ -106,3 +106,20 @@ This is a full logical ECDLP resource result, not a QPU execution or a physical-
 **It does not directly solve Puzzle #71.** The challenge's Shor circuit requires a public secp256k1 point Q. Puzzle #71 currently publishes only a P2PKH HASH160 address. The address-only target still requires a reversible scalar-multiplication-plus-HASH160 oracle for Grover-style search. No public point was revealed by this resource benchmark, and our project did not generate or search candidate private scalars.
 
 Detailed provenance, exact score arithmetic, promotion status, and the distinction from point-addition-only scoreboards are documented in verified-shor-ecdlp-challenge.md and quantum-resource-frontier.md.
+
+## Classical ECDLP asymptotic research result (24 November 2026)
+
+Kaarelson's version-2 research artifact claims a Las Vegas algorithm for ECDLP on every elliptic curve over a prime field with expected time p^(2/m+o(1)) for every fixed m; for m >= 5, this is asymptotically below Pollard rho's p^(1/2). The construction combines Semaev-style index calculus with a fast decomposition/counting step: find R = P_1 + ... + P_m with each x(P_i) < ceil(p^(1/m)). This is a classical public-point ECDLP route, not a quantum algorithm and not a HASH160 preimage attack.
+
+Formalization boundary matters. The v2 repository proves the decomposition-counting theorem countingRate_all in Lean for every m. Its index-calculus modules formalize relation-lattice, recovery and CRT components, but the reduction carries named analytic hypotheses for coverage, group order/factorization, and sparse-linear-algebra cost. The crossover schedule checks arithmetic, not the full counting-engine theorem, the free-schedule assumption R1, or the base-case lemma. The paper's complete ECDLP complexity claim therefore remains a paper-level theorem supported by Lean subproofs and toy/numerical checks, not one unconditional Lean theorem covering every analytic input. The repository README identifies the paper as a research artifact and says its IACR ePrint identifier is to appear.
+
+The asymptotic crossover is far beyond 256-bit curves. Version 2 reports a best free-schedule threshold of log2(log2(p)) >= 43,720,000 (paper schedule: 62,920,000). For the exact secp256k1 field prime, high-precision Decimal arithmetic gives log2(log2(p)) = 7.999999... , essentially 8. The free-schedule threshold is therefore 5,465,000 times the secp256k1 value even in this already logarithmic metric; the paper-schedule threshold is 7,865,000 times. In equivalent form, the free-schedule crossover requires log2(p) >= 2^43,720,000, or p >= 2^(2^43,720,000). This is a theoretical asymptotic result, not a practical attack on secp256k1.
+
+The result is useful as a research lead because it connects ECDLP index calculus to a new subexponential counting engine, but it does not change the current algorithm choice for a 256-bit public-point ECDLP. It also does not directly apply to Puzzle #71: the published target is a P2PKH HASH160 address, not the public curve point required by ECDLP algorithms. Even if a public point were later revealed, the reported crossover is astronomically beyond this curve.
+
+Reproducible calculation and scope checks:
+- scripts/classical_ecdlp_frontier.py
+- tests/test_classical_ecdlp_frontier.py
+- reports/classical_ecdlp_frontier.json
+
+Sources: [Kaarelson, fast-ecdlp repository](https://github.com/kaarelkaarelson/fast-ecdlp) and [version-2 proof/formalization notes](https://github.com/kaarelkaarelson/fast-ecdlp/blob/main/v2/README.md). No candidate scalars were generated or searched.
