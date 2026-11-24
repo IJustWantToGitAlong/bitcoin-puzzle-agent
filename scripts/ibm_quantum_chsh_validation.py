@@ -4,6 +4,8 @@ Runs 10 repetitions per backend by default. Circuit order is independently shuff
 for each repetition to reduce fixed-order drift. Raw results are primary; readout
 linear-inversion results are diagnostic only.
 """
+
+from ibm_quantum_budget import require_reservation
 import json
 import math
 import os
@@ -61,6 +63,7 @@ def probabilities(counts):
 
 
 def main():
+    require_reservation()
     if SHOTS < 100 or REPEATS < 2:
         raise ValueError("IQP_SHOTS must be >=100 and IQP_REPEATS >=2.")
     token, instance = os.getenv("IQP_API_KEY"), os.getenv("IQP_INSTANCE_CRN")
