@@ -27,6 +27,9 @@ def estimate_grover_search(search_size: int, marked_items: int = 1) -> dict:
     # Nearest integer to the usual optimal fixed-iteration expression.
     iterations = max(0, round(math.pi / (4 * theta) - 0.5))
     success_probability = math.sin((2 * iterations + 1) * theta) ** 2
+    success_probability_lower_bound = max(
+        Fraction(0, 1), Fraction(search_size - 2 * marked_items, search_size - marked_items)
+    )
     classical_fraction = Fraction(search_size + 1, marked_items + 1)
     classical_expected = float(classical_fraction)
     classical_exact = (str(classical_fraction.numerator)
@@ -45,6 +48,14 @@ def estimate_grover_search(search_size: int, marked_items: int = 1) -> dict:
         "theta_radians": theta,
         "optimal_iterations_assuming_known_M": iterations,
         "single_run_success_probability": success_probability,
+        "single_run_success_probability_exact_expression": "sin^2((2r+1)*asin(sqrt(M/N))) with r the nearest integer to pi/(4*theta)-1/2",
+        "single_run_success_probability_lower_bound_exact": (
+            str(success_probability_lower_bound.numerator)
+            if success_probability_lower_bound.denominator == 1
+            else f"{success_probability_lower_bound.numerator}/{success_probability_lower_bound.denominator}"
+        ),
+        "single_run_success_probability_lower_bound_formula": "max(0, (N-2M)/(N-M)); follows from nearest-integer Grover angle and arcsin(x) <= x/sqrt(1-x^2)",
+        "single_run_success_probability_float_note": "IEEE-754 double precision can round a probability extremely close to 1 to exactly 1.0; use the exact expression and rational lower bound for interpretation.",
         "classical_expected_queries_random_order": classical_expected,
         "classical_expected_queries_formula": "(N+1)/(M+1)",
         "classical_expected_queries_exact": classical_exact,
