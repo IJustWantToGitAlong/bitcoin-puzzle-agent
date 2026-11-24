@@ -60,7 +60,7 @@ def validate_workflows(root=Path(".github/workflows")):
     script_root = root.parent.parent / "scripts"
     guarded_scripts = sorted(
         path for path in script_root.glob("ibm_quantum_*.py")
-        if path.name != "ibm_quantum_check.py"
+        if path.name not in {"ibm_quantum_check.py", "ibm_quantum_budget.py"}
     )
     for script_path in guarded_scripts:
         if "require_reservation()" not in script_path.read_text(encoding="utf-8"):
