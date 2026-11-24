@@ -4,6 +4,8 @@ The circuit prepares |Phi+> and measures four pairs of local settings.
 For each setting, Ry(-angle) rotates the requested X-Z observable onto Z.
 """
 
+from ibm_quantum_budget import require_reservation
+
 import math
 import os
 import sys
@@ -56,6 +58,7 @@ def parity_correlation(counts: dict) -> tuple[float, int]:
 
 
 def main() -> int:
+    require_reservation()
     api_key = os.environ.get("IQP_API_KEY")
     instance = os.environ.get("IQP_INSTANCE_CRN")
     backend_name = os.environ.get("IQP_BACKEND", "ibm_fez")
