@@ -125,6 +125,7 @@ class IBMQuantumBudgetTests(unittest.TestCase):
         data["reservations"] = [{
             "run_id": "123",
             "workflow": "IBM small test",
+            "run_attempt": 1,
             "jobs": 1,
             "shots": 128,
             "reserved_runtime_seconds": 600,
