@@ -18,6 +18,7 @@ class GroverQueryEstimatorTests(unittest.TestCase):
         estimate = estimate_grover_search(2, 1)
         self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 0)
         self.assertAlmostEqual(estimate["single_run_success_probability"], 0.5)
+        self.assertEqual(estimate["single_run_success_probability_lower_bound_exact"], "0")
         self.assertAlmostEqual(estimate["classical_expected_queries_random_order"], 1.5)
         self.assertEqual(estimate["classical_expected_queries_exact"], "3/2")
         self.assertIsNone(estimate["quantum_expected_phase_oracle_queries_with_restart"])
@@ -28,12 +29,15 @@ class GroverQueryEstimatorTests(unittest.TestCase):
         self.assertEqual(estimate["optimal_iterations_assuming_known_M"], 3)
         self.assertGreater(estimate["single_run_success_probability"], 0.95)
         self.assertLess(estimate["single_run_success_probability"], 1.0)
+        self.assertEqual(estimate["single_run_success_probability_lower_bound_exact"], "14/15")
 
     def test_puzzle71_query_count_and_classical_comparison(self):
         report = build_puzzle71_report()["puzzle71_restricted_domain"]
         self.assertEqual(report["candidate_domain_size"], str(1 << 70))
         self.assertEqual(report["optimal_iterations_assuming_known_M"], 26986075409)
         self.assertGreater(report["single_run_success_probability"], 0.999999999)
+        self.assertEqual(report["single_run_success_probability_lower_bound_exact"], f"{(1 << 70) - 2}/{(1 << 70) - 1}")
+        self.assertIn("IEEE-754 double", report["single_run_success_probability_float_note"])
         self.assertAlmostEqual(report["classical_expected_queries_random_order"], float(((1 << 70) + 1) / 2))
         self.assertEqual(report["classical_expected_queries_formula"], "(N+1)/(M+1)")
         self.assertEqual(report["classical_expected_queries_exact"], f"{(1 << 70) + 1}/2")
