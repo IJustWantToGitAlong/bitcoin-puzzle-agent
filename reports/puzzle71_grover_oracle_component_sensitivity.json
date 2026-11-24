@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-24T18:43:58.296203+00:00",
+  "generated_utc": "2026-11-24T18:46:31.613484+00:00",
   "classification": "literature-based component sensitivity; no full Grover oracle or QPU execution",
   "search_bits": 70,
   "candidate_count": "1180591620717411303424",
@@ -67,7 +67,7 @@
     }
   ],
   "hash_component": {
-    "source": "https://arxiv.org/abs/2603.28846",
+    "source": "https://arxiv.org/abs/2603.25519",
     "forward_hash_relative_phase_t_gates": 200960,
     "compute_uncompute_relative_phase_t_gates_per_oracle": 401920,
     "total_relative_phase_t_gates_across_ideal_grover_iterations": "10846243428385280",
