@@ -19,6 +19,7 @@ SEARCH_BITS = 70
 WINDOW_WIDTH = 16
 WINDOWS = (SEARCH_BITS + WINDOW_WIDTH - 1) // WINDOW_WIDTH
 LAST_WINDOW_BITS = SEARCH_BITS - (WINDOWS - 1) * WINDOW_WIDTH
+HASH_SOURCE = "https://arxiv.org/abs/2603.25519"
 HASH_T_PER_FORWARD = 200_960
 STANDARD_SYNTHESIS_PENALTY_T_PER_FORWARD = 266_970
 POINT_ADDITION_SOURCE = "https://arxiv.org/abs/2609.28882"
@@ -100,7 +101,7 @@ def build_report():
         },
         "point_addition_scenarios": scenarios,
         "hash_component": {
-            "source": "https://arxiv.org/abs/2603.28846",
+            "source": HASH_SOURCE,
             "forward_hash_relative_phase_t_gates": HASH_T_PER_FORWARD,
             "compute_uncompute_relative_phase_t_gates_per_oracle": relative_phase_hash_t_per_oracle,
             "total_relative_phase_t_gates_across_ideal_grover_iterations": str(relative_phase_hash_t_per_oracle * iterations),
