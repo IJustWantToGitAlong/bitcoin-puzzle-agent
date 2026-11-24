@@ -81,6 +81,7 @@ def reserve_budget(
     workflow: str,
     jobs: int,
     shots: int,
+    run_attempt: int = 1,
     now: datetime | None = None,
 ) -> bool:
     """Reserve the full configured runtime allowance before any QPU submission.
@@ -90,6 +91,8 @@ def reserve_budget(
     """
     if not run_id or not workflow:
         raise BudgetError("GITHUB_RUN_ID and GITHUB_WORKFLOW are required.")
+    if run_attempt != 1:
+        raise BudgetError("Workflow reruns are blocked from submitting additional QPU jobs; reconcile the prior reservation first.")
     if jobs < 1 or shots < 1:
         raise BudgetError("Declared QPU job and shot counts must both be positive.")
 
@@ -104,6 +107,7 @@ def reserve_budget(
     if existing is not None:
         expected = {
             "workflow": workflow,
+            "run_attempt": run_attempt,
             "jobs": jobs,
             "shots": shots,
             "billing_cycle_start_utc": cycle_start.isoformat(),
@@ -166,6 +170,7 @@ def reserve_budget(
     reservation = {
         "run_id": str(run_id),
         "workflow": workflow,
+        "run_attempt": run_attempt,
         "jobs": jobs,
         "shots": shots,
         "reserved_runtime_seconds": reserve_seconds,
@@ -216,6 +221,9 @@ def require_reservation(
         raise BudgetError("IBM hardware scripts must run through the guarded GitHub Actions workflow.")
     run_id = values.get("GITHUB_RUN_ID", "")
     workflow = values.get("GITHUB_WORKFLOW", "")
+    run_attempt = values.get("GITHUB_RUN_ATTEMPT", "")
+    if run_attempt != "1":
+        raise BudgetError("Workflow reruns are blocked from submitting additional QPU jobs.")
     if not run_id or not workflow:
         raise BudgetError("GitHub workflow identity is missing; refusing QPU access.")
 
@@ -227,6 +235,7 @@ def require_reservation(
             item for item in data["reservations"]
             if str(item.get("run_id")) == str(run_id)
             and item.get("workflow") == workflow
+            and int(item.get("run_attempt", 0)) == 1
             and item.get("billing_cycle_start_utc") == cycle_start.isoformat()
             and item.get("billing_cycle_end_utc") == cycle_end.isoformat()
             and item.get("status") == "reserved"
@@ -247,6 +256,7 @@ def main() -> int:
     reserve = subparsers.add_parser("reserve", help="reserve budget before hardware submission")
     reserve.add_argument("--workflow", default=os.environ.get("GITHUB_WORKFLOW", ""))
     reserve.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
+    reserve.add_argument("--run-attempt", type=int, default=int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")))
     reserve.add_argument("--jobs", type=int, required=True)
     reserve.add_argument("--shots", type=int, required=True)
     reserve.add_argument("--path", type=Path, default=DEFAULT_LEDGER)
@@ -259,6 +269,7 @@ def main() -> int:
                 run_id=args.run_id,
                 workflow=args.workflow,
                 jobs=args.jobs,
+                run_attempt=args.run_attempt,
                 shots=args.shots,
             )
             print("Reservation already exists for this workflow run." if not changed else "Budget reservation written.")
