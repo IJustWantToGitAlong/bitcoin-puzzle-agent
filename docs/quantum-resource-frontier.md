@@ -87,3 +87,11 @@ The live ecdsa.fail Lean point-addition challenge updated its promoted controlle
 The reproducible snapshot, exact score arithmetic, candidate/promotion status, and scope checks are in reports/external_shor_ecdlp_snapshot.json, scripts/verify_external_shor_ecdlp_snapshot.py, and docs/verified-shor-ecdlp-challenge.md.
 
 **Puzzle #71 remains address-only:** its public target is a P2PKH HASH160 address, not a public curve point. This Shor result would matter if the public point were independently revealed; it does not remove the reversible HASH160-oracle requirement for the currently published target. No candidate scalar was searched and no physical quantum device executed this circuit.
+
+## Classical ECDLP asymptotic frontier (not practical at 256 bits)
+
+Kaarelson's 2026 v2 research artifact claims a Las Vegas Semaev index-calculus algorithm with expected p^(2/m+o(1)) time for every fixed m, asymptotically beating Pollard rho for m >= 5. The Lean repository proves the fast decomposition/counting theorem, and formalizes relation-lattice/recovery components with named analytic hypotheses; the full end-to-end ECDLP complexity theorem and some crossover inputs remain paper-level, not a single unconditional Lean proof. The repository lists the IACR ePrint identifier as to appear.
+
+The v2 free-schedule crossover is log2(log2(p)) >= 43,720,000 (paper schedule 62,920,000). secp256k1 is approximately 8 in that metric, so the free-schedule threshold is 5.465 million times farther away even in log-log space. This asymptotic improvement has no practical impact on current 256-bit curves. It requires a public curve point and does not attack a HASH160-only P2PKH address.
+
+The exact high-precision arithmetic is reproduced by [scripts/classical_ecdlp_frontier.py](../scripts/classical_ecdlp_frontier.py), tested by [tests/test_classical_ecdlp_frontier.py](../tests/test_classical_ecdlp_frontier.py), and recorded in [reports/classical_ecdlp_frontier.json](../reports/classical_ecdlp_frontier.json). Sources: [paper repository](https://github.com/kaarelkaarelson/fast-ecdlp), [v2 formalization notes](https://github.com/kaarelkaarelson/fast-ecdlp/blob/main/v2/README.md).
