@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-24T18:42:16.341577+00:00",
+  "classification": "literature-based asymptotic crossover arithmetic; not an ECDLP execution",
+  "source": {
+    "repository": "https://github.com/kaarelkaarelson/fast-ecdlp",
+    "version": "v2",
+    "paper_date": "2026-11-01",
+    "paper_status": "research artifact; IACR ePrint identifier is listed as to appear in the repository README"
+  },
+  "claimed_algorithm": {
+    "method": "Semaev index calculus with fast decomposition/counting",
+    "expected_time": "p^(2/m+o(1)) for every fixed m, as claimed in the paper",
+    "asymptotically_beats_pollard_rho_for_fixed_m": "m >= 5",
+    "important_scope": "public-point elliptic-curve discrete logarithm, not HASH160 preimage search"
+  },
+  "formalization_status": {
+    "decomposition_counting_theorem": "Lean theorem countingRate_all is proved for every m; the challenge statement file contains a sorry placeholder, but Verify.lean type-checks the independent proof against that statement.",
+    "index_calculus_reduction": "Lean modules formalize relation-lattice/recovery components with named analytic hypotheses for coverage, group order/factorization, and sparse linear algebra cost.",
+    "full_end_to_end_complexity_claim": "paper proof and numerical/toy checks; not one unconditional Lean theorem covering every analytic input",
+    "crossover_schedule": "Lean checks the arithmetic of explicit schedules, but not the engine theorem, free-schedule assumption R1, or base-case lemma"
+  },
+  "secp256k1": {
+    "field_prime_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "field_prime_decimal": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
+    "log2_p": "255.999999999999999999999999999999999999999999999999999999999999999999946487454634891837239",
+    "log2_log2_p": "7.99999999999999999999999999999999999999999999999999999999999999999999969842857881411238225"
+  },
+  "published_crossover": {
+    "v2_free_schedule_log2_log2_p_threshold": 43720000,
+    "v2_paper_schedule_log2_log2_p_threshold": 62920000,
+    "free_schedule_threshold_over_secp256k1_metric": "5465000.000000",
+    "paper_schedule_threshold_over_secp256k1_metric": "7865000.000000",
+    "free_schedule_equivalent_log2_p_threshold": "2^43,720,000",
+    "free_schedule_equivalent_p_threshold": "2^(2^43,720,000)",
+    "interpretation": "The asymptotic guarantee is millions of times beyond secp256k1 even in the log2(log2(p)) metric; it has no practical impact on 256-bit curves."
+  },
+  "puzzle_71_relevance": {
+    "target_type": "P2PKH HASH160 address only",
+    "public_point_required": true,
+    "directly_applicable_to_current_target": false,
+    "private_key_search_performed": false,
+    "note": "Even if the public point were revealed, the reported crossover is far beyond secp256k1. The algorithm does not invert HASH160 or solve the address-only target."
+  },
+  "limitations": [
+    "The complexity is asymptotic for fixed m and includes very large hidden constants and a remote crossover.",
+    "The main index-calculus theorem relies on analytic inputs and paper proofs; toy experiments do not establish practical performance at 256 bits.",
+    "The paper is a research artifact; the repository README says the IACR ePrint identifier is to appear.",
+    "No candidate private scalars or keys were generated or searched."
+  ]
+}
