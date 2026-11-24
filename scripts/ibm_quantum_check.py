@@ -104,8 +104,40 @@ def main():
         print("If this is HTTP 403 / Cloudflare 1010, IBM support must investigate the block.")
         return 1
 
-    # 4. Ask the supported client to discover backends.
-    print("\n[4/4] Discovering available quantum backends...")
+    # 4. Read the official usage balance. This is a usage query only and
+    # does not submit a quantum job or consume QPU runtime.
+    print("\\n[4/5] Reading IBM Quantum usage balance...")
+    try:
+        usage = service.usage()
+        if isinstance(usage, dict):
+            remaining = usage.get("usage_remaining_seconds")
+            used = usage.get("usage_seconds")
+        else:
+            remaining = getattr(usage, "usage_remaining_seconds", None)
+            used = getattr(usage, "usage_seconds", None)
+
+        if remaining is None:
+            print("WARN: IBM returned usage data without usage_remaining_seconds.")
+            print("Usage response type:", type(usage).__name__)
+        else:
+            remaining = float(remaining)
+            print("IBM-reported remaining runtime: {:.0f} seconds ({:.2f} minutes/RUs)".format(
+                remaining, remaining / 60.0
+            ))
+        if used is not None:
+            used = float(used)
+            print("IBM-reported used runtime: {:.0f} seconds ({:.2f} minutes/RUs)".format(
+                used, used / 60.0
+            ))
+    except Exception as exc:
+        detail = redact(exc)
+        print("WARN: Could not retrieve IBM usage balance.")
+        print("Error type:", type(exc).__name__)
+        print("Error detail:", detail[:1200])
+        print("No quantum job was submitted.")
+
+    # 5. Ask the supported client to discover backends.
+    print("\\n[5/5] Discovering available quantum backends...")
     try:
         backends = service.backends()
         print("PASS: Backend discovery completed.")
@@ -122,7 +154,7 @@ def main():
         return 1
 
     print("\n" + "=" * 64)
-    print("SUCCESS: IAM authentication, Quantum service, and backend discovery passed.")
+    print("SUCCESS: IAM authentication, Quantum service, and backend discovery passed (usage balance checked when permitted).")
     print("=" * 64)
     return 0
 
