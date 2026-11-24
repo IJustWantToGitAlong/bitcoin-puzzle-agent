@@ -9,6 +9,9 @@ on:
       - "scripts/quantum_statistics.py"
       - "scripts/quantum_result_adapter.py"
       - "scripts/validate_workflows.py"
+      - "scripts/ibm_quantum_budget.py"
+      - "reports/ibm_quantum_budget.json"
+      - "tests/test_ibm_quantum_budget.py"
       - "scripts/puzzle71_analysis.py"
       - "scripts/puzzle71_benchmark.py"
       - "scripts/puzzle71_gpu_feasibility.py"
@@ -84,8 +87,10 @@ jobs:
           python-version: "3.11"
       - name: Install offline test dependencies
         run: python -m pip install --upgrade pip numpy scipy jsonschema pyyaml coincurve
-      - name: Validate workflow YAML and quota gates
+      - name: Validate workflow YAML and shared QPU budget gates
         run: python scripts/validate_workflows.py
+      - name: Test fail-closed IBM QPU budget ledger
+        run: python -m unittest discover -s tests -p 'test_ibm_quantum_budget.py' -v
       - name: Test Puzzle #71 public metadata verifier
         run: python -m unittest discover -s tests -p 'test_puzzle71_analysis.py' -v
       - name: Test fixed-vector CPU benchmark math
