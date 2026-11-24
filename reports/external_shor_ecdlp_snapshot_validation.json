@@ -1,0 +1,11 @@
+{
+  "snapshot_utc": "2026-11-24T18:09:13Z",
+  "candidate_score_exact": "388171059155",
+  "official_promoted_score_exact": "406052643600",
+  "candidate_reduction_vs_promoted_percent": 4.403760135,
+  "candidate_improvement_factor_vs_naive": 4747084889.955,
+  "candidate_accepted_and_merged": true,
+  "candidate_officially_promoted": false,
+  "point_addition_scope_separation": true,
+  "puzzle_71_remains_address_only": true
+}
