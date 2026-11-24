@@ -57,7 +57,21 @@ def validate_workflows(root=Path(".github/workflows")):
                     raise ValueError(f"{path}: matrix QPU submissions must be serialized")
     if not qpu_workflows:
         raise RuntimeError("No IBM QPU workflows were checked")
-    print(f"PASS: parsed {len(workflow_paths)} workflow YAML files; quota gates verified in {len(qpu_workflows)} IBM QPU workflows.")
+    script_root = root.parent.parent / "scripts"
+    guarded_scripts = sorted(
+        path for path in script_root.glob("ibm_quantum_*.py")
+        if path.name != "ibm_quantum_check.py"
+    )
+    for script_path in guarded_scripts:
+        if "require_reservation()" not in script_path.read_text(encoding="utf-8"):
+            raise ValueError(f"{script_path}: hardware script is missing its in-process budget reservation check")
+    if not guarded_scripts:
+        raise RuntimeError("No IBM hardware scripts were checked")
+    print(
+        f"PASS: parsed {len(workflow_paths)} workflow YAML files; "
+        f"quota gates verified in {len(qpu_workflows)} IBM QPU workflows and "
+        f"{len(guarded_scripts)} hardware scripts."
+    )
     return qpu_workflows
 
 
