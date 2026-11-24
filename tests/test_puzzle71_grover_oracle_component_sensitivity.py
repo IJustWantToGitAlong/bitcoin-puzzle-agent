@@ -26,6 +26,7 @@ class GroverOracleComponentSensitivityTests(unittest.TestCase):
     def test_hash_t_gates_are_not_combined_with_toffolis(self):
         report = build_report()
         hash_component = report["hash_component"]
+        self.assertEqual(hash_component["source"], "https://arxiv.org/abs/2603.25519")
         self.assertEqual(hash_component["total_relative_phase_t_gates_across_ideal_grover_iterations"], "10846243428385280")
         self.assertEqual(hash_component["total_standard_synthesis_t_gates_across_ideal_grover_iterations"], "25255188532266740")
         self.assertNotIn("combined_gate_total", report)
