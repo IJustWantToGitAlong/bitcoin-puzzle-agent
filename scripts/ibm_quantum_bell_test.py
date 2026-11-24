@@ -1,5 +1,7 @@
 """Run a two-qubit Bell-state experiment on IBM Quantum hardware."""
 
+from ibm_quantum_budget import require_reservation
+
 import os
 import sys
 from qiskit import QuantumCircuit, transpile
@@ -10,6 +12,7 @@ SHOTS = 256
 
 
 def main() -> int:
+    require_reservation()
     api_key = os.environ.get("IQP_API_KEY")
     instance = os.environ.get("IQP_INSTANCE_CRN")
     backend_name = os.environ.get("IQP_BACKEND", "ibm_fez")
