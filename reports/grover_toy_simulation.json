@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-24T18:46:31.907505+00:00",
+  "generated_utc": "2026-11-24T18:49:04.316351+00:00",
   "classification": "ideal toy simulation; not Puzzle #71 cryptographic-oracle simulation or QPU measurement",
   "search": {
     "qubits": 4,

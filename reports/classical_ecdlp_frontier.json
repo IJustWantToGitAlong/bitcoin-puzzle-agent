@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-24T18:46:33.125018+00:00",
+  "generated_utc": "2026-11-24T18:49:05.256740+00:00",
   "classification": "literature-based asymptotic crossover arithmetic; not an ECDLP execution",
   "source": {
     "repository": "https://github.com/kaarelkaarelson/fast-ecdlp",
@@ -18,7 +18,7 @@
     "decomposition_counting_theorem": "Lean theorem countingRate_all is proved for every m; the challenge statement file contains a sorry placeholder, but Verify.lean type-checks the independent proof against that statement.",
     "index_calculus_reduction": "Lean modules formalize relation-lattice/recovery components with named analytic hypotheses for coverage, group order/factorization, and sparse linear algebra cost.",
     "full_end_to_end_complexity_claim": "paper proof and numerical/toy checks; not one unconditional Lean theorem covering every analytic input",
-    "crossover_schedule": "Lean checks the arithmetic of explicit schedules, but not the engine theorem, free-schedule assumption R1, or base-case lemma"
+    "crossover_schedule": "Lean theorems L173.E0Q_arith_free and L173.E0Q_arith_paper check exact schedule arithmetic; they do not prove the engine theorem, free-schedule assumption R1, or base-case lemma"
   },
   "secp256k1": {
     "field_prime_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
@@ -27,12 +27,16 @@
     "log2_log2_p": "7.99999999999999999999999999999999999999999999999999999999999999999999969842857881411238225"
   },
   "published_crossover": {
-    "v2_free_schedule_log2_log2_p_threshold": 43720000,
-    "v2_paper_schedule_log2_log2_p_threshold": 62920000,
-    "free_schedule_threshold_over_secp256k1_metric": "5465000.000000",
-    "paper_schedule_threshold_over_secp256k1_metric": "7865000.000000",
-    "free_schedule_equivalent_log2_p_threshold": "2^43,720,000",
-    "free_schedule_equivalent_p_threshold": "2^(2^43,720,000)",
+    "v2_free_schedule_log2_log2_p_threshold_exact": 43717832,
+    "v2_free_schedule_threshold_rounded_in_readme": 43720000,
+    "v2_paper_schedule_log2_log2_p_threshold_exact": 62914220,
+    "v2_paper_schedule_threshold_rounded_in_readme": 62920000,
+    "free_schedule_threshold_over_secp256k1_metric": "5464729.000000",
+    "paper_schedule_threshold_over_secp256k1_metric": "7864277.500000",
+    "free_schedule_equivalent_log2_p_threshold": "2^43,717,832",
+    "paper_schedule_equivalent_log2_p_threshold": "2^62,914,220",
+    "free_schedule_equivalent_p_threshold": "2^(2^43,717,832)",
+    "paper_schedule_equivalent_p_threshold": "2^(2^62,914,220)",
     "interpretation": "The asymptotic guarantee is millions of times beyond secp256k1 even in the log2(log2(p)) metric; it has no practical impact on 256-bit curves."
   },
   "puzzle_71_relevance": {
