@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ibm-qpu-monthly-budget
+  group: ibm-qpu-28-day-window
   cancel-in-progress: false
 
 jobs:

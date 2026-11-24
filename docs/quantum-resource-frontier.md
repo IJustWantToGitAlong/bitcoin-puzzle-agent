@@ -1,6 +1,6 @@
 # Quantum resource frontier for secp256k1 and HASH160
 
-**Research snapshot: 21 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
+**Research snapshot: 24 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
 
 ## Shor / ECDLP (public curve point required)
 
@@ -72,3 +72,18 @@ Source: Luo & Costello, *Elliptic Curve Arithmetic for Quantum Cryptanalysis: A 
 The Yukon **ecdsa.fail Lean** challenge now reports a best promoted, Lean-kernel-verified controlled secp256k1 point-addition circuit with 1,543 logical wires, 2,022,300 Toffolis, and 1,472,251 X-basis measurements, for a Q×T score of 3,120,408,900. The challenge requires a proof certificate and replay/kernel validation; its scoring metric is a uniform bound on distinct wires multiplied by Toffoli gates. This is a **single controlled point-addition circuit**, not a full Shor ECDLP execution or a Puzzle #71 attack. It should be tracked separately from literature resource estimates and from the ECDSA.Fail record-and-replay paper, whose accounting and correctness evidence are different. Snapshot link: https://www.yukon.org/ecdsafail-lean.
 
 The separate **CurveSmash** challenge reports 301 published computations with 1 accepted and a best published computation of 123.216767 log₂(T) for the secp256k1 discrete-log target. That is a published circuit-computation/resource score, not an executed scalar recovery; the best entry is marked awaiting review. The page shows one accepted computation at 126.0864 log₂(T), while the 123.216767 entry is not accepted. Challenge page: https://www.yukon.org/curvesmash. We have not submitted to either challenge, imported challenge code, or performed scalar search.
+
+
+## 24 November 2026 update: verified full Shor ECDLP and distinct point-addition frontiers
+
+The public ShorECDLP Lean challenge now has a validated, merged candidate for a complete secp256k1 ECDLP recovery circuit: 1,615 logical qubits × 240,353,597 T-model = **388,171,059,155 Q×T**, with a formally proved recovery probability of at least 99% for every nonzero public point Q=d·G. Its Toffoli figure is a derived upper bound of 34,336,228; the artifact's 4×10^15 non-Clifford figure is a derived upper bound equal to the gate-slot limit, not an exact gate count.
+
+The candidate was accepted by the Lean judge in [benchmark run 45359165242](https://github.com/Layr-Labs/shor-ecdlp-lean/actions/runs/45359165242), merged through [PR #213](https://github.com/Layr-Labs/shor-ecdlp-lean/pull/213), and committed at [c208938](https://github.com/Layr-Labs/shor-ecdlp-lean/commit/c208938de6f580f8b95c3517239dc19fb31dd23b). Kernel replay passed for 12 entrant modules and the proof used only the standard Lean axioms. The score is 4.40% below the previous promoted 406,052,643,600 record, but the official leaderboard still displayed the old promoted score when this snapshot was taken. Treat 388,171,059,155 as a validated merged candidate pending promotion, not the current official record.
+
+The full Shor challenge uses T-model = 7 per CCX + 1 per phase rotation P. It is a complete logical ECDLP protocol score, not physical hardware runtime, physical-qubit count, or an execution on a QPU. The challenge contract proves at least 99% recovery for a public curve point. It does not solve an address-only HASH160 target.
+
+The live ecdsa.fail Lean point-addition challenge updated its promoted controlled point-addition record to 1,543 logical wires × 2,015,277 Toffolis = **3,109,572,411 Q×Toffoli**, with 1,448,820 X-basis measurements (page snapshot 24 Nov 10:54 UTC). The separate ECDSA.Fail Open Autoresearch resource page reports a 20 Nov point-addition record of 1,227 qubits × 721,696 Toffolis = **885,520,992 Q×Toffoli** (page checked 24 Nov). Both are point-addition-only benchmarks, not complete Shor protocols. Their qubits×Toffoli metric must not be compared directly with the full Shor challenge's qubits×T-model metric.
+
+The reproducible snapshot, exact score arithmetic, candidate/promotion status, and scope checks are in reports/external_shor_ecdlp_snapshot.json, scripts/verify_external_shor_ecdlp_snapshot.py, and docs/verified-shor-ecdlp-challenge.md.
+
+**Puzzle #71 remains address-only:** its public target is a P2PKH HASH160 address, not a public curve point. This Shor result would matter if the public point were independently revealed; it does not remove the reversible HASH160-oracle requirement for the currently published target. No candidate scalar was searched and no physical quantum device executed this circuit.

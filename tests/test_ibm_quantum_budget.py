@@ -5,33 +5,38 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts.ibm_quantum_budget import (
+    ALLOWED_BACKEND,
+    ALLOWED_JOBS,
+    ALLOWED_SHOTS,
+    ALLOWED_WORKFLOW,
     BudgetError,
     require_reservation,
     reserve_budget,
 )
 
-
-NOW = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
-START = "2026-11-05T00:00:00+00:00"
-END = "2026-12-03T00:00:00+00:00"
+NOW = datetime(2026, 11, 24, 18, 0, tzinfo=timezone.utc)
 
 
 def enabled_ledger():
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "policy": {
             "enabled": True,
-            "billing_cycle_start_utc": START,
-            "billing_cycle_end_utc": END,
-            "verified_at_utc": NOW.isoformat(),
-            "verified_remaining_runtime_seconds": 600,
-            "monthly_runtime_budget_seconds": 600,
+            "quota_window_days": 28,
+            "rolling_window_runtime_cap_seconds": 600,
             "runtime_reservation_seconds": 600,
             "verification_max_age_hours": 24,
-            "max_jobs_per_cycle": 1,
-            "max_total_shots_per_cycle": 256,
-            "max_jobs_per_run": 1,
-            "max_total_shots_per_run": 256,
+            "verified_at_utc": NOW.isoformat(),
+            "verified_remaining_runtime_seconds": 600,
+            "max_workflow_runs_per_window": 1,
+            "max_jobs_per_window": ALLOWED_JOBS,
+            "max_total_shots_per_window": ALLOWED_SHOTS,
+            "max_jobs_per_run": ALLOWED_JOBS,
+            "max_total_shots_per_run": ALLOWED_SHOTS,
+            "allowed_workflow": ALLOWED_WORKFLOW,
+            "allowed_backend": ALLOWED_BACKEND,
+            "allowed_jobs_per_run": ALLOWED_JOBS,
+            "allowed_total_shots_per_run": ALLOWED_SHOTS,
         },
         "reservations": [],
     }
@@ -51,117 +56,143 @@ class IBMQuantumBudgetTests(unittest.TestCase):
     def read(self):
         return json.loads(self.path.read_text(encoding="utf-8"))
 
+    def reserve_kwargs(self, **overrides):
+        args = dict(
+            run_id="123", workflow=ALLOWED_WORKFLOW, backend=ALLOWED_BACKEND,
+            jobs=ALLOWED_JOBS, shots=ALLOWED_SHOTS, now=NOW,
+        )
+        args.update(overrides)
+        return args
+
     def test_disabled_by_default_blocks_reservation(self):
         data = enabled_ledger()
         data["policy"]["enabled"] = False
         self.write(data)
         with self.assertRaisesRegex(BudgetError, "LOCKED"):
-            reserve_budget(self.path, run_id="1", workflow="test", jobs=1, shots=128, now=NOW)
-
-    def test_missing_cycle_dates_fail_closed(self):
-        data = enabled_ledger()
-        data["policy"]["billing_cycle_start_utc"] = None
-        self.write(data)
-        with self.assertRaisesRegex(BudgetError, "billing_cycle_start_utc"):
-            reserve_budget(self.path, run_id="1", workflow="test", jobs=1, shots=128, now=NOW)
+            reserve_budget(self.path, **self.reserve_kwargs())
 
     def test_stale_dashboard_verification_blocks(self):
         data = enabled_ledger()
         data["policy"]["verified_at_utc"] = (NOW - timedelta(hours=25)).isoformat()
         self.write(data)
         with self.assertRaisesRegex(BudgetError, "stale"):
-            reserve_budget(self.path, run_id="1", workflow="test", jobs=1, shots=128, now=NOW)
+            reserve_budget(self.path, **self.reserve_kwargs())
 
-    def test_outside_billing_cycle_blocks(self):
+    def test_future_dashboard_verification_blocks(self):
         data = enabled_ledger()
+        data["policy"]["verified_at_utc"] = (NOW + timedelta(hours=1)).isoformat()
         self.write(data)
-        with self.assertRaisesRegex(BudgetError, "not active"):
-            reserve_budget(
-                self.path, run_id="1", workflow="test", jobs=1, shots=128,
-                now=datetime(2026, 12, 4, tzinfo=timezone.utc),
-            )
+        with self.assertRaisesRegex(BudgetError, "future-dated"):
+            reserve_budget(self.path, **self.reserve_kwargs())
+
+    def test_insufficient_remaining_runtime_blocks(self):
+        data = enabled_ledger()
+        data["policy"]["verified_remaining_runtime_seconds"] = 599
+        self.write(data)
+        with self.assertRaisesRegex(BudgetError, "Insufficient verified IBM runtime"):
+            reserve_budget(self.path, **self.reserve_kwargs())
+
+    def test_only_allowlisted_workflow_is_permitted(self):
+        self.write(enabled_ledger())
+        with self.assertRaisesRegex(BudgetError, "not allowlisted"):
+            reserve_budget(self.path, **self.reserve_kwargs(workflow="IBM Quantum CHSH Validation"))
+
+    def test_only_allowlisted_backend_is_permitted(self):
+        self.write(enabled_ledger())
+        with self.assertRaisesRegex(BudgetError, "only ibm_kingston"):
+            reserve_budget(self.path, **self.reserve_kwargs(backend="ibm_fez"))
+
+    def test_only_exact_5_by_1024_tomography_workload_is_permitted(self):
+        self.write(enabled_ledger())
+        with self.assertRaisesRegex(BudgetError, "only authorized workload"):
+            reserve_budget(self.path, **self.reserve_kwargs(jobs=10, shots=430080))
 
     def test_reservation_consumes_entire_verified_runtime_allowance(self):
         self.write(enabled_ledger())
-        changed = reserve_budget(
-            self.path, run_id="123", workflow="IBM small test",
-            jobs=1, shots=128, now=NOW,
-        )
+        changed = reserve_budget(self.path, **self.reserve_kwargs())
         self.assertTrue(changed)
         data = self.read()
         self.assertEqual(data["policy"]["verified_remaining_runtime_seconds"], 0)
         self.assertEqual(data["reservations"][0]["reserved_runtime_seconds"], 600)
-        self.assertEqual(data["reservations"][0]["status"], "reserved")
+        self.assertEqual(data["reservations"][0]["backend"], ALLOWED_BACKEND)
+        self.assertEqual(data["reservations"][0]["jobs"], 5)
+        self.assertEqual(data["reservations"][0]["shots"], 107520)
 
     def test_identical_reservation_is_idempotent(self):
         self.write(enabled_ledger())
-        kwargs = dict(run_id="123", workflow="IBM small test", jobs=1, shots=128, now=NOW)
+        kwargs = self.reserve_kwargs()
         self.assertTrue(reserve_budget(self.path, **kwargs))
         self.assertFalse(reserve_budget(self.path, **kwargs))
         self.assertEqual(len(self.read()["reservations"]), 1)
 
-    def test_second_workflow_is_blocked_after_first_reservation(self):
+    def test_second_run_is_blocked_within_rolling_28_day_window(self):
         self.write(enabled_ledger())
-        reserve_budget(
-            self.path, run_id="123", workflow="IBM small test",
-            jobs=1, shots=128, now=NOW,
-        )
-        with self.assertRaisesRegex(BudgetError, "Insufficient verified IBM runtime"):
-            reserve_budget(
-                self.path, run_id="124", workflow="IBM second test",
-                jobs=1, shots=128, now=NOW,
-            )
+        reserve_budget(self.path, **self.reserve_kwargs())
+        data = self.read()
+        data["policy"]["verified_remaining_runtime_seconds"] = 600
+        data["policy"]["verified_at_utc"] = NOW.isoformat()
+        self.write(data)
+        with self.assertRaisesRegex(BudgetError, "workflow cap reached"):
+            reserve_budget(self.path, **self.reserve_kwargs(run_id="124"))
 
-    def test_large_matrix_experiment_is_blocked(self):
+    def test_reservation_ages_out_only_after_28_days_and_requires_fresh_quota_check(self):
         self.write(enabled_ledger())
-        with self.assertRaisesRegex(BudgetError, "per-run safety cap"):
-            reserve_budget(
-                self.path, run_id="123", workflow="CHSH matrix",
-                jobs=6, shots=24576, now=NOW,
-            )
+        reserve_budget(self.path, **self.reserve_kwargs())
+        data = self.read()
+        later = NOW + timedelta(days=29)
+        data["policy"]["verified_remaining_runtime_seconds"] = 600
+        data["policy"]["verified_at_utc"] = later.isoformat()
+        self.write(data)
+        changed = reserve_budget(self.path, **self.reserve_kwargs(run_id="124", now=later))
+        self.assertTrue(changed)
 
-    def test_require_reservation_needs_matching_github_run(self):
+    def test_require_reservation_needs_matching_run_and_backend(self):
         data = enabled_ledger()
         data["reservations"] = [{
-            "run_id": "123",
-            "workflow": "IBM small test",
-            "run_attempt": 1,
-            "jobs": 1,
-            "shots": 128,
-            "reserved_runtime_seconds": 600,
-            "reserved_at_utc": NOW.isoformat(),
-            "billing_cycle_start_utc": START,
-            "billing_cycle_end_utc": END,
+            "run_id": "123", "workflow": ALLOWED_WORKFLOW, "backend": ALLOWED_BACKEND,
+            "run_attempt": 1, "jobs": ALLOWED_JOBS, "shots": ALLOWED_SHOTS,
+            "reserved_runtime_seconds": 600, "reserved_at_utc": NOW.isoformat(),
             "status": "reserved",
         }]
+        data["policy"]["verified_remaining_runtime_seconds"] = 0
         self.write(data)
         env = {
-            "GITHUB_ACTIONS": "true",
-            "GITHUB_RUN_ID": "123",
-            "GITHUB_RUN_ATTEMPT": "1",
-            "GITHUB_WORKFLOW": "IBM small test",
+            "GITHUB_ACTIONS": "true", "GITHUB_RUN_ID": "123",
+            "GITHUB_RUN_ATTEMPT": "1", "GITHUB_WORKFLOW": ALLOWED_WORKFLOW,
+            "IQP_BACKEND": ALLOWED_BACKEND,
         }
-        self.assertEqual(require_reservation(self.path, env=env, now=NOW)["shots"], 128)
+        self.assertEqual(require_reservation(self.path, env=env, now=NOW)["shots"], ALLOWED_SHOTS)
         env["GITHUB_RUN_ID"] = "999"
         with self.assertRaisesRegex(BudgetError, "No matching committed"):
+            require_reservation(self.path, env=env, now=NOW)
+        env["GITHUB_RUN_ID"] = "123"
+        env["IQP_BACKEND"] = "ibm_fez"
+        with self.assertRaisesRegex(BudgetError, "not allowlisted"):
             require_reservation(self.path, env=env, now=NOW)
 
     def test_workflow_rerun_attempt_is_blocked(self):
         self.write(enabled_ledger())
         with self.assertRaisesRegex(BudgetError, "reruns are blocked"):
-            reserve_budget(
-                self.path, run_id="123", workflow="IBM small test",
-                jobs=1, shots=128, run_attempt=2, now=NOW,
-            )
+            reserve_budget(self.path, **self.reserve_kwargs(run_attempt=2))
 
     def test_local_script_execution_is_blocked(self):
         self.write(enabled_ledger())
         with self.assertRaisesRegex(BudgetError, "guarded GitHub Actions"):
             require_reservation(
                 self.path,
-                env={"GITHUB_ACTIONS": "false", "GITHUB_RUN_ID": "1", "GITHUB_WORKFLOW": "test"},
+                env={
+                    "GITHUB_ACTIONS": "false", "GITHUB_RUN_ID": "1",
+                    "GITHUB_WORKFLOW": ALLOWED_WORKFLOW, "IQP_BACKEND": ALLOWED_BACKEND,
+                },
                 now=NOW,
             )
+
+    def test_non_28_day_policy_cannot_be_enabled(self):
+        data = enabled_ledger()
+        data["policy"]["quota_window_days"] = 30
+        self.write(data)
+        with self.assertRaisesRegex(BudgetError, "quota_window_days"):
+            reserve_budget(self.path, **self.reserve_kwargs())
 
 
 if __name__ == "__main__":

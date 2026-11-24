@@ -1,27 +1,34 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "policy": {
     "enabled": false,
-    "billing_cycle_start_utc": null,
-    "billing_cycle_end_utc": null,
+    "quota_window_days": 28,
     "verified_at_utc": null,
     "verified_remaining_runtime_seconds": 0,
-    "monthly_runtime_budget_seconds": 600,
+    "rolling_window_runtime_cap_seconds": 600,
     "runtime_reservation_seconds": 600,
     "verification_max_age_hours": 24,
-    "max_jobs_per_cycle": 1,
-    "max_total_shots_per_cycle": 256,
-    "max_jobs_per_run": 1,
-    "max_total_shots_per_run": 256,
+    "max_workflow_runs_per_window": 1,
+    "max_jobs_per_window": 5,
+    "max_total_shots_per_window": 107520,
+    "max_jobs_per_run": 5,
+    "max_total_shots_per_run": 107520,
+    "allowed_workflow": "IBM Quantum Bell-State Tomography",
+    "allowed_backend": "ibm_kingston",
+    "allowed_jobs_per_run": 5,
+    "allowed_total_shots_per_run": 107520,
     "last_reservation_run_id": null,
     "last_reservation_at_utc": null
   },
   "reservations": [],
   "notes": [
-    "Hardware submissions are disabled until an owner verifies the IBM Quantum usage dashboard and enters the actual IBM billing-cycle dates and remaining runtime.",
-    "The guard reserves the full 600-second Open Plan allowance before any QPU submission. It therefore permits at most one small hardware workflow per verified billing cycle.",
-    "The default workload cap is one QPU job and 256 total measurement shots per billing cycle. Larger tomography and CHSH matrix workflows are blocked unless the policy is deliberately revised after usage review.",
-    "Reservations are never automatically refunded, including after failed or cancelled runs. Reconcile against IBM's usage dashboard before changing this ledger.",
-    "Do not use calendar-month resets: IBM billing cycles may not align with calendar months."
+    "QPU submissions remain disabled until the owner verifies the IBM Quantum dashboard and confirms that the full 600-second Open Plan allowance is available.",
+    "IBM Open Plan uses a 28-day rolling window. The guard enforces one workflow run per 28 days from reservation timestamps; it does not reset by calendar month.",
+    "The only allowlisted workload is IBM Quantum Bell-State Tomography on ibm_kingston: 5 backend jobs, 21 circuits per repetition, 1,024 shots per circuit, 107,520 total shots, and 400 bootstrap samples.",
+    "The guard reserves the full 600 seconds before submission, even if the actual workload may use less. No automatic refunds or quota assumptions are permitted.",
+    "All other IBM QPU workflows are blocked by the allowlist. Hardware remains manual-only; the required quota-confirmation checkbox is not an API-based quota check.",
+    "The exact 5-job/107,520-shot cap matches the conservative tomography workflow. Larger shot/repetition choices are removed from its dispatch inputs.",
+    "After 28 days, an old reservation ages out, but the ledger remains locked until the owner performs a fresh dashboard check and manually records the verified remaining runtime.",
+    "No account credentials, quota values, or billing settings are changed by this repository."
   ]
 }

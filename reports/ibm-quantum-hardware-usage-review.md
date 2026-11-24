@@ -50,3 +50,20 @@ These CHSH runs are finite-sample, preselected measurement experiments without a
 IBM's current plan documentation confirms the standard Open Plan allocation is up to 10 minutes per 28-day rolling window. Eligible non-trial accounts that log 20 minutes of runtime within any 12-month period may opt in to a one-time 180-minute allocation for the next 12 months. The promotion is not assumed active for this account: its runtime history, eligibility, opt-in state, and remaining RUs are not visible in GitHub logs. See the [IBM plans overview](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview) and [Open Plan update](https://www.ibm.com/quantum/blog/open-plan-updates).
 
 The current repository has **no scheduled QPU dispatch**. Hardware workflows remain manual-only pending quota verification. No additional QPU jobs were submitted during this review.
+
+
+## Rolling-window budget gate correction (24 Nov 2026)
+
+A configuration mismatch was found: the old ledger capped a run at one job and 256 shots, while the conservative tomography workflow actually submits five backend jobs and 21 circuits per repetition × 1,024 shots = 107,520 total shots. The old cap would have blocked the intended tomography workload even after an owner verified the account quota.
+
+The guard has been corrected and tightened:
+
+- IBM's 28-day rolling window is enforced from reservation timestamps, not a fixed calendar-month or manually invented billing-cycle boundary.
+- Only the IBM Quantum Bell-State Tomography workflow on ibm_kingston is allowlisted.
+- The only permitted workload is five jobs, 1,024 shots per circuit, 21 circuits per repetition, 107,520 total shots, and 400 bootstrap samples.
+- The guard reserves the full 600-second Open Plan allowance before any QPU submission, allows one workflow run per 28 days, and never automatically refunds a reservation.
+- The higher 2,048-shot and 10-repetition choices have been removed from the workflow.
+- All IBM QPU workflows share one non-cancelling concurrency group; all other hardware workflows fail the workflow/backend allowlist.
+- The production ledger remains disabled, has zero verified remaining runtime, and contains no reservations. No QPU job was submitted.
+
+This is a conservative internal guard, not a live IBM quota API. The owner must still verify the account dashboard within 24 hours and confirm the full 600 seconds are available before enabling the ledger. If the actual remaining runtime is less than 600 seconds, the workflow remains blocked. The QPU workflow remains manual-only; there is no unattended schedule.

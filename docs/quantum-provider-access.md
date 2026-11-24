@@ -125,3 +125,23 @@ Official documentation checked 2026-11-22:
 - [Input formats](https://docs.openquantum.com/concepts/input-formats/) confirms OpenQASM 2 and 3 are supported on gate-based hardware.
 - [Cirq supported operations](https://docs.openquantum.com/cirq-plugin/supported-operations/) states platform bitstrings use little-endian order with classical bit 0 at the rightmost character and recommends verifying with an asymmetric state on each new backend.
 - The portable adapter now preserves raw provider counts, classical-bit-to-qubit mapping, and order metadata, and emits a second logical-qubit-ascending count map. This transformation is not hardware validation; the backend's actual ordering still must be confirmed.
+
+
+## Open Quantum pricing detail (checked 24 Nov 2026)
+
+The current official pricing page and credits documentation still advertise 25 Spark credits (USD $50 equivalent) every 90 days for free accounts. Spark credits expire after 90 days and are accepted only for Public Compute. Full credits are purchased and can be used on Public or Private Compute; verify the account has no Full-credit balance before submitting because a job can consume Full credits after Spark credits.
+
+The pricing page currently lists these illustrative Public Compute rates (USD equivalent; always use the live job quote before submission):
+
+| Physical backend family | Public task fee | Public per-shot fee | Private task fee | Private per-shot fee |
+|---|---:|---:|---:|---:|
+| AQT IBEX Q1 | $0.18 | $0.0141 | $0.36 | $0.0282 |
+| IonQ Forte / Forte-1 | $0.18 | $0.048 | $0.36 | $0.096 |
+| IQM Emerald | $0.18 | $0.00096 | $0.36 | $0.00192 |
+| Rigetti Cepheus-1-108Q | $0.18 | $0.000255 | $0.36 | $0.00051 |
+
+These are provider/platform price-list examples, not a verified balance or entitlement for this account. The free $50 is finite and may cover only a limited number of shots depending on backend. Continue to require Public Compute, Standard priority, auto_approve_quote=False, a live quote fully covered by Spark credits, and no paid Full-credit fallback. The user's Open Quantum account, live target, credits, and quote remain unverified; no job was submitted.
+
+Official sources:
+- https://www.openquantum.com/pricing
+- https://docs.openquantum.com/concepts/credits/

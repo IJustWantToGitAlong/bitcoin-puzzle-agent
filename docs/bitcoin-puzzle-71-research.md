@@ -95,3 +95,14 @@ Puzzle #71 remains marked unsolved. Two independent third-party dashboards repor
 - **p71.org compute dashboard:** 598,763,443,104,000,000 keys reported checked (0.050717% calculated from 2^70); 24 RTX 4090 GPUs at 144 billion keys/s; 27,720 GPU-hours; $10,000 funded with $9,702 spent/$298 left, batch reported to end 24 Nov. The underlying dashboard data says updated 6 Oct, despite its live readout, so treat this as a dated/self-reported dataset rather than verified current execution. Source: [compute dashboard](https://p71.org/compute).
 
 These are third-party reports, not our own benchmarks or independently audited search results. Different pools may scan overlapping keyspace; **do not sum their percentages or rates**. This repository does not search candidate scalars.
+
+
+## New complete Shor ECDLP resource result (24 November 2026)
+
+A public Lean challenge has now validated and merged a full secp256k1 Shor ECDLP circuit candidate: 1,615 logical qubits, 240,353,597 T-model gates, and 388,171,059,155 qubits×T-model, with a formally proved recovery probability of at least 99% for any nonzero public point Q=d·G. The benchmark was accepted by the challenge's Lean judge, replayed through its kernel harness, and uses only the standard Lean axioms. Its score is 4.40% below the prior promoted record, but the official leaderboard still showed the prior 406,052,643,600 record at snapshot time; the new score is a validated merged candidate pending promotion.
+
+This is a full logical ECDLP resource result, not a QPU execution or a physical-qubit/runtime estimate. The cost model uses 7 per CCX and 1 per phase rotation P. The reported 34,336,228 Toffoli count is a derived upper bound, and the 4×10^15 non-Clifford value is a derived upper bound equal to the gate-slot limit.
+
+**It does not directly solve Puzzle #71.** The challenge's Shor circuit requires a public secp256k1 point Q. Puzzle #71 currently publishes only a P2PKH HASH160 address. The address-only target still requires a reversible scalar-multiplication-plus-HASH160 oracle for Grover-style search. No public point was revealed by this resource benchmark, and our project did not generate or search candidate private scalars.
+
+Detailed provenance, exact score arithmetic, promotion status, and the distinction from point-addition-only scoreboards are documented in verified-shor-ecdlp-challenge.md and quantum-resource-frontier.md.

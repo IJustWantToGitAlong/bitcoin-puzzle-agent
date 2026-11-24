@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "snapshot_utc": "2026-11-24T18:09:13Z",
+  "source_repository": "Layr-Labs/shor-ecdlp-lean",
+  "source_commit": "c208938de6f580f8b95c3517239dc19fb31dd23b",
+  "source_commit_url": "https://github.com/Layr-Labs/shor-ecdlp-lean/commit/c208938de6f580f8b95c3517239dc19fb31dd23b",
+  "candidate_submission": {
+    "submission_id": "9a1921ae-d6ff-40cb-b6fe-a002e91cc68b",
+    "pull_request": 213,
+    "pull_request_url": "https://github.com/Layr-Labs/shor-ecdlp-lean/pull/213",
+    "pull_request_state": "merged",
+    "merged_at_utc": "2026-11-24T10:34:55Z",
+    "benchmark_run_id": 45359165242,
+    "benchmark_run_url": "https://github.com/Layr-Labs/shor-ecdlp-lean/actions/runs/45359165242",
+    "benchmark_artifact_id": 14911875495,
+    "benchmark_job_id": 138324494518,
+    "accepted_by_lean_judge": true,
+    "merged_to_master": true,
+    "officially_promoted": false,
+    "promotion_status": "Validated and merged to master; at snapshot time the official leaderboard still displayed the previous promoted record.",
+    "scope": "Complete end-to-end Shor ECDLP resource-estimate challenge for every nonzero public point Q=d*G on secp256k1, with a formally proved recovery probability of at least 99%.",
+    "score_metric": "logical_qubits_times_t_model",
+    "t_model_definition": "CCX costs 7 and each phase rotation P costs 1 in the challenge abstract cost model.",
+    "qubits": 1615,
+    "t_model": 240353597,
+    "score_exact": "388171059155",
+    "toffoli_derived_upper_bound": 34336228,
+    "measurements": 544000000,
+    "non_clifford_derived_upper_bound": 4000000000000000,
+    "success_probability_lower_bound": 0.99,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "gate_slots_limit": 4000000000000000,
+    "measurements_limit": 47471340504,
+    "candidate_checks_limit": 31525197391593584,
+    "coefficient_rows_limit": 983040,
+    "architecture_summary": [
+      "26-window sine-weighted phase-estimation schedule with signed-window lookup.",
+      "Three-bit suffix phase readout and five-pass signed 20-bit initial window loader.",
+      "Fused SelectSwap lookup/unlookup at the first site and corner-handling suffix.",
+      "Proved dialog-pool wire hosting and bank relocation to reduce peak logical width."
+    ],
+    "verification_evidence": [
+      "Official benchmark workflow completed successfully.",
+      "The sealed judge returned accepted=true with 1,615 qubits and T-model bound 240,353,597.",
+      "Kernel replay passed for 8 challenge modules, 1 judge module, and 12 entrant modules.",
+      "The source gate checked 639 Lean sources; the certificate used only propext, Classical.choice, and Quot.sound."
+    ],
+    "caveats": [
+      "The 34,336,228 Toffoli figure is a derived upper bound, not an independently counted physical Toffoli schedule.",
+      "The 4,000,000,000,000,000 non-Clifford figure is a derived upper bound equal to the gate-slot limit, not an exact observed gate count.",
+      "The T-model is an abstract logical cost model; it does not include a physical error-correction layout, physical qubit count, circuit depth, routing, or wall-clock runtime.",
+      "No quantum hardware executed this circuit and no actual private key or candidate scalar was searched."
+    ]
+  },
+  "official_promoted_record_at_snapshot": {
+    "page_url": "https://www.yukon.org/shorecdlp",
+    "page_checked_utc": "2026-11-24T18:09:13Z",
+    "last_recorded_entry_utc": "2026-11-18T01:40:00Z",
+    "qubits": 1620,
+    "t_model": 250649780,
+    "score_exact": "406052643600",
+    "status": "Displayed as current promoted leaderboard record at snapshot time."
+  },
+  "naive_baseline": {
+    "qubits": 206624,
+    "t_model": 8918039383771648,
+    "score_exact": "1842680969632432996352",
+    "status": "Certified intentionally unoptimized baseline in the external challenge repository."
+  },
+  "derived_comparisons": {
+    "candidate_reduction_vs_promoted_percent": 4.403760134761009,
+    "candidate_improvement_factor_vs_naive": 4747084889.954753,
+    "note": "The candidate is 4.40% below the promoted score and about 4.75 billion times below the Naive baseline, but it was not yet displayed as promoted at snapshot time."
+  },
+  "separate_point_addition_benchmarks": [
+    {
+      "challenge": "ecdsa.fail Lean",
+      "url": "https://www.yukon.org/ecdsafail-lean",
+      "scope": "Single controlled secp256k1 point-addition circuit; not a complete Shor run.",
+      "score_metric": "qubits_times_toffoli",
+      "qubits": 1543,
+      "toffoli": 2015277,
+      "measurements": 1448820,
+      "score_exact": "3109572411",
+      "as_of_utc": "2026-11-24T10:54:00Z",
+      "status": "Promoted Lean-kernel-verified point-addition record shown on the live challenge page."
+    },
+    {
+      "challenge": "ECDSA.Fail Open Autoresearch",
+      "url": "https://quantum.starkware.co/research/ecdsa-resource-estimates",
+      "scope": "Windowed controlled point-addition component; not a complete Shor run.",
+      "score_metric": "qubits_times_toffoli",
+      "qubits": 1227,
+      "toffoli": 721696,
+      "score_exact": "885520992",
+      "as_of_utc": "2026-11-20",
+      "page_checked_utc": "2026-11-24T18:09:13Z",
+      "status": "Page reports the 20 November 2026 point-addition record."
+    }
+  ],
+  "puzzle_71_relevance": {
+    "published_target_type": "P2PKH HASH160 address only",
+    "shor_requirement": "A public secp256k1 curve point Q is required for ECDLP/Shor; the published HASH160 address is not that point.",
+    "conclusion": "This full-Shor benchmark advances the public-key ECDLP resource frontier but does not directly solve the address-only Puzzle #71 target or the reversible HASH160 preimage oracle.",
+    "private_key_search_performed": false
+  },
+  "limitations": [
+    "The three challenge scoreboards measure different scopes and, in two cases, different gate metrics. Do not compare point-addition qubits×Toffoli directly with full-protocol qubits×T-model.",
+    "A formally verified logical circuit is not a physical QPU demonstration.",
+    "The new candidate is merged and validated but was not yet promoted on the official leaderboard at snapshot time.",
+    "Puzzle #71 remains address-only unless a public curve point is independently revealed."
+  ]
+}

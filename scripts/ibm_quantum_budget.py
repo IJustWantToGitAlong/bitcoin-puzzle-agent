@@ -1,10 +1,4 @@
-"""Fail-closed shared budget gate for IBM Quantum hardware submissions.
-
-The ledger is intentionally not auto-reset by calendar month because IBM plan
-billing cycles may not align with calendar months. An owner must verify the
-IBM usage dashboard and configure the active billing-cycle window before
-hardware submissions are allowed.
-"""
+"""Fail-closed IBM Open Plan budget gate for one conservative 28-day run."""
 from __future__ import annotations
 
 import argparse
@@ -17,6 +11,15 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_LEDGER = Path("reports/ibm_quantum_budget.json")
+WINDOW_DAYS = 28
+RUNTIME_CAP_SECONDS = 600
+RESERVATION_SECONDS = 600
+VERIFICATION_MAX_AGE_HOURS = 24
+MAX_WORKFLOW_RUNS_PER_WINDOW = 1
+ALLOWED_WORKFLOW = "IBM Quantum Bell-State Tomography"
+ALLOWED_BACKEND = "ibm_kingston"
+ALLOWED_JOBS = 5
+ALLOWED_SHOTS = 107_520
 
 
 class BudgetError(RuntimeError):
@@ -49,29 +52,62 @@ def _load_ledger(path: Path) -> dict[str, Any]:
     return data
 
 
-def _active_policy(data: dict[str, Any], now: datetime) -> tuple[dict[str, Any], datetime, datetime]:
+def _active_policy(data: dict[str, Any], now: datetime) -> dict[str, Any]:
     policy = data["policy"]
     if policy.get("enabled") is not True:
         raise BudgetError(
             "IBM QPU submissions are LOCKED. Verify the IBM usage dashboard and "
             "configure reports/ibm_quantum_budget.json before enabling hardware runs."
         )
-    start = _parse_time(policy.get("billing_cycle_start_utc"), "billing_cycle_start_utc")
-    end = _parse_time(policy.get("billing_cycle_end_utc"), "billing_cycle_end_utc")
-    if not start < end or not start <= now < end:
-        raise BudgetError(
-            "The configured IBM billing-cycle window is missing, invalid, or not active. "
-            "Do not assume calendar-month boundaries."
-        )
+
+    fixed = {
+        "quota_window_days": WINDOW_DAYS,
+        "rolling_window_runtime_cap_seconds": RUNTIME_CAP_SECONDS,
+        "runtime_reservation_seconds": RESERVATION_SECONDS,
+        "verification_max_age_hours": VERIFICATION_MAX_AGE_HOURS,
+        "max_workflow_runs_per_window": MAX_WORKFLOW_RUNS_PER_WINDOW,
+        "allowed_workflow": ALLOWED_WORKFLOW,
+        "allowed_backend": ALLOWED_BACKEND,
+        "allowed_jobs_per_run": ALLOWED_JOBS,
+        "allowed_total_shots_per_run": ALLOWED_SHOTS,
+        "max_jobs_per_window": ALLOWED_JOBS,
+        "max_total_shots_per_window": ALLOWED_SHOTS,
+        "max_jobs_per_run": ALLOWED_JOBS,
+        "max_total_shots_per_run": ALLOWED_SHOTS,
+    }
+    for key, expected in fixed.items():
+        if policy.get(key) != expected:
+            raise BudgetError(
+                f"IBM budget policy {key} must remain at the guarded value {expected!r}."
+            )
+
     verified = _parse_time(policy.get("verified_at_utc"), "verified_at_utc")
     age = now - verified
-    max_age = int(policy.get("verification_max_age_hours", 24))
-    if age < timedelta(minutes=-5) or age > timedelta(hours=max_age):
+    if age < timedelta(minutes=-5) or age > timedelta(hours=VERIFICATION_MAX_AGE_HOURS):
         raise BudgetError(
-            f"IBM remaining-usage verification is stale (maximum age: {max_age} hours). "
-            "Recheck the IBM dashboard before enabling another hardware run."
+            "IBM remaining-usage verification is stale or future-dated (maximum age: "
+            f"{VERIFICATION_MAX_AGE_HOURS} hours). Recheck the IBM dashboard."
         )
-    return policy, start, end
+    remaining = policy.get("verified_remaining_runtime_seconds")
+    if (
+        isinstance(remaining, bool)
+        or not isinstance(remaining, int)
+        or not 0 <= remaining <= RUNTIME_CAP_SECONDS
+    ):
+        raise BudgetError("Verified IBM remaining runtime must be an integer from 0 to 600 seconds.")
+    return policy
+
+
+def _recent_reservations(data: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
+    cutoff = now - timedelta(days=WINDOW_DAYS)
+    recent = []
+    for item in data["reservations"]:
+        reserved_at = _parse_time(item.get("reserved_at_utc"), "reservation.reserved_at_utc")
+        if reserved_at > now + timedelta(minutes=5):
+            raise BudgetError("A reservation is future-dated; reconcile the ledger before QPU use.")
+        if reserved_at >= cutoff:
+            recent.append(item)
+    return recent
 
 
 def reserve_budget(
@@ -79,26 +115,33 @@ def reserve_budget(
     *,
     run_id: str,
     workflow: str,
+    backend: str,
     jobs: int,
     shots: int,
     run_attempt: int = 1,
     now: datetime | None = None,
 ) -> bool:
-    """Reserve the full configured runtime allowance before any QPU submission.
-
-    Returns True when a new reservation was written, False for an identical
-    reservation already created by another matrix job in the same workflow run.
-    """
+    """Reserve the entire free-window allowance before one guarded QPU run."""
     if not run_id or not workflow:
         raise BudgetError("GITHUB_RUN_ID and GITHUB_WORKFLOW are required.")
     if run_attempt != 1:
         raise BudgetError("Workflow reruns are blocked from submitting additional QPU jobs; reconcile the prior reservation first.")
     if jobs < 1 or shots < 1:
         raise BudgetError("Declared QPU job and shot counts must both be positive.")
+    if workflow != ALLOWED_WORKFLOW:
+        raise BudgetError(f"Workflow {workflow!r} is not allowlisted for IBM QPU use.")
+    if backend != ALLOWED_BACKEND:
+        raise BudgetError(f"Backend {backend!r} is not allowlisted; only {ALLOWED_BACKEND} is authorized.")
+    if jobs != ALLOWED_JOBS or shots != ALLOWED_SHOTS:
+        raise BudgetError(
+            f"The only authorized workload is {ALLOWED_JOBS} jobs and {ALLOWED_SHOTS} total shots "
+            "(5 repetitions × 21 circuits × 1,024 shots); "
+            f"requested {jobs} jobs and {shots} shots."
+        )
 
     current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     data = _load_ledger(path)
-    policy, cycle_start, cycle_end = _active_policy(data, current)
+    policy = _active_policy(data, current)
 
     existing = next(
         (item for item in data["reservations"] if str(item.get("run_id")) == str(run_id)),
@@ -107,11 +150,12 @@ def reserve_budget(
     if existing is not None:
         expected = {
             "workflow": workflow,
+            "backend": backend,
             "run_attempt": run_attempt,
             "jobs": jobs,
             "shots": shots,
-            "billing_cycle_start_utc": cycle_start.isoformat(),
-            "billing_cycle_end_utc": cycle_end.isoformat(),
+            "reserved_runtime_seconds": RESERVATION_SECONDS,
+            "status": "reserved",
         }
         for key, value in expected.items():
             if existing.get(key) != value:
@@ -120,75 +164,51 @@ def reserve_budget(
                 )
         return False
 
-    reserve_seconds = int(policy.get("runtime_reservation_seconds", 600))
     verified_remaining = int(policy.get("verified_remaining_runtime_seconds", 0))
-    monthly_runtime_cap = int(policy.get("monthly_runtime_budget_seconds", 600))
-    max_jobs = int(policy.get("max_jobs_per_cycle", 1))
-    max_shots = int(policy.get("max_total_shots_per_cycle", 256))
-    max_jobs_per_run = int(policy.get("max_jobs_per_run", 1))
-    max_shots_per_run = int(policy.get("max_total_shots_per_run", 256))
-
-    if reserve_seconds < 1 or reserve_seconds > monthly_runtime_cap:
-        raise BudgetError("Configured runtime reservation is outside the monthly runtime cap.")
-    if verified_remaining < reserve_seconds:
+    if verified_remaining < RESERVATION_SECONDS:
         raise BudgetError(
             f"Insufficient verified IBM runtime remaining: {verified_remaining}s available, "
-            f"{reserve_seconds}s must be reserved. No QPU job was submitted."
-        )
-    if jobs > max_jobs_per_run or shots > max_shots_per_run:
-        raise BudgetError(
-            f"Requested workload ({jobs} jobs, {shots} shots) exceeds the per-run safety cap "
-            f"({max_jobs_per_run} jobs, {max_shots_per_run} shots). No QPU job was submitted."
+            f"{RESERVATION_SECONDS}s must be reserved. No QPU job was submitted."
         )
 
-    cycle_reservations = [
-        item for item in data["reservations"]
-        if item.get("billing_cycle_start_utc") == cycle_start.isoformat()
-        and item.get("billing_cycle_end_utc") == cycle_end.isoformat()
-    ]
-    jobs_reserved = sum(int(item.get("jobs", 0)) for item in cycle_reservations)
-    shots_reserved = sum(int(item.get("shots", 0)) for item in cycle_reservations)
-    runtime_reserved = sum(int(item.get("reserved_runtime_seconds", 0)) for item in cycle_reservations)
+    recent = _recent_reservations(data, current)
+    runs_reserved = len(recent)
+    jobs_reserved = sum(int(item.get("jobs", 0)) for item in recent)
+    shots_reserved = sum(int(item.get("shots", 0)) for item in recent)
+    runtime_reserved = sum(int(item.get("reserved_runtime_seconds", 0)) for item in recent)
 
-    if jobs_reserved + jobs > max_jobs:
+    if runs_reserved + 1 > MAX_WORKFLOW_RUNS_PER_WINDOW:
         raise BudgetError(
-            f"Monthly QPU job cap reached ({jobs_reserved}/{max_jobs} already reserved). "
+            f"28-day rolling-window workflow cap reached "
+            f"({runs_reserved}/{MAX_WORKFLOW_RUNS_PER_WINDOW} already reserved). "
             "No QPU job was submitted."
         )
-    if shots_reserved + shots > max_shots:
-        raise BudgetError(
-            f"Monthly shot cap would be exceeded ({shots_reserved + shots}/{max_shots}). "
-            "No QPU job was submitted."
-        )
-    if runtime_reserved + reserve_seconds > monthly_runtime_cap:
-        raise BudgetError(
-            f"Monthly runtime reservation cap would be exceeded "
-            f"({runtime_reserved + reserve_seconds}/{monthly_runtime_cap} seconds). "
-            "No QPU job was submitted."
-        )
+    if jobs_reserved + jobs > ALLOWED_JOBS:
+        raise BudgetError("28-day rolling-window QPU job cap would be exceeded. No QPU job was submitted.")
+    if shots_reserved + shots > ALLOWED_SHOTS:
+        raise BudgetError("28-day rolling-window shot cap would be exceeded. No QPU job was submitted.")
+    if runtime_reserved + RESERVATION_SECONDS > RUNTIME_CAP_SECONDS:
+        raise BudgetError("28-day rolling-window runtime reservation cap would be exceeded. No QPU job was submitted.")
 
     reservation = {
         "run_id": str(run_id),
         "workflow": workflow,
+        "backend": backend,
         "run_attempt": run_attempt,
         "jobs": jobs,
         "shots": shots,
-        "reserved_runtime_seconds": reserve_seconds,
+        "reserved_runtime_seconds": RESERVATION_SECONDS,
         "reserved_at_utc": current.isoformat(),
-        "billing_cycle_start_utc": cycle_start.isoformat(),
-        "billing_cycle_end_utc": cycle_end.isoformat(),
         "status": "reserved",
-        "note": "Reservation is not automatically refunded, including after failed/cancelled runs; reconcile against IBM usage dashboard.",
+        "note": "Full 600-second allowance reserved before submission; never automatically refunded. Reconcile against IBM dashboard.",
     }
     data["reservations"].append(reservation)
-    policy["verified_remaining_runtime_seconds"] = verified_remaining - reserve_seconds
+    policy["verified_remaining_runtime_seconds"] = verified_remaining - RESERVATION_SECONDS
     policy["last_reservation_run_id"] = str(run_id)
     policy["last_reservation_at_utc"] = current.isoformat()
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=path.parent, delete=False
-    ) as handle:
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
         json.dump(data, handle, indent=2)
         handle.write("\n")
         temp_name = handle.name
@@ -201,11 +221,11 @@ def reserve_budget(
             handle.write(f"IQP_BUDGET_RESERVATION_RUN_ID={run_id}\n")
 
     print(
-        f"PASS: reserved {reserve_seconds}s of IBM runtime for {jobs} job(s) "
+        f"PASS: reserved {RESERVATION_SECONDS}s of IBM runtime for {jobs} job(s) "
         f"and {shots} shot(s). Remaining verified allowance: "
-        f"{verified_remaining - reserve_seconds}s."
+        f"{verified_remaining - RESERVATION_SECONDS}s."
     )
-    print("Reservation is committed before hardware submission; no automatic refund.")
+    print("One workflow run is permitted per 28-day rolling window; no automatic refund.")
     return True
 
 
@@ -215,13 +235,14 @@ def require_reservation(
     env: dict[str, str] | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
-    """Verify a matching reservation before a hardware script initializes Qiskit."""
+    """Verify the exact workflow/backend reservation before initializing Qiskit."""
     values = env if env is not None else os.environ
     if values.get("GITHUB_ACTIONS") != "true":
         raise BudgetError("IBM hardware scripts must run through the guarded GitHub Actions workflow.")
     run_id = values.get("GITHUB_RUN_ID", "")
     workflow = values.get("GITHUB_WORKFLOW", "")
     run_attempt = values.get("GITHUB_RUN_ATTEMPT", "")
+    backend = values.get("IQP_BACKEND", "")
     if run_attempt != "1":
         raise BudgetError("Workflow reruns are blocked from submitting additional QPU jobs.")
     if not run_id or not workflow:
@@ -229,22 +250,28 @@ def require_reservation(
 
     current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     data = _load_ledger(path)
-    _, cycle_start, cycle_end = _active_policy(data, current)
+    _active_policy(data, current)
+    if workflow != ALLOWED_WORKFLOW or backend != ALLOWED_BACKEND:
+        raise BudgetError("This workflow/backend combination is not allowlisted for IBM QPU use.")
+
+    recent = _recent_reservations(data, current)
     reservation = next(
         (
-            item for item in data["reservations"]
+            item for item in recent
             if str(item.get("run_id")) == str(run_id)
             and item.get("workflow") == workflow
+            and item.get("backend") == backend
             and int(item.get("run_attempt", 0)) == 1
-            and item.get("billing_cycle_start_utc") == cycle_start.isoformat()
-            and item.get("billing_cycle_end_utc") == cycle_end.isoformat()
+            and int(item.get("jobs", 0)) == ALLOWED_JOBS
+            and int(item.get("shots", 0)) == ALLOWED_SHOTS
+            and int(item.get("reserved_runtime_seconds", 0)) == RESERVATION_SECONDS
             and item.get("status") == "reserved"
         ),
         None,
     )
     if reservation is None:
         raise BudgetError(
-            "No matching committed IBM QPU budget reservation exists for this workflow run. "
+            "No matching committed IBM QPU budget reservation exists for this workflow run/backend. "
             "No hardware job may be submitted."
         )
     return reservation
@@ -257,6 +284,7 @@ def main() -> int:
     reserve.add_argument("--workflow", default=os.environ.get("GITHUB_WORKFLOW", ""))
     reserve.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     reserve.add_argument("--run-attempt", type=int, default=int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")))
+    reserve.add_argument("--backend", default=os.environ.get("IQP_BACKEND", ""))
     reserve.add_argument("--jobs", type=int, required=True)
     reserve.add_argument("--shots", type=int, required=True)
     reserve.add_argument("--path", type=Path, default=DEFAULT_LEDGER)
@@ -268,6 +296,7 @@ def main() -> int:
                 args.path,
                 run_id=args.run_id,
                 workflow=args.workflow,
+                backend=args.backend,
                 jobs=args.jobs,
                 run_attempt=args.run_attempt,
                 shots=args.shots,

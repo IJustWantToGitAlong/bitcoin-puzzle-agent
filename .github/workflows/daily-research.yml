@@ -26,6 +26,9 @@ on:
       - "tests/test_odd_signed_window_recode.py"
       - "tests/test_portable_bell_qasm.py"
       - "tests/test_openquantum_result_adapter.py"
+      - "scripts/verify_external_shor_ecdlp_snapshot.py"
+      - "tests/test_external_shor_ecdlp_snapshot.py"
+      - "reports/external_shor_ecdlp_snapshot.json"
       - ".github/workflows/daily-research.yml"
 
 permissions:
@@ -96,13 +99,18 @@ jobs:
           python scripts/portable_bell_qasm.py --output-dir reports/portable_bell_qasm
           python -m unittest discover -s tests -p 'test_openquantum_result_adapter.py' -v
 
+      - name: Verify external full-Shor ECDLP benchmark snapshot
+        run: |
+          python -m unittest discover -s tests -p 'test_external_shor_ecdlp_snapshot.py' -v
+          python scripts/verify_external_shor_ecdlp_snapshot.py --output reports/external_shor_ecdlp_snapshot_validation.json
+
       - name: Save progress and benchmark report
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/portable_bell_qasm
+          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json
 
           if git diff --cached --quiet; then
             echo "No report changes to save."
