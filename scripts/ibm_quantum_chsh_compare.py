@@ -5,6 +5,8 @@ readout-calibration circuits. Calibration uses linear inversion of the measured
 two-qubit assignment matrix. Raw CHSH statistics remain the primary result.
 """
 
+from ibm_quantum_budget import require_reservation
+
 import json
 import math
 import os
@@ -68,6 +70,7 @@ def correlation_from_counts(counts):
 
 
 def main():
+    require_reservation()
     if SHOTS < 100 or REPEATS < 1:
         print("ERROR: IQP_SHOTS must be >=100 and IQP_REPEATS must be >=1.")
         return 2
