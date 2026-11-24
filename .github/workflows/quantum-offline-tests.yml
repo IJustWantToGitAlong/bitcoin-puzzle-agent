@@ -44,6 +44,9 @@ on:
       - "scripts/classical_ecdlp_frontier.py"
       - "tests/test_classical_ecdlp_frontier.py"
       - "reports/classical_ecdlp_frontier.json"
+      - "scripts/github_actions_audit.py"
+      - "tests/test_github_actions_audit.py"
+      - "reports/github_actions_audit.json"
       - "scripts/classical_ecdlp_frontier.py"
       - "tests/test_classical_ecdlp_frontier.py"
       - "reports/classical_ecdlp_frontier.json"
@@ -111,6 +114,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_ibm_quantum_budget.py' -v
       - name: Verify external full-Shor ECDLP benchmark snapshot
         run: python -m unittest discover -s tests -p 'test_external_shor_ecdlp_snapshot.py' -v
+      - name: Test read-only GitHub Actions run and artifact audit
+        run: python -m unittest discover -s tests -p 'test_github_actions_audit.py' -v
       - name: Test classical ECDLP crossover arithmetic
         run: python -m unittest discover -s tests -p 'test_classical_ecdlp_frontier.py' -v
       - name: Test Puzzle #71 public metadata verifier
