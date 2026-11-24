@@ -5,6 +5,8 @@ measurements. Uses basis- and qubit-specific single-qubit readout calibration.
 Raw and readout-corrected estimates are both retained; corrected linear
 inversion is diagnostic and is not forced to be physical.
 """
+
+from ibm_quantum_budget import require_reservation
 import json
 import math
 import os
@@ -143,6 +145,7 @@ def reconstruct(distributions, calibrations, mitigate):
 
 
 def main():
+    require_reservation()
     if SHOTS < 100 or REPEATS < 2:
         raise ValueError("Use at least 100 shots and 2 repetitions.")
     token, instance = os.getenv("IQP_API_KEY"), os.getenv("IQP_INSTANCE_CRN")
