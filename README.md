@@ -5,6 +5,8 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 ## Bitcoin Puzzle #71
 
 - `scripts/research.py`: monitors the public puzzle catalog.
+- `scripts/classical_ecdlp_frontier.py` and `reports/classical_ecdlp_frontier.json`: reproduce the exact Lean-checked asymptotic ECDLP crossover arithmetic from the 2026 fast-ecdlp research artifact; this is not practical for 256-bit secp256k1 and does not attack HASH160.
+- `scripts/github_actions_audit.py` and `reports/github_actions_audit.json`: read-only snapshot of the 12 most recent Actions runs, job/step statuses, failed jobs, and artifact metadata; it never dispatches or changes workflows.
 - `scripts/puzzle71_analysis.py`: validates the published address, Base58Check checksum, HASH160, and exact 2^70 interval; writes reproducible analysis reports.
 - `docs/bitcoin-puzzle-71-research.md`: explains the address-only search class, why kangaroo/BSGS are not currently applicable, and realistic quantum limits.
 - `scripts/grover_query_estimator.py` and `scripts/grover_toy_simulator.py`: ideal query counts and small generic state-vector simulation (not a cryptographic oracle).
