@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-25T19:24:53.813362+00:00",
+  "generated_utc": "2026-11-25T19:28:15.743007+00:00",
   "classification": "exact finite-ring orbit enumeration and algebraic automorphism checks; no cryptographic key search, no QPU execution",
   "source": "https://arxiv.org/abs/2611.31585",
   "eisenstein_unit_orbits": [
@@ -178,7 +178,7 @@
     "field_prime_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
     "curve": "y^2 = x^3 + 7 over F_p",
     "p_mod_3": 1,
-    "beta": "55594575648329892869085402983802832744385952214688224221778511981742606582254",
+    "beta": 55594575648329892869085402983802832744385952214688224221778511981742606582254,
     "beta_hex": "0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee",
     "beta_squared_hex": "0x851695d49a83f8ef919bb86153cbcb16630fb68aed0a766a3ec693d68e6afa40",
     "beta_cubed_mod_p": 1,
