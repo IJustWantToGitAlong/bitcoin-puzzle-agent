@@ -1,6 +1,6 @@
 # Quantum resource frontier for secp256k1 and HASH160
 
-**Research snapshot: 24 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
+**Research snapshot: 25 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
 
 ## Shor / ECDLP (public curve point required)
 
@@ -95,3 +95,40 @@ Kaarelson's 2026 v2 research artifact claims a Las Vegas Semaev index-calculus a
 The exact Lean-checked v2 schedules give log2(log2(p)) >= 43,717,832 for the free schedule and 62,914,220 for the paper schedule (the README rounds these to 4.372e7 and 6.292e7). secp256k1 is approximately 8 in that metric, so the free-schedule threshold is 5,464,729 times farther away even in log-log space. This asymptotic improvement has no practical impact on current 256-bit curves. It requires a public curve point and does not attack a HASH160-only P2PKH address.
 
 The exact high-precision arithmetic is reproduced by [scripts/classical_ecdlp_frontier.py](../scripts/classical_ecdlp_frontier.py), tested by [tests/test_classical_ecdlp_frontier.py](../tests/test_classical_ecdlp_frontier.py), and recorded in [reports/classical_ecdlp_frontier.json](../reports/classical_ecdlp_frontier.json). Sources: [paper repository](https://github.com/kaarelkaarelson/fast-ecdlp), [v2 formalization notes](https://github.com/kaarelkaarelson/fast-ecdlp/blob/main/v2/README.md).
+
+## 25 November 2026 update: multi-run Shor resource frontier
+
+Guang, Xiong, Chen and Gao, *How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1* ([arXiv:2611.31585](https://arxiv.org/abs/2611.31585), submitted 23 Nov; PDF dated 25 Nov; [code and data](https://github.com/a85tract/secp256k1-shor-runs)), study the maximum coherent-run volume under a total-volume budget. A run is one coherent logical computation through measurement; its volume is peak logical qubits × Toffoli count. Their baseline is 1,457 logical qubits × 39,255,168 Toffolis = 57,194,779,776 per run, with three baseline runs and total volume T0 = 171,584,339,328.
+
+| Configuration | Runs | Logical qubits/run | Toffolis/run | Largest run / B0 | Total volume / T0 |
+|---|---:|---:|---:|---:|---:|
+| Unit-orbit, full last window | 79 | 1,246 | 12,626,051 | 0.2751 (3.64× smaller) | 7.24 |
+| Mixed-radix, full last window | 110 | 1,246 | 12,264,316 | 0.2672 (3.74× smaller) | 9.80 |
+| Mixed-radix + root-sign last addition | 102 | 1,246 | 11,866,224 | 0.2585 (3.87× smaller) | 8.79 |
+
+Our verifier independently reproduces the integer volume arithmetic. For the best configuration, the largest run is 14,785,315,104 logical-qubit·Toffoli units; the sum over all 102 runs is 1,508,102,140,608, or 8.789276… T0. This is a reduction in the *largest coherent run*, not in total work: the algorithm uses 102 separate runs.
+
+Each configuration solved 563/563 pre-registered secp256k1 end-to-end **simulated harness trials**. With zero failures, the paper reports a one-sided exact-binomial lower bound above 0.9945 before a 0.005 Monte Carlo confidence budget, for joint confidence at least 95%. This is statistical evidence about the paper's harness and certified outcome model, not a physical QPU success rate. The independent audit reproduced resource totals and statistical calculations but did not rerun the trials, circuit checks, or gate-stream replay. One smaller 128-bit root-sign trial failed after nine bad/flagged runs and stopped at its registered 2^40 classical-work cap.
+
+The paper also proves an information bound for a linear run fixed in advance: one run reveals at most log2(1 + (|S|−1)/r) bits about a uniform key when its group register starts at a point and its label is discarded. Under the paper's assumptions and baseline window costs, splitting alone can shrink the largest run by at most 1.86× inside the stated total-volume budget (1.93× for adaptive runs). The construction gets further by reducing per-bit window costs and using a certified decoder.
+
+### What actually saves resources
+
+The best design uses secp256k1's six curve units (j-invariant 0) to store one table point per orbit, plus mixed-radix windows and a root-sign final addition. The paper's Table II gives these point-addition options:
+
+| Window | Table points | Toffolis | Logical qubits |
+|---|---:|---:|---:|
+| Baseline unsigned 16-bit | 65,536 | 1,392,608 | 1,457 |
+| Signed 16-bit on borrowed core | 32,768 | 816,538 | 1,244 |
+| Unit-orbit W=8 | 10,924 | 780,001 | 1,244 |
+| Unit-orbit W=9 | 43,692 | 912,269 | 1,246 |
+| Mixed-radix | 19,116 | 813,221 | 1,245 |
+| Root-sign last addition | 43,692 | 514,177 | 1,246 |
+
+The unit-orbit W=8 table has 66.7% fewer entries than the signed table, but the complete window Toffoli count is only about 4.5% lower (780,001 vs. 816,538), because point-addition arithmetic dominates lookup. The paper attributes the 3.87× largest-run reduction approximately to a 2.01× borrowed point-addition core/select-swap read improvement, 1.07× window optimization, and 1.81× run splitting. The borrowed core is the largest contributor; the table compression alone does not explain the result.
+
+The paper treats single-qubit rotations as free in its main Toffoli metric, bounds 5,600 rotations for the smallest run, and estimates about 1.5% additional T count at 10^-9 precision. Physical-level code distances, physical qubits, routing, architecture and runtime are outside its scope. The point-addition core is borrowed from an ECDSA.Fail leaderboard entry; the run certificate addresses approximate-addition failures.
+
+**Classification:** literature resource estimate plus reproducible arithmetic and simulated end-to-end trials; no physical QPU execution. It is a public-point secp256k1 ECDLP algorithm. Puzzle #71 currently publishes only a P2PKH HASH160 address, so this does not directly solve the address-only target or eliminate the combined reversible scalar-multiplication + HASH160 oracle needed for Grover search.
+
+Reproduction in this repository: [scripts/shor_run_splitting_frontier.py](../scripts/shor_run_splitting_frontier.py), [tests/test_shor_run_splitting_frontier.py](../tests/test_shor_run_splitting_frontier.py), and [reports/shor_run_splitting_frontier.json](../reports/shor_run_splitting_frontier.json).
