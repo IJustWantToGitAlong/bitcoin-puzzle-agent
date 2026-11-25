@@ -17,6 +17,9 @@ on:
       - "tests/test_ibm_quantum_budget.py"
       - "scripts/puzzle71_analysis.py"
       - "scripts/puzzle71_chain_status.py"
+      - "scripts/puzzle71_cross_script_reveal.py"
+      - "tests/test_puzzle71_cross_script_reveal.py"
+      - "reports/puzzle71_cross_script_reveal.json"
       - "tests/test_puzzle71_chain_status.py"
       - "reports/puzzle71_chain_status.json"
       - "docs/bitcoin-puzzle-71-research.md"
@@ -79,6 +82,9 @@ on:
       - "tests/test_ibm_quantum_budget.py"
       - "scripts/puzzle71_analysis.py"
       - "scripts/puzzle71_chain_status.py"
+      - "scripts/puzzle71_cross_script_reveal.py"
+      - "tests/test_puzzle71_cross_script_reveal.py"
+      - "reports/puzzle71_cross_script_reveal.json"
       - "tests/test_puzzle71_chain_status.py"
       - "reports/puzzle71_chain_status.json"
       - "docs/bitcoin-puzzle-71-research.md"
@@ -140,6 +146,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_puzzle71_analysis.py' -v
       - name: Test Puzzle #71 public-key reveal monitor
         run: python -m unittest discover -s tests -p 'test_puzzle71_chain_status.py' -v
+      - name: Test same-HASH160 cross-script reveal monitor
+        run: python -m unittest discover -s tests -p 'test_puzzle71_cross_script_reveal.py' -v
       - name: Test fixed-vector CPU benchmark math
         run: python -m unittest discover -s tests -p 'test_puzzle71_benchmark.py' -v
       - name: Test GPU feasibility scenarios
