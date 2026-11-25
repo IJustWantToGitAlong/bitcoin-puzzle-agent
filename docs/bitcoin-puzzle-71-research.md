@@ -123,3 +123,13 @@ Reproducible calculation and scope checks:
 - reports/classical_ecdlp_frontier.json
 
 Sources: [Kaarelson, fast-ecdlp repository](https://github.com/kaarelkaarelson/fast-ecdlp) and [version-2 proof/formalization notes](https://github.com/kaarelkaarelson/fast-ecdlp/blob/main/v2/README.md). No candidate scalars were generated or searched.
+
+## On-chain public-key reveal monitor (25 November 2026)
+
+The current mempool.space address page reports **7.10196696 BTC confirmed**, the same 7.10196696 BTC total received, **73 confirmed UTXOs**, 73 unspent outputs, and zero pending balance/UTXOs. Its visible transaction list includes a transaction dated 16 November 2026. This snapshot is consistent with no outputs from the address having been spent; therefore the legacy P2PKH public key remains hidden in this explorer snapshot. Source: [mempool.space address page](https://www.mempool.space/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU).
+
+This condition matters because spending a legacy P2PKH output reveals the public key in the input scriptSig. If that happens, the problem class changes: public-point ECDLP methods become relevant to the revealed point (although the address-only target and bounded interval still need to be handled correctly).
+
+The new read-only monitor, [scripts/puzzle71_chain_status.py](../scripts/puzzle71_chain_status.py), checks the mempool.space public address API's confirmed and mempool funded/spent output counts. It reports one of three states: not yet revealed, revealed by a confirmed spend, or revealed by a pending spend. If the API is unavailable or malformed, it reports **unknown**, never silently treating missing data as evidence that the key is hidden. It runs in the scheduled research workflow and writes [reports/puzzle71_chain_status.json](../reports/puzzle71_chain_status.json).
+
+This monitor reads public address statistics only. It does not inspect or derive private keys, search the scalar interval, construct or sign transactions, or claim to prove anything beyond the timestamped explorer response. The API is third-party data and can lag or be unavailable.
