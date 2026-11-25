@@ -66,12 +66,14 @@ def build_report(payload: dict[str, Any], checked_at: str | None = None) -> dict
         "confirmed_balance_sats": confirmed_balance,
         "confirmed_balance_btc": f"{confirmed_balance / SATOSHIS_PER_BTC:.8f}",
         "mempool_balance_delta_sats": mempool_balance_delta,
-        "public_key_revealed": revealed,
-        "public_key_reveal_state": state,
+        "address_spend_reveals_public_key": revealed,
+        "address_spend_reveal_state": state if revealed else "no_spend_seen",
+        "global_public_key_known": None,
+        "global_public_key_status": "not_assessed",
         "interpretation": (
             "A spend from a legacy P2PKH output reveals its public key in the input scriptSig."
             if revealed else
-            "No confirmed or pending spend is reported for this address; its P2PKH public key remains hidden in the current explorer snapshot."
+            "No confirmed or pending spend from this P2PKH address is reported; this does not rule out disclosure through another address/script or an external source."
         ),
         "limitations": [
             "Explorer statistics are third-party data and may be delayed or unavailable.",
@@ -91,8 +93,10 @@ def unavailable_report(error: Exception, checked_at: str | None = None) -> dict[
         "source": "mempool.space public address API",
         "source_url": API_URL,
         "address": ADDRESS,
-        "public_key_revealed": None,
-        "public_key_reveal_state": "unknown",
+        "address_spend_reveals_public_key": None,
+        "address_spend_reveal_state": "unknown",
+        "global_public_key_known": None,
+        "global_public_key_status": "not_assessed",
         "error": f"{type(error).__name__}: {error}",
         "limitations": ["No on-chain conclusion can be drawn when the explorer is unavailable."],
         "private_key_search_performed": False,
