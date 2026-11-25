@@ -29,19 +29,19 @@ class Puzzle71ChainStatusTests(unittest.TestCase):
         self.assertEqual(report["status"], "ok")
         self.assertEqual(report["confirmed_balance_sats"], 710196696)
         self.assertEqual(report["confirmed_balance_btc"], "7.10196696")
-        self.assertFalse(report["public_key_revealed"])
-        self.assertEqual(report["public_key_reveal_state"], "not_yet_revealed")
+        self.assertFalse(report["address_spend_reveals_public_key"])
+        self.assertEqual(report["address_spend_reveal_state"], "no_spend_seen")\n        self.assertIsNone(report["global_public_key_known"])\n        self.assertEqual(report["global_public_key_status"], "not_assessed")
 
     def test_confirmed_spend_reveals_public_key(self):
         report = build_report(payload(chain_spent_count=1, chain_spent_sum=1000))
-        self.assertTrue(report["public_key_revealed"])
-        self.assertEqual(report["public_key_reveal_state"], "revealed_by_confirmed_spend")
+        self.assertTrue(report["address_spend_reveals_public_key"])
+        self.assertEqual(report["address_spend_reveal_state"], "revealed_by_confirmed_spend")
         self.assertEqual(report["confirmed_balance_sats"], 710195696)
 
     def test_pending_spend_is_also_a_reveal(self):
         report = build_report(payload(mempool_spent_count=1, mempool_spent_sum=1000))
         self.assertTrue(report["public_key_revealed"])
-        self.assertEqual(report["public_key_reveal_state"], "revealed_by_pending_spend")
+        self.assertEqual(report["address_spend_reveal_state"], "revealed_by_pending_spend")
 
     def test_wrong_address_is_rejected(self):
         data = payload()
@@ -57,8 +57,8 @@ class Puzzle71ChainStatusTests(unittest.TestCase):
     def test_unavailable_explorer_is_unknown_not_hidden(self):
         report = unavailable_report(TimeoutError("timeout"), checked_at="2026-11-25T00:00:00Z")
         self.assertEqual(report["status"], "unavailable")
-        self.assertIsNone(report["public_key_revealed"])
-        self.assertEqual(report["public_key_reveal_state"], "unknown")
+        self.assertIsNone(report["address_spend_reveals_public_key"])
+        self.assertEqual(report["address_spend_reveal_state"], "unknown")\n        self.assertEqual(report["global_public_key_status"], "not_assessed")
         self.assertFalse(report["private_key_search_performed"])
 
 
