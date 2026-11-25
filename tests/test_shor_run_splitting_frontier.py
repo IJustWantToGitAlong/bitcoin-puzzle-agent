@@ -31,6 +31,9 @@ class ShorRunSplittingFrontierTests(unittest.TestCase):
         self.assertEqual(best["toffoli_per_run"], 11866224)
         self.assertEqual(best["largest_run_volume"], 14785315104)
         self.assertEqual(best["total_volume"], 1508102140608)
+        self.assertEqual(best["total_toffoli"], 1210354848)
+        self.assertAlmostEqual(float(best["per_run_toffoli_over_baseline_exact"]), 0.3022844, places=6)
+        self.assertAlmostEqual(float(best["total_toffoli_over_baseline_exact"]), 10.2776688, places=6)
         self.assertAlmostEqual(float(best["largest_run_shrink_factor_exact"]), 3.86835, places=4)
 
     def test_zero_failure_bound_is_not_physical_evidence(self):
