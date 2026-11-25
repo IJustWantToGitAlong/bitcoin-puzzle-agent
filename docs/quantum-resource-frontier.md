@@ -132,3 +132,26 @@ The paper treats single-qubit rotations as free in its main Toffoli metric, boun
 **Classification:** literature resource estimate plus paper-reported simulated end-to-end trials and independent arithmetic reproduction in this repository. This repository did not rerun the trials, circuit checks, or gate-stream replay; no physical QPU execution occurred. It is a public-point secp256k1 ECDLP algorithm. Puzzle #71 currently publishes only a P2PKH HASH160 address, so this does not directly solve the address-only target or eliminate the combined reversible scalar-multiplication + HASH160 oracle needed for Grover search.
 
 Reproduction in this repository: [scripts/shor_run_splitting_frontier.py](../scripts/shor_run_splitting_frontier.py), [tests/test_shor_run_splitting_frontier.py](../tests/test_shor_run_splitting_frontier.py), and [reports/shor_run_splitting_frontier.json](../reports/shor_run_splitting_frontier.json).
+
+
+## Independent six-unit window verification (25 November 2026)
+
+The 2026 multi-run Shor construction uses the six units of the Eisenstein integers, \(\pm1, \pm\omega, \pm\omega^2\), with \(\omega^2+\omega+1=0\). For a window width \(W\), the ring \(\mathbb{Z}[\omega]/(2^W)\) has \(4^W\) residues. The six-unit action has one zero orbit of size 1, one exceptional orbit of size 3 (the three nonzero multiples of \(2^{W-1}\)), and all remaining orbits have size 6. The exact table count is
+
+\[
+\frac{4^W-4}{6}+2.
+\]
+
+This repository now exhaustively enumerates every residue and orbit for \(W=1\) through \(9\). It reproduces **10,924** representatives at \(W=8\) (16 exponent bits) and **43,692** at \(W=9\) (18 exponent bits), exactly matching the paper. It also checks the exceptional orbit and full partition of the ring.
+
+For secp256k1, \(p=2^{256}-2^{32}-977\equiv1\pmod3\), so the field contains a primitive cube root of unity
+
+\[
+\beta=\texttt{0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee},
+\]
+
+with \(\beta^3=1\) and \(\beta^2+\beta+1=0\). The six maps \( (x,y)\mapsto(\beta^k x,\pm y)\), \(k\in\{0,1,2\}\), preserve \(y^2=x^3+7\) and fix the point at infinity, so they are curve group automorphisms. Their group-law action was exhaustively checked on toy \(j=0\) curves over \(\mathbb F_7,\mathbb F_{13},\mathbb F_{19},\mathbb F_{31}\): all six maps were distinct and every unordered point pair preserved addition (5,400 total map/pair checks across the four toy curves).
+
+**Important accounting distinction:** the W=8 unit-orbit table has about **66.66% fewer entries** than a signed half-table (10,924 vs. 32,768), but the paper's complete W=8 window Toffoli count falls only about **4.5%** (780,001 vs. 816,538). Point-addition arithmetic dominates the lookup, so table compression is not a proportional gate reduction. This project has verified the orbit combinatorics and the curve automorphism identity; it has not compiled a reversible QROM, rerun the paper's secp256k1 circuit checker, or executed a QPU circuit.
+
+Reproduction: [\`scripts/unit_orbit_window.py\`](../scripts/unit_orbit_window.py), [\`tests/test_unit_orbit_window.py\`](../tests/test_unit_orbit_window.py), and [\`reports/unit_orbit_window.json\`](../reports/unit_orbit_window.json). No private-key or candidate-scalar search was performed.

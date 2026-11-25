@@ -8,7 +8,8 @@ prepared |Phi+> Bell state on `ibm_kingston`.
 - Nine local measurement-basis pairs: XX, XY, XZ, YX, YY, YZ, ZX, ZY, ZZ.
 - Twelve single-qubit calibration circuits (two prepared eigenstates for each
   of X/Y/Z on each qubit), submitted with the tomography circuits in shuffled order.
-- Repeated batches; raw density-matrix linear inversion is the primary result.
+- Repeated batches; raw linear inversion is retained as a diagnostic, while physical maximum-likelihood estimation (MLE) is the primary physical-state estimate.
+- A joint calibration/tomography bootstrap resamples complete repetitions and multinomial calibration/measurement counts to quantify batch and readout-calibration uncertainty.
 - Basis-specific local readout correction is reported as a diagnostic.
 - Bell-state fidelity, purity, trace, minimum density-matrix eigenvalue, and
   calibration condition numbers are reported for every repetition.
@@ -21,13 +22,9 @@ must not be interpreted as a stronger-than-ideal result.
 
 ## Run
 
-Open Actions -> IBM Quantum Bell-State Tomography -> Run workflow.
-The default is 1,024 shots per circuit and 10 repetitions on Kingston.
-This workflow is `workflow_dispatch` only: it will not submit hardware jobs
-until a user manually launches it.
+Open Actions -> IBM Quantum Bell-State Tomography -> Run workflow. The workflow is `workflow_dispatch` only and requires the `confirm_free_quota` checkbox. Its current fixed workload is 1,024 shots per circuit and 5 repetitions on Kingston: 21 circuits per repetition, 107,520 shots total, submitted as five backend jobs.
 
-At the default setting, each repetition submits 21 circuits x 1,024 shots;
-10 repetitions use 215,040 hardware shots total.
+The repository reserves the full 600-second Open Plan allowance before any hardware submission and enforces one reservation per 28-day rolling window. The ledger is currently disabled until the owner verifies the IBM dashboard and records a fresh remaining-runtime value. The checkbox is a human confirmation, not an API quota check; do not launch the workflow while the ledger remains disabled or the remaining free runtime is unknown. Never use a paid fallback.
 
 ## Important interpretation limit
 
@@ -52,14 +49,9 @@ level mean and 95% Student-t interval. Compare this result with raw linear
 inversion; do not interpret a readout-corrected linear-inversion fidelity
 above one as physical.
 
-Important limitation: the empirical readout calibration matrices are treated
-as fixed in this likelihood. The across-repetition interval captures observed
-batch-to-batch variation, but not the full uncertainty in calibration matrices
-or model mismatch. A later bootstrap should resample calibration and tomography
-counts jointly to quantify that additional uncertainty.
+Important limitation: the MLE likelihood treats empirical readout calibration matrices as fixed. Its across-repetition interval captures observed batch-to-batch variation but not the full calibration uncertainty or model mismatch. The joint bootstrap below resamples calibration and tomography counts inside every replicate; it still does not remove systematic state-preparation error, model mismatch, or drift not represented by the sampled repetitions.
 
-The workflow remains manual-only. The code can be tested locally with synthetic
-counts without submitting an IBM Quantum job.
+The workflow remains manual-only. The code can be tested locally with synthetic counts without submitting an IBM Quantum job.
 
 
 ## Joint calibration and tomography bootstrap
@@ -83,7 +75,4 @@ counts, seed, and method notes. It explicitly states that model mismatch,
 within-batch drift, and systematic state-preparation error are not magically
 removed by resampling.
 
-The previous run artifact did not retain raw multinomial counts. It therefore
-cannot support a valid retrospective joint bootstrap. The next manually
-triggered tomography run will collect the required counts and execute the
-bootstrap automatically after the hardware results are returned.
+Older artifacts that did not retain raw multinomial counts cannot support a valid retrospective joint bootstrap. The 18 November 2026 Kingston acquisition retained all 210 raw tomography/calibration count records across 10 repetitions (the then-current 10-repetition configuration), and its 400/400 bootstrap replicates converged. That acquisition reported raw fidelity 96.2598% (95% interval 95.9633–96.5562%), physical-MLE fidelity 99.3235% (99.0406–99.6063%), and joint-bootstrap fidelity 99.6053% (99.0152–99.8479%). The bootstrap interval recomputes calibration matrices within each replicate. The normalized artifact records no measured QPU runtime and unverified billing/quota usage, so it cannot establish the account's remaining Open Plan allocation. The current five-repetition workflow is a smaller future workload; its shot cap does not prove that 600 seconds remain available.

@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-25T19:24:53.813362+00:00",
+  "classification": "exact finite-ring orbit enumeration and algebraic automorphism checks; no cryptographic key search, no QPU execution",
+  "source": "https://arxiv.org/abs/2611.31585",
+  "eisenstein_unit_orbits": [
+    {
+      "width": 1,
+      "modulus": 2,
+      "ring_residues": 4,
+      "orbit_count": 2,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    },
+    {
+      "width": 2,
+      "modulus": 4,
+      "ring_residues": 16,
+      "orbit_count": 4,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 2
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 2
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    },
+    {
+      "width": 3,
+      "modulus": 8,
+      "ring_residues": 64,
+      "orbit_count": 12,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 10
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 10
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    },
+    {
+      "width": 4,
+      "modulus": 16,
+      "ring_residues": 256,
+      "orbit_count": 44,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 42
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 42
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    },
+    {
+      "width": 5,
+      "modulus": 32,
+      "ring_residues": 1024,
+      "orbit_count": 172,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 170
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 170
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    },
+    {
+      "width": 6,
+      "modulus": 64,
+      "ring_residues": 4096,
+      "orbit_count": 684,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 682
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 682
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    },
+    {
+      "width": 7,
+      "modulus": 128,
+      "ring_residues": 16384,
+      "orbit_count": 2732,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 2730
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 2730
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    },
+    {
+      "width": 8,
+      "modulus": 256,
+      "ring_residues": 65536,
+      "orbit_count": 10924,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 10922
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 10922
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    },
+    {
+      "width": 9,
+      "modulus": 512,
+      "ring_residues": 262144,
+      "orbit_count": 43692,
+      "orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 43690
+      },
+      "expected_orbit_size_histogram": {
+        "1": 1,
+        "3": 1,
+        "6": 43690
+      },
+      "matches_formula": true,
+      "formula": "(4^W - 4)/6 + 2",
+      "exceptional_orbit": "the three nonzero multiples of 2^(W-1) form one orbit of size 3"
+    }
+  ],
+  "secp256k1_curve_automorphism": {
+    "field_prime_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "curve": "y^2 = x^3 + 7 over F_p",
+    "p_mod_3": 1,
+    "beta": "55594575648329892869085402983802832744385952214688224221778511981742606582254",
+    "beta_hex": "0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee",
+    "beta_squared_hex": "0x851695d49a83f8ef919bb86153cbcb16630fb68aed0a766a3ec693d68e6afa40",
+    "beta_cubed_mod_p": 1,
+    "beta_squared_plus_beta_plus_one_mod_p": 0,
+    "maps": "(x,y) -> (beta^k*x, +/- y), k in {0,1,2}; identity maps to itself",
+    "proof_basis": "beta^3=1 preserves the curve equation; each nonsingular map fixes infinity and is therefore a group automorphism",
+    "toy_exhaustive_checks": [
+      {
+        "prime": 7,
+        "curve_b": 1,
+        "curve_points_including_infinity": 12,
+        "beta": 4,
+        "beta_hex": "0x4",
+        "beta_cubed_mod_p": 1,
+        "beta_squared_plus_beta_plus_one_mod_p": 0,
+        "automorphisms_checked": 6,
+        "group_law_pairs_checked": 468,
+        "distinct_maps": 6,
+        "all_maps_are_group_automorphisms": true
+      },
+      {
+        "prime": 13,
+        "curve_b": 1,
+        "curve_points_including_infinity": 12,
+        "beta": 3,
+        "beta_hex": "0x3",
+        "beta_cubed_mod_p": 1,
+        "beta_squared_plus_beta_plus_one_mod_p": 0,
+        "automorphisms_checked": 6,
+        "group_law_pairs_checked": 468,
+        "distinct_maps": 6,
+        "all_maps_are_group_automorphisms": true
+      },
+      {
+        "prime": 19,
+        "curve_b": 1,
+        "curve_points_including_infinity": 12,
+        "beta": 7,
+        "beta_hex": "0x7",
+        "beta_cubed_mod_p": 1,
+        "beta_squared_plus_beta_plus_one_mod_p": 0,
+        "automorphisms_checked": 6,
+        "group_law_pairs_checked": 468,
+        "distinct_maps": 6,
+        "all_maps_are_group_automorphisms": true
+      },
+      {
+        "prime": 31,
+        "curve_b": 1,
+        "curve_points_including_infinity": 36,
+        "beta": 25,
+        "beta_hex": "0x19",
+        "beta_cubed_mod_p": 1,
+        "beta_squared_plus_beta_plus_one_mod_p": 0,
+        "automorphisms_checked": 6,
+        "group_law_pairs_checked": 3996,
+        "distinct_maps": 6,
+        "all_maps_are_group_automorphisms": true
+      }
+    ]
+  },
+  "paper_window_counts": {
+    "W8_exponent_bits": 16,
+    "W8_ring_residues": 65536,
+    "W8_orbits": 10924,
+    "W8_signed_half_table_points": 32768,
+    "W8_unit_orbit_table_reduction_vs_signed_percent": 66.662598,
+    "W9_exponent_bits": 18,
+    "W9_ring_residues": 262144,
+    "W9_orbits": 43692,
+    "W9_signed_half_table_points": 131072,
+    "W9_unit_orbit_table_reduction_vs_signed_percent": 66.665649,
+    "warning": "Table-entry reduction is not gate reduction; the paper reports about 4.5% lower complete W=8 window Toffoli cost because point-addition arithmetic dominates."
+  },
+  "safety": {
+    "private_key_or_candidate_scalar_search_performed": false,
+    "private_key_material_generated_or_stored": false,
+    "transactions_constructed_or_signed": false,
+    "physical_qpu_jobs_submitted": false
+  }
+}

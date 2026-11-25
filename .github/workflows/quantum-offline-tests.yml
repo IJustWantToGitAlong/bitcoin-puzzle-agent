@@ -26,6 +26,7 @@ on:
       - "scripts/grover_query_estimator.py"
       - "scripts/grover_toy_simulator.py"
       - "scripts/odd_signed_window_recode.py"
+      - "scripts/unit_orbit_window.py"
       - "scripts/portable_bell_qasm.py"
       - "scripts/openquantum_result_adapter.py"
       - "schemas/**"
@@ -40,6 +41,7 @@ on:
       - "tests/test_grover_query_estimator.py"
       - "tests/test_grover_toy_simulator.py"
       - "tests/test_odd_signed_window_recode.py"
+      - "tests/test_unit_orbit_window.py"
       - "tests/test_portable_bell_qasm.py"
       - "tests/test_openquantum_result_adapter.py"
       - "scripts/verify_external_shor_ecdlp_snapshot.py"
@@ -47,10 +49,12 @@ on:
       - "tests/test_shor_run_splitting_frontier.py"
       - "reports/shor_run_splitting_frontier.json"
       - "docs/quantum-resource-frontier.md"
+      - "reports/unit_orbit_window.json"
       - "scripts/shor_run_splitting_frontier.py"
       - "tests/test_shor_run_splitting_frontier.py"
       - "reports/shor_run_splitting_frontier.json"
       - "docs/quantum-resource-frontier.md"
+      - "reports/unit_orbit_window.json"
       - "tests/test_external_shor_ecdlp_snapshot.py"
       - "reports/external_shor_ecdlp_snapshot.json"
       - "scripts/classical_ecdlp_frontier.py"
@@ -68,7 +72,9 @@ on:
   pull_request:
     paths:
       - "scripts/odd_signed_window_recode.py"
+      - "scripts/unit_orbit_window.py"
       - "tests/test_odd_signed_window_recode.py"
+      - "tests/test_unit_orbit_window.py"
       - "scripts/bell_state_mle.py"
       - "scripts/bell_tomography_bootstrap.py"
       - "scripts/quantum_statistics.py"
@@ -152,6 +158,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_grover_toy_simulator.py' -v
       - name: Test odd signed-window recoding
         run: python -m unittest discover -s tests -p 'test_odd_signed_window_recode.py' -v
+      - name: Test six-unit window orbit structure and curve automorphisms
+        run: python -m unittest discover -s tests -p 'test_unit_orbit_window.py' -v
       - name: Test provider-neutral Bell QASM bundle
         run: python -m unittest discover -s tests -p 'test_portable_bell_qasm.py' -v
       - name: Test Open Quantum result adapter
