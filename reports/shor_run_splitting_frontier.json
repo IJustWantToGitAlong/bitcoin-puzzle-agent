@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-25T19:02:25.732455+00:00",
+  "classification": "reproducible arithmetic over published logical-circuit counts and simulated trials; not physical QPU execution",
+  "source": {
+    "paper": "https://arxiv.org/abs/2611.31585",
+    "version": "v1",
+    "submitted_utc": "2026-11-23T21:29:20Z",
+    "pdf_date": "2026-11-25",
+    "code_and_data": "https://github.com/a85tract/secp256k1-shor-runs",
+    "authors": [
+      "Yicheng Guang",
+      "Yuliang Xiong",
+      "Yueqi Chen",
+      "Xun Gao"
+    ]
+  },
+  "scope": {
+    "problem": "secp256k1 ECDLP for a known public curve point",
+    "run_definition": "one coherent logical computation from first gate through measurement",
+    "per_run_volume": "peak logical qubits multiplied by Toffoli count",
+    "total_volume": "sum of per-run volumes including all runs",
+    "total_volume_budget": "10 times the total volume of three baseline runs",
+    "classical_postprocessing_budget": "2^40 operations",
+    "not_scope": "Puzzle #71 address-only HASH160 preimage search"
+  },
+  "baseline": {
+    "runs": 3,
+    "logical_qubits_per_run": 1457,
+    "toffoli_per_run": 39255168,
+    "largest_run_volume": 57194779776,
+    "total_volume": 171584339328
+  },
+  "configurations": [
+    {
+      "id": "unit_orbit_full_last",
+      "label": "Unit-orbit windows, full last window",
+      "runs": 79,
+      "logical_qubits_per_run": 1246,
+      "toffoli_per_run": 12626051,
+      "trials_succeeded": 563,
+      "trials_total": 563,
+      "largest_run_volume": 15732059546,
+      "total_volume": 1242832704134,
+      "largest_run_over_baseline_exact": "0.2750611088566769272282476075461338270789",
+      "largest_run_shrink_factor_exact": "3.635555764886627514675693562239457341042",
+      "total_volume_over_baseline_exact": "7.243275866559159083677186998714857446410",
+      "reported_largest_run_ratio": "0.2751",
+      "reported_total_volume_ratio": "7.24",
+      "arithmetic_matches_reported_rounding": true
+    },
+    {
+      "id": "mixed_radix_full_last",
+      "label": "Mixed-radix windows, full last window",
+      "runs": 110,
+      "logical_qubits_per_run": 1246,
+      "toffoli_per_run": 12264316,
+      "trials_succeeded": 563,
+      "trials_total": 563,
+      "largest_run_volume": 15281337736,
+      "total_volume": 1680947150960,
+      "largest_run_over_baseline_exact": "0.2671806377408648630863468542293841386816",
+      "largest_run_shrink_factor_exact": "3.742786185613822101313970985190455187254",
+      "total_volume_over_baseline_exact": "9.796623383831711646499384655077418418324",
+      "reported_largest_run_ratio": "0.2672",
+      "reported_total_volume_ratio": "9.80",
+      "arithmetic_matches_reported_rounding": true
+    },
+    {
+      "id": "mixed_radix_root_sign",
+      "label": "Mixed-radix windows, root-sign last addition",
+      "runs": 102,
+      "logical_qubits_per_run": 1246,
+      "toffoli_per_run": 11866224,
+      "trials_succeeded": 563,
+      "trials_total": 563,
+      "largest_run_volume": 14785315104,
+      "total_volume": 1508102140608,
+      "largest_run_over_baseline_exact": "0.2585081219283616321621134936494802948361",
+      "largest_run_shrink_factor_exact": "3.868350412127949735172583576477830066272",
+      "total_volume_over_baseline_exact": "8.789276145564295493511858784082330024426",
+      "reported_largest_run_ratio": "0.2585",
+      "reported_total_volume_ratio": "8.79",
+      "arithmetic_matches_reported_rounding": true
+    }
+  ],
+  "window_options": [
+    {
+      "name": "baseline unsigned 16-bit",
+      "bits": 16,
+      "table_points": 65536,
+      "toffoli": 1392608,
+      "qubits": 1457
+    },
+    {
+      "name": "signed 16-bit on borrowed core",
+      "bits": 16,
+      "table_points": 32768,
+      "toffoli": 816538,
+      "qubits": 1244
+    },
+    {
+      "name": "unit-orbit W=8",
+      "bits": 16,
+      "table_points": 10924,
+      "toffoli": 780001,
+      "qubits": 1244
+    },
+    {
+      "name": "unit-orbit W=9",
+      "bits": 18,
+      "table_points": 43692,
+      "toffoli": 912269,
+      "qubits": 1246
+    },
+    {
+      "name": "mixed-radix",
+      "bits": "16.807",
+      "table_points": 19116,
+      "toffoli": 813221,
+      "qubits": 1245
+    },
+    {
+      "name": "root-sign last addition",
+      "bits": 18,
+      "table_points": 43692,
+      "toffoli": 514177,
+      "qubits": 1246
+    }
+  ],
+  "gain_attribution_reported": {
+    "borrowed_point_addition_core_and_select_swap_reads": 2.01,
+    "window_optimizations": 1.07,
+    "run_splitting": 1.81,
+    "combined_largest_run_shrink_approx": 3.87,
+    "interpretation": "The borrowed point-addition core contributes most; the new window optimizations add a smaller gain, followed by run splitting."
+  },
+  "trial_evidence": {
+    "secp256k1_trials_per_configuration": 563,
+    "successes_per_configuration": 563,
+    "observed": "563/563 for each configuration",
+    "one_sided_exact_binomial_lower_bound": "0.9945069843789378706248907741248850185232",
+    "one_sided_confidence_before_monte_carlo_budget": "0.955",
+    "monte_carlo_confidence_budget_spent": "0.005",
+    "joint_confidence_reported": "at least 0.95",
+    "paper_reported_joint_success_lower_bound": "at least 0.9945",
+    "smaller_curve_exception": "One root-sign trial at 128 bits failed after 9 bad/flagged runs and stopped at the registered 2^40 classical-work budget."
+  },
+  "caveats": [
+    "The 563/563 trials are pre-registered simulated end-to-end harness trials, not physical QPU runs.",
+    "The harness samples ideal run outcome laws and models flagged/bad runs using certified bounds; it is not a noisy physical-device simulation.",
+    "The point-addition core is borrowed from a public ECDSA.Fail entry; approximate-addition failures are handled by the paper's run certificate.",
+    "The independent audit reproduced resource totals and statistical calculations but did not rerun trials, circuit checks, or gate-stream replay.",
+    "Single-qubit rotations are treated as free in the main Toffoli count; the paper bounds 5600 rotations for the smallest run and estimates about 1.5% additional T count at 1e-9 precision.",
+    "Physical code distances, physical-qubit counts, routing, architecture, and runtime are outside the paper's scope.",
+    "The best design uses 102 separate coherent runs; it reduces the largest run, not total work or processor count.",
+    "The seven-level mixed-radix circuits were checked after the full-last-window trials were frozen; authors report no Toffoli or ancilla change."
+  ],
+  "puzzle_71_relevance": {
+    "published_target": "P2PKH HASH160 address only",
+    "shor_requires_public_curve_point": true,
+    "directly_solves_current_target": false,
+    "private_key_or_candidate_scalar_search_performed": false,
+    "note": "This improves logical Shor resources for public-point ECDLP. It does not invert HASH160 or remove the need for a reversible scalar-multiplication plus HASH160 oracle for the current target."
+  },
+  "hardware_execution": {
+    "physical_qpu_jobs_submitted": false,
+    "physical_qpu_execution_claimed": false
+  }
+}
