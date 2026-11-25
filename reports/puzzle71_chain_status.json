@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-11-25T19:06:00.172741+00:00",
+  "status": "ok",
+  "source": "mempool.space public address API",
+  "source_url": "https://mempool.space/api/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
+  "address": "1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
+  "address_type": "mainnet P2PKH",
+  "chain_stats": {
+    "funded_txo_count": 73,
+    "funded_txo_sum": 710196696,
+    "spent_txo_count": 0,
+    "spent_txo_sum": 0,
+    "tx_count": 73
+  },
+  "mempool_stats": {
+    "funded_txo_count": 0,
+    "funded_txo_sum": 0,
+    "spent_txo_count": 0,
+    "spent_txo_sum": 0,
+    "tx_count": 0
+  },
+  "confirmed_balance_sats": 710196696,
+  "confirmed_balance_btc": "7.10196696",
+  "mempool_balance_delta_sats": 0,
+  "public_key_revealed": false,
+  "public_key_reveal_state": "not_yet_revealed",
+  "interpretation": "No confirmed or pending spend is reported for this address; its P2PKH public key remains hidden in the current explorer snapshot.",
+  "limitations": [
+    "Explorer statistics are third-party data and may be delayed or unavailable.",
+    "This monitor detects whether an output to the address has been spent; it does not inspect private keys or search the puzzle interval.",
+    "A status of not_yet_revealed is only as current as the explorer response timestamp."
+  ],
+  "private_key_search_performed": false,
+  "transaction_constructed_or_signed": false
+}
