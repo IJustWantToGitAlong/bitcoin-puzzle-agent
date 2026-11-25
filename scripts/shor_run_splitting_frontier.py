@@ -63,7 +63,7 @@ def build_report() -> dict[str, Any]:
     return {
         "schema_version": 1,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "classification": "reproducible arithmetic over published logical-circuit counts and simulated trials; not physical QPU execution",
+        "classification": "reproducible arithmetic over published logical-circuit counts and statistical summaries; no trial or circuit replay performed; not physical QPU execution",
         "source": {
             "paper": "https://arxiv.org/abs/2611.31585",
             "version": "v1",
@@ -98,6 +98,9 @@ def build_report() -> dict[str, Any]:
         "trial_evidence": {
             "secp256k1_trials_per_configuration": TRIALS,
             "successes_per_configuration": TRIALS,
+            "project_reran_trials": False,
+            "project_reran_circuit_checks": False,
+            "project_reran_gate_stream_replay": False,
             "observed": "563/563 for each configuration",
             "one_sided_exact_binomial_lower_bound": str(lower),
             "one_sided_confidence_before_monte_carlo_budget": "0.955",
