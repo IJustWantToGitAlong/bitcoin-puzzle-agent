@@ -9,6 +9,10 @@ on:
     paths:
       - "scripts/research.py"
       - "scripts/puzzle71_analysis.py"
+      - "scripts/puzzle71_chain_status.py"
+      - "tests/test_puzzle71_chain_status.py"
+      - "reports/puzzle71_chain_status.json"
+      - "docs/bitcoin-puzzle-71-research.md"
       - "scripts/puzzle71_benchmark.py"
       - "scripts/puzzle71_gpu_feasibility.py"
       - "scripts/puzzle71_grover_oracle_component_sensitivity.py"
@@ -72,6 +76,11 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_puzzle71_analysis.py' -v
           python scripts/puzzle71_analysis.py
+
+      - name: Monitor Puzzle #71 public-key reveal condition
+        run: |
+          python -m unittest discover -s tests -p 'test_puzzle71_chain_status.py' -v
+          python scripts/puzzle71_chain_status.py --output reports/puzzle71_chain_status.json --allow-unavailable
 
       - name: Install benchmark dependency
         run: python -m pip install "coincurve==21.0.0" jsonschema
@@ -140,7 +149,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json reports/classical_ecdlp_frontier.json reports/shor_run_splitting_frontier.json reports/github_actions_audit.json
+          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_chain_status.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json reports/classical_ecdlp_frontier.json reports/shor_run_splitting_frontier.json reports/github_actions_audit.json
 
           if git diff --cached --quiet; then
             echo "No report changes to save."
