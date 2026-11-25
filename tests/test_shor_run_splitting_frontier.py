@@ -40,6 +40,10 @@ class ShorRunSplittingFrontierTests(unittest.TestCase):
         self.assertGreater(lower, Decimal("0.9945"))
         self.assertLess(lower, Decimal("0.9946"))
         self.assertEqual(evidence["joint_confidence_reported"], "at least 0.95")
+        self.assertFalse(evidence["project_reran_trials"])
+        self.assertFalse(evidence["project_reran_circuit_checks"])
+        self.assertFalse(evidence["project_reran_gate_stream_replay"])
+        self.assertIn("no trial or circuit replay performed", report["classification"])
         self.assertFalse(report["hardware_execution"]["physical_qpu_execution_claimed"])
 
     def test_window_table_reduction_is_not_equated_to_gate_reduction(self):
