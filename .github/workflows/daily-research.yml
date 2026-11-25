@@ -10,8 +10,11 @@ on:
       - "scripts/research.py"
       - "scripts/puzzle71_analysis.py"
       - "scripts/puzzle71_chain_status.py"
+      - "scripts/puzzle71_cross_script_reveal.py"
+      - "tests/test_puzzle71_cross_script_reveal.py"
+      - "reports/puzzle71_cross_script_reveal.json"
       - "tests/test_puzzle71_chain_status.py"
-      - "reports/puzzle71_chain_status.json"
+      - "reports/puzzle71_chain_status.json reports/puzzle71_cross_script_reveal.json"
       - "docs/bitcoin-puzzle-71-research.md"
       - "scripts/puzzle71_benchmark.py"
       - "scripts/puzzle71_gpu_feasibility.py"
@@ -81,6 +84,11 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_puzzle71_chain_status.py' -v
           python scripts/puzzle71_chain_status.py --output reports/puzzle71_chain_status.json --allow-unavailable
+
+      - name: Monitor same-HASH160 cross-script public-key reveal
+        run: |
+          python -m unittest discover -s tests -p 'test_puzzle71_cross_script_reveal.py' -v
+          python scripts/puzzle71_cross_script_reveal.py --output reports/puzzle71_cross_script_reveal.json --allow-unavailable
 
       - name: Install benchmark dependency
         run: python -m pip install "coincurve==21.0.0" jsonschema
