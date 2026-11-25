@@ -1,6 +1,6 @@
 # Quantum hardware provider access strategy
 
-Last checked: 2026-11-22. Re-checked official Open Quantum QASM format, result bit ordering, account/credit documentation, and IBM Open Plan quota pages. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
+Last checked: 2026-11-25. Re-checked official Open Quantum QASM format, result bit ordering, account/credit documentation, and IBM Open Plan quota pages. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
 
 This project should pursue every legitimate no-cost or sponsored route to real QPU time. A free developer account is not necessarily free hardware access. The system must distinguish physical QPU execution from simulators and must never submit a job to a billable target unless the user has explicitly approved that cost.
 
@@ -145,3 +145,21 @@ These are provider/platform price-list examples, not a verified balance or entit
 Official sources:
 - https://www.openquantum.com/pricing
 - https://docs.openquantum.com/concepts/credits/
+
+
+## Open Quantum billing-control recheck (25 Nov 2026)
+
+The current official SDK reference confirms three defaults that matter for a no-spend experiment:
+
+- `execution_plan="auto"` selects the cheapest available plan rather than guaranteeing Public Compute.
+- `queue_priority="auto"` selects the cheapest priority rather than explicitly fixing Standard.
+- `auto_approve_quote=True` is the default, so a job quote is automatically approved unless the caller overrides it.
+
+For this project, any future user-authorized adapter must explicitly set `execution_plan="public"`, `queue_priority="standard"`, and `auto_approve_quote=False`. A prepare/quote stage must be inspected before job creation. The backend metadata must report `type="QPU"` (not Simulator) and `accepting_jobs=true`.
+
+Public Compute accepts both Spark and Full credits. The platform consumes Spark credits first, then purchased Full credits. Therefore, a zero-cost guard cannot rely only on having Spark credits: the user's account must also have no Full-credit balance available for fallback, and the exact quote must fit within the remaining Spark balance. This project has not inspected the user's account or credit balance and has not submitted an Open Quantum job.
+
+Official sources checked:
+- [SDK job submission defaults and quote behavior](https://docs.openquantum.com/core-sdk/job-submission/)
+- [Backend QPU vs simulator metadata](https://docs.openquantum.com/concepts/backends/)
+- [Spark/Full credit order and Public Compute eligibility](https://docs.openquantum.com/concepts/credits/)
