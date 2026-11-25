@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-25T19:08:47.506939+00:00",
-  "classification": "reproducible arithmetic over published logical-circuit counts and simulated trials; not physical QPU execution",
+  "generated_utc": "2026-11-25T19:10:03.750032+00:00",
+  "classification": "reproducible arithmetic over published logical-circuit counts and statistical summaries; no trial or circuit replay performed; not physical QPU execution",
   "source": {
     "paper": "https://arxiv.org/abs/2611.31585",
     "version": "v1",
@@ -138,6 +138,9 @@
   "trial_evidence": {
     "secp256k1_trials_per_configuration": 563,
     "successes_per_configuration": 563,
+    "project_reran_trials": false,
+    "project_reran_circuit_checks": false,
+    "project_reran_gate_stream_replay": false,
     "observed": "563/563 for each configuration",
     "one_sided_exact_binomial_lower_bound": "0.9945069843789378706248907741248850185232",
     "one_sided_confidence_before_monte_carlo_budget": "0.955",
