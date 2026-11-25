@@ -38,17 +38,24 @@ WINDOWS = (
 def build_report() -> dict[str, Any]:
     baseline_run = BASELINE_QUBITS * BASELINE_TOFFOLI
     baseline_total = BASELINE_RUNS * baseline_run
+    baseline_total_toffoli = BASELINE_RUNS * BASELINE_TOFFOLI
     rows = []
     for name, label, runs, qubits, toffoli, reported_b, reported_t in CONFIGS:
         run_volume = qubits * toffoli
         total_volume = runs * run_volume
+        total_toffoli = runs * toffoli
         b_ratio = Decimal(run_volume) / Decimal(baseline_run)
         t_ratio = Decimal(total_volume) / Decimal(baseline_total)
+        per_run_toffoli_ratio = Decimal(toffoli) / Decimal(BASELINE_TOFFOLI)
+        total_toffoli_ratio = Decimal(total_toffoli) / Decimal(baseline_total_toffoli)
         rows.append({
             "id": name, "label": label, "runs": runs,
             "logical_qubits_per_run": qubits, "toffoli_per_run": toffoli,
             "trials_succeeded": TRIALS, "trials_total": TRIALS,
             "largest_run_volume": run_volume, "total_volume": total_volume,
+            "total_toffoli": total_toffoli,
+            "per_run_toffoli_over_baseline_exact": str(per_run_toffoli_ratio),
+            "total_toffoli_over_baseline_exact": str(total_toffoli_ratio),
             "largest_run_over_baseline_exact": str(b_ratio),
             "largest_run_shrink_factor_exact": str(Decimal(1) / b_ratio),
             "total_volume_over_baseline_exact": str(t_ratio),
@@ -85,6 +92,7 @@ def build_report() -> dict[str, Any]:
             "runs": BASELINE_RUNS, "logical_qubits_per_run": BASELINE_QUBITS,
             "toffoli_per_run": BASELINE_TOFFOLI,
             "largest_run_volume": baseline_run, "total_volume": baseline_total,
+            "total_toffoli": baseline_total_toffoli,
         },
         "configurations": rows,
         "window_options": list(WINDOWS),
