@@ -164,6 +164,8 @@ Official sources checked:
 - [SDK job submission defaults and quote behavior](https://docs.openquantum.com/core-sdk/job-submission/)
 - [Backend QPU vs simulator metadata](https://docs.openquantum.com/concepts/backends/)
 - [Spark/Full credit order and Public Compute eligibility](https://docs.openquantum.com/concepts/credits/)
+- [IonQ Research Credits call, eligibility, and expiry](https://www.ionq.com/programs/research-credits/call-for-proposals)
+- [Amazon Braket current QPU task and per-shot pricing](https://aws.amazon.com/braket/pricing/)
 
 - IBM Resource Units, Open Plan region and mode restrictions: https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview and https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/run-jobs-session
 - IBM November 2026 QPU access changelog (`ibm_kingston`, 180-minute promotion, RU model): https://quantum.cloud.ibm.com/docs/en/guides/changelog-quantum-compute-service
