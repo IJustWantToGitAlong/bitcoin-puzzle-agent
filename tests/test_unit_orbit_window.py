@@ -1,8 +1,9 @@
 import unittest
 
 from scripts.unit_orbit_window import (
-    SECP256K1_P, build_report, enumerate_orbits, expected_histogram,
-    find_beta, unit_orbit, verify_toy_curve,
+    SECP256K1_P, SECP256K1_LAMBDA, SECP256K1_N, build_report,
+    enumerate_orbits, expected_histogram, find_beta, unit_orbit,
+    verify_toy_curve, verify_secp256k1_endomorphism,
 )
 
 
@@ -40,6 +41,11 @@ class UnitOrbitWindowTests(unittest.TestCase):
                 self.assertEqual(result["automorphisms_checked"], 6)
                 self.assertEqual(result["distinct_maps"], 6)
 
+    def test_six_curve_units_match_public_glv_eigenvalues_on_generator(self):
+        result = verify_secp256k1_endomorphism()
+        self.assertEqual((SECP256K1_LAMBDA**2 + SECP256K1_LAMBDA + 1) % SECP256K1_N, 0)
+        self.assertEqual(result["six_unit_images_checked"], 6)
+        self.assertTrue(result["all_six_images_match_public_scalar_eigenvalues"])
     def test_report_distinguishes_table_compression_from_gate_savings(self):
         report = build_report()
         self.assertEqual(report["paper_window_counts"]["W8_orbits"], 10924)
