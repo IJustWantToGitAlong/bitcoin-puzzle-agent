@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-11-25T19:13:31.373108+00:00",
+  "checked_utc": "2026-11-25T19:14:34.205034+00:00",
   "status": "ok",
   "source": "mempool.space public address API",
   "source_url": "https://mempool.space/api/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
@@ -23,9 +23,11 @@
   "confirmed_balance_sats": 710196696,
   "confirmed_balance_btc": "7.10196696",
   "mempool_balance_delta_sats": 0,
-  "public_key_revealed": false,
-  "public_key_reveal_state": "not_yet_revealed",
-  "interpretation": "No confirmed or pending spend is reported for this address; its P2PKH public key remains hidden in the current explorer snapshot.",
+  "address_spend_reveals_public_key": false,
+  "address_spend_reveal_state": "no_spend_seen",
+  "global_public_key_known": null,
+  "global_public_key_status": "not_assessed",
+  "interpretation": "No confirmed or pending spend from this P2PKH address is reported; this does not rule out disclosure through another address/script or an external source.",
   "limitations": [
     "Explorer statistics are third-party data and may be delayed or unavailable.",
     "This monitor detects whether an output to the address has been spent; it does not inspect private keys or search the puzzle interval.",
