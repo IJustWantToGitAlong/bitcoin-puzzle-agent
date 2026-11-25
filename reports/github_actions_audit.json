@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "snapshot_utc": "2026-11-24T21:46:50.609466+00:00",
+  "snapshot_utc": "2026-11-25T06:17:52.012699+00:00",
   "repository": "IJustWantToGitAlong/bitcoin-puzzle-agent",
   "runs_requested": 12,
   "runs_returned": 12,
   "runs": [
     {
-      "run_id": 45494431162,
-      "run_number": 91,
+      "run_id": 45559485532,
+      "run_number": 92,
       "run_attempt": 1,
       "workflow_id": 402120284,
       "workflow_name": "Bitcoin Puzzle Research",
@@ -15,22 +15,22 @@
       "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
-      "created_at": "2026-11-24T21:46:21Z",
-      "updated_at": "2026-11-24T21:46:26Z",
-      "run_started_at": "2026-11-24T21:46:21Z",
+      "created_at": "2026-11-25T06:17:21Z",
+      "updated_at": "2026-11-25T06:17:25Z",
+      "run_started_at": "2026-11-25T06:17:21Z",
       "head_branch": "main",
-      "head_sha": "03d796ed0eabc977318634bb9c83f5006ff1e379",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45494431162",
+      "head_sha": "652fcf50bace4a93ed9ea023ff291f1fbebcb879",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45559485532",
       "jobs": [
         {
-          "job_id": 138801016396,
+          "job_id": 139019469737,
           "name": "research",
           "status": "in_progress",
           "conclusion": null,
-          "started_at": "2026-11-24T21:46:25Z",
+          "started_at": "2026-11-25T06:17:24Z",
           "completed_at": null,
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45494431162/job/138801016396",
-          "runner_name": "GitHub Actions 1000000229",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45559485532/job/139019469737",
+          "runner_name": "GitHub Actions 1000000230",
           "steps": [
             {
               "name": "Set up job",
@@ -126,6 +126,138 @@
               "name": "Post Check out latest main (queued runs use current code)",
               "status": "pending",
               "conclusion": null
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "run_id": 45494431162,
+      "run_number": 91,
+      "run_attempt": 1,
+      "workflow_id": 402120284,
+      "workflow_name": "Bitcoin Puzzle Research",
+      "display_title": "Bitcoin Puzzle Research",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-24T21:46:21Z",
+      "updated_at": "2026-11-24T21:46:56Z",
+      "run_started_at": "2026-11-24T21:46:21Z",
+      "head_branch": "main",
+      "head_sha": "03d796ed0eabc977318634bb9c83f5006ff1e379",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45494431162",
+      "jobs": [
+        {
+          "job_id": 138801016396,
+          "name": "research",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-24T21:46:25Z",
+          "completed_at": "2026-11-24T21:46:55Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45494431162/job/138801016396",
+          "runner_name": "GitHub Actions 1000000229",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check out latest main (queued runs use current code)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run research check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Bitcoin Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install benchmark dependency",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and benchmark fixed public test vector",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Calculate GPU feasibility scenarios",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate Grover oracle component sensitivity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate ideal Grover query counts (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate ideal toy Grover amplitude amplification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and simulate odd signed-window recoding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build portable Bell QASM circuit bundle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify external full-Shor ECDLP benchmark snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save progress and benchmark report",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Check out latest main (queued runs use current code)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
             }
           ]
         }
@@ -1591,146 +1723,19 @@
         }
       ],
       "artifacts": []
-    },
-    {
-      "run_id": 45463492055,
-      "run_number": 86,
-      "run_attempt": 1,
-      "workflow_id": 402120284,
-      "workflow_name": "Bitcoin Puzzle Research",
-      "display_title": "Test exact Lean ECDLP crossover thresholds",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-24T18:48:33Z",
-      "updated_at": "2026-11-24T18:49:09Z",
-      "run_started_at": "2026-11-24T18:48:33Z",
-      "head_branch": "main",
-      "head_sha": "e68de8113e5235b9e428d66ba6c7e2af6fd1d4ab",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45463492055",
-      "jobs": [
-        {
-          "job_id": 138692262243,
-          "name": "research",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-24T18:48:53Z",
-          "completed_at": "2026-11-24T18:49:08Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45463492055/job/138692262243",
-          "runner_name": "GitHub Actions 1000000219",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Check out repository",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run research check",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify Bitcoin Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install benchmark dependency",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and benchmark fixed public test vector",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Calculate GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate ideal Grover query counts (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Simulate ideal toy Grover amplitude amplification",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and simulate odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build portable Bell QASM circuit bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Save progress and benchmark report",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Check out repository",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
     }
   ],
   "active_jobs": [
     {
-      "run_id": 45494431162,
-      "job_id": 138801016396,
+      "run_id": 45559485532,
+      "job_id": 139019469737,
       "name": "research",
       "status": "in_progress",
       "conclusion": null,
-      "started_at": "2026-11-24T21:46:25Z",
+      "started_at": "2026-11-25T06:17:24Z",
       "completed_at": null,
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45494431162/job/138801016396",
-      "runner_name": "GitHub Actions 1000000229",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45559485532/job/139019469737",
+      "runner_name": "GitHub Actions 1000000230",
       "steps": [
         {
           "name": "Set up job",
