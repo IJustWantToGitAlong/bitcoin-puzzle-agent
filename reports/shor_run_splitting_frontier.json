@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-25T19:10:32.113531+00:00",
+  "generated_utc": "2026-11-25T19:11:03.662720+00:00",
   "classification": "reproducible arithmetic over published logical-circuit counts and statistical summaries; no trial or circuit replay performed; not physical QPU execution",
   "source": {
     "paper": "https://arxiv.org/abs/2611.31585",
@@ -29,7 +29,8 @@
     "logical_qubits_per_run": 1457,
     "toffoli_per_run": 39255168,
     "largest_run_volume": 57194779776,
-    "total_volume": 171584339328
+    "total_volume": 171584339328,
+    "total_toffoli": 117765504
   },
   "configurations": [
     {
@@ -42,6 +43,9 @@
       "trials_total": 563,
       "largest_run_volume": 15732059546,
       "total_volume": 1242832704134,
+      "total_toffoli": 997458029,
+      "per_run_toffoli_over_baseline_exact": "0.3216404780129841757396121703007359438635",
+      "total_toffoli_over_baseline_exact": "8.469865921008583294476453817919379855072",
       "largest_run_over_baseline_exact": "0.2750611088566769272282476075461338270789",
       "largest_run_shrink_factor_exact": "3.635555764886627514675693562239457341042",
       "total_volume_over_baseline_exact": "7.243275866559159083677186998714857446410",
@@ -59,6 +63,9 @@
       "trials_total": 563,
       "largest_run_volume": 15281337736,
       "total_volume": 1680947150960,
+      "total_toffoli": 1349074760,
+      "per_run_toffoli_over_baseline_exact": "0.3124255129923275325175018993677469422625",
+      "total_toffoli_over_baseline_exact": "11.45560214305200952564173631015072121629",
       "largest_run_over_baseline_exact": "0.2671806377408648630863468542293841386816",
       "largest_run_shrink_factor_exact": "3.742786185613822101313970985190455187254",
       "total_volume_over_baseline_exact": "9.796623383831711646499384655077418418324",
@@ -76,6 +83,9 @@
       "trials_total": 563,
       "largest_run_volume": 14785315104,
       "total_volume": 1508102140608,
+      "total_toffoli": 1210354848,
+      "per_run_toffoli_over_baseline_exact": "0.3022843769258610738845901767634773592104",
+      "total_toffoli_over_baseline_exact": "10.27766881547927651207606600995823021315",
       "largest_run_over_baseline_exact": "0.2585081219283616321621134936494802948361",
       "largest_run_shrink_factor_exact": "3.868350412127949735172583576477830066272",
       "total_volume_over_baseline_exact": "8.789276145564295493511858784082330024426",

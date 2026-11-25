@@ -1,10 +1,686 @@
 {
   "schema_version": 1,
-  "snapshot_utc": "2026-11-25T19:10:40.719955+00:00",
+  "snapshot_utc": "2026-11-25T19:11:12.747431+00:00",
   "repository": "IJustWantToGitAlong/bitcoin-puzzle-agent",
   "runs_requested": 12,
   "runs_returned": 12,
   "runs": [
+    {
+      "run_id": 45682585300,
+      "run_number": 101,
+      "run_attempt": 1,
+      "workflow_id": 402120284,
+      "workflow_name": "Bitcoin Puzzle Research",
+      "display_title": "Clarify total Toffoli cost of Shor run splitting",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-11-25T19:10:43Z",
+      "updated_at": "2026-11-25T19:10:48Z",
+      "run_started_at": "2026-11-25T19:10:43Z",
+      "head_branch": "main",
+      "head_sha": "b3ca1676747000fa59f4c12e2c7f2e9371290b4d",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682585300",
+      "jobs": [
+        {
+          "job_id": 139446715723,
+          "name": "research",
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-11-25T19:10:48Z",
+          "completed_at": null,
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682585300/job/139446715723",
+          "runner_name": "GitHub Actions 1000000245",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check out latest main (queued runs use current code)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run research check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Bitcoin Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Monitor Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install benchmark dependency",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and benchmark fixed public test vector",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Calculate GPU feasibility scenarios",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate Grover oracle component sensitivity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate ideal Grover query counts (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate ideal toy Grover amplitude amplification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and simulate odd signed-window recoding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build portable Bell QASM circuit bundle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify external full-Shor ECDLP benchmark snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce multi-run Shor resource frontier (paper data only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Save progress and benchmark report",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "pending",
+              "conclusion": null
+            },
+            {
+              "name": "Post Check out latest main (queued runs use current code)",
+              "status": "pending",
+              "conclusion": null
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "run_id": 45682584989,
+      "run_number": 75,
+      "run_attempt": 1,
+      "workflow_id": 424200410,
+      "workflow_name": "Quantum Offline Tests",
+      "display_title": "Clarify total Toffoli cost of Shor run splitting",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-11-25T19:10:43Z",
+      "updated_at": "2026-11-25T19:10:47Z",
+      "run_started_at": "2026-11-25T19:10:43Z",
+      "head_branch": "main",
+      "head_sha": "b3ca1676747000fa59f4c12e2c7f2e9371290b4d",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682584989",
+      "jobs": [
+        {
+          "job_id": 139446698241,
+          "name": "offline",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-25T19:10:46Z",
+          "completed_at": "2026-11-25T19:11:05Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682584989/job/139446698241",
+          "runner_name": "GitHub Actions 1000000244",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install offline test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate workflow YAML and shared QPU budget gates",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fail-closed IBM QPU budget ledger",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify external full-Shor ECDLP benchmark snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test multi-run Shor resource arithmetic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test read-only GitHub Actions run and artifact audit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test classical ECDLP crossover arithmetic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fixed-vector CPU benchmark math",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test GPU feasibility scenarios",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Grover oracle component sensitivity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test ideal Grover query estimator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test ideal toy Grover simulator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test odd signed-window recoding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test provider-neutral Bell QASM bundle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Open Quantum result adapter",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test physical MLE estimator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test bootstrap entanglement metrics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test confidence intervals",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test provider-neutral result adapter",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "run_id": 45682563837,
+      "run_number": 74,
+      "run_attempt": 1,
+      "workflow_id": 424200410,
+      "workflow_name": "Quantum Offline Tests",
+      "display_title": "Test peak versus total Shor Toffoli work",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-25T19:10:36Z",
+      "updated_at": "2026-11-25T19:11:00Z",
+      "run_started_at": "2026-11-25T19:10:36Z",
+      "head_branch": "main",
+      "head_sha": "13af298451c85ddbfe6a3d85371775d7438d2ca3",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682563837",
+      "jobs": [
+        {
+          "job_id": 139446627846,
+          "name": "offline",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-25T19:10:40Z",
+          "completed_at": "2026-11-25T19:11:00Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682563837/job/139446627846",
+          "runner_name": "GitHub Actions 1000000243",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install offline test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate workflow YAML and shared QPU budget gates",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fail-closed IBM QPU budget ledger",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify external full-Shor ECDLP benchmark snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test multi-run Shor resource arithmetic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test read-only GitHub Actions run and artifact audit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test classical ECDLP crossover arithmetic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fixed-vector CPU benchmark math",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test GPU feasibility scenarios",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Grover oracle component sensitivity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test ideal Grover query estimator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test ideal toy Grover simulator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test odd signed-window recoding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test provider-neutral Bell QASM bundle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Open Quantum result adapter",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test physical MLE estimator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test bootstrap entanglement metrics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test confidence intervals",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test provider-neutral result adapter",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "run_id": 45682563831,
+      "run_number": 100,
+      "run_attempt": 1,
+      "workflow_id": 402120284,
+      "workflow_name": "Bitcoin Puzzle Research",
+      "display_title": "Test peak versus total Shor Toffoli work",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-11-25T19:10:36Z",
+      "updated_at": "2026-11-25T19:10:44Z",
+      "run_started_at": "2026-11-25T19:10:36Z",
+      "head_branch": "main",
+      "head_sha": "13af298451c85ddbfe6a3d85371775d7438d2ca3",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682563831",
+      "jobs": [],
+      "artifacts": []
+    },
+    {
+      "run_id": 45682557456,
+      "run_number": 99,
+      "run_attempt": 1,
+      "workflow_id": 402120284,
+      "workflow_name": "Bitcoin Puzzle Research",
+      "display_title": "Add total Toffoli accounting to Shor run frontier",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-11-25T19:10:34Z",
+      "updated_at": "2026-11-25T19:10:38Z",
+      "run_started_at": "2026-11-25T19:10:34Z",
+      "head_branch": "main",
+      "head_sha": "5e992e26d7dd77620701ab57f54dc8262b4b55b9",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682557456",
+      "jobs": [],
+      "artifacts": []
+    },
+    {
+      "run_id": 45682557380,
+      "run_number": 73,
+      "run_attempt": 1,
+      "workflow_id": 424200410,
+      "workflow_name": "Quantum Offline Tests",
+      "display_title": "Add total Toffoli accounting to Shor run frontier",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-25T19:10:34Z",
+      "updated_at": "2026-11-25T19:11:01Z",
+      "run_started_at": "2026-11-25T19:10:34Z",
+      "head_branch": "main",
+      "head_sha": "5e992e26d7dd77620701ab57f54dc8262b4b55b9",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682557380",
+      "jobs": [
+        {
+          "job_id": 139446604670,
+          "name": "offline",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-25T19:10:37Z",
+          "completed_at": "2026-11-25T19:11:00Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682557380/job/139446604670",
+          "runner_name": "GitHub Actions 1000000242",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install offline test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate workflow YAML and shared QPU budget gates",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fail-closed IBM QPU budget ledger",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify external full-Shor ECDLP benchmark snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test multi-run Shor resource arithmetic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test read-only GitHub Actions run and artifact audit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test classical ECDLP crossover arithmetic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fixed-vector CPU benchmark math",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test GPU feasibility scenarios",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Grover oracle component sensitivity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test ideal Grover query estimator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test ideal toy Grover simulator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test odd signed-window recoding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test provider-neutral Bell QASM bundle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test Open Quantum result adapter",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test physical MLE estimator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test bootstrap entanglement metrics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test confidence intervals",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test provider-neutral result adapter",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
     {
       "run_id": 45682483005,
       "run_number": 98,
@@ -13,10 +689,10 @@
       "workflow_name": "Bitcoin Puzzle Research",
       "display_title": "Clarify Shor frontier reproduction limits",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-11-25T19:10:07Z",
-      "updated_at": "2026-11-25T19:10:19Z",
+      "updated_at": "2026-11-25T19:10:46Z",
       "run_started_at": "2026-11-25T19:10:07Z",
       "head_branch": "main",
       "head_sha": "8fde44129005327ce77059377002595d9dc9aab8",
@@ -25,10 +701,10 @@
         {
           "job_id": 139446424220,
           "name": "research",
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "started_at": "2026-11-25T19:10:18Z",
-          "completed_at": null,
+          "completed_at": "2026-11-25T19:10:45Z",
           "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682483005/job/139446424220",
           "runner_name": "GitHub Actions 1000000241",
           "steps": [
@@ -104,38 +780,43 @@
             },
             {
               "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
-              "status": "pending",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "name": "Reproduce multi-run Shor resource frontier (paper data only)",
-              "status": "pending",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
-              "status": "pending",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "name": "Save progress and benchmark report",
-              "status": "pending",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "name": "Post Set up Python",
-              "status": "pending",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             },
             {
               "name": "Post Check out latest main (queued runs use current code)",
-              "status": "pending",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
             }
           ]
         }
@@ -803,936 +1484,19 @@
         }
       ],
       "artifacts": []
-    },
-    {
-      "run_id": 45682206916,
-      "run_number": 69,
-      "run_attempt": 1,
-      "workflow_id": 424200410,
-      "workflow_name": "Quantum Offline Tests",
-      "display_title": "Add independent Puzzle 71 explorer cross-check",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-25T19:08:30Z",
-      "updated_at": "2026-11-25T19:08:58Z",
-      "run_started_at": "2026-11-25T19:08:30Z",
-      "head_branch": "main",
-      "head_sha": "f07de6c490eae23d35d9de95fb1e47097a495c8c",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682206916",
-      "jobs": [
-        {
-          "job_id": 139445384685,
-          "name": "offline",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-25T19:08:34Z",
-          "completed_at": "2026-11-25T19:08:58Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682206916/job/139445384685",
-          "runner_name": "GitHub Actions 1000000236",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install offline test dependencies",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Validate workflow YAML and shared QPU budget gates",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fail-closed IBM QPU budget ledger",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test multi-run Shor resource arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test read-only GitHub Actions run and artifact audit",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test classical ECDLP crossover arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fixed-vector CPU benchmark math",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal Grover query estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Grover simulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral Bell QASM bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Open Quantum result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test physical MLE estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test bootstrap entanglement metrics",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test confidence intervals",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 45682206881,
-      "run_number": 95,
-      "run_attempt": 1,
-      "workflow_id": 402120284,
-      "workflow_name": "Bitcoin Puzzle Research",
-      "display_title": "Add independent Puzzle 71 explorer cross-check",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-25T19:08:30Z",
-      "updated_at": "2026-11-25T19:08:59Z",
-      "run_started_at": "2026-11-25T19:08:30Z",
-      "head_branch": "main",
-      "head_sha": "f07de6c490eae23d35d9de95fb1e47097a495c8c",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682206881",
-      "jobs": [
-        {
-          "job_id": 139445384654,
-          "name": "research",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-25T19:08:33Z",
-          "completed_at": "2026-11-25T19:08:59Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682206881/job/139445384654",
-          "runner_name": "GitHub Actions 1000000235",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Check out latest main (queued runs use current code)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run research check",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify Bitcoin Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Monitor Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install benchmark dependency",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and benchmark fixed public test vector",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Calculate GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate ideal Grover query counts (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Simulate ideal toy Grover amplitude amplification",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and simulate odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build portable Bell QASM circuit bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Reproduce multi-run Shor resource frontier (paper data only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Save progress and benchmark report",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Check out latest main (queued runs use current code)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 45681762456,
-      "run_number": 68,
-      "run_attempt": 1,
-      "workflow_id": 424200410,
-      "workflow_name": "Quantum Offline Tests",
-      "display_title": "Document Puzzle 71 public-key reveal condition",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-25T19:05:52Z",
-      "updated_at": "2026-11-25T19:06:14Z",
-      "run_started_at": "2026-11-25T19:05:52Z",
-      "head_branch": "main",
-      "head_sha": "8817214bc7824274436416ce5f2b0510a2e61eca",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45681762456",
-      "jobs": [
-        {
-          "job_id": 139443843447,
-          "name": "offline",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-25T19:05:55Z",
-          "completed_at": "2026-11-25T19:06:13Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45681762456/job/139443843447",
-          "runner_name": "GitHub Actions 1000000234",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install offline test dependencies",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Validate workflow YAML and shared QPU budget gates",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fail-closed IBM QPU budget ledger",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test multi-run Shor resource arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test read-only GitHub Actions run and artifact audit",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test classical ECDLP crossover arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fixed-vector CPU benchmark math",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal Grover query estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Grover simulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral Bell QASM bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Open Quantum result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test physical MLE estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test bootstrap entanglement metrics",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test confidence intervals",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 45681761335,
-      "run_number": 94,
-      "run_attempt": 1,
-      "workflow_id": 402120284,
-      "workflow_name": "Bitcoin Puzzle Research",
-      "display_title": "Document Puzzle 71 public-key reveal condition",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-25T19:05:51Z",
-      "updated_at": "2026-11-25T19:06:27Z",
-      "run_started_at": "2026-11-25T19:05:51Z",
-      "head_branch": "main",
-      "head_sha": "8817214bc7824274436416ce5f2b0510a2e61eca",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45681761335",
-      "jobs": [
-        {
-          "job_id": 139443838202,
-          "name": "research",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-25T19:05:55Z",
-          "completed_at": "2026-11-25T19:06:26Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45681761335/job/139443838202",
-          "runner_name": "GitHub Actions 1000000233",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Check out latest main (queued runs use current code)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run research check",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify Bitcoin Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Monitor Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install benchmark dependency",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and benchmark fixed public test vector",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Calculate GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate ideal Grover query counts (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Simulate ideal toy Grover amplitude amplification",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and simulate odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build portable Bell QASM circuit bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Reproduce multi-run Shor resource frontier (paper data only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Save progress and benchmark report",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Check out latest main (queued runs use current code)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 45681146875,
-      "run_number": 93,
-      "run_attempt": 1,
-      "workflow_id": 402120284,
-      "workflow_name": "Bitcoin Puzzle Research",
-      "display_title": "Clarify Open Quantum quote and paid-fallback safeguards",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-25T19:02:10Z",
-      "updated_at": "2026-11-25T19:02:40Z",
-      "run_started_at": "2026-11-25T19:02:10Z",
-      "head_branch": "main",
-      "head_sha": "4737b3354dd6b18b4a52039c96b17767e1eec0e0",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45681146875",
-      "jobs": [
-        {
-          "job_id": 139441691909,
-          "name": "research",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-25T19:02:13Z",
-          "completed_at": "2026-11-25T19:02:39Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45681146875/job/139441691909",
-          "runner_name": "GitHub Actions 1000000232",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Check out latest main (queued runs use current code)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run research check",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify Bitcoin Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install benchmark dependency",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and benchmark fixed public test vector",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Calculate GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate ideal Grover query counts (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Simulate ideal toy Grover amplitude amplification",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and simulate odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build portable Bell QASM circuit bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Reproduce multi-run Shor resource frontier (paper data only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Save progress and benchmark report",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Check out latest main (queued runs use current code)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 45681146627,
-      "run_number": 67,
-      "run_attempt": 1,
-      "workflow_id": 424200410,
-      "workflow_name": "Quantum Offline Tests",
-      "display_title": "Clarify Open Quantum quote and paid-fallback safeguards",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-11-25T19:02:10Z",
-      "updated_at": "2026-11-25T19:02:33Z",
-      "run_started_at": "2026-11-25T19:02:10Z",
-      "head_branch": "main",
-      "head_sha": "4737b3354dd6b18b4a52039c96b17767e1eec0e0",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45681146627",
-      "jobs": [
-        {
-          "job_id": 139441691033,
-          "name": "offline",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-25T19:02:13Z",
-          "completed_at": "2026-11-25T19:02:33Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45681146627/job/139441691033",
-          "runner_name": "GitHub Actions 1000000231",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install offline test dependencies",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Validate workflow YAML and shared QPU budget gates",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fail-closed IBM QPU budget ledger",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test multi-run Shor resource arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test read-only GitHub Actions run and artifact audit",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test classical ECDLP crossover arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fixed-vector CPU benchmark math",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal Grover query estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Grover simulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral Bell QASM bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Open Quantum result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test physical MLE estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test bootstrap entanglement metrics",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test confidence intervals",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
     }
   ],
   "active_jobs": [
     {
-      "run_id": 45682483005,
-      "job_id": 139446424220,
+      "run_id": 45682585300,
+      "job_id": 139446715723,
       "name": "research",
       "status": "in_progress",
       "conclusion": null,
-      "started_at": "2026-11-25T19:10:18Z",
+      "started_at": "2026-11-25T19:10:48Z",
       "completed_at": null,
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682483005/job/139446424220",
-      "runner_name": "GitHub Actions 1000000241",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/45682585300/job/139446715723",
+      "runner_name": "GitHub Actions 1000000245",
       "steps": [
         {
           "name": "Set up job",
@@ -1806,22 +1570,22 @@
         },
         {
           "name": "Verify external full-Shor ECDLP benchmark snapshot",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
-          "status": "pending",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Reproduce multi-run Shor resource frontier (paper data only)",
-          "status": "pending",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
-          "status": "pending",
+          "status": "in_progress",
           "conclusion": null
         },
         {
