@@ -18,6 +18,9 @@ The local verifier in `scripts/puzzle71_analysis.py` independently checks the Ba
 
 The published target is a P2PKH address (a HASH160 commitment), not the secp256k1 public point. A public-key discrete-log algorithm such as Shor, Pollard kangaroo, or baby-step giant-step is not directly applicable to a HASH160-only record. If a public point becomes available, the problem class changes and can be reassessed. Until then, the public-key reveal condition is a separate hypothesis to monitor.
 
+If a spend reveals the public point Q = kG, the interval restriction must be used before comparing full-curve Shor estimates. The known interval has width N = 2^70, so bounded-DLP algorithms become applicable: baby-step giant-step uses O(2^35) group operations and O(2^35) storage; Pollard kangaroo has expected O(2^35) group operations with low memory (the constant depends on the walk/interval setup). That is a different classical baseline from a generic 256-bit ECDLP. The new 2026 Shor run-splitting paper estimates full secp256k1 public-point ECDLP resources and does not itself solve this bounded interval. We should compare any quantum proposal against the bounded classical baseline, not against a full 256-bit generic search. No kangaroo or BSGS search is run by this project.
+
+
 ### Classical and quantum complexity (high-level)
 
 - The interval contains 2^70 possibilities. Under uniform-key location and a random sequential order, the exact expected number of checks is `(N+1)/2 = 2^69+0.5`, approximately 2^69.
