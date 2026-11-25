@@ -39,6 +39,10 @@ on:
       - "tests/test_portable_bell_qasm.py"
       - "tests/test_openquantum_result_adapter.py"
       - "scripts/verify_external_shor_ecdlp_snapshot.py"
+      - "scripts/shor_run_splitting_frontier.py"
+      - "tests/test_shor_run_splitting_frontier.py"
+      - "reports/shor_run_splitting_frontier.json"
+      - "docs/quantum-resource-frontier.md"
       - "tests/test_external_shor_ecdlp_snapshot.py"
       - "reports/external_shor_ecdlp_snapshot.json"
       - "scripts/classical_ecdlp_frontier.py"
@@ -114,6 +118,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_ibm_quantum_budget.py' -v
       - name: Verify external full-Shor ECDLP benchmark snapshot
         run: python -m unittest discover -s tests -p 'test_external_shor_ecdlp_snapshot.py' -v
+      - name: Test multi-run Shor resource arithmetic
+        run: python -m unittest discover -s tests -p 'test_shor_run_splitting_frontier.py' -v
       - name: Test read-only GitHub Actions run and artifact audit
         run: python -m unittest discover -s tests -p 'test_github_actions_audit.py' -v
       - name: Test classical ECDLP crossover arithmetic
