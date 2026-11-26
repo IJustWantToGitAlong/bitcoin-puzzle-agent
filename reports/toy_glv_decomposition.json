@@ -1,0 +1,1415 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-26T18:32:50.081895+00:00",
+  "classification": "exhaustive toy-curve GLV identity checks and classical joint-multiplication operation counts; no secp256k1 scalar enumeration, no key search, no QPU",
+  "method": {
+    "curves": "y^2 = x^3 + b over small prime fields with prime group order q congruent to 1 mod 3",
+    "endomorphism": "phi(x,y) = (beta*x,y), where beta^3 = 1 and beta != 1",
+    "field_root": "beta^3 = 1 and beta^2 + beta + 1 = 0 mod p",
+    "eigenvalue": "phi(P) = [lambda]P, lambda^2 + lambda + 1 = 0 mod q",
+    "decomposition": "k = k1 + lambda*k2 mod q, with bounded signed toy components",
+    "decomposition_selection": "bounded exhaustive selection on the tiny toy group; not a production lattice reducer",
+    "joint_method": "left-to-right Straus/Shamir two-scalar multiplication with a signed P+Q table entry",
+    "table_accounting": "one P_signed+Q_signed precomputation addition is charged for every toy group element",
+    "decomposition_arithmetic_cost_counted": false,
+    "coverage": "every element of each deliberately tiny toy group is checked against ordinary binary multiplication"
+  },
+  "curves": [
+    {
+      "p": 7,
+      "b": 3,
+      "q": 13,
+      "beta": 4,
+      "lambda": 9,
+      "public_toy_generator": [
+        1,
+        2
+      ],
+      "automorphism_image": [
+        4,
+        2
+      ],
+      "eigenvalue_polynomial_residual": 0,
+      "toy_group_elements_exhaustively_verified": 13,
+      "max_absolute_decomposition_component": 2,
+      "max_component_bits": 2,
+      "max_naive_scalar_bits": 4,
+      "naive_binary_operation_counts": {
+        "doublings_total": 25,
+        "additions_total": 10,
+        "group_operations_total": 35,
+        "average_group_operations_per_element": 2.6923076923076925
+      },
+      "glv_joint_operation_counts": {
+        "doublings_total": 4,
+        "online_additions_total": 14,
+        "table_precompute_additions_total": 13,
+        "group_operations_total_including_precompute": 31,
+        "average_group_operations_per_element_including_precompute": 2.3846153846153846
+      },
+      "toy_operation_reduction_percent": 11.428571428571429,
+      "per_element_checks": [
+        {
+          "toy_group_element": 0,
+          "k1": 0,
+          "k2": 0,
+          "max_component_bits": 0,
+          "naive_binary_bits": 0,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 1,
+          "k1": 1,
+          "k2": 0,
+          "max_component_bits": 1,
+          "naive_binary_bits": 1,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 2,
+          "k1": 2,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 2,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 3,
+          "k1": -1,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 2,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 4,
+          "k1": 0,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 5,
+          "k1": 1,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 6,
+          "k1": 1,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 7,
+          "k1": -1,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 8,
+          "k1": -1,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 9,
+          "k1": 0,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 10,
+          "k1": 1,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 11,
+          "k1": -2,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 12,
+          "k1": -1,
+          "k2": 0,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        }
+      ],
+      "interpretation": "Exhaustive toy-group algebra and classical point-operation simulation only. Operation counts are not reversible Toffoli/T counts or a quantum circuit estimate."
+    },
+    {
+      "p": 13,
+      "b": 2,
+      "q": 19,
+      "beta": 3,
+      "lambda": 11,
+      "public_toy_generator": [
+        1,
+        4
+      ],
+      "automorphism_image": [
+        3,
+        4
+      ],
+      "eigenvalue_polynomial_residual": 0,
+      "toy_group_elements_exhaustively_verified": 19,
+      "max_absolute_decomposition_component": 2,
+      "max_component_bits": 2,
+      "max_naive_scalar_bits": 5,
+      "naive_binary_operation_counts": {
+        "doublings_total": 46,
+        "additions_total": 19,
+        "group_operations_total": 65,
+        "average_group_operations_per_element": 3.4210526315789473
+      },
+      "glv_joint_operation_counts": {
+        "doublings_total": 10,
+        "online_additions_total": 22,
+        "table_precompute_additions_total": 19,
+        "group_operations_total_including_precompute": 51,
+        "average_group_operations_per_element_including_precompute": 2.6842105263157894
+      },
+      "toy_operation_reduction_percent": 21.53846153846154,
+      "per_element_checks": [
+        {
+          "toy_group_element": 0,
+          "k1": 0,
+          "k2": 0,
+          "max_component_bits": 0,
+          "naive_binary_bits": 0,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 1,
+          "k1": 1,
+          "k2": 0,
+          "max_component_bits": 1,
+          "naive_binary_bits": 1,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 2,
+          "k1": 2,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 2,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 3,
+          "k1": 0,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 2,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 4,
+          "k1": 1,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 5,
+          "k1": 2,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 6,
+          "k1": -2,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 7,
+          "k1": -1,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 8,
+          "k1": 0,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 9,
+          "k1": 1,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 10,
+          "k1": -1,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 11,
+          "k1": 0,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 12,
+          "k1": 1,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 13,
+          "k1": 2,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 14,
+          "k1": -2,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 15,
+          "k1": -1,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 16,
+          "k1": 0,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 17,
+          "k1": -2,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 18,
+          "k1": -1,
+          "k2": 0,
+          "max_component_bits": 1,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        }
+      ],
+      "interpretation": "Exhaustive toy-group algebra and classical point-operation simulation only. Operation counts are not reversible Toffoli/T counts or a quantum circuit estimate."
+    },
+    {
+      "p": 31,
+      "b": 3,
+      "q": 43,
+      "beta": 25,
+      "lambda": 36,
+      "public_toy_generator": [
+        1,
+        2
+      ],
+      "automorphism_image": [
+        25,
+        2
+      ],
+      "eigenvalue_polynomial_residual": 0,
+      "toy_group_elements_exhaustively_verified": 43,
+      "max_absolute_decomposition_component": 3,
+      "max_component_bits": 2,
+      "max_naive_scalar_bits": 6,
+      "naive_binary_operation_counts": {
+        "doublings_total": 153,
+        "additions_total": 66,
+        "group_operations_total": 219,
+        "average_group_operations_per_element": 5.093023255813954
+      },
+      "glv_joint_operation_counts": {
+        "doublings_total": 34,
+        "online_additions_total": 68,
+        "table_precompute_additions_total": 43,
+        "group_operations_total_including_precompute": 145,
+        "average_group_operations_per_element_including_precompute": 3.372093023255814
+      },
+      "toy_operation_reduction_percent": 33.789954337899545,
+      "per_element_checks": [
+        {
+          "toy_group_element": 0,
+          "k1": 0,
+          "k2": 0,
+          "max_component_bits": 0,
+          "naive_binary_bits": 0,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 1,
+          "k1": 1,
+          "k2": 0,
+          "max_component_bits": 1,
+          "naive_binary_bits": 1,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 2,
+          "k1": 2,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 2,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 3,
+          "k1": 3,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 2,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 4,
+          "k1": -3,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 5,
+          "k1": -2,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 6,
+          "k1": -1,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 7,
+          "k1": 0,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 8,
+          "k1": 1,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 9,
+          "k1": 2,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 10,
+          "k1": 3,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 11,
+          "k1": -3,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 12,
+          "k1": -2,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 13,
+          "k1": -1,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 14,
+          "k1": 0,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 15,
+          "k1": 1,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 16,
+          "k1": 2,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 17,
+          "k1": 3,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 18,
+          "k1": -3,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 19,
+          "k1": -2,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 20,
+          "k1": -1,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 21,
+          "k1": 0,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 22,
+          "k1": 0,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 23,
+          "k1": 1,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 24,
+          "k1": 2,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 25,
+          "k1": 3,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 26,
+          "k1": -3,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 27,
+          "k1": -2,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 28,
+          "k1": -1,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 29,
+          "k1": 0,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 30,
+          "k1": 1,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 31,
+          "k1": 2,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 32,
+          "k1": 3,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 33,
+          "k1": -3,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 34,
+          "k1": -2,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 35,
+          "k1": -1,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 36,
+          "k1": 0,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 37,
+          "k1": 1,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 38,
+          "k1": 2,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 39,
+          "k1": 3,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 40,
+          "k1": -3,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 41,
+          "k1": -2,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 42,
+          "k1": -1,
+          "k2": 0,
+          "max_component_bits": 1,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        }
+      ],
+      "interpretation": "Exhaustive toy-group algebra and classical point-operation simulation only. Operation counts are not reversible Toffoli/T counts or a quantum circuit estimate."
+    },
+    {
+      "p": 61,
+      "b": 2,
+      "q": 61,
+      "beta": 47,
+      "lambda": 13,
+      "public_toy_generator": [
+        1,
+        8
+      ],
+      "automorphism_image": [
+        47,
+        8
+      ],
+      "eigenvalue_polynomial_residual": 0,
+      "toy_group_elements_exhaustively_verified": 61,
+      "max_absolute_decomposition_component": 4,
+      "max_component_bits": 3,
+      "max_naive_scalar_bits": 6,
+      "naive_binary_operation_counts": {
+        "doublings_total": 243,
+        "additions_total": 116,
+        "group_operations_total": 359,
+        "average_group_operations_per_element": 5.885245901639344
+      },
+      "glv_joint_operation_counts": {
+        "doublings_total": 70,
+        "online_additions_total": 102,
+        "table_precompute_additions_total": 61,
+        "group_operations_total_including_precompute": 233,
+        "average_group_operations_per_element_including_precompute": 3.819672131147541
+      },
+      "toy_operation_reduction_percent": 35.0974930362117,
+      "per_element_checks": [
+        {
+          "toy_group_element": 0,
+          "k1": 0,
+          "k2": 0,
+          "max_component_bits": 0,
+          "naive_binary_bits": 0,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 1,
+          "k1": 1,
+          "k2": 0,
+          "max_component_bits": 1,
+          "naive_binary_bits": 1,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 2,
+          "k1": 2,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 2,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 3,
+          "k1": 3,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 2,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 4,
+          "k1": 4,
+          "k2": 0,
+          "max_component_bits": 3,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 5,
+          "k1": -4,
+          "k2": -4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 6,
+          "k1": -3,
+          "k2": -4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 7,
+          "k1": -2,
+          "k2": -4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 3,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 8,
+          "k1": -1,
+          "k2": -4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 9,
+          "k1": 0,
+          "k2": -4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 10,
+          "k1": -3,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 11,
+          "k1": -2,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 12,
+          "k1": -1,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 13,
+          "k1": 0,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 14,
+          "k1": 1,
+          "k2": 1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 15,
+          "k1": 2,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 4,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 16,
+          "k1": 3,
+          "k2": 1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 17,
+          "k1": 4,
+          "k2": 1,
+          "max_component_bits": 3,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 18,
+          "k1": -4,
+          "k2": -3,
+          "max_component_bits": 3,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 19,
+          "k1": -3,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 20,
+          "k1": -2,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 21,
+          "k1": -1,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 22,
+          "k1": 0,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 23,
+          "k1": 1,
+          "k2": -3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 24,
+          "k1": -2,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 25,
+          "k1": -1,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 26,
+          "k1": 0,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 27,
+          "k1": 1,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 28,
+          "k1": 2,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 29,
+          "k1": 3,
+          "k2": 2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 30,
+          "k1": 4,
+          "k2": 2,
+          "max_component_bits": 3,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 31,
+          "k1": -4,
+          "k2": -2,
+          "max_component_bits": 3,
+          "naive_binary_bits": 5,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 32,
+          "k1": -3,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 33,
+          "k1": -2,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 34,
+          "k1": -1,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 35,
+          "k1": 0,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 36,
+          "k1": 1,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 37,
+          "k1": 2,
+          "k2": -2,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 38,
+          "k1": -1,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 39,
+          "k1": 0,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 40,
+          "k1": 1,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 41,
+          "k1": 2,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 42,
+          "k1": 3,
+          "k2": 3,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 43,
+          "k1": 4,
+          "k2": 3,
+          "max_component_bits": 3,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 44,
+          "k1": -4,
+          "k2": -1,
+          "max_component_bits": 3,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 45,
+          "k1": -3,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 46,
+          "k1": -2,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 47,
+          "k1": -1,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 48,
+          "k1": 0,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 49,
+          "k1": 1,
+          "k2": -1,
+          "max_component_bits": 1,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 50,
+          "k1": 2,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 51,
+          "k1": 3,
+          "k2": -1,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 52,
+          "k1": 0,
+          "k2": 4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 53,
+          "k1": 1,
+          "k2": 4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 54,
+          "k1": 2,
+          "k2": 4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 55,
+          "k1": 3,
+          "k2": 4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 56,
+          "k1": 4,
+          "k2": 4,
+          "max_component_bits": 3,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 57,
+          "k1": -4,
+          "k2": 0,
+          "max_component_bits": 3,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 58,
+          "k1": -3,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 59,
+          "k1": -2,
+          "k2": 0,
+          "max_component_bits": 2,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        },
+        {
+          "toy_group_element": 60,
+          "k1": -1,
+          "k2": 0,
+          "max_component_bits": 1,
+          "naive_binary_bits": 6,
+          "decomposition_identity_verified": true,
+          "joint_multiplication_verified": true
+        }
+      ],
+      "interpretation": "Exhaustive toy-group algebra and classical point-operation simulation only. Operation counts are not reversible Toffoli/T counts or a quantum circuit estimate."
+    }
+  ],
+  "aggregate": {
+    "toy_groups": 4,
+    "toy_group_elements_checked": 136,
+    "mean_naive_group_operations_per_element_unweighted_by_curve": 4.272907370334984,
+    "mean_glv_group_operations_per_element_unweighted_by_curve": 3.065147766333632,
+    "mean_operation_reduction_percent_unweighted_by_curve": 25.463620085286053,
+    "pooled_naive_group_operations_per_element": 4.985294117647059,
+    "pooled_glv_group_operations_per_element": 3.3823529411764706,
+    "pooled_operation_reduction_percent": 32.15339233038348
+  },
+  "limitations": [
+    "The groups are tiny toy groups, not secp256k1 and not cryptographic instances.",
+    "Exhaustive toy group-element checks are correctness tests, not a private-key or candidate-scalar search.",
+    "The classical point-operation model is not a reversible circuit and omits coherent decomposition, QROM, uncomputation, ancillas, T-count, Toffoli count, depth, and fault tolerance.",
+    "The toy operation comparison excludes the arithmetic cost of computing the decomposition; it includes one joint-table precomputation addition per element.",
+    "No secp256k1 scalar values were enumerated or decomposed.",
+    "No physical QPU jobs were submitted."
+  ],
+  "safety": {
+    "secp256k1_scalar_enumeration_performed": false,
+    "private_key_material_generated_or_stored": false,
+    "transactions_constructed_or_signed": false,
+    "physical_qpu_jobs_submitted": false
+  }
+}
