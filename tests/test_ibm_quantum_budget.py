@@ -1,8 +1,10 @@
 import json
+import os
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts.ibm_quantum_budget import (
     ALLOWED_BACKEND,
@@ -117,6 +119,23 @@ class IBMQuantumBudgetTests(unittest.TestCase):
         self.assertEqual(data["reservations"][0]["backend"], ALLOWED_BACKEND)
         self.assertEqual(data["reservations"][0]["jobs"], 5)
         self.assertEqual(data["reservations"][0]["shots"], 107520)
+
+    def test_temporary_test_ledger_does_not_export_fake_github_authorization(self):
+        self.write(enabled_ledger())
+        env_file = Path(self.temp.name) / "github_env"
+        with patch.dict(os.environ, {"GITHUB_ENV": str(env_file), "GITHUB_ACTIONS": "true"}):
+            reserve_budget(self.path, **self.reserve_kwargs())
+        self.assertFalse(env_file.exists())
+
+    def test_real_default_ledger_exports_authorization_only_in_actions(self):
+        self.write(enabled_ledger())
+        env_file = Path(self.temp.name) / "github_env"
+        with patch("scripts.ibm_quantum_budget.DEFAULT_LEDGER", self.path):
+            with patch.dict(os.environ, {"GITHUB_ENV": str(env_file), "GITHUB_ACTIONS": "true"}):
+                reserve_budget(self.path, **self.reserve_kwargs())
+        exported = env_file.read_text(encoding="utf-8")
+        self.assertIn("IQP_BUDGET_RESERVED=1", exported)
+        self.assertIn("IQP_BUDGET_RESERVATION_RUN_ID=123", exported)
 
     def test_identical_reservation_is_idempotent(self):
         self.write(enabled_ledger())
