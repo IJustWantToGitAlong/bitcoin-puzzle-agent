@@ -17,6 +17,8 @@ class ToyGLVDecompositionTests(unittest.TestCase):
                 curve = find_glv_toy_curve(p, b)
                 self.assertEqual(curve["q"], expected_q)
                 self.assertEqual(curve["q"] % 3, 1)
+                self.assertEqual(pow(curve["beta"], 3, p), 1)
+                self.assertEqual((curve["beta"]**2 + curve["beta"] + 1) % p, 0)
                 self.assertEqual((curve["lambda"]**2 + curve["lambda"] + 1) % expected_q, 0)
 
     def test_every_toy_group_element_has_a_small_signed_decomposition(self):
