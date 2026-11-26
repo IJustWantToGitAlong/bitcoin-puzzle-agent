@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - "scripts/research.py"
+      - "scripts/ibm_quantum_budget.py"
+      - "tests/test_ibm_quantum_budget.py"
+      - "reports/ibm_quantum_budget.json"
       - "scripts/puzzle71_analysis.py"
       - "scripts/puzzle71_chain_status.py"
       - "tests/test_puzzle71_chain_status.py"
@@ -79,6 +82,9 @@ jobs:
 
       - name: Run research check
         run: python scripts/research.py
+ 
+      - name: Test fail-closed IBM QPU budget and test-environment isolation
+        run: python -m unittest discover -s tests -p 'test_ibm_quantum_budget.py' -v
 
       - name: Verify Bitcoin Puzzle #71 metadata
         run: |
