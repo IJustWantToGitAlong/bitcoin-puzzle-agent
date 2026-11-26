@@ -241,6 +241,7 @@ def verify_circuit(gates: list[tuple]) -> dict:
 
 
 def build_report() -> dict:
+    curve = find_glv_toy_curve(FIELD_P, CURVE_B)
     gates = build_qrom_gates()
     toffoli_count = sum(gate[0] == "toffoli" for gate in gates)
     x_count = sum(gate[0] == "x" for gate in gates)
