@@ -219,3 +219,8 @@ Official sources checked:
 - [AQT current User Program status](https://aqt.lbl.gov/about-aqt/collaborate-with-us/)
 - [AQT older proposal guide (conflicting annual-call wording)](https://aqt.lbl.gov/about-aqt/collaborate-with-us/user-letter-of-intent-and-proposal-guide/)
 - [Amazon Braket current QPU and infrastructure pricing](https://aws.amazon.com/braket/pricing/)
+
+
+## IBM budget authorization isolation (26 November 2026)
+
+A workflow-log review found that unit tests reserving against temporary fixture ledgers were writing `IQP_BUDGET_RESERVED` into GitHub Actions' `GITHUB_ENV`. Although no QPU step ran in the offline test workflow, that synthetic flag could have appeared in later steps. The guard now exports the authorization variables only when the reservation uses the repository's actual default shared ledger and the process is running in GitHub Actions. Regression tests cover both the isolated temporary-ledger case and the intended default-ledger case. The real ledger remains disabled with zero verified runtime and no reservations.
