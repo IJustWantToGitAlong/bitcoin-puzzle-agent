@@ -257,6 +257,19 @@ If the provider accepts multiple circuits in one task, the task component may be
 
 For any actual submission, still require: no purchased Full-credit balance, Auto Refill disabled, Public Compute + Standard priority, `auto_approve_quote=False`, physical `type="QPU"`, live Online/accepting status, and an exact quote fully covered by remaining Spark credits. No account, balance, live quote, or target status has been verified for this project, and no job has been submitted.
 
+The same conservative hardware workload configured for the IBM workflow—**5 repetitions × 21 circuits × 1,024 shots = 105 tasks (if one task per circuit per repetition) and 107,520 shots**—has this list-price estimate:
+
+| Public backend | 105 task fees | 107,520 shot fees | Estimated total |
+|---|---:|---:|---:|
+| Rigetti Cepheus-1-108Q | $18.90 | $27.42 | **$46.32** |
+| IQM Garnet | $18.90 | $93.54 | **$112.44** |
+| IQM Emerald | $18.90 | $103.22 | **$122.12** |
+| AQT IBEX Q1 | $18.90 | $1,516.03 | **$1,534.93** |
+| IonQ Forte-1 | $18.90 | $5,160.96 | **$5,179.86** |
+
+At the published rates, Rigetti is the only listed backend that appears to fit this full 5×1,024-shot experiment inside the $50 Spark allowance, with only about $3.68 of headroom. This is a **price-list calculation, not a quote or an entitlement**; batching, platform changes, backend status, task interpretation, and any additional charges can change the result. A prepared quote below the actual Spark balance is mandatory. If the quote is above the balance, reduce shots/repetitions or abort—never fall back to Full credits or Auto Refill.
+
+
 Official sources:
 - [Open Quantum current Public/Private price list and $50 signup credits](https://www.openquantum.com/pricing)
 - [Open Quantum credits and Spark/Full consumption order](https://docs.openquantum.com/concepts/credits/)
