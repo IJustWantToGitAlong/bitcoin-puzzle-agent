@@ -1,4 +1,9 @@
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from scripts.toy_glv_reversible_qrom import (
     ANCILLA_START,
@@ -12,6 +17,7 @@ from scripts.toy_glv_reversible_qrom import (
     build_report,
     expected_output_word,
     input_state,
+    qrom_row_order,
     verify_circuit,
 )
 
@@ -26,6 +32,10 @@ class ToyGLVReversibleQROMTests(unittest.TestCase):
         self.assertEqual(report["registers"]["total_logical_qubits"], TOTAL_QUBITS)
         self.assertEqual(report["gate_counts"]["toffoli_total"], 670)
         self.assertEqual(report["gate_counts"]["toffoli_predicate_compute_uncompute"], 8 * Q)
+        self.assertEqual(report["gate_counts"]["x_total"], 64)
+        self.assertEqual(report["gate_counts"]["binary_order_x_baseline"], 380)
+        self.assertEqual(report["gate_counts"]["total_elementary_gates"], 734)
+        self.assertAlmostEqual(report["gate_counts"]["x_gate_reduction_percent_vs_binary_order"], 83.1578947368)
         self.assertEqual(
             report["gate_counts"]["toffoli_output_xor"],
             report["gate_counts"]["toffoli_total"] - 8 * Q,
@@ -36,6 +46,12 @@ class ToyGLVReversibleQROMTests(unittest.TestCase):
             with self.subTest(k=k):
                 actual = apply_circuit(input_state(k), self.gates)
                 self.assertEqual(actual, input_state(k, expected_output_word(k)))
+
+    def test_row_order_is_a_deterministic_hamiltonian_path(self):
+        order = qrom_row_order()
+        self.assertEqual(order, qrom_row_order())
+        self.assertEqual(sorted(order), list(range(Q)))
+        self.assertTrue(all((a ^ b).bit_count() == 1 for a, b in zip(order, order[1:])))
 
     def test_invalid_inputs_are_identity(self):
         for k in range(Q, 1 << INPUT_BITS):
@@ -61,12 +77,28 @@ class ToyGLVReversibleQROMTests(unittest.TestCase):
         self.assertTrue(report["two_branch_superposition_preserved"])
         self.assertTrue(report["all_ancillas_clean"])
 
+    def test_direct_script_execution_writes_a_verified_report(self):
+        root = Path(__file__).resolve().parents[1]
+        script = root / "scripts" / "toy_glv_reversible_qrom.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "qrom.json"
+            completed = subprocess.run(
+                [sys.executable, str(script), "--output", str(output)],
+                cwd=root, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            report = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(report["gate_counts"]["x_total"], 64)
+            self.assertTrue(report["verification"]["row_order_covers_valid_domain"])
+
     def test_report_disclaims_scalable_or_secp256k1_scope(self):
         report = build_report()
         self.assertFalse(report["safety"]["secp256k1_scalar_enumeration_performed"])
         self.assertFalse(report["safety"]["physical_qpu_jobs_submitted"])
         self.assertFalse(report["method"]["point_addition_included"])
         self.assertFalse(report["method"]["qrom_optimized"])
+        self.assertTrue(report["verification"]["row_order_covers_valid_domain"])
+        self.assertTrue(report["verification"]["adjacent_rows_differ_by_one_bit"])
         self.assertIn("not a scalable arithmetic decomposition", " ".join(report["limitations"]))
 
 
