@@ -208,12 +208,13 @@ The decomposition table is computed classically by bounded exhaustive selection 
 | Resource | Binary row order | Hamming-1 row order |
 |---|---:|---:|
 | Toffoli gates | 670 | 670 |
+| Naive exact 7-T-per-Toffoli estimate | 4,690 T | 4,690 T |
 | X gates for negative controls | 380 | 64 |
 | Total elementary gates in this list | 1,050 | 734 |
 | Logical qubits | 18 | 18 |
 
 A deterministic Warnsdorff-style path visits all 61 valid six-bit addresses exactly once, with every adjacent pair differing in one bit. Instead of independently negating and restoring all zero input controls for every table row, the circuit carries the negative-control mask forward, flips only the bit that changes, and restores the final mask once. This reduces the X count by **83.16%** and the total elementary-gate count in this deliberately simple list by **30.10%**, while leaving the Toffoli count unchanged.
 
-This is a concrete control-update optimization for the toy truth-table circuit, not a scalable QROM result. The reported gate list has no architecture-aware depth schedule; the 670 Toffolis are not converted into T gates, routed gates, or physical error-correction costs. The decomposition lookup is hard-coded as a 61-row table, and no elliptic-curve point addition or scalar multiplication is included. No savings are extrapolated to secp256k1.
+This is a concrete control-update optimization for the toy truth-table circuit, not a scalable QROM result. The reported gate list has no architecture-aware depth schedule. The 4,690-T column is only the naive arithmetic 670 × 7 estimate for exact Toffoli decompositions; it is not a compiled T count and includes no relative-phase Toffoli, circuit-wide cancellation, routing, or physical error-correction optimization. The decomposition lookup is hard-coded as a 61-row table, and no elliptic-curve point addition or scalar multiplication is included. No savings are extrapolated to secp256k1.
 
 Implementation: `scripts/toy_glv_reversible_qrom.py`; exhaustive tests: `tests/test_toy_glv_reversible_qrom.py`; generated resource report: `reports/toy_glv_reversible_qrom.json`.
