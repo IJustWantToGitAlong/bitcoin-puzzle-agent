@@ -29,6 +29,7 @@
     "All other IBM QPU workflows are blocked by the allowlist. Hardware remains manual-only; the required quota-confirmation checkbox is not an API-based quota check.",
     "The exact 5-job/107,520-shot cap matches the conservative tomography workflow. Larger shot/repetition choices are removed from its dispatch inputs.",
     "After 28 days, an old reservation ages out, but the ledger remains locked until the owner performs a fresh dashboard check and manually records the verified remaining runtime.",
-    "No account credentials, quota values, or billing settings are changed by this repository."
+    "No account credentials, quota values, or billing settings are changed by this repository.",
+    "Unit-test reservations use temporary ledgers and never export IQP_BUDGET_RESERVED to later workflow steps; the authorization environment is exported only for the default shared ledger in GitHub Actions."
   ]
 }
