@@ -215,7 +215,15 @@ def reserve_budget(
     os.replace(temp_name, path)
 
     github_env = os.environ.get("GITHUB_ENV")
-    if github_env:
+    # Only a reservation against the repository's real shared ledger in a
+    # GitHub Actions job may authorize later hardware steps. Unit tests use
+    # temporary ledgers; exporting their synthetic reservation would leak a
+    # false-positive authorization into subsequent workflow steps.
+    if (
+        github_env
+        and os.environ.get("GITHUB_ACTIONS") == "true"
+        and path.resolve() == DEFAULT_LEDGER.resolve()
+    ):
         with open(github_env, "a", encoding="utf-8") as handle:
             handle.write("IQP_BUDGET_RESERVED=1\n")
             handle.write(f"IQP_BUDGET_RESERVATION_RUN_ID={run_id}\n")
