@@ -1,6 +1,6 @@
 # Quantum hardware provider access strategy
 
-Last checked: 2026-11-25. Re-checked official Open Quantum QASM format, result bit ordering, account/credit documentation, and IBM Open Plan quota pages. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
+Last checked: 2026-11-26. Re-checked official Open Quantum QASM format, result bit ordering, account/credit documentation, and IBM Open Plan quota pages. Re-check provider terms before every hardware submission; access plans, credits, target availability, and prices change.
 
 This project should pursue every legitimate no-cost or sponsored route to real QPU time. A free developer account is not necessarily free hardware access. The system must distinguish physical QPU execution from simulators and must never submit a job to a billable target unless the user has explicitly approved that cost.
 
@@ -171,3 +171,36 @@ Official sources checked:
 
 - IBM Resource Units, Open Plan region and mode restrictions: https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview and https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/run-jobs-session
 - IBM November 2026 QPU access changelog (`ibm_kingston`, 180-minute promotion, RU model): https://quantum.cloud.ibm.com/docs/en/guides/changelog-quantum-compute-service
+
+
+## 26 November 2026 official-source recheck: Open Quantum, IBM and IonQ
+
+The official Open Quantum pages were rechecked on 26 November. They still document **individual free-account access to real QPUs**, not just simulators: new accounts receive 25 Spark credits ($50 equivalent) every 90 days, with no credit card required. Spark expires 90 days after grant and is accepted only on Public Compute. Current official backend documentation distinguishes physical targets with `type="QPU"` from simulators; the public backend list includes IonQ Forte-1, Rigetti Cepheus-1, IQM Emerald/Garnet, and AQT IBEX-Q1. A live target must still be checked for `status="Online"` and `accepting_jobs=true` before any submission.
+
+### Exact account and secret setup
+
+1. Create an individual account at [Open Quantum](https://www.openquantum.com/) and claim the 25 Spark credits. No academic affiliation is stated as a requirement for this signup offer.
+2. In the portal, open **SDK Keys** and create a key. Keep the secret out of chat and source control. The documented SDK authentication variables are `OPENQUANTUM_CLIENT_ID` and `OPENQUANTUM_CLIENT_SECRET` (the client ID begins with `s_`). The alternative is an SDK-key JSON file referenced by `OPENQUANTUM_SDK_KEY`.
+3. If the user wants repository-side quote checks later, store the two values as GitHub Actions secrets with the exact names `OPENQUANTUM_CLIENT_ID` and `OPENQUANTUM_CLIENT_SECRET`. Do not paste them into a prompt, issue, workflow file, or committed `.env`.
+4. Before any job, inspect the account's Spark balance and expiry, confirm there are **no purchased Full credits available for fallback**, and ensure optional Auto Refill is off.
+5. Discover the target and verify that its metadata says physical `QPU`, not `Simulator`, with `Online` status and `accepting_jobs=true`.
+6. Prepare a quote without submitting. Explicitly choose `execution_plan="public"`, `queue_priority="standard"`, and `auto_approve_quote=False`. Proceed only if the exact quote is fully covered by remaining Spark credits. Priority/Instant queues cost more; Public Compute is shared and its routing is anonymized.
+7. Do not add automatic dispatch until the account, credentials, Spark balance/expiry, Full-credit fallback state, live QPU target, quote, and billing controls have all been independently verified.
+
+**Current project status:** this is the strongest verified additional individual free-QPU route. The user's Open Quantum account, SDK credentials, credit balance, target authorization, and live quote remain unverified. No account was accessed and no Open Quantum job was submitted. The repository's Open Quantum adapter remains result-normalization only; it is not an automatic hardware submitter.
+
+### IBM and IonQ confirmation
+
+IBM's official Open Plan documentation continues to state up to 10 minutes (10 RUs for standard QPU jobs) per 28-day rolling window, with Open Plan instances in `us-east`. The one-time 180-minute promotion requires a non-trial account, at least 20 minutes of use during a 12-month period, and opting in; this account's eligibility and remaining runtime remain unverified. No paid fallback is permitted.
+
+IonQ's current Research Credits page still offers up to $10,000 per accepted proposal, but the applicant must be a verifiable graduate student or faculty member at an accredited institution in a country served by IonQ or its cloud partners. This is not a general free individual signup entitlement. No eligibility is assumed.
+
+Official sources:
+- [Open Quantum free-account onboarding](https://docs.openquantum.com/)
+- [Open Quantum credits and 90-day expiry](https://docs.openquantum.com/concepts/credits/)
+- [Open Quantum physical QPU backend metadata](https://docs.openquantum.com/concepts/backends/)
+- [Open Quantum SDK authentication](https://docs.openquantum.com/mcp/installation/)
+- [Open Quantum quote and spend safeguards](https://docs.openquantum.com/mcp/tools/)
+- [Open Quantum Public Compute pricing and free Spark credits](https://www.openquantum.com/pricing)
+- [IBM Open Plan quota and region](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview)
+- [IonQ Research Credits eligibility](https://www.ionq.com/programs/research-credits/call-for-proposals)
