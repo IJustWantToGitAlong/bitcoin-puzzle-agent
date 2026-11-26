@@ -158,3 +158,32 @@ Reproduction: [\`scripts/unit_orbit_window.py\`](../scripts/unit_orbit_window.py
 
 
 The repository's independent check also derives the public GLV eigenvalue `0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd72`, which satisfies `lambda^2 + lambda + 1 = 0 (mod n)`. It verifies on the standard public generator `G` that all six coordinate maps correspond to scalar eigenvalues `±1`, `±lambda`, and `±lambda^2`. This is a fixed public group-identity check (six double-and-add comparisons), not a search for a private scalar. Because `G` generates the prime-order secp256k1 subgroup and the coordinate maps are group automorphisms, the generator identity establishes the corresponding endomorphism action on that subgroup.
+
+
+## 26 November 2026 update: toy GLV decomposition and joint multiplication
+
+The classical Gallant–Lambert–Vanstone (GLV) method uses a low-degree curve endomorphism \(\Phi\) with eigenvalue \(\lambda\) to decompose a scalar as \(k\equiv k_1+\lambda k_2\pmod q\), then compute \(kP=k_1P+k_2\Phi(P)\). The original method and later lattice-decomposition analysis are described by [Gallant, Lambert and Vanstone (CRYPTO 2001)](https://doi.org/10.1007/3-540-44647-8_11) and [Smith, *Easy scalar decompositions for efficient scalar multiplication*](https://arxiv.org/abs/1310.5250).
+
+This repository now tests that identity on four deliberately tiny \(j=0\) prime-order curves:
+
+| Field prime \(p\) | Curve \(b\) | Group order \(q\) | GLV eigenvalue \(\lambda\) |
+|---:|---:|---:|---:|
+| 7 | 3 | 13 | 9 |
+| 13 | 2 | 19 | 11 |
+| 31 | 3 | 43 | 36 |
+| 61 | 2 | 61 | 13 |
+
+For each curve, the experiment finds a nontrivial cube root \(\beta\), verifies \(\Phi(x,y)=(\beta x,y)\), checks \(\lambda^2+\lambda+1=0\pmod q\), and verifies the point identity for **every element** of the toy subgroup. It also compares ordinary binary multiplication with a signed Straus/Shamir joint multiplication using \(P\), \(\Phi(P)\), and one precomputed signed sum. All **136 toy group elements** pass both the decomposition identity and joint-multiplication comparison.
+
+| Toy curve | Maximum binary scalar bits | Maximum GLV component bits | Classical group-operation reduction |
+|---|---:|---:|---:|
+| \(p=7, q=13\) | 4 | 2 | 11.43% |
+| \(p=13, q=19\) | 5 | 2 | 21.54% |
+| \(p=31, q=43\) | 6 | 2 | 33.79% |
+| \(p=61, q=61\) | 6 | 3 | 35.10% |
+
+Across all 136 elements, the pooled point-operation count falls from 4.9853 to 3.3824 operations per element (**32.15%** in this toy accounting). The GLV side charges one joint-table precomputation addition per element. It does **not** charge the arithmetic needed to compute the scalar decomposition itself, so this is a deliberately limited classical point-operation comparison—not a complete GLV performance claim.
+
+**Quantum caveat:** classical GLV speedups do not automatically carry into Shor's algorithm. A quantum implementation would need a reversible/coherent decomposition of the exponent register, controlled joint multiplication, table generation, cleanup/uncomputation, and exact Toffoli/T/depth/ancilla accounting. That decomposition arithmetic could erase the apparent point-operation savings. This experiment is a correctness foothold for a reversible toy-circuit study, not evidence of a secp256k1 quantum-resource reduction.
+
+Reproduction: [experiment script](../scripts/toy_glv_decomposition.py), [test suite](../tests/test_toy_glv_decomposition.py), and [generated report](../reports/toy_glv_decomposition.json).
