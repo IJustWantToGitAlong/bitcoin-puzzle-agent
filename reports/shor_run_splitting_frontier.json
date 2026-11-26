@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-26T18:55:10.854832+00:00",
+  "generated_utc": "2026-11-26T18:55:43.516097+00:00",
   "classification": "reproducible arithmetic over published logical-circuit counts and statistical summaries; no trial or circuit replay performed; not physical QPU execution",
   "source": {
     "paper": "https://arxiv.org/abs/2611.31585",
