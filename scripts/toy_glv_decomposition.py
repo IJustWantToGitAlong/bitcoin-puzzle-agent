@@ -86,12 +86,16 @@ def find_glv_toy_curve(p: int, b: int) -> dict:
     if not is_prime(q) or q % 3 != 1:
         raise ValueError("toy curve order must be prime and 1 modulo 3")
     beta = find_nontrivial_cube_root(p)
+    if pow(beta, 3, p) != 1 or (beta * beta + beta + 1) % p != 0:
+        raise AssertionError("field cube-root polynomial identity failed")
     P = points[1]
     phi_P = (beta * P[0] % p, P[1])
     lam = next((x for x in range(q) if scalar_mul(x, P, p, b) == phi_P), None)
     if lam is None or (lam * lam + lam + 1) % q != 0 or lam == 1:
         raise AssertionError("endomorphism eigenvalue identity failed")
-    return {"p": p, "b": b, "q": q, "beta": beta, "lambda": lam, "P": P}
+    return {"p": p, "b": b, "q": q, "beta": beta, "beta_cubed_mod_p": pow(beta, 3, p),
+        "beta_polynomial_residual": (beta * beta + beta + 1) % p,
+        "lambda": lam, "P": P}
 
 
 def decompose_toy_scalar(k: int, q: int, lam: int) -> tuple[int, int]:
@@ -240,6 +244,7 @@ def build_report() -> dict:
         "method": {
             "curves": "y^2 = x^3 + b over small prime fields with prime group order q congruent to 1 mod 3",
             "endomorphism": "phi(x,y) = (beta*x,y), where beta^3 = 1 and beta != 1",
+            "field_root": "beta^3 = 1 and beta^2 + beta + 1 = 0 mod p",
             "eigenvalue": "phi(P) = [lambda]P, lambda^2 + lambda + 1 = 0 mod q",
             "decomposition": "k = k1 + lambda*k2 mod q, with bounded signed toy components",
             "decomposition_selection": "bounded exhaustive selection on the tiny toy group; not a production lattice reducer",
