@@ -20,6 +20,7 @@ on:
       - "tests/test_puzzle71_chain_status.py"
       - "reports/puzzle71_chain_status.json"
       - "docs/bitcoin-puzzle-71-research.md"
+      - "docs/quantum-resource-frontier.md"
       - "scripts/puzzle71_benchmark.py"
       - "scripts/puzzle71_gpu_feasibility.py"
       - "scripts/puzzle71_grover_oracle_component_sensitivity.py"
@@ -27,6 +28,7 @@ on:
       - "scripts/grover_toy_simulator.py"
       - "scripts/odd_signed_window_recode.py"
       - "scripts/unit_orbit_window.py"
+      - "scripts/toy_glv_decomposition.py"
       - "scripts/portable_bell_qasm.py"
       - "scripts/openquantum_result_adapter.py"
       - "schemas/**"
@@ -42,6 +44,7 @@ on:
       - "tests/test_grover_toy_simulator.py"
       - "tests/test_odd_signed_window_recode.py"
       - "tests/test_unit_orbit_window.py"
+      - "tests/test_toy_glv_decomposition.py"
       - "tests/test_portable_bell_qasm.py"
       - "tests/test_openquantum_result_adapter.py"
       - "scripts/verify_external_shor_ecdlp_snapshot.py"
@@ -50,6 +53,7 @@ on:
       - "reports/shor_run_splitting_frontier.json"
       - "docs/quantum-resource-frontier.md"
       - "reports/unit_orbit_window.json"
+      - "reports/toy_glv_decomposition.json"
       - "scripts/shor_run_splitting_frontier.py"
       - "tests/test_shor_run_splitting_frontier.py"
       - "reports/shor_run_splitting_frontier.json"
@@ -160,6 +164,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_odd_signed_window_recode.py' -v
       - name: Test six-unit window orbit structure and curve automorphisms
         run: python -m unittest discover -s tests -p 'test_unit_orbit_window.py' -v
+      - name: Test toy GLV decomposition and joint multiplication
+        run: python -m unittest discover -s tests -p 'test_toy_glv_decomposition.py' -v
       - name: Test provider-neutral Bell QASM bundle
         run: python -m unittest discover -s tests -p 'test_portable_bell_qasm.py' -v
       - name: Test Open Quantum result adapter
