@@ -1,6 +1,6 @@
 # Quantum resource frontier for secp256k1 and HASH160
 
-**Research snapshot: 25 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
+**Research snapshot: 26 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
 
 ## Shor / ECDLP (public curve point required)
 
@@ -201,7 +201,7 @@ The repository now contains an explicit reversible truth-table QROM for the 61-e
 \qquad k=k_1+13k_2\pmod{61}.
 \]
 
-The decomposition table is computed classically by bounded exhaustive selection on this tiny group; it is not a reversible lattice reducer. The circuit computes each six-bit equality predicate with four clean Toffoli ancillas, XORs the two offset-encoded signed components, uncomputes the predicate, and restores the input register. All 64 input basis states (including the three unused addresses) are checked; output-XOR behavior is tested with nonzero target data, ancillas return to zero, the inverse restores the input, and a two-branch sparse statevector check preserves both amplitudes.
+The decomposition table is computed classically by bounded exhaustive selection on this tiny group; it is not a reversible lattice reducer. This experiment tests a 61-entry toy GLV decomposition table; it is **not** the six-unit orbit lookup used in the secp256k1 multi-run Shor paper. The circuit computes each six-bit equality predicate with four clean Toffoli ancillas, XORs the two offset-encoded signed components, uncomputes the predicate, and restores the input register. All 64 input basis states (including the three unused addresses) are checked; output-XOR behavior is tested with nonzero target data, ancillas return to zero, the inverse restores the input, and a two-branch sparse statevector check preserves both amplitudes.
 
 **Measured from the generated gate list (toy circuit only):**
 
