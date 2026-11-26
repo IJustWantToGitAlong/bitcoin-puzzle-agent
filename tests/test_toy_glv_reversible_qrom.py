@@ -31,6 +31,8 @@ class ToyGLVReversibleQROMTests(unittest.TestCase):
         report = build_report()
         self.assertEqual(report["registers"]["total_logical_qubits"], TOTAL_QUBITS)
         self.assertEqual(report["gate_counts"]["toffoli_total"], 670)
+        self.assertEqual(report["gate_counts"]["naive_exact_t_count_7t_per_toffoli"], 4690)
+        self.assertFalse(report["method"]["t_count_is_compiled_or_measured"])
         self.assertEqual(report["gate_counts"]["toffoli_predicate_compute_uncompute"], 8 * Q)
         self.assertEqual(report["gate_counts"]["x_total"], 64)
         self.assertEqual(report["gate_counts"]["binary_order_x_baseline"], 380)
