@@ -11,7 +11,10 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scripts.toy_glv_decomposition import decompose_toy_scalar, find_glv_toy_curve
+try:
+    from scripts.toy_glv_decomposition import decompose_toy_scalar, find_glv_toy_curve
+except ModuleNotFoundError:  # Support direct execution as `python scripts/...py`.
+    from toy_glv_decomposition import decompose_toy_scalar, find_glv_toy_curve
 
 Q = 61
 FIELD_P = 61
@@ -44,6 +47,42 @@ def signed_component_code(value: int) -> int:
     return code
 
 
+def qrom_row_order() -> list[int]:
+    """Find a deterministic Hamiltonian path through the valid input addresses.
+
+    The Warnsdorff-style rule visits an unused Hamming-1 neighbor with the fewest
+    remaining unused neighbors. For this fixed 61-of-64 domain it finds a path
+    covering every valid row, so only one input-control X is needed between rows.
+    """
+    unused = set(range(Q))
+
+    def unused_degree(value: int) -> int:
+        return sum((value ^ (1 << bit)) in unused for bit in range(INPUT_BITS))
+
+    start = min(unused, key=lambda value: (unused_degree(value), value))
+    order = [start]
+    unused.remove(start)
+    while unused:
+        current = order[-1]
+        candidates = [
+            current ^ (1 << bit)
+            for bit in range(INPUT_BITS)
+            if (current ^ (1 << bit)) in unused
+        ]
+        if not candidates:
+            raise AssertionError("no Hamming-1 Hamiltonian continuation for toy QROM domain")
+        nxt = min(candidates, key=lambda value: (unused_degree(value), value))
+        order.append(nxt)
+        unused.remove(nxt)
+    return order
+
+
+def binary_order_x_count() -> int:
+    """X-gate count for independently preparing/restoring each binary row."""
+    input_mask = (1 << INPUT_BITS) - 1
+    return 2 * sum(((~k) & input_mask).bit_count() for k in range(Q))
+
+
 def build_qrom_gates() -> list[tuple]:
     """Build a reversible truth-table lookup with clean reusable ancillas."""
     curve = find_glv_toy_curve(FIELD_P, CURVE_B)
@@ -52,15 +91,19 @@ def build_qrom_gates() -> list[tuple]:
     controls = list(range(INPUT_START, INPUT_START + INPUT_BITS))
     a0, a1, a2, a3 = range(ANCILLA_START, ANCILLA_START + ANCILLA_BITS)
     gates = []
+    input_mask = (1 << INPUT_BITS) - 1
+    current_negative_mask = 0
 
-    for k in range(Q):
+    for k in qrom_row_order():
         k1, k2 = decompose_toy_scalar(k, Q, LAMBDA)
         code1 = signed_component_code(k1)
         code2 = signed_component_code(k2)
 
-        # Turn zero-valued input bits into positive controls for this row.
-        negative_controls = [bit for bit in range(INPUT_BITS) if ((k >> bit) & 1) == 0]
-        gates.extend(_x(bit) for bit in negative_controls)
+        # Convert the current row's zero bits into positive controls. Keep this
+        # mask between rows and update only the bits that change (one bit here).
+        desired_negative_mask = (~k) & input_mask
+        transition_mask = current_negative_mask ^ desired_negative_mask
+        gates.extend(_x(bit) for bit in range(INPUT_BITS) if (transition_mask >> bit) & 1)
 
         # Compute the six-way equality predicate into four clean ancillas.
         gates.extend([
@@ -84,8 +127,10 @@ def build_qrom_gates() -> list[tuple]:
             _toffoli(a0, controls[2], a1),
             _toffoli(controls[0], controls[1], a0),
         ])
-        gates.extend(_x(bit) for bit in reversed(negative_controls))
+        current_negative_mask = desired_negative_mask
 
+    # Restore the original input register after the final table row.
+    gates.extend(_x(bit) for bit in range(INPUT_BITS) if (current_negative_mask >> bit) & 1)
     return gates
 
 
@@ -176,6 +221,12 @@ def verify_circuit(gates: list[tuple]) -> dict:
     if len(transformed) != 2 or restored != superposition:
         raise AssertionError("sparse coherent superposition/uncompute check failed")
 
+    order = qrom_row_order()
+    if sorted(order) != list(range(Q)):
+        raise AssertionError("QROM row order does not cover every valid address exactly once")
+    if any((left ^ right).bit_count() != 1 for left, right in zip(order, order[1:])):
+        raise AssertionError("QROM row order is not Hamming-1 adjacent")
+
     return {
         "basis_inputs_checked": checked,
         "valid_toy_group_elements": valid,
@@ -184,6 +235,8 @@ def verify_circuit(gates: list[tuple]) -> dict:
         "all_ancillas_clean": True,
         "inverse_restores_all_basis_cases": True,
         "two_branch_superposition_preserved": True,
+        "row_order_covers_valid_domain": True,
+        "adjacent_rows_differ_by_one_bit": True,
     }
 
 
@@ -191,6 +244,8 @@ def build_report() -> dict:
     gates = build_qrom_gates()
     toffoli_count = sum(gate[0] == "toffoli" for gate in gates)
     x_count = sum(gate[0] == "x" for gate in gates)
+    binary_x_baseline = binary_order_x_count()
+    row_order = qrom_row_order()
     table_rows = []
     output_toffolis = 0
     for k in range(Q):
@@ -208,6 +263,10 @@ def build_report() -> dict:
     base_toffolis = 8 * Q
     if toffoli_count != base_toffolis + output_toffolis:
         raise AssertionError("Toffoli accounting does not match generated gate list")
+    if curve["beta"] != 47 or curve["P"] != (1, 8):
+        raise AssertionError("toy curve generator/endomorphism constants changed")
+    if x_count != 64 or binary_x_baseline != 380:
+        raise AssertionError("toy QROM row-transition X accounting changed")
     checks = verify_circuit(gates)
     return {
         "schema_version": 1,
@@ -238,12 +297,19 @@ def build_report() -> dict:
             "toffoli_predicate_compute_uncompute": base_toffolis,
             "toffoli_output_xor": output_toffolis,
             "x_total": x_count,
+            "binary_order_x_baseline": binary_x_baseline,
+            "x_gate_reduction_percent_vs_binary_order": 100 * (binary_x_baseline - x_count) / binary_x_baseline,
+            "total_elementary_gates": len(gates),
+            "binary_order_total_elementary_gate_baseline": toffoli_count + binary_x_baseline,
+            "total_gate_reduction_percent_vs_binary_order": 100 * (binary_x_baseline - x_count) / (toffoli_count + binary_x_baseline),
             "sequential_gate_list_length": len(gates),
             "depth": None,
         },
         "method": {
             "operation": "|k>|y>|0^4> -> |k>|y XOR encode(k1,k2)>|0^4>",
             "lookup": "one equality predicate per valid six-bit toy input, computed/uncomputed with four Toffoli ancillas",
+            "row_order_strategy": "deterministic Warnsdorff-style Hamming-1 Hamiltonian path through all 61 valid addresses",
+            "input_control_updates": "carry the negative-control mask between rows and restore it once at the end",
             "input_register_preserved": True,
             "ancillas_uncomputed": True,
             "decomposition_method": "small toy table generated by bounded search; not a reversible lattice arithmetic circuit",
@@ -251,13 +317,14 @@ def build_report() -> dict:
             "qrom_optimized": False,
         },
         "verification": checks,
+        "row_order": row_order,
         "table": table_rows,
         "limitations": [
             "This is a reversible lookup of a 61-entry toy table, not a scalable arithmetic decomposition.",
             "The decomposition arithmetic is replaced by a truth table; this is a deliberately simple QROM baseline.",
             "No elliptic-curve point addition or scalar multiplication circuit is included.",
             "The 670 Toffoli count is not a secp256k1 estimate and cannot be extrapolated to 256 bits.",
-            "The circuit is not optimized for T-count, depth, connectivity, or fault tolerance.",
+            "The circuit is not optimized for T-count, depth, connectivity, or fault tolerance; the X-gate row-order reduction is only a toy-domain control-update optimization.",
             "No secp256k1 scalar values were enumerated or decomposed.",
             "No private-key material was generated or stored, and no QPU job was submitted.",
         ],
