@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_utc": "2026-11-24T18:09:13Z",
+  "snapshot_utc": "2026-11-27T18:00:00Z",
   "source_repository": "Layr-Labs/shor-ecdlp-lean",
   "source_commit": "c208938de6f580f8b95c3517239dc19fb31dd23b",
   "source_commit_url": "https://github.com/Layr-Labs/shor-ecdlp-lean/commit/c208938de6f580f8b95c3517239dc19fb31dd23b",
@@ -112,6 +112,53 @@
     "The three challenge scoreboards measure different scopes and, in two cases, different gate metrics. Do not compare point-addition qubits×Toffoli directly with full-protocol qubits×T-model.",
     "A formally verified logical circuit is not a physical QPU demonstration.",
     "The new candidate is merged and validated but was not yet promoted on the official leaderboard at snapshot time.",
-    "Puzzle #71 remains address-only unless a public curve point is independently revealed."
-  ]
+    "Puzzle #71 remains address-only unless a public curve point is independently revealed.",
+    "The cat-qubit estimate is architecture-specific and is not a physical QPU demonstration; ECDLP is an upper-bound reuse of compiled operations rather than the fully compiled RSA-2048 instance."
+  ],
+  "cat_qubit_shor_estimate": {
+    "paper": "Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days",
+    "authors": "Axel Pappalardo et al.",
+    "iacr_eprint": "2026/2665",
+    "arxiv": "2610.37839",
+    "published": "2026-10-28",
+    "last_updated": "2026-11-19",
+    "source_url": "https://eprint.iacr.org/2026/2665",
+    "arxiv_url": "https://arxiv.org/abs/2610.37839",
+    "architecture": "superconducting cat qubits; repetition-cat and LDPC-cat architectures",
+    "secp256k1_ecdpl": {
+      "physical_cat_qubits_upper_bound": 30000,
+      "runtime_hours_approx": 1,
+      "configuration": "balanced LDPC-cat",
+      "status": "resource estimate using reused compiled operations; not the fully compiled RSA instance"
+    },
+    "rsa2048": {
+      "physical_cat_qubits": 22593,
+      "runtime_days": 3.14,
+      "fully_compiled_to_physical_layout_and_schedule": true
+    },
+    "ffdlp512": {
+      "physical_cat_qubits_approx": 6700,
+      "runtime_minutes_approx": 21,
+      "role": "proposed intermediate benchmark"
+    },
+    "assumptions": [
+      "1 microsecond error-correction cycle",
+      "10 microsecond decoder reaction time",
+      "circuit-level phase-flip probability p_Z=5e-4",
+      "negligible bit flips, corresponding to roughly 100-year bit-flip time"
+    ],
+    "alternative_error_model": {
+      "bit_flip_time_hours_approx": 1,
+      "rsa2048_cat_qubits_approx": 45000,
+      "method": "additional distance-3 bit-flip-protection concatenation layer",
+      "note": "Do not assume this RSA alternative directly updates the secp256k1 ECDLP estimate."
+    },
+    "limitations": [
+      "RSA-2048 is the configuration compiled fully to physical layout and schedule; ECDLP/FFDLP reuse compiled operations and are resource upper bounds.",
+      "No physical cat-qubit QPU executed the reported circuit.",
+      "Architecture-specific estimates are not directly comparable with IonQ trapped-ion or transmon estimates without reconciling noise, code, decoder, and compilation assumptions.",
+      "Shor ECDLP requires a public secp256k1 curve point; Puzzle #71 currently publishes a P2PKH HASH160 address only.",
+      "This does not include a reversible HASH160 preimage oracle."
+    ]
+  }
 }
