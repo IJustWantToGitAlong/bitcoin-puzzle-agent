@@ -51,6 +51,10 @@ on:
       - "scripts/shor_run_splitting_frontier.py"
       - "tests/test_shor_run_splitting_frontier.py"
       - "reports/shor_run_splitting_frontier.json"
+      - "scripts/cat_qubit_ecdlp_frontier.py"
+      - "tests/test_cat_qubit_ecdlp_frontier.py"
+      - "reports/cat_qubit_ecdlp_frontier.json"
+      - "docs/quantum-provider-access.md"
       - "docs/quantum-resource-frontier.md"
       - "tests/test_classical_ecdlp_frontier.py"
       - "reports/classical_ecdlp_frontier.json"
@@ -173,6 +177,11 @@ jobs:
           python -m unittest discover -s tests -p 'test_shor_run_splitting_frontier.py' -v
           python scripts/shor_run_splitting_frontier.py --output reports/shor_run_splitting_frontier.json
 
+      - name: Reproduce cat-qubit secp256k1 ECDLP resource and bit-flip accounting
+        run: |
+          python -m unittest discover -s tests -p 'test_cat_qubit_ecdlp_frontier.py' -v
+          python scripts/cat_qubit_ecdlp_frontier.py --output reports/cat_qubit_ecdlp_frontier.json
+
       - name: Audit recent GitHub Actions runs, jobs, and artifacts (read-only)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -186,7 +195,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_chain_status.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/unit_orbit_window.json reports/toy_glv_decomposition.json reports/toy_glv_reversible_qrom.json reports/toy_six_unit_orbit_qrom.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json reports/classical_ecdlp_frontier.json reports/shor_run_splitting_frontier.json reports/github_actions_audit.json
+          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_chain_status.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/unit_orbit_window.json reports/toy_glv_decomposition.json reports/toy_glv_reversible_qrom.json reports/toy_six_unit_orbit_qrom.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json reports/classical_ecdlp_frontier.json reports/shor_run_splitting_frontier.json reports/cat_qubit_ecdlp_frontier.json reports/github_actions_audit.json
 
           if git diff --cached --quiet; then
             echo "No report changes to save."
