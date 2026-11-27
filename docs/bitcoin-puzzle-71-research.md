@@ -62,9 +62,9 @@ These estimates do not change the address-only distinction: Shor applies when th
 
 ## CPU reference baseline (27 November 2026)
 
-The latest GitHub-hosted two-vCPU benchmark measured 18,787.498 fixed-vector checks/s with one worker and 21,269.754 checks/s with two workers (1.132× speedup). It repeats the public secp256k1 scalar-1 known-answer vector and verifies the expected compressed public key and HASH160; it does **not** enumerate or search Puzzle #71 candidates.
+The latest GitHub-hosted two-vCPU benchmark measured 23,356.482 fixed-vector checks/s with one worker and 26,996.375 checks/s with two workers (1.156× speedup). It repeats the public secp256k1 scalar-1 known-answer vector and verifies the expected compressed public key and HASH160; it does **not** enumerate or search Puzzle #71 candidates.
 
-At the best measured rate, the report's arithmetic projection is about 1.759 billion years for the full \(2^{70}\) interval and 879.4 million years to the expected hit under a uniform-key assumption. This is only a short-run CPU reference projection, sensitive to runner contention and sustained-rate assumptions; it is not a feasibility proof and not a search result. See [reports/puzzle71_benchmark.json](../reports/puzzle71_benchmark.json).
+At the best measured rate, the report's arithmetic projection is about 1.386 billion years for the full \(2^{70}\) interval and 692.9 million years to the expected hit under a uniform-key assumption. This is only a short-run CPU reference projection, sensitive to runner contention and sustained-rate assumptions; it is not a feasibility proof and not a search result. See [reports/puzzle71_benchmark.json](../reports/puzzle71_benchmark.json).
 
 ## GPU feasibility checkpoint (external claims, not our measurements)
 
