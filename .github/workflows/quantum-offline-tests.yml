@@ -30,6 +30,9 @@ on:
       - "scripts/unit_orbit_window.py"
       - "scripts/toy_glv_decomposition.py"
       - "scripts/toy_glv_reversible_qrom.py"
+      - "scripts/toy_six_unit_orbit_qrom.py"
+      - "tests/test_toy_six_unit_orbit_qrom.py"
+      - "reports/toy_six_unit_orbit_qrom.json"
       - "tests/test_toy_glv_reversible_qrom.py"
       - "reports/toy_glv_reversible_qrom.json"
       - "scripts/portable_bell_qasm.py"
@@ -174,6 +177,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_toy_glv_decomposition.py' -v
       - name: Test reversible toy GLV QROM and row ordering
         run: python -m unittest discover -s tests -p 'test_toy_glv_reversible_qrom.py' -v
+      - name: Test reversible six-unit orbit QROM on toy j=0 curve
+        run: python -m unittest discover -s tests -p 'test_toy_six_unit_orbit_qrom.py' -v
       - name: Test provider-neutral Bell QASM bundle
         run: python -m unittest discover -s tests -p 'test_portable_bell_qasm.py' -v
       - name: Test Open Quantum result adapter
