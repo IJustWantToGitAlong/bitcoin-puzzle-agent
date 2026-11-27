@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_utc": "2026-11-27T18:00:00Z",
+  "snapshot_utc": "2026-11-24T18:09:13Z",
   "source_repository": "Layr-Labs/shor-ecdlp-lean",
   "source_commit": "c208938de6f580f8b95c3517239dc19fb31dd23b",
   "source_commit_url": "https://github.com/Layr-Labs/shor-ecdlp-lean/commit/c208938de6f580f8b95c3517239dc19fb31dd23b",
@@ -159,6 +159,7 @@
       "Architecture-specific estimates are not directly comparable with IonQ trapped-ion or transmon estimates without reconciling noise, code, decoder, and compilation assumptions.",
       "Shor ECDLP requires a public secp256k1 curve point; Puzzle #71 currently publishes a P2PKH HASH160 address only.",
       "This does not include a reversible HASH160 preimage oracle."
-    ]
+    ],
+    "recorded_on_date": "2026-11-27"
   }
 }
