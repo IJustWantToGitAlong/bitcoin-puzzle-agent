@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-27T18:53:12.457088+00:00",
+  "generated_utc": "2026-11-27T18:54:18.066902+00:00",
   "classification": "reproducible arithmetic over published cat-qubit resource tables; not a physical QPU execution or an independently compiled ECDLP circuit",
   "source": {
     "title": "Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days",
@@ -24,7 +24,7 @@
     "circuit_level_phase_flip_probability": 0.0005,
     "bit_flip_model": "negligible bit flips for the headline configuration"
   },
-  "secp256k1_ecdplp": {
+  "secp256k1_ecdlp": {
     "logical_qubits": 1462,
     "toffoli_exponent_per_shot": 25.8,
     "physical_cat_qubits": 29588,
@@ -63,15 +63,15 @@
     "minimum_idle_bit_flip_time_months_reported": 1.9
   },
   "bit_flip_sensitivity": {
-    "ecdplp_minimum_idle_bit_flip_time_years": 16.9,
-    "ecdplp_max_probability_per_qubit_cycle": 9.39e-16,
-    "ecdplp_mean_photon_number_guide": 17.0,
+    "ecdlp_minimum_idle_bit_flip_time_years": 16.9,
+    "ecdlp_max_probability_per_qubit_cycle": 9.39e-16,
+    "ecdlp_mean_photon_number_guide": 17.0,
     "rsa_minimum_idle_bit_flip_time_years": 101,
     "rsa_extra_layer_estimate": {
       "bit_flip_time_hours": 1,
       "physical_cat_qubits_approx": 45000,
       "applies_to": "RSA-2048 estimate only",
-      "ecdplp_extrapolation_performed": false
+      "ecdlp_extrapolation_performed": false
     },
     "measured_single_cat_qubit_context": {
       "bit_flip_time_seconds_examples": [
@@ -79,7 +79,7 @@
         22
       ],
       "scope": "single-qubit experiments cited by the paper, not a many-qubit fault-tolerant processor",
-      "ecdplp_requirement_to_15_second_ratio_approx": 35498757.54348598,
+      "ecdlp_requirement_to_15_second_ratio_approx": 35498757.54348598,
       "warning": "The paper notes that operations and many-qubit integration must preserve the idle bit-flip time; this is not demonstrated at the required scale."
     }
   },
