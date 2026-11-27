@@ -1,6 +1,6 @@
 # Quantum hardware provider access strategy
 
-Last checked: 2026-11-27. Re-checked official IQM Resonance Starter pricing and SDK/authentication docs, Quantum Inspire account/backends/terms, current Open Quantum Public Compute pricing, and IBM Open Plan quota safeguards. Re-check provider terms and live account balances before every hardware submission; access plans, credits, target availability, and prices change.
+Last checked: 2026-11-27. Re-checked official IQM Resonance Starter pricing, the 15–17 December 2026 IQM Quantum Error Correction School, Quantum Inspire account/backends/terms, current Open Quantum Public Compute pricing, and IBM Open Plan quota safeguards. Re-check provider terms and live account balances before every hardware submission; access plans, credits, target availability, and prices change.
 
 This project should pursue every legitimate no-cost or sponsored route to real QPU time. A free developer account is not necessarily free hardware access. The system must distinguish physical QPU execution from simulators and must never submit a job to a billable target unless the user has explicitly approved that cost.
 
@@ -28,6 +28,18 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 | **NERSC QCAN — QuEra Aquila/Gemini** | Yes, selected Aquila projects; Gemini Stage B | 2026 call closed February 28. Aquila awards up to 12.5 hours Stage A and 25 Stage B; Gemini Stage A was simulation-only and up to 10 Stage B hours. Projects must be open research and align with DOE mission; project period ends 2026. | Closed; monitor the next call. |
 | **Sandia QSCOUT** | Historically yes, approved non-proprietary projects | No-fee user projects were available worldwide. DOE funding redirection announced discontinuation by end of FY2026; as of Nov 19 the announced period has passed and this is not a current open program. | Email qscout@sandia.gov only to verify whether the program is closed or any short project remains possible. |
 | **Rigetti / Quantinuum direct or Azure** | No verified general free-QPU account | Hardware is pay-as-you-go or subscription unless credits/awards cover it; simulators are free. Azure provider billing and regional eligibility apply. | Simulator first; hardware only with confirmed credits or approved funding. |
+
+## Time-limited no-cost IQM hardware opportunity (checked 27 November 2026)
+
+IQM's official **Quantum Error Correction School** is scheduled for **15–17 December 2026**. It is advertised as free, fully online, and includes hands-on labs on real IQM hardware. Registration creates a free IQM Resonance account; the only stated lab requirement is an IQM Resonance account. The 16 December hardware lab includes a real quantum-memory experiment, and the 17 December session compares codes on real hardware and covers pulse-level optimization. There is no academic-affiliation requirement stated on the event page.
+
+- Registration: https://schools.iqmacademy.com/
+- Official IQM Resonance Starter pricing: https://iqm.tech/products/iqm-resonance/
+- December 16 hardware lab: 10:00–13:00 CET or 18:00–21:00 CET. For Pacific Standard Time, these correspond to 01:00–04:00 or 09:00–12:00 PST.
+- December 15 and 17 sessions have the same two time windows.
+- Attend at least two days live to receive the advertised certificate; recordings and labs are also shared afterwards.
+
+**Project value:** this is a near-term route to learn and execute genuine quantum-memory/QEC experiments on physical superconducting QPUs, rather than just run a simulator. It is not a route to execute Shor or a Bitcoin-key search. The event page does not identify the exact QPU model, per-attendee shot quota, or how event lab use interacts with the monthly Starter credit balance. Confirm those details in the event instructions/Resonance dashboard; do not switch to Pay-as-you-go, reserve a paid timeslot, or incur a charge. No account has been created and no event registration or hardware job has been performed by this project.
 
 ## Current priorities
 
