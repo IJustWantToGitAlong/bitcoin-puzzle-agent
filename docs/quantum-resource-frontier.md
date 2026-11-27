@@ -261,3 +261,6 @@ The headline assumptions are a 1 microsecond error-correction cycle, 10 microsec
 **Puzzle #71 boundary:** Shor's ECDLP estimate assumes a public secp256k1 curve point \(Q=dG\). Puzzle #71 publishes a P2PKH HASH160 address, not that point. The cat-qubit estimate therefore advances the public-key ECDLP resource frontier but does not provide a HASH160 preimage oracle or solve the address-only puzzle.
 
 This is a theoretical/compiled resource estimate. No cat-qubit machine executed the reported secp256k1 circuit, and no private scalar or Puzzle #71 candidate was searched.
+
+
+**Cat-qubit ECDLP bit-flip precision (27 November 2026):** The secp256k1 row in Table 31 gives a 16.9-year minimum idle bit-flip time (maximum probability about \\(9.39\\times10^{-16}\\) per physical qubit per 1-µs cycle), not the approximately 101-year RSA-2048 requirement. The ECDLP row is 29,588 cat qubits, 60 minutes rounded per shot, 1.03 expected shots and 61.8 expected minutes. The additional distance-3 layer estimate of roughly 45,000 qubits for a one-hour bit-flip time is for RSA-2048 only and is not transferred to ECDLP. See [the reproducible ECDLP accounting report](../reports/cat_qubit_ecdlp_frontier.json).
