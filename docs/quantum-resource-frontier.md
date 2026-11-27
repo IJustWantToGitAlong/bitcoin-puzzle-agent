@@ -1,6 +1,6 @@
 # Quantum resource frontier for secp256k1 and HASH160
 
-**Research snapshot: 26 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
+**Research snapshot: 27 November 2026.** The values below are published estimates or component benchmarks, not executions of cryptographic attacks on hardware. Logical qubits and Toffoli/T counts are not directly interchangeable with physical qubits, wall-clock time, or different gate accounting conventions.
 
 ## Shor / ECDLP (public curve point required)
 
@@ -218,3 +218,29 @@ A deterministic Warnsdorff-style path visits all 61 valid six-bit addresses exac
 This is a concrete control-update optimization for the toy truth-table circuit, not a scalable QROM result. The reported gate list has no architecture-aware depth schedule. The 4,690-T column is only the naive arithmetic 670 × 7 estimate for exact Toffoli decompositions; it is not a compiled T count and includes no relative-phase Toffoli, circuit-wide cancellation, routing, or physical error-correction optimization. The decomposition lookup is hard-coded as a 61-row table, and no elliptic-curve point addition or scalar multiplication is included. No savings are extrapolated to secp256k1.
 
 Implementation: `scripts/toy_glv_reversible_qrom.py`; exhaustive tests: `tests/test_toy_glv_reversible_qrom.py`; generated resource report: `reports/toy_glv_reversible_qrom.json`.
+
+
+## 27 November 2026 update: reversible six-unit orbit QROM on a toy j=0 curve
+
+We built an exact reversible orbit-coded scalar-to-point lookup on the toy curve
+
+\[
+E: y^2=x^3+3 \pmod 7,
+\]
+
+whose group has prime order 13. Its public endomorphism is \(\phi(x,y)=(4x,y)\), with eigenvalue \(\lambda=9\) satisfying \(\lambda^2+\lambda+1=0\pmod{13}\). The six units act on scalars as \(t\mapsto \pm\lambda^j t\), \(j\in\{0,1,2\}\). The 13 scalars split into one zero orbit and two six-element orbits, with representatives 0, 1 and 2.
+
+The experiment synthesizes both (a) a direct 13-entry lookup of \([t]P\), and (b) an orbit-coded circuit that reversibly maps the four-bit scalar into a representative/unit code, decodes the descriptor, loads one of three representative points, applies the controlled curve automorphism, and uncomputes all temporary data. The representative table has **76.92% fewer points** (3 rather than 13), and every valid scalar reconstructs the same toy curve point as direct scalar multiplication.
+
+| Circuit | Stored point rows | Logical qubits | Toffolis | X | CNOT |
+|---|---:|---:|---:|---:|---:|
+| Direct scalar-to-point QROM | 13 | 12 | 91 | 28 | 0 |
+| Orbit-coded lookup + unit transform | 3 | 24 | 298 | 156 | 24 |
+
+The complete orbit-coded wrapper costs **3.27× as many Toffolis** on this tiny instance. Its one-direction component Toffoli counts are 57 for canonicalization, 50 for descriptor decoding, 9 for representative lookup, and 66 for the controlled unit transform; canonicalization, decoding, and representative lookup are each uncomputed. The result demonstrates why fewer table entries do not by themselves imply fewer gates: the orbit conversion, automorphism and cleanup costs must be included.
+
+The circuit is exact over all 16 four-bit input encodings. All 13 valid scalars return their correct point, the three invalid encodings leave a zero output, input registers are preserved, scratch/ancillas return to zero, nonzero XOR targets work, and the inverse circuit restores every basis input. The sparse two-branch basis-map check also finds no branch collision.
+
+**Scope distinction:** this is a deliberately small prime-order subgroup experiment, not the paper's \(\mathbb Z[\omega]/2^W\) window conversion. In particular, this toy subgroup has no size-three exceptional orbit; the paper's ring has one size-one and one size-three exceptional orbit, with all other orbits of size six. The paper uses a specialized in-place digit conversion and select-swap loads; its W=8 complete window is 780,001 Toffolis versus 816,538 for its signed-window comparison (about 4.5% lower), not the same circuit or accounting model as our toy. See [Guang et al., arXiv:2611.31585, Section III B](https://arxiv.org/abs/2611.31585).
+
+The report and implementation are [reports/toy_six_unit_orbit_qrom.json](../reports/toy_six_unit_orbit_qrom.json) and [scripts/toy_six_unit_orbit_qrom.py](../scripts/toy_six_unit_orbit_qrom.py); exhaustive tests are in [tests/test_toy_six_unit_orbit_qrom.py](../tests/test_toy_six_unit_orbit_qrom.py). These are reversible logical gate-list simulations, not a compiled architecture-aware circuit, physical QPU result, Shor run, or secp256k1 estimate. The naive 7-T-per-Toffoli figure is not a compiled T count. No secp256k1 scalar values were enumerated and no QPU job was submitted.
