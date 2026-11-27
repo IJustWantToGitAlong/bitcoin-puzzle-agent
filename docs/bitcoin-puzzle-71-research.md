@@ -90,15 +90,14 @@ custom `gpu` label. See
 short, fixed-public-vector validation/benchmark on that machine. Do not install
 a CUDA workload on the standard hosted runner or interpret a vanity benchmark's
 headline rate as proof that Puzzle #71 is solvable.
-## Public pool progress snapshot (23 November 2026)
+## Public pool progress snapshot (27 November 2026)
 
-Puzzle #71 remains marked unsolved. Two independent third-party dashboards report different progress figures; **they are not additive** because their coverage overlap and accounting cannot be established.
+Puzzle #71 remains marked unsolved in the repository's catalog check. Two third-party dashboards report different states; their coverage is not additive and neither is independently audited by this repository.
 
-- **btcpuzzle.info pool:** 353,098 / 33,554,432 ranges (1.052314%); current reported rate 153.7 billion keys/s; 24-hour average 170.22 billion keys/s; 55 workers active in the last hour. One range is 2^45 keys, so the range counter corresponds to 12,423,531,415,822,401,536 keys if all counted ranges are complete. Source: [Puzzle #71 pool page](https://btcpuzzle.info/puzzles/71).
-- **p71.org compute dashboard:** 598,763,443,104,000,000 keys reported checked (0.050717% calculated from 2^70); 24 RTX 4090 GPUs at 144 billion keys/s; 27,720 GPU-hours; $10,000 funded with $9,702 spent/$298 left, batch reported to end 24 Nov. The underlying dashboard data says updated 6 Oct, despite its live readout, so treat this as a dated/self-reported dataset rather than verified current execution. Source: [compute dashboard](https://p71.org/compute).
+- **btcpuzzle.info:** 355,016 / 33,554,432 ranges (1.058030%); current reported rate 100.6 billion keys/s; 24-hour average 174.29 billion keys/s; 41 workers active in the last hour and 57 online. It reports 18 ranges finished in the last hour and 428 in 24 hours. One range is \(2^{45}\) keys, so the range counter corresponds to 12,491,015,041,488,781,312 key positions if every counted range is fully scanned. The page reports 15.06 Pkeys over 24 hours. These are pool claims, not independently verified candidate checks. Source: [Puzzle #71 pool page](https://btcpuzzle.info/puzzles/71).
+- **p71.org compute:** the live page currently says **“No GPUs running yet”** and displays zero keys checked, zero GPUs, zero GPU-hours, and $0 used/left/funded. Its linked public JSON is still dated 6 October 2026 and contains a $10,000 purchase record for 24 RTX 4090s, but the page's current computed counters are zero. The prior 23 November snapshot had reported 598,763,443,104,000,000 keys and $298 remaining; those nonzero figures are not corroborated by the current UI and must be treated as stale/unverified. Sources: [compute dashboard](https://p71.org/compute) and [underlying JSON](https://p71.org/data/compute.json).
 
-These are third-party reports, not our own benchmarks or independently audited search results. Different pools may scan overlapping keyspace; **do not sum their percentages or rates**. This repository does not search candidate scalars.
-
+Do not sum the dashboards. The p71.org UI/data discrepancy is recorded in [reports/puzzle71_external_pool_snapshot.json](../reports/puzzle71_external_pool_snapshot.json). This repository does not search candidate scalars.
 
 ## New complete Shor ECDLP resource result (24 November 2026)
 
@@ -127,9 +126,9 @@ Reproducible calculation and scope checks:
 
 Sources: [Kaarelson, fast-ecdlp repository](https://github.com/kaarelkaarelson/fast-ecdlp) and [version-2 proof/formalization notes](https://github.com/kaarelkaarelson/fast-ecdlp/blob/main/v2/README.md). No candidate scalars were generated or searched.
 
-## On-chain public-key reveal monitor (25 November 2026)
+## On-chain public-key reveal monitor (27 November 2026)
 
-The current mempool.space address page reports **7.10196696 BTC confirmed**, the same 7.10196696 BTC total received, **73 confirmed UTXOs**, 73 unspent outputs, and zero pending balance/UTXOs. Its visible transaction list includes a transaction dated 16 November 2026. This snapshot is consistent with no outputs from this address having been spent; therefore no spend from this P2PKH address has revealed its public key. This does **not** prove the public key is unknown globally: it could have been reused in another script/address or published elsewhere. Source: [mempool.space address page](https://www.mempool.space/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU).
+The mempool.space public address API was checked at 2026-11-27 18:38:14 UTC and reports **7.10196696 BTC confirmed**, 73 funded outputs, **0 spent outputs**, and zero pending balance/UTXOs. This snapshot is consistent with no outputs from this address having been spent; therefore no spend from this P2PKH address has revealed its public key. This does **not** prove the public key is unknown globally: it could have been reused in another script/address or published elsewhere. Source: [mempool.space address page](https://www.mempool.space/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU).
 
 This condition matters because spending a legacy P2PKH output reveals the public key in the input scriptSig. If that happens, the problem class changes: public-point ECDLP methods become relevant to the revealed point (although the address-only target and bounded interval still need to be handled correctly).
 
@@ -139,3 +138,10 @@ This monitor reads public address statistics only. It does not inspect or derive
 
 
 Independent explorer cross-check (25 November 2026): the [AtomicWallet Bitcoin explorer](https://bitcoin.atomicwallet.io/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU) separately reports 73 transactions, 7.10196696 BTC total received, 0 BTC total sent, and a final balance of 7.10196696 BTC. This agrees with the mempool.space snapshot and supports the conclusion that no output from this address has yet been spent. It does not rule out reuse or disclosure of the same public key elsewhere. Both are third-party explorer views, not a substitute for independently validating Bitcoin consensus data.
+
+
+## Cat-qubit Shor resource estimate (27 November 2026)
+
+Pappalardo et al., IACR ePrint 2026/2665 / arXiv:2610.37839, report an architecture-specific superconducting cat-qubit estimate of at most about 30,000 physical cat qubits and about one hour for secp256k1 ECDLP. The estimate assumes a 1 microsecond error-correction cycle, 10 microsecond reaction time, phase-flip probability \(p_Z=5\times10^{-4}\), and negligible bit flips (roughly a 100-year bit-flip time). RSA-2048 is the configuration fully compiled to physical layout and schedule; the ECDLP estimate reuses compiled operations and is an upper-bound estimate, not an equally complete physical schedule. The paper also proposes FFDLP-512 as an intermediate benchmark at about 6,700 cat qubits and 21 minutes.
+
+This is not a physical QPU execution and does not mean such a machine currently exists. It is a public-point ECDLP estimate; Puzzle #71 remains an address-only HASH160 target, so this does not supply the missing reversible HASH160 oracle. See [quantum-resource-frontier.md](quantum-resource-frontier.md) for assumptions and comparisons.
