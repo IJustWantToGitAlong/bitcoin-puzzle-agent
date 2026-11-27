@@ -60,6 +60,10 @@ on:
       - "scripts/shor_run_splitting_frontier.py"
       - "tests/test_shor_run_splitting_frontier.py"
       - "reports/shor_run_splitting_frontier.json"
+      - "scripts/cat_qubit_ecdlp_frontier.py"
+      - "tests/test_cat_qubit_ecdlp_frontier.py"
+      - "reports/cat_qubit_ecdlp_frontier.json"
+      - "docs/quantum-provider-access.md"
       - "docs/quantum-resource-frontier.md"
       - "reports/unit_orbit_window.json"
       - "reports/toy_glv_decomposition.json"
@@ -126,6 +130,10 @@ on:
       - "tests/test_openquantum_result_adapter.py"
       - "scripts/verify_external_shor_ecdlp_snapshot.py"
       - "tests/test_external_shor_ecdlp_snapshot.py"
+      - "scripts/cat_qubit_ecdlp_frontier.py"
+      - "tests/test_cat_qubit_ecdlp_frontier.py"
+      - "reports/cat_qubit_ecdlp_frontier.json"
+      - "docs/quantum-provider-access.md"
       - "reports/external_shor_ecdlp_snapshot.json"
       - ".github/workflows/quantum-offline-tests.yml"
       - ".github/workflows/daily-research.yml"
@@ -154,6 +162,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_external_shor_ecdlp_snapshot.py' -v
       - name: Test multi-run Shor resource arithmetic
         run: python -m unittest discover -s tests -p 'test_shor_run_splitting_frontier.py' -v
+      - name: Test cat-qubit ECDLP resource and bit-flip accounting
+        run: python -m unittest discover -s tests -p 'test_cat_qubit_ecdlp_frontier.py' -v
       - name: Test read-only GitHub Actions run and artifact audit
         run: python -m unittest discover -s tests -p 'test_github_actions_audit.py' -v
       - name: Test classical ECDLP crossover arithmetic
