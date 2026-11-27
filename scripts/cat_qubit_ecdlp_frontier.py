@@ -80,7 +80,7 @@ def build_report() -> dict[str, Any]:
             "circuit_level_phase_flip_probability": PHASE_FLIP_PROBABILITY,
             "bit_flip_model": "negligible bit flips for the headline configuration",
         },
-        "secp256k1_ecdplp": {
+        "secp256k1_ecdlp": {
             **ECDLP,
             "toffoli_per_shot_approx": 2 ** ECDLP["toffoli_exponent_per_shot"],
             "derived_minimum_bit_flip_time_years_from_reported_pbf": derived_bit_flip_years,
@@ -101,20 +101,20 @@ def build_report() -> dict[str, Any]:
         },
         "ffdlp512_intermediate_benchmark": FFDLP,
         "bit_flip_sensitivity": {
-            "ecdplp_minimum_idle_bit_flip_time_years": 16.9,
-            "ecdplp_max_probability_per_qubit_cycle": 9.39e-16,
-            "ecdplp_mean_photon_number_guide": 17.0,
+            "ecdlp_minimum_idle_bit_flip_time_years": 16.9,
+            "ecdlp_max_probability_per_qubit_cycle": 9.39e-16,
+            "ecdlp_mean_photon_number_guide": 17.0,
             "rsa_minimum_idle_bit_flip_time_years": 101,
             "rsa_extra_layer_estimate": {
                 "bit_flip_time_hours": 1,
                 "physical_cat_qubits_approx": 45000,
                 "applies_to": "RSA-2048 estimate only",
-                "ecdplp_extrapolation_performed": False,
+                "ecdlp_extrapolation_performed": False,
             },
             "measured_single_cat_qubit_context": {
                 "bit_flip_time_seconds_examples": [15, 22],
                 "scope": "single-qubit experiments cited by the paper, not a many-qubit fault-tolerant processor",
-                "ecdplp_requirement_to_15_second_ratio_approx": (
+                "ecdlp_requirement_to_15_second_ratio_approx": (
                     derived_bit_flip_years * SECONDS_PER_YEAR / 15
                 ),
                 "warning": "The paper notes that operations and many-qubit integration must preserve the idle bit-flip time; this is not demonstrated at the required scale.",
