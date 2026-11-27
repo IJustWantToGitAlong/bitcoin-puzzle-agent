@@ -244,3 +244,20 @@ The circuit is exact over all 16 four-bit input encodings. All 13 valid scalars 
 **Scope distinction:** this is a deliberately small prime-order subgroup experiment, not the paper's \(\mathbb Z[\omega]/2^W\) window conversion. In particular, this toy subgroup has no size-three exceptional orbit; the paper's ring has one size-one and one size-three exceptional orbit, with all other orbits of size six. The paper uses a specialized in-place digit conversion and select-swap loads; its W=8 complete window is 780,001 Toffolis versus 816,538 for its signed-window comparison (about 4.5% lower), not the same circuit or accounting model as our toy. See [Guang et al., arXiv:2611.31585, Section III B](https://arxiv.org/abs/2611.31585).
 
 The report and implementation are [reports/toy_six_unit_orbit_qrom.json](../reports/toy_six_unit_orbit_qrom.json) and [scripts/toy_six_unit_orbit_qrom.py](../scripts/toy_six_unit_orbit_qrom.py); exhaustive tests are in [tests/test_toy_six_unit_orbit_qrom.py](../tests/test_toy_six_unit_orbit_qrom.py). These are reversible logical gate-list simulations, not a compiled architecture-aware circuit, physical QPU result, Shor run, or secp256k1 estimate. The naive 7-T-per-Toffoli figure is not a compiled T count. No secp256k1 scalar values were enumerated and no QPU job was submitted.
+
+
+## 27 November 2026 update: cat-qubit physical-layer Shor resource estimate
+
+Pappalardo et al., [Shor's algorithm compiled on cat qubits: 22,593 qubits for RSA-2048 in 3.14 days](https://eprint.iacr.org/2026/2665) (IACR ePrint 2026/2665; [arXiv:2610.37839](https://arxiv.org/abs/2610.37839), updated 19 November), give an architecture-specific physical-layer estimate for superconducting cat qubits. The abstract reports:
+
+- **secp256k1 ECDLP:** at most about **30,000 physical cat qubits** and about **1 hour** using the balanced LDPC-cat architecture.
+- **RSA-2048:** **22,593 cat qubits** and **3.14 days**; this is the configuration the paper compiles in full down to physical layout/schedule.
+- **FFDLP-512:** about **6,700 cat qubits** and **21 minutes**, proposed as an intermediate benchmark using related arithmetic routines.
+
+The headline assumptions are a 1 microsecond error-correction cycle, 10 microsecond reaction time, circuit-level phase-flip probability \(p_Z=5\times10^{-4}\), and negligible bit flips. The no-bit-flip assumption corresponds to a bit-flip time of roughly 100 years. The authors describe an extra distance-3 bit-flip-protection layer that can tolerate a bit-flip time around one hour for RSA-2048, at an estimated cost of roughly 45,000 cat qubits; that alternative should not be silently applied to the ECDLP figure.
+
+**Compilation boundary:** the paper's RSA-2048 instance is the one compiled fully at the physical layer. The secp256k1 and FFDLP estimates reuse compiled operations and are presented as upper-bound/resource estimates, not as equally complete end-to-end physical schedules. These are architecture/resource estimates, not QPU demonstrations. The paper's noise model and hardware assumptions are highly specific to cat-qubit architectures; its physical-qubit/runtime figures cannot be directly ranked against IonQ trapped-ion or transmon estimates without reconciling code, noise, decoder, and compilation assumptions.
+
+**Puzzle #71 boundary:** Shor's ECDLP estimate assumes a public secp256k1 curve point \(Q=dG\). Puzzle #71 publishes a P2PKH HASH160 address, not that point. The cat-qubit estimate therefore advances the public-key ECDLP resource frontier but does not provide a HASH160 preimage oracle or solve the address-only puzzle.
+
+This is a theoretical/compiled resource estimate. No cat-qubit machine executed the reported secp256k1 circuit, and no private scalar or Puzzle #71 candidate was searched.
