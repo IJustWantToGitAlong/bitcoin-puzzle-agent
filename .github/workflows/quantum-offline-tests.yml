@@ -86,6 +86,9 @@ on:
     paths:
       - "scripts/odd_signed_window_recode.py"
       - "scripts/unit_orbit_window.py"
+      - "scripts/toy_six_unit_orbit_qrom.py"
+      - "tests/test_toy_six_unit_orbit_qrom.py"
+      - "reports/toy_six_unit_orbit_qrom.json"
       - "tests/test_odd_signed_window_recode.py"
       - "tests/test_unit_orbit_window.py"
       - "scripts/bell_state_mle.py"
