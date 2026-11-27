@@ -88,6 +88,8 @@ This project should pursue every legitimate no-cost or sponsored route to real Q
 - Quantum Inspire SDK/Qiskit/PennyLane integration: https://www.quantum-inspire.com/kbase/software-development-kit
 - Open Quantum current Public Compute prices and $50/90-day offer: https://www.openquantum.com/pricing
 - Open Quantum current physical-provider list: https://www.openquantum.com/providers
+- Open Quantum MCP default 10-credit spend cap and explicit confirmation behavior: https://docs.openquantum.com/mcp/tools/
+- Open Quantum Spark/Full credit consumption and exact quote behavior: https://docs.openquantum.com/concepts/credits/
 
 ## Classical research compute (not QPU)
 
