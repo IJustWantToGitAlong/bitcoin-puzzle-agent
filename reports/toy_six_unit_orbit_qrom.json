@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-28T19:24:11.989679+00:00",
+  "generated_utc": "2026-11-28T19:24:53.320812+00:00",
   "classification": "exact reversible toy six-unit orbit-QROM synthesis and exhaustive basis-state verification; not a secp256k1 circuit or QPU execution",
   "toy_curve": {
     "field_prime": 7,
@@ -70,7 +70,15 @@
         "total_listed_gates": 119,
         "naive_7t_per_toffoli_upper_estimate": 637,
         "t_count_is_compiled_or_measured": false,
-        "depth": null
+        "asap_depth_all_to_all_emitted_order_upper_bound": 105,
+        "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+        "depth_is_optimized_or_hardware_measured": false,
+        "maximum_parallel_gates_in_one_layer": 4,
+        "layers_containing_each_gate_type": {
+          "x": 18,
+          "cnot": 0,
+          "toffoli": 91
+        }
       },
       "method": "four-bit scalar-controlled direct lookup of [t]P; 13 valid rows and three invalid encodings"
     },
@@ -83,13 +91,27 @@
         "total_listed_gates": 478,
         "naive_7t_per_toffoli_upper_estimate": 2086,
         "t_count_is_compiled_or_measured": false,
-        "depth": null
+        "asap_depth_all_to_all_emitted_order_upper_bound": 326,
+        "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+        "depth_is_optimized_or_hardware_measured": false,
+        "maximum_parallel_gates_in_one_layer": 4,
+        "layers_containing_each_gate_type": {
+          "x": 102,
+          "cnot": 24,
+          "toffoli": 263
+        }
       },
       "component_toffolis_one_direction": {
         "canonicalization_one_direction": 57,
         "descriptor_decode_one_direction": 50,
         "representative_lookup_one_direction": 9,
         "controlled_curve_unit_transform": 66
+      },
+      "component_asap_depths_one_direction": {
+        "canonicalization_one_direction": 82,
+        "descriptor_decode_one_direction": 52,
+        "representative_lookup_one_direction": 12,
+        "controlled_curve_unit_transform": 62
       },
       "method": "in-place reversible scalar-to-orbit code; ANF descriptor decode; three-row representative-point QROM; controlled curve automorphism; then complete uncomputation"
     }
@@ -100,6 +122,9 @@
     "direct_toffolis": 91,
     "orbit_toffolis": 298,
     "orbit_to_direct_toffoli_factor": 3.2747252747252746,
+    "direct_asap_depth_all_to_all_emitted_order_upper_bound": 105,
+    "orbit_asap_depth_all_to_all_emitted_order_upper_bound": 326,
+    "orbit_to_direct_asap_depth_factor": 3.104761904761905,
     "orbit_toffoli_increase_percent": 227.47252747252747,
     "interpretation": "The compressed table has fewer stored points, but this naive small-instance circuit costs more Toffolis after canonicalization, descriptor decoding, automorphism, and uncomputation."
   },
@@ -120,7 +145,8 @@
     "The toy scalar group has one zero orbit and two nonzero six-element orbits; it does not reproduce the size-three exceptional orbit in Z[omega]/2^W.",
     "This is a reversible scalar-to-point lookup, not Shor period finding or a complete point-addition circuit.",
     "The orbit-coded circuit uses a synthesized four-bit permutation and ANF truth-table circuits; it is not the optimized digit-layer construction in arXiv:2611.31585.",
-    "The comparison omits state preparation for the orbit-coded basis, QFT phases, point-addition core, connectivity, parallel depth, fault tolerance, and physical error correction.",
+    "A greedy emitted-order ASAP schedule is reported for each gate list, treating X, CNOT, and primitive Toffoli as one layer with all-to-all connectivity; it is not optimized, routed, or hardware depth.",
+    "The comparison omits state preparation for the orbit-coded basis, QFT phases, point-addition core, connectivity routing, fault tolerance, and physical error correction.",
     "The naive 7-T-per-Toffoli number is an accounting upper estimate, not a compiled T count.",
     "No secp256k1 scalar values were enumerated; no private keys were generated or stored; no QPU job was submitted."
   ],
