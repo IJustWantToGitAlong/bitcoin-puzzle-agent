@@ -26,6 +26,12 @@ on:
       - "scripts/puzzle71_grover_oracle_component_sensitivity.py"
       - "scripts/grover_query_estimator.py"
       - "scripts/grover_toy_simulator.py"
+      - "scripts/toy_shor_dlp.py"
+      - "tests/test_toy_shor_dlp.py"
+      - "reports/toy_shor_dlp.json"
+      - "scripts/toy_shor_reversible_oracle.py"
+      - "tests/test_toy_shor_reversible_oracle.py"
+      - "reports/toy_shor_reversible_oracle.json"
       - "scripts/odd_signed_window_recode.py"
       - "scripts/unit_orbit_window.py"
       - "scripts/toy_glv_decomposition.py"
@@ -113,6 +119,13 @@ on:
       - "scripts/puzzle71_grover_oracle_component_sensitivity.py"
       - "scripts/grover_query_estimator.py"
       - "scripts/grover_toy_simulator.py"
+      - "scripts/toy_shor_dlp.py"
+      - "tests/test_toy_shor_dlp.py"
+      - "reports/toy_shor_dlp.json"
+      - "scripts/toy_shor_reversible_oracle.py"
+      - "tests/test_toy_shor_reversible_oracle.py"
+      - "reports/toy_shor_reversible_oracle.json"
+      - "docs/quantum-resource-frontier.md"
       - "scripts/portable_bell_qasm.py"
       - "scripts/openquantum_result_adapter.py"
       - "schemas/**"
@@ -182,6 +195,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_grover_query_estimator.py' -v
       - name: Test ideal toy Grover simulator
         run: python -m unittest discover -s tests -p 'test_grover_toy_simulator.py' -v
+      - name: Test ideal toy Shor DLP Fourier sampling
+        run: python -m unittest discover -s tests -p 'test_toy_shor_dlp.py' -v
+      - name: Test reversible toy Shor modular-exponentiation oracle
+        run: python -m unittest discover -s tests -p 'test_toy_shor_reversible_oracle.py' -v
       - name: Test odd signed-window recoding
         run: python -m unittest discover -s tests -p 'test_odd_signed_window_recode.py' -v
       - name: Test six-unit window orbit structure and curve automorphisms
