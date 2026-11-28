@@ -467,8 +467,47 @@ def verify_circuits(direct: list[tuple], orbit: list[tuple]) -> dict:
     }
 
 
-def gate_counts(gates: list[tuple]) -> dict:
+def asap_schedule(gates: list[tuple], qubit_count: int) -> list[int]:
+    """Assign greedy earliest-start layers for the emitted gate order.
+
+    Gates sharing a wire cannot occupy the same layer. This is an all-to-all,
+    primitive-gate schedule: X, CNOT, and Toffoli each cost one layer. It is a
+    valid schedule for this gate list, not an optimized or routed circuit depth.
+    """
+    if not isinstance(qubit_count, int) or qubit_count < 1:
+        raise ValueError("qubit_count must be a positive integer")
+    arities = {"x": 1, "cnot": 2, "toffoli": 3}
+    last_layer = [0] * qubit_count
+    assigned_layers = []
+    for gate in gates:
+        if not isinstance(gate, tuple) or not gate or gate[0] not in arities:
+            raise ValueError("unsupported or malformed gate")
+        wires = gate[1:]
+        if len(wires) != arities[gate[0]]:
+            raise ValueError("gate has the wrong number of wires")
+        if len(set(wires)) != len(wires):
+            raise ValueError("a gate cannot use the same wire more than once")
+        if any(not isinstance(wire, int) or wire < 0 or wire >= qubit_count
+               for wire in wires):
+            raise ValueError("gate wire is outside the declared register")
+        layer = 1 + max(last_layer[wire] for wire in wires)
+        for wire in wires:
+            last_layer[wire] = layer
+        assigned_layers.append(layer)
+    return assigned_layers
+
+
+def gate_counts(gates: list[tuple], qubit_count: int) -> dict:
     counts = Counter(gate[0] for gate in gates)
+    layers = asap_schedule(gates, qubit_count)
+    layer_sizes = Counter(layers)
+    layers_by_type = {
+        gate_type: len({
+            layer for gate, layer in zip(gates, layers)
+            if gate[0] == gate_type
+        })
+        for gate_type in ("x", "cnot", "toffoli")
+    }
     return {
         "toffoli": counts["toffoli"],
         "cnot": counts["cnot"],
@@ -476,7 +515,15 @@ def gate_counts(gates: list[tuple]) -> dict:
         "total_listed_gates": len(gates),
         "naive_7t_per_toffoli_upper_estimate": 7 * counts["toffoli"],
         "t_count_is_compiled_or_measured": False,
-        "depth": None,
+        "asap_depth_all_to_all_emitted_order_upper_bound": max(layers, default=0),
+        "depth_model": (
+            "greedy earliest-start schedule preserving emitted gate order; "
+            "X, CNOT, and primitive Toffoli each count as one layer; "
+            "all-to-all connectivity assumed; no gate reordering or routing"
+        ),
+        "depth_is_optimized_or_hardware_measured": False,
+        "maximum_parallel_gates_in_one_layer": max(layer_sizes.values(), default=0),
+        "layers_containing_each_gate_type": layers_by_type,
     }
 
 
@@ -484,10 +531,16 @@ def build_report() -> dict:
     direct = build_direct_circuit()
     orbit, components = build_orbit_circuit()
     verification = verify_circuits(direct, orbit)
-    direct_counts = gate_counts(direct)
-    orbit_counts = gate_counts(orbit)
+    direct_counts = gate_counts(direct, DIRECT_QUBITS)
+    orbit_counts = gate_counts(orbit, ORBIT_QUBITS)
     component_toffolis = {
         name: Counter(gate[0] for gate in gates)["toffoli"]
+        for name, gates in components.items()
+    }
+    component_depths = {
+        name: gate_counts(gates, ORBIT_QUBITS)[
+            "asap_depth_all_to_all_emitted_order_upper_bound"
+        ]
         for name, gates in components.items()
     }
     representative_table = []
@@ -545,6 +598,7 @@ def build_report() -> dict:
                 "logical_qubits": ORBIT_QUBITS,
                 "gates": orbit_counts,
                 "component_toffolis_one_direction": component_toffolis,
+                "component_asap_depths_one_direction": component_depths,
                 "method": (
                     "in-place reversible scalar-to-orbit code; ANF descriptor "
                     "decode; three-row representative-point QROM; controlled "
@@ -559,6 +613,16 @@ def build_report() -> dict:
             "orbit_toffolis": orbit_counts["toffoli"],
             "orbit_to_direct_toffoli_factor": (
                 orbit_counts["toffoli"] / direct_counts["toffoli"]
+            ),
+            "direct_asap_depth_all_to_all_emitted_order_upper_bound": (
+                direct_counts["asap_depth_all_to_all_emitted_order_upper_bound"]
+            ),
+            "orbit_asap_depth_all_to_all_emitted_order_upper_bound": (
+                orbit_counts["asap_depth_all_to_all_emitted_order_upper_bound"]
+            ),
+            "orbit_to_direct_asap_depth_factor": (
+                orbit_counts["asap_depth_all_to_all_emitted_order_upper_bound"]
+                / direct_counts["asap_depth_all_to_all_emitted_order_upper_bound"]
             ),
             "orbit_toffoli_increase_percent": (
                 100 * (orbit_counts["toffoli"] - direct_counts["toffoli"])
@@ -576,7 +640,8 @@ def build_report() -> dict:
             "The toy scalar group has one zero orbit and two nonzero six-element orbits; it does not reproduce the size-three exceptional orbit in Z[omega]/2^W.",
             "This is a reversible scalar-to-point lookup, not Shor period finding or a complete point-addition circuit.",
             "The orbit-coded circuit uses a synthesized four-bit permutation and ANF truth-table circuits; it is not the optimized digit-layer construction in arXiv:2611.31585.",
-            "The comparison omits state preparation for the orbit-coded basis, QFT phases, point-addition core, connectivity, parallel depth, fault tolerance, and physical error correction.",
+            "A greedy emitted-order ASAP schedule is reported for each gate list, treating X, CNOT, and primitive Toffoli as one layer with all-to-all connectivity; it is not optimized, routed, or hardware depth.",
+            "The comparison omits state preparation for the orbit-coded basis, QFT phases, point-addition core, connectivity routing, fault tolerance, and physical error correction.",
             "The naive 7-T-per-Toffoli number is an accounting upper estimate, not a compiled T count.",
             "No secp256k1 scalar values were enumerated; no private keys were generated or stored; no QPU job was submitted.",
         ],
