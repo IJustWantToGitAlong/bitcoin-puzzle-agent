@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-28T19:14:17.759131+00:00",
+  "generated_utc": "2026-11-28T19:16:32.808603+00:00",
   "classification": "exact reversible toy modular-exponentiation circuit over F17*; not a full Shor circuit or physical QPU result",
   "problem": {
     "group": "multiplicative subgroup of F_17^*",
@@ -125,7 +125,8 @@
     "total_listed_gates": 4114,
     "naive_7t_per_toffoli_estimate": 15582,
     "t_count_is_compiled_or_measured": false,
-    "depth": null,
+    "asap_depth_all_to_all_upper_bound": 2454,
+    "depth_model": "greedy earliest-start schedule preserving emitted gate order; Toffoli is one primitive layer; all-to-all connectivity assumed",
     "connectivity_routing_included": false
   },
   "verification": {
