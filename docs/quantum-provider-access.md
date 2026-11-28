@@ -1,6 +1,6 @@
 # Quantum hardware provider access strategy
 
-Last checked: 2026-11-27. Re-checked official IQM Resonance Starter pricing, the 15–17 December 2026 IQM Quantum Error Correction School, Quantum Inspire account/backends/terms, current Open Quantum Public Compute pricing, and IBM Open Plan quota safeguards. Re-check provider terms and live account balances before every hardware submission; access plans, credits, target availability, and prices change.
+Last checked: 2026-11-28. Re-checked official IQM Resonance Starter pricing, the 15–17 December 2026 IQM Quantum Error Correction School, Quantum Inspire account/backends/terms, current Open Quantum Public Compute pricing, and IBM Open Plan quota safeguards. Re-check provider terms and live account balances before every hardware submission; access plans, credits, target availability, and prices change.
 
 This project should pursue every legitimate no-cost or sponsored route to real QPU time. A free developer account is not necessarily free hardware access. The system must distinguish physical QPU execution from simulators and must never submit a job to a billable target unless the user has explicitly approved that cost.
 
@@ -305,3 +305,27 @@ Official sources:
 - [Open Quantum current Public/Private price list and $50 signup credits](https://www.openquantum.com/pricing)
 - [Open Quantum credits and Spark/Full consumption order](https://docs.openquantum.com/concepts/credits/)
 - [Open Quantum physical backend types and current backend list](https://docs.openquantum.com/concepts/backends/)
+
+
+## Time-limited IQM hardware-credit opportunities (checked 28 November 2026)
+
+### QuantumGrad Qiskit Fall Fest 2026 — registration deadline 29 November
+
+[QuantumGrad's official event page](https://www.quantumgrad.com/qiskit-fall-fest-2026/hackathon) advertises a free online hackathon running 27–29 November 2026 and says signup for IQM Resonance through its Fall Fest link grants **100 complimentary IQM Resonance credits** for real-hardware runs. The event is open worldwide subject to IQM/IBM country restrictions, minimum age 16, and accepts solo participants or teams of 1–5. The submission deadline is **17:00 CET on 29 November 2026**. The page says hardware runs consume credits and credits cannot be extended; it does not state a separate credit-expiry date, so do not assume one.
+
+The event's hackathon rules require code written during the event window, a public repository and write-up, and disclosure of AI assistance. Existing project work should not be repackaged as newly written hackathon work. This is a community event organized by QuantumGrad, with IQM supplying credits/prizes; it is distinct from the normal Resonance Starter allowance of up to 30 credits/month. The event page says the Fall Fest account-signup link grants the 100 credits; verify the credited balance in the portal before any hardware run.
+
+No account has been created, no registration has been submitted, no credits have been claimed, and no QPU job has been submitted by this project.
+
+### IQM Quantum Error Correction School — 15–17 December 2026
+
+[IQM's official school page](https://schools.iqmacademy.com/) advertises a free, fully online school with hands-on labs on real IQM hardware. The 16 December hardware lab covers quantum memory, real-time decoding, and logical gates; the 17 December session compares codes on hardware and discusses pulse-level optimization. An IQM Resonance account is required, and the school signup creates a free account. The page does not publish an event-specific QPU shot quota or guarantee a particular backend; check the account's free plan, live target, and balance before any job.
+
+### No-spend controls
+
+For either route, keep the account on a free plan, do not enable paid Pay-as-you-go or reserved timeslots, verify the exact credit balance and live physical QPU target, and stop if the portal shows a charge or asks for paid fallback. Credits are not interchangeable across provider accounts, and QPUs remain separate processors; results can be compared but not physically pooled.
+
+Official references:
+- [QuantumGrad Qiskit Fall Fest 2026](https://www.quantumgrad.com/qiskit-fall-fest-2026/hackathon)
+- [IQM Quantum Error Correction School](https://schools.iqmacademy.com/)
+- [IQM Resonance pricing and Starter plan](https://iqm.tech/products/iqm-resonance/)
