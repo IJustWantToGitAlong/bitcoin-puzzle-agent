@@ -277,3 +277,33 @@ The repository now includes an exact, ideal Fourier-sampling simulation for a sm
 - Eight Fourier samples include three with \(\gcd(j,16)=1\). Modular inversion recovers the toy logarithm 5, and the independent classical check verifies \(3^5\bmod17=5\). No candidate scan is used.
 
 **Classification and boundary:** this is a multiplicative-group toy DLP, not elliptic-curve ECDLP. The modular-exponentiation oracle is evaluated classically to construct the measured coset; no reversible oracle circuit is synthesized or resource-counted. The QFT is an exact numerical DFT, not a gate-level circuit or noisy QPU run. The 21-qubit figure is a register-width count, not a compiled circuit resource estimate. The experiment validates the period lattice and modular-inverse post-processing only; it does not solve Puzzle #71 or establish a cryptographic-scale Shor implementation. See [the reproducible script](../scripts/toy_shor_dlp.py), [tests](../tests/test_toy_shor_dlp.py), and [machine-readable report](../reports/toy_shor_dlp.json).
+
+
+### Companion reversible modular-exponentiation oracle (28 November 2026)
+
+A separate circuit synthesizer now implements the oracle as an in-place group multiplication:
+
+\[
+|a,b,z\rangle\longmapsto |a,b,z\cdot 3^a\cdot 5^{-b}\bmod17\rangle.
+\]
+
+It decomposes eight controlled constant multipliers (four low bits for each exponent register) into reversible six-bit permutations. The high exponent bits are identities because the base order is 16. Invalid five-bit output encodings are left fixed, making each controlled multiplier a permutation on all 64 control/data basis states.
+
+**Measured from the generated primitive-gate list (not a physical benchmark):**
+
+| Resource | Count |
+|---|---:|
+| State registers | 21 qubits |
+| Clean decomposition ancillas | 3 qubits |
+| Total logical qubits | **24** |
+| X gates | 1,888 |
+| CNOT gates | 0 |
+| Toffoli gates | 2,226 |
+| Total listed gates | **4,114** |
+| Naive 7-T-per-Toffoli estimate | 15,582 T |
+
+Verification covers all 256 distinct low-four-bit exponent pairs, all 64 basis states of each controlled multiplier, inverse application restoring every tested input, clean ancillas, and a non-|1> valid output-register test confirming this is in-place multiplication rather than an XOR lookup.
+
+**Resource boundary:** Toffoli remains a primitive gate; 15,582 T is only a naive decomposition estimate. No gate depth, connectivity, routing, optimized Clifford+T synthesis, noise, or physical execution is included. This is the modular-exponentiation oracle only: it has not yet been joined to state preparation, the two QFTs, measurement, and classical recovery as one circuit. It is still a toy multiplicative-group DLP, not elliptic-curve ECDLP or a Puzzle #71 oracle.
+
+See [the synthesizer](../scripts/toy_shor_reversible_oracle.py), [five regression tests](../tests/test_toy_shor_reversible_oracle.py), and [the machine-readable gate report](../reports/toy_shor_reversible_oracle.json).
