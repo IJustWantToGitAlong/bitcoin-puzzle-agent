@@ -58,6 +58,7 @@ class ToyShorReversibleOracleTests(unittest.TestCase):
         self.assertEqual(report["gate_counts"]["x"], 1888)
         self.assertEqual(report["gate_counts"]["toffoli"], 2226)
         self.assertEqual(report["gate_counts"]["total_listed_gates"], 4114)
+        self.assertEqual(report["gate_counts"]["asap_depth_all_to_all_upper_bound"], 2454)
         self.assertEqual(report["registers"]["total_logical_qubits"], 24)
         self.assertEqual(report["verification"]["distinct_exponent_pairs_checked"], 256)
         self.assertTrue(report["verification"]["all_outputs_match_classical_modular_exponentiation"])
