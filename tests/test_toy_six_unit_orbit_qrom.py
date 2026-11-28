@@ -25,6 +25,7 @@ from scripts.toy_six_unit_orbit_qrom import (
     REP,
     TEMP_POINT,
     append_decoder_gates,
+    asap_schedule,
     apply_circuit,
     build_direct_circuit,
     build_orbit_circuit,
@@ -134,6 +135,54 @@ class ToySixUnitOrbitQROMTests(unittest.TestCase):
                                  prior ^ expected)
                 self.assertEqual(apply_circuit(orbit_result, list(reversed(orbit))),
                                  orbit_initial)
+
+    def test_asap_schedule_is_valid_and_rejects_invalid_wires(self):
+        gates = [
+            ("x", 0),
+            ("x", 1),
+            ("cnot", 0, 2),
+            ("toffoli", 1, 2, 3),
+        ]
+        layers = asap_schedule(gates, 4)
+        self.assertEqual(layers, [1, 1, 2, 3])
+
+        occupied = {}
+        for gate, layer in zip(gates, layers):
+            wires = set(gate[1:])
+            used = occupied.setdefault(layer, set())
+            self.assertFalse(used.intersection(wires))
+            used.update(wires)
+
+        with self.assertRaises(ValueError):
+            asap_schedule([("x", 4)], 4)
+        with self.assertRaises(ValueError):
+            asap_schedule([("cnot", 1, 1)], 4)
+        with self.assertRaises(ValueError):
+            asap_schedule([("not-a-gate", 0)], 4)
+
+    def test_depth_metrics_are_explicitly_emitted_order_estimates(self):
+        report = build_report()
+        for name in ("direct", "orbit_compressed"):
+            gates = report["circuits"][name]["gates"]
+            depth = gates["asap_depth_all_to_all_emitted_order_upper_bound"]
+            self.assertGreater(depth, 0)
+            self.assertLessEqual(depth, gates["total_listed_gates"])
+            self.assertFalse(gates["depth_is_optimized_or_hardware_measured"])
+            self.assertGreaterEqual(gates["maximum_parallel_gates_in_one_layer"], 1)
+            self.assertIn("all-to-all connectivity", gates["depth_model"])
+
+        self.assertGreater(
+            report["comparison"]["orbit_to_direct_asap_depth_factor"], 0
+        )
+        self.assertEqual(
+            set(report["circuits"]["orbit_compressed"]["component_asap_depths_one_direction"]),
+            {
+                "canonicalization_one_direction",
+                "descriptor_decode_one_direction",
+                "representative_lookup_one_direction",
+                "controlled_curve_unit_transform",
+            },
+        )
 
     def test_exact_resource_counts_and_table_tradeoff(self):
         report = build_report()
