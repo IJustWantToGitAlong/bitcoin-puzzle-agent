@@ -264,3 +264,16 @@ This is a theoretical/compiled resource estimate. No cat-qubit machine executed 
 
 
 **Cat-qubit ECDLP bit-flip precision (27 November 2026):** The secp256k1 row in Table 31 gives a 16.9-year minimum idle bit-flip time (maximum probability about \\(9.39\\times10^{-16}\\) per physical qubit per 1-µs cycle), not the approximately 101-year RSA-2048 requirement. The ECDLP row is 29,588 cat qubits, 60 minutes rounded per shot, 1.03 expected shots and 61.8 expected minutes. The additional distance-3 layer estimate of roughly 45,000 qubits for a one-hour bit-flip time is for RSA-2048 only and is not transferred to ECDLP. See [the reproducible ECDLP accounting report](../reports/cat_qubit_ecdlp_frontier.json).
+
+
+## Toy Shor discrete-log Fourier-sampling experiment (28 November 2026)
+
+The repository now includes an exact, ideal Fourier-sampling simulation for a small discrete logarithm in the multiplicative subgroup of \(\mathbb{F}_{17}^{*}\):
+
+- Public toy group: modulus \(p=17\), base \(g=3\), order \(r=16\), and public target \(y=5\). A fixed known toy logarithm \(x=5\) is used only as a correctness oracle: \(3^5\equiv5\pmod{17}\).
+- The two-register function is \(f(a,b)=g^a y^{-b}\bmod p\). The simulator samples an output-register measurement, enumerates the corresponding input coset, and applies two separable dense numerical QFTs.
+- The exponent-register size is \(Q=256=(p-1)^2\), eight qubits per exponent register. The measured output register requires five bits, so the modeled state registers total 21 qubits. Since the public group-order bound is 16 and every possible subgroup order divides 16, the chosen Q is divisible by the actual order and the ideal Fourier peaks are exact.
+- For the recorded seeded run, the measured output is 14 and the coset contains 4,096 of the 65,536 input pairs. The QFT probability mass is 1.0 and is concentrated on 16 peaks \((u,v)=(16j,-80j\bmod256)\), each with probability 1/16.
+- Eight Fourier samples include three with \(\gcd(j,16)=1\). Modular inversion recovers the toy logarithm 5, and the independent classical check verifies \(3^5\bmod17=5\). No candidate scan is used.
+
+**Classification and boundary:** this is a multiplicative-group toy DLP, not elliptic-curve ECDLP. The modular-exponentiation oracle is evaluated classically to construct the measured coset; no reversible oracle circuit is synthesized or resource-counted. The QFT is an exact numerical DFT, not a gate-level circuit or noisy QPU run. The 21-qubit figure is a register-width count, not a compiled circuit resource estimate. The experiment validates the period lattice and modular-inverse post-processing only; it does not solve Puzzle #71 or establish a cryptographic-scale Shor implementation. See [the reproducible script](../scripts/toy_shor_dlp.py), [tests](../tests/test_toy_shor_dlp.py), and [machine-readable report](../reports/toy_shor_dlp.json).
