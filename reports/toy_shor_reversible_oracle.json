@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-28T19:13:46.894968+00:00",
+  "classification": "exact reversible toy modular-exponentiation circuit over F17*; not a full Shor circuit or physical QPU result",
+  "problem": {
+    "group": "multiplicative subgroup of F_17^*",
+    "modulus": 17,
+    "base": 3,
+    "public_target": 5,
+    "known_toy_logarithm_for_validation": 5,
+    "base_order": 16,
+    "oracle": "|a,b,z> -> |a,b,z * 3^a * 5^(-b) mod 17>"
+  },
+  "registers": {
+    "a_exponent_bits": 8,
+    "b_exponent_bits": 8,
+    "output_bits": 5,
+    "clean_ancilla_bits": 3,
+    "total_logical_qubits": 24,
+    "output_initial_state_for_DLP_oracle": 1,
+    "high_exponent_bits_are_noops_because_order_is_16": true
+  },
+  "controlled_multipliers": [
+    {
+      "register": "a",
+      "bit": 0,
+      "constant": 3,
+      "six_bit_permutation_states": 64,
+      "gate_counts": {
+        "x": 346,
+        "cnot": 0,
+        "toffoli": 357
+      },
+      "total_gates": 703
+    },
+    {
+      "register": "a",
+      "bit": 1,
+      "constant": 9,
+      "six_bit_permutation_states": 64,
+      "gate_counts": {
+        "x": 228,
+        "cnot": 0,
+        "toffoli": 280
+      },
+      "total_gates": 508
+    },
+    {
+      "register": "a",
+      "bit": 2,
+      "constant": 13,
+      "six_bit_permutation_states": 64,
+      "gate_counts": {
+        "x": 210,
+        "cnot": 0,
+        "toffoli": 266
+      },
+      "total_gates": 476
+    },
+    {
+      "register": "a",
+      "bit": 3,
+      "constant": 16,
+      "six_bit_permutation_states": 64,
+      "gate_counts": {
+        "x": 160,
+        "cnot": 0,
+        "toffoli": 210
+      },
+      "total_gates": 370
+    },
+    {
+      "register": "b",
+      "bit": 0,
+      "constant": 7,
+      "six_bit_permutation_states": 64,
+      "gate_counts": {
+        "x": 346,
+        "cnot": 0,
+        "toffoli": 357
+      },
+      "total_gates": 703
+    },
+    {
+      "register": "b",
+      "bit": 1,
+      "constant": 15,
+      "six_bit_permutation_states": 64,
+      "gate_counts": {
+        "x": 228,
+        "cnot": 0,
+        "toffoli": 280
+      },
+      "total_gates": 508
+    },
+    {
+      "register": "b",
+      "bit": 2,
+      "constant": 4,
+      "six_bit_permutation_states": 64,
+      "gate_counts": {
+        "x": 210,
+        "cnot": 0,
+        "toffoli": 266
+      },
+      "total_gates": 476
+    },
+    {
+      "register": "b",
+      "bit": 3,
+      "constant": 16,
+      "six_bit_permutation_states": 64,
+      "gate_counts": {
+        "x": 160,
+        "cnot": 0,
+        "toffoli": 210
+      },
+      "total_gates": 370
+    }
+  ],
+  "gate_counts": {
+    "x": 1888,
+    "cnot": 0,
+    "toffoli": 2226,
+    "total_listed_gates": 4114,
+    "naive_7t_per_toffoli_estimate": 15582,
+    "t_count_is_compiled_or_measured": false,
+    "depth": null,
+    "connectivity_routing_included": false
+  },
+  "verification": {
+    "distinct_exponent_pairs_checked": 256,
+    "inverse_uncomputation_cases_checked": 256,
+    "all_outputs_match_classical_modular_exponentiation": true,
+    "all_exponent_registers_preserved": true,
+    "all_clean_ancillas_restored": true,
+    "inverse_restores_every_tested_basis_state": true,
+    "arbitrary_valid_output_register_tested": true,
+    "arbitrary_output_multiplication_correct": true,
+    "arbitrary_case_ancillas_clean": true
+  },
+  "limitations": [
+    "This is only the reversible modular-exponentiation oracle for a toy multiplicative group; it does not include QFT gates, state preparation, measurement, or classical post-processing in one circuit.",
+    "The target is a known toy group element in F17*, not an elliptic-curve public key or Bitcoin secret.",
+    "The 24-qubit count includes three clean ancillas used to decompose five-control X gates; the 21 state-register qubits are the two exponent registers and five-bit output register.",
+    "Toffoli is retained as a primitive gate. The 7-T-per-Toffoli figure is a naive accounting estimate, not a compiled T count; no depth, connectivity, routing, noise, or physical cost is reported.",
+    "The circuit is not a secp256k1 scalar-multiplication circuit, not a HASH160 oracle, and does not solve Puzzle #71."
+  ],
+  "safety": {
+    "real_cryptographic_private_key_or_candidate_scalar_search_performed": false,
+    "real_private_key_material_generated_or_stored": false,
+    "bitcoin_transactions_constructed_or_signed": false,
+    "physical_qpu_jobs_submitted": false
+  }
+}
