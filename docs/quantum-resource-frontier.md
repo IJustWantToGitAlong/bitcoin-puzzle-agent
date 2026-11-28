@@ -289,7 +289,7 @@ A separate circuit synthesizer now implements the oracle as an in-place group mu
 
 It decomposes eight controlled constant multipliers (four low bits for each exponent register) into reversible six-bit permutations. The high exponent bits are identities because the base order is 16. Invalid five-bit output encodings are left fixed, making each controlled multiplier a permutation on all 64 control/data basis states.
 
-**Measured from the generated primitive-gate list (not a physical benchmark):**
+**Counted from the generated primitive-gate list (not a physical benchmark):**
 
 | Resource | Count |
 |---|---:|
@@ -300,6 +300,7 @@ It decomposes eight controlled constant multipliers (four low bits for each expo
 | CNOT gates | 0 |
 | Toffoli gates | 2,226 |
 | Total listed gates | **4,114** |
+| Greedy ASAP depth, all-to-all, primitive Toffoli | **2,454 layers** |
 | Naive 7-T-per-Toffoli estimate | 15,582 T |
 
 Verification covers all 256 distinct low-four-bit exponent pairs, all 64 basis states of each controlled multiplier, inverse application restoring every tested input, clean ancillas, and a non-|1> valid output-register test confirming this is in-place multiplication rather than an XOR lookup.
