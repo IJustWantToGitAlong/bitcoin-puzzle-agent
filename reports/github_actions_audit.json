@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_utc": "2026-11-28T19:13:58.136857+00:00",
+  "snapshot_utc": "2026-11-28T19:14:29.422291+00:00",
   "repository": "IJustWantToGitAlong/bitcoin-puzzle-agent",
   "runs_requested": 12,
   "runs_returned": 12,
@@ -205,43 +205,24 @@
       "workflow_name": "Bitcoin Puzzle Research",
       "display_title": "Document reversible toy Shor modular-exponentiation oracle",
       "event": "push",
-      "status": "pending",
+      "status": "in_progress",
       "conclusion": null,
       "created_at": "2026-11-28T19:13:27Z",
-      "updated_at": "2026-11-28T19:13:27Z",
+      "updated_at": "2026-11-28T19:14:03Z",
       "run_started_at": "2026-11-28T19:13:27Z",
       "head_branch": "main",
       "head_sha": "8a7267ab44870564e4bb3f455ca40cb3824a1f85",
       "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46180042250",
-      "jobs": [],
-      "artifacts": []
-    },
-    {
-      "run_id": 46180039844,
-      "run_number": 141,
-      "run_attempt": 1,
-      "workflow_id": 402120284,
-      "workflow_name": "Bitcoin Puzzle Research",
-      "display_title": "Add reversible toy Shor oracle to research CI",
-      "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
-      "created_at": "2026-11-28T19:13:25Z",
-      "updated_at": "2026-11-28T19:13:28Z",
-      "run_started_at": "2026-11-28T19:13:25Z",
-      "head_branch": "main",
-      "head_sha": "81fc75389ea055d2733288399399ef43286571df",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46180039844",
       "jobs": [
         {
-          "job_id": 141087296256,
+          "job_id": 141087453722,
           "name": "research",
           "status": "in_progress",
           "conclusion": null,
-          "started_at": "2026-11-28T19:13:27Z",
+          "started_at": "2026-11-28T19:14:03Z",
           "completed_at": null,
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46180039844/job/141087296256",
-          "runner_name": "GitHub Actions 1000000324",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46180042250/job/141087453722",
+          "runner_name": "GitHub Actions 1000000326",
           "steps": [
             {
               "name": "Set up job",
@@ -387,6 +368,188 @@
               "name": "Post Check out latest main (queued runs use current code)",
               "status": "pending",
               "conclusion": null
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "run_id": 46180039844,
+      "run_number": 141,
+      "run_attempt": 1,
+      "workflow_id": 402120284,
+      "workflow_name": "Bitcoin Puzzle Research",
+      "display_title": "Add reversible toy Shor oracle to research CI",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T19:13:25Z",
+      "updated_at": "2026-11-28T19:14:01Z",
+      "run_started_at": "2026-11-28T19:13:25Z",
+      "head_branch": "main",
+      "head_sha": "81fc75389ea055d2733288399399ef43286571df",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46180039844",
+      "jobs": [
+        {
+          "job_id": 141087296256,
+          "name": "research",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-28T19:13:27Z",
+          "completed_at": "2026-11-28T19:14:00Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46180039844/job/141087296256",
+          "runner_name": "GitHub Actions 1000000324",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check out latest main (queued runs use current code)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run research check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fail-closed IBM QPU budget and test-environment isolation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Bitcoin Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Monitor Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install benchmark dependency",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and benchmark fixed public test vector",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Calculate GPU feasibility scenarios",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate Grover oracle component sensitivity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate ideal Grover query counts (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate ideal toy Grover amplitude amplification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate exact toy Shor discrete-log Fourier sampling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Synthesize and exhaustively verify reversible toy Shor modular-exponentiation oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and simulate odd signed-window recoding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify six-unit window orbit structure and secp256k1 automorphisms",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify GLV decomposition on toy j=0 curves (no secp256k1 scalar enumeration)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify reversible toy GLV QROM",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify six-unit orbit QROM on toy j=0 curve",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build portable Bell QASM circuit bundle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify external full-Shor ECDLP benchmark snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce multi-run Shor resource frontier (paper data only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce cat-qubit secp256k1 ECDLP resource and bit-flip accounting",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save progress and benchmark report",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Check out latest main (queued runs use current code)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
             }
           ]
         }
@@ -1881,15 +2044,15 @@
   ],
   "active_jobs": [
     {
-      "run_id": 46180039844,
-      "job_id": 141087296256,
+      "run_id": 46180042250,
+      "job_id": 141087453722,
       "name": "research",
       "status": "in_progress",
       "conclusion": null,
-      "started_at": "2026-11-28T19:13:27Z",
+      "started_at": "2026-11-28T19:14:03Z",
       "completed_at": null,
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46180039844/job/141087296256",
-      "runner_name": "GitHub Actions 1000000324",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46180042250/job/141087453722",
+      "runner_name": "GitHub Actions 1000000326",
       "steps": [
         {
           "name": "Set up job",
