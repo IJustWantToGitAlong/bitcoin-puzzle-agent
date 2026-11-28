@@ -134,6 +134,11 @@ jobs:
           python -m unittest discover -s tests -p 'test_grover_toy_simulator.py' -v
           python scripts/grover_toy_simulator.py
 
+      - name: Simulate exact toy Shor discrete-log Fourier sampling
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_shor_dlp.py' -v
+          python scripts/toy_shor_dlp.py --output reports/toy_shor_dlp.json
+
       - name: Test and simulate odd signed-window recoding
         run: |
           python -m unittest discover -s tests -p 'test_odd_signed_window_recode.py' -v
