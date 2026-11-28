@@ -299,7 +299,12 @@ def build_report() -> dict:
             "naive_7t_per_toffoli_estimate": 7 * counts.get("toffoli", 0),
             "t_count_is_compiled_or_measured": False,
             "asap_depth_all_to_all_upper_bound": asap_depth(gates, TOTAL_QUBITS),
-            "depth_model": "greedy earliest-start schedule preserving emitted gate order; Toffoli is one primitive layer; all-to-all connectivity assumed",
+            "depth_model": (
+                "greedy earliest-start schedule preserving emitted gate order; "
+                "X, CNOT, and primitive Toffoli each count as one layer; "
+                "all-to-all connectivity assumed; no gate reordering or routing"
+            ),
+            "depth_is_optimized_or_hardware_measured": False,
             "connectivity_routing_included": False,
         },
         "verification": {
@@ -317,7 +322,7 @@ def build_report() -> dict:
             "This is only the reversible modular-exponentiation oracle for a toy multiplicative group; it does not include QFT gates, state preparation, measurement, or classical post-processing in one circuit.",
             "The target is a known toy group element in F17*, not an elliptic-curve public key or Bitcoin secret.",
             "The 24-qubit count includes three clean ancillas used to decompose five-control X gates; the 21 state-register qubits are the two exponent registers and five-bit output register.",
-            "Toffoli is retained as a primitive gate. The 7-T-per-Toffoli figure is a naive accounting estimate, not a compiled T count; no depth, connectivity, routing, noise, or physical cost is reported.",
+            "Toffoli is retained as a primitive gate. The 7-T-per-Toffoli figure is a naive accounting estimate, not a compiled T count. The reported ASAP depth is a valid emitted-order schedule under all-to-all connectivity, not optimized, routed, or hardware depth; no noise or physical cost is modeled.",
             "The circuit is not a secp256k1 scalar-multiplication circuit, not a HASH160 oracle, and does not solve Puzzle #71.",
         ],
         "safety": {
