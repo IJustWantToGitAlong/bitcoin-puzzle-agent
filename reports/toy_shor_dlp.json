@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-28T19:07:44.896412+00:00",
+  "classification": "ideal exact Fourier-sampling simulation with a classically evaluated toy modular-exponentiation oracle; not a compiled Shor circuit or QPU result",
+  "problem": {
+    "group": "multiplicative subgroup of F_17^*",
+    "modulus": 17,
+    "base": 3,
+    "public_target": 5,
+    "known_toy_logarithm_for_validation": 5,
+    "base_order": 16
+  },
+  "algorithm": {
+    "oracle": "f(a,b)=base^a * target^(-b) mod modulus",
+    "qft_register_size": 256,
+    "exponent_register_qubits_each": 8,
+    "output_register_qubits": 5,
+    "total_state_register_qubits": 21,
+    "qft_method": "two separable dense inverse-DFT transforms on the measured coset state",
+    "oracle_method": "classical modular exponentiation table used to construct the post-measurement coset; no reversible oracle circuit synthesized",
+    "measured_output_value": 14,
+    "measurement_seed_input_pair": [
+      235,
+      58
+    ],
+    "measured_coset_size": 4096,
+    "expected_coset_size": 4096,
+    "output_measurement_probability": 0.0625,
+    "fourier_peak_count": 16,
+    "fourier_peak_probability_sum": 1.0,
+    "fourier_peaks": [
+      {
+        "first": 0,
+        "second": 0,
+        "probability": 0.06250000000000004
+      },
+      {
+        "first": 16,
+        "second": 176,
+        "probability": 0.062499999999999646
+      },
+      {
+        "first": 32,
+        "second": 96,
+        "probability": 0.06249999999999993
+      },
+      {
+        "first": 48,
+        "second": 16,
+        "probability": 0.06249999999999982
+      },
+      {
+        "first": 64,
+        "second": 192,
+        "probability": 0.06250000000000004
+      },
+      {
+        "first": 80,
+        "second": 112,
+        "probability": 0.06250000000000011
+      },
+      {
+        "first": 96,
+        "second": 32,
+        "probability": 0.0625000000000001
+      },
+      {
+        "first": 112,
+        "second": 208,
+        "probability": 0.06250000000000008
+      },
+      {
+        "first": 128,
+        "second": 128,
+        "probability": 0.06250000000000004
+      },
+      {
+        "first": 144,
+        "second": 48,
+        "probability": 0.06249999999999993
+      },
+      {
+        "first": 160,
+        "second": 224,
+        "probability": 0.0625000000000001
+      },
+      {
+        "first": 176,
+        "second": 144,
+        "probability": 0.06250000000000004
+      },
+      {
+        "first": 192,
+        "second": 64,
+        "probability": 0.06250000000000004
+      },
+      {
+        "first": 208,
+        "second": 240,
+        "probability": 0.06250000000000001
+      },
+      {
+        "first": 224,
+        "second": 160,
+        "probability": 0.06250000000000007
+      },
+      {
+        "first": 240,
+        "second": 80,
+        "probability": 0.06250000000000006
+      }
+    ],
+    "samples": [
+      {
+        "first": 176,
+        "second": 144
+      },
+      {
+        "first": 192,
+        "second": 64
+      },
+      {
+        "first": 240,
+        "second": 80
+      },
+      {
+        "first": 160,
+        "second": 224
+      },
+      {
+        "first": 96,
+        "second": 32
+      },
+      {
+        "first": 224,
+        "second": 160
+      },
+      {
+        "first": 208,
+        "second": 240
+      },
+      {
+        "first": 0,
+        "second": 0
+      }
+    ],
+    "shots": 8,
+    "valid_modular_inverse_recoveries": [
+      5,
+      5,
+      5
+    ],
+    "recovered_toy_logarithm": 5
+  },
+  "verification": {
+    "probability_mass_normalized": true,
+    "all_peaks_satisfy_period_lattice": true,
+    "toy_logarithm_recovered_without_candidate_search": true,
+    "classical_verification": true
+  },
+  "limitations": [
+    "This is a multiplicative-group F_17 toy discrete logarithm, not elliptic-curve ECDLP.",
+    "The group order is known from the small public toy group, and Q is chosen from the public upper bound so the toy order divides Q; this makes Fourier peaks exact.",
+    "The modular-exponentiation oracle is evaluated classically to construct the coset; no reversible arithmetic circuit is built or resource-counted.",
+    "The QFT is an exact dense numerical DFT, not a gate-level QFT circuit or noisy hardware simulation.",
+    "The example validates period-lattice sampling and modular-inverse post-processing only; it does not estimate cryptographic-scale Shor resources or solve Puzzle #71."
+  ],
+  "safety": {
+    "real_cryptographic_private_key_or_candidate_scalar_search_performed": false,
+    "real_private_key_material_generated_or_stored": false,
+    "bitcoin_transactions_constructed_or_signed": false,
+    "physical_qpu_jobs_submitted": false
+  }
+}
