@@ -220,7 +220,7 @@ This is a concrete control-update optimization for the toy truth-table circuit, 
 Implementation: `scripts/toy_glv_reversible_qrom.py`; exhaustive tests: `tests/test_toy_glv_reversible_qrom.py`; generated resource report: `reports/toy_glv_reversible_qrom.json`.
 
 
-## 27 November 2026 update: reversible six-unit orbit QROM on a toy j=0 curve
+## 28 November 2026 update: reversible six-unit orbit QROM depth accounting
 
 We built an exact reversible orbit-coded scalar-to-point lookup on the toy curve
 
@@ -232,12 +232,12 @@ whose group has prime order 13. Its public endomorphism is \(\phi(x,y)=(4x,y)\),
 
 The experiment synthesizes both (a) a direct 13-entry lookup of \([t]P\), and (b) an orbit-coded circuit that reversibly maps the four-bit scalar into a representative/unit code, decodes the descriptor, loads one of three representative points, applies the controlled curve automorphism, and uncomputes all temporary data. The representative table has **76.92% fewer points** (3 rather than 13), and every valid scalar reconstructs the same toy curve point as direct scalar multiplication.
 
-| Circuit | Stored point rows | Logical qubits | Toffolis | X | CNOT |
-|---|---:|---:|---:|---:|---:|
-| Direct scalar-to-point QROM | 13 | 12 | 91 | 28 | 0 |
-| Orbit-coded lookup + unit transform | 3 | 24 | 298 | 156 | 24 |
+| Circuit | Stored point rows | Logical qubits | Toffolis | X | CNOT | ASAP depth |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct scalar-to-point QROM | 13 | 12 | 91 | 28 | 0 | 105 |
+| Orbit-coded lookup + unit transform | 3 | 24 | 298 | 156 | 24 | 326 |
 
-The complete orbit-coded wrapper costs **3.27× as many Toffolis** on this tiny instance. Its one-direction component Toffoli counts are 57 for canonicalization, 50 for descriptor decoding, 9 for representative lookup, and 66 for the controlled unit transform; canonicalization, decoding, and representative lookup are each uncomputed. The result demonstrates why fewer table entries do not by themselves imply fewer gates: the orbit conversion, automorphism and cleanup costs must be included.
+The complete orbit-coded wrapper costs **3.27× as many Toffolis** and **3.10× the emitted-order ASAP depth** on this tiny instance. Its one-direction component Toffoli counts are 57 for canonicalization, 50 for descriptor decoding, 9 for representative lookup, and 66 for the controlled unit transform; their corresponding one-direction ASAP depths are 82, 52, 12 and 62. Canonicalization, decoding and representative lookup are each uncomputed. The depth scheduler greedily places each gate at its earliest layer after all wires it touches are free, preserves the emitted gate order, assumes all-to-all connectivity, and treats X, CNOT and primitive Toffoli as one layer. It is a valid schedule for this gate list, not an optimized, routed, or hardware depth. The result demonstrates why fewer table entries do not by themselves imply fewer gates or lower depth: orbit conversion, automorphism and cleanup costs must be included.
 
 The circuit is exact over all 16 four-bit input encodings. All 13 valid scalars return their correct point, the three invalid encodings leave a zero output, input registers are preserved, scratch/ancillas return to zero, nonzero XOR targets work, and the inverse circuit restores every basis input. The sparse two-branch basis-map check also finds no branch collision.
 
