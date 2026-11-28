@@ -224,6 +224,17 @@ def oracle_value(a: int, b: int, output: int = 1) -> int:
     return output * factor % MODULUS
 
 
+def asap_depth(gates: list[tuple], qubit_count: int) -> int:
+    """Greedy earliest-start depth preserving gate order and all-to-all access."""
+    last_layer = [0] * qubit_count
+    for gate in gates:
+        wires = gate[1:]
+        layer = 1 + max(last_layer[wire] for wire in wires)
+        for wire in wires:
+            last_layer[wire] = layer
+    return max(last_layer, default=0)
+
+
 def build_report() -> dict:
     gates, components = build_oracle()
     counts = Counter(gate[0] for gate in gates)
@@ -287,7 +298,8 @@ def build_report() -> dict:
             "total_listed_gates": len(gates),
             "naive_7t_per_toffoli_estimate": 7 * counts.get("toffoli", 0),
             "t_count_is_compiled_or_measured": False,
-            "depth": None,
+            "asap_depth_all_to_all_upper_bound": asap_depth(gates, TOTAL_QUBITS),
+            "depth_model": "greedy earliest-start schedule preserving emitted gate order; Toffoli is one primitive layer; all-to-all connectivity assumed",
             "connectivity_routing_included": False,
         },
         "verification": {
