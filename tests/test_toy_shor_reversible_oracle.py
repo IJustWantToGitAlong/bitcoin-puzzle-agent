@@ -59,12 +59,16 @@ class ToyShorReversibleOracleTests(unittest.TestCase):
         self.assertEqual(report["gate_counts"]["toffoli"], 2226)
         self.assertEqual(report["gate_counts"]["total_listed_gates"], 4114)
         self.assertEqual(report["gate_counts"]["asap_depth_all_to_all_upper_bound"], 2454)
+        self.assertFalse(report["gate_counts"]["depth_is_optimized_or_hardware_measured"])
+        self.assertIn("all-to-all connectivity", report["gate_counts"]["depth_model"])
         self.assertEqual(report["registers"]["total_logical_qubits"], 24)
         self.assertEqual(report["verification"]["distinct_exponent_pairs_checked"], 256)
         self.assertTrue(report["verification"]["all_outputs_match_classical_modular_exponentiation"])
         self.assertTrue(report["verification"]["all_clean_ancillas_restored"])
         self.assertFalse(report["safety"]["physical_qpu_jobs_submitted"])
         self.assertIn("not a full Shor circuit", report["classification"])
+        self.assertIn("not optimized, routed, or hardware depth", " ".join(report["limitations"]))
+        self.assertNotIn("no depth", " ".join(report["limitations"]))
 
     def test_direct_script_execution_writes_report(self):
         with tempfile.TemporaryDirectory() as tmp:
