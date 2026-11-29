@@ -459,7 +459,7 @@ def build_orbit_circuit(width: int, data: dict) -> tuple[list[tuple], dict]:
     return gates, {"components": components, "layout": layout}
 
 
-def build_direct_circuit(width: int, data: dict) -> tuple[list[tuple], dict]:
+def build_direct_circuit(width: int, data: dict, digit_by_residue: dict | None = None) -> tuple[list[tuple], dict]:
     """Naive exact table from every ring residue directly to its digit point."""
     cfg = CURVES[width]
     modulus = 1 << width
@@ -482,7 +482,8 @@ def build_direct_circuit(width: int, data: dict) -> tuple[list[tuple], dict]:
                 gates.append(x_gate(wire))
         a = address & (modulus - 1)
         b = (address >> width) & (modulus - 1)
-        digit = data["digit_by_residue"][(a, b)]
+        digits = data["digit_by_residue"] if digit_by_residue is None else digit_by_residue
+        digit = digits[(a, b)]
         point_word = encode_point(point_for_digit(digit, cfg),
                                   cfg["coordinate_bits"])
         for bit, wire in enumerate(output_wires):
@@ -602,6 +603,295 @@ def verify_digit_properties(width: int, data: dict) -> dict:
     }
 
 
+
+
+def valuation_canonicalize(
+    residue: tuple[int, int], width: int
+) -> tuple[tuple[int, int], int, int, int]:
+    """Appendix-D mathematical map: valuation, unit power, then sign bit.
+
+    Returns (canonical residue, j, sign_bit, valuation). This implements the
+    paper's residue-level rule, but not its optimized reversible gate network.
+    """
+    modulus = 1 << width
+    a, b = residue
+    if a == 0 and b == 0:
+        return (0, 0), 0, 0, width
+    valuation = 0
+    while (valuation < width
+           and ((a >> valuation) & 1) == 0
+           and ((b >> valuation) & 1) == 0):
+        valuation += 1
+    pair = ((a >> valuation) & 1, (b >> valuation) & 1)
+    j = {(1, 0): 0, (0, 1): 1, (1, 1): 2}[pair]
+    # x' = omega**(-j) * x = omega**(3-j mod 3) * x.
+    x_prime = (a, b)
+    for _ in range((3 - j) % 3):
+        x_prime = omega_mul_mod(x_prime, modulus)
+    sign_bit = (
+        (x_prime[0] >> (valuation + 1)) & 1
+        if valuation + 1 < width else 0
+    )
+    canonical = (
+        (-x_prime[0] % modulus, -x_prime[1] % modulus)
+        if sign_bit else x_prime
+    )
+    return canonical, j, sign_bit, valuation
+
+
+def build_valuation_data(width: int) -> dict:
+    """Build the paper's valuation/bit-pair canonical map and lifted digits."""
+    modulus = 1 << width
+    residue_count = modulus * modulus
+    canonical_by_residue = {}
+    lifts_by_canonical = {}
+    digit_by_residue = {}
+    for b in range(modulus):
+        for a in range(modulus):
+            residue = (a, b)
+            canonical, j, sign_bit, valuation = valuation_canonicalize(
+                residue, width
+            )
+            unit_index = 2 * j + sign_bit
+            if canonical not in lifts_by_canonical:
+                lifts_by_canonical[canonical] = (
+                    (modulus, 0) if canonical == (0, 0)
+                    else minimum_norm_lift(canonical, width)
+                )
+            lift = lifts_by_canonical[canonical]
+            digit = (
+                (modulus, 0) if residue == (0, 0)
+                else unit_action_integer(lift, unit_index)
+            )
+            if unit_action_mod(canonical, unit_index, modulus) != residue:
+                raise AssertionError("valuation descriptor does not reconstruct residue")
+            canonical_by_residue[residue] = (
+                canonical, j, sign_bit, valuation
+            )
+            digit_by_residue[residue] = digit
+
+    expected_representatives = len(enumerate_ring_orbits(width))
+    if len(lifts_by_canonical) != expected_representatives:
+        raise AssertionError("valuation canonicalizer did not select one residue per orbit")
+    return {
+        "width": width,
+        "modulus": modulus,
+        "residue_count": residue_count,
+        "canonical_by_residue": canonical_by_residue,
+        "canonical_representatives": sorted(lifts_by_canonical),
+        "lifts_by_canonical": lifts_by_canonical,
+        "digit_by_residue": digit_by_residue,
+    }
+
+
+def verify_valuation_properties(width: int, data: dict) -> dict:
+    modulus = 1 << width
+    minimum_norm_checks = 0
+    for b in range(modulus):
+        for a in range(modulus):
+            residue = (a, b)
+            canonical, j, sign_bit, _ = data["canonical_by_residue"][residue]
+            unit_index = 2 * j + sign_bit
+            if unit_action_mod(canonical, unit_index, modulus) != residue:
+                raise AssertionError("valuation unit does not reconstruct its residue")
+            digit = data["digit_by_residue"][residue]
+            if ((digit[0] - a) % modulus
+                    or (digit[1] - b) % modulus):
+                raise AssertionError("valuation digit is not congruent to its residue")
+            if residue != (0, 0):
+                a0, b0 = centered(a, modulus), centered(b, modulus)
+                minimum = min(
+                    eisenstein_norm((a0 + da * modulus, b0 + db * modulus))
+                    for da in range(-2, 3)
+                    for db in range(-2, 3)
+                )
+                if eisenstein_norm(digit) != minimum:
+                    raise AssertionError("valuation digit is not minimum norm")
+                minimum_norm_checks += 1
+    orbit_checks = 0
+    for _, members in enumerate_ring_orbits(width):
+        canonicals = {
+            data["canonical_by_residue"][member][0] for member in members
+        }
+        if len(canonicals) != 1:
+            raise AssertionError("unit orbit has more than one valuation canonical form")
+        orbit_checks += 1
+    zero_digit = data["digit_by_residue"][(0, 0)]
+    if zero_digit != (modulus, 0):
+        raise AssertionError("zero residue must use the nonzero modulus lift")
+    return {
+        "all_residues_reconstruct_from_canonical_and_unit": True,
+        "every_unit_orbit_has_one_canonical_residue": True,
+        "unit_orbits_checked": orbit_checks,
+        "nonzero_minimum_norm_lifts_checked": minimum_norm_checks,
+        "zero_class_uses_nonzero_modulus_lift": True,
+        "zero_class_digit": list(zero_digit),
+    }
+
+
+def append_canonical_representative_qrom(
+    lifts_by_canonical: dict,
+    cfg: dict,
+    width: int,
+    canonical_wires: list[int],
+    temp_wires: list[int],
+    ancillas: list[int],
+) -> list[tuple]:
+    """Load one representative point, addressed by the canonical ring residue."""
+    modulus = 1 << width
+    input_bits = 2 * width
+    coordinate_bits = cfg["coordinate_bits"]
+    gates = []
+    current_negative = 0
+    address_mask = (1 << input_bits) - 1
+    for gray_index in range(1 << input_bits):
+        address = gray_index ^ (gray_index >> 1)
+        a = address & (modulus - 1)
+        b = (address >> width) & (modulus - 1)
+        canonical = (a, b)
+        if canonical not in lifts_by_canonical:
+            continue
+        desired_negative = (~address) & address_mask
+        transition = current_negative ^ desired_negative
+        for bit, wire in enumerate(canonical_wires):
+            if transition & (1 << bit):
+                gates.append(x_gate(wire))
+        lift = lifts_by_canonical[canonical]
+        digit = (modulus, 0) if canonical == (0, 0) else lift
+        point_word = encode_point(point_for_digit(digit, cfg), coordinate_bits)
+        for bit, wire in enumerate(temp_wires):
+            if point_word & (1 << bit):
+                append_mcx(gates, canonical_wires, wire, ancillas)
+        current_negative = desired_negative
+    for bit, wire in enumerate(canonical_wires):
+        if current_negative & (1 << bit):
+            gates.append(x_gate(wire))
+    return gates
+
+
+def build_valuation_orbit_circuit(width: int, data: dict) -> tuple[list[tuple], dict]:
+    cfg = CURVES[width]
+    input_bits = 2 * width
+    point_bits = 2 * cfg["coordinate_bits"]
+    input_wires = list(range(input_bits))
+    canonical_wires = list(range(input_bits, input_bits + input_bits))
+    j_wires = list(range(input_bits + input_bits, input_bits + input_bits + 2))
+    sign_wire = input_bits + input_bits + 2
+    temp_start = sign_wire + 1
+    temp_wires = list(range(temp_start, temp_start + point_bits))
+    output_start = temp_wires[-1] + 1
+    output_wires = list(range(output_start, output_start + point_bits))
+    ancilla_count = max(input_bits - 2, cfg["coordinate_bits"], 1)
+    ancillas = list(range(output_wires[-1] + 1,
+                          output_wires[-1] + 1 + ancilla_count))
+    qubit_count = ancillas[-1] + 1
+
+    canonicalizer = []
+    descriptor_wires = canonical_wires + j_wires + [sign_wire]
+    for output_bit, target in enumerate(descriptor_wires):
+        truth = []
+        for index in range(data["residue_count"]):
+            a = index & (data["modulus"] - 1)
+            b = (index >> width) & (data["modulus"] - 1)
+            canonical, j, sign_bit, _ = data["canonical_by_residue"][(a, b)]
+            word = (
+                canonical[0] + data["modulus"] * canonical[1]
+                | (j << input_bits)
+                | (sign_bit << (input_bits + 2))
+            )
+            truth.append((word >> output_bit) & 1)
+        append_anf(canonicalizer, input_wires, target, truth, ancillas)
+
+    representative_lookup = append_canonical_representative_qrom(
+        data["lifts_by_canonical"], cfg, width,
+        canonical_wires, temp_wires, ancillas,
+    )
+    unit_transform = append_controlled_unit_transform(
+        cfg, temp_wires, j_wires, sign_wire, output_wires, ancillas
+    )
+    gates = (
+        canonicalizer + representative_lookup + unit_transform
+        + list(reversed(representative_lookup))
+        + list(reversed(canonicalizer))
+    )
+    components = {
+        "valuation_bit_pair_canonicalizer_one_direction": canonicalizer,
+        "canonical_representative_lookup_one_direction": representative_lookup,
+        "controlled_curve_unit_transform": unit_transform,
+    }
+    layout = {
+        "input": input_wires,
+        "canonical_residue": canonical_wires,
+        "unit_descriptor": j_wires + [sign_wire],
+        "temporary_point": temp_wires,
+        "output_point": output_wires,
+        "ancillas": ancillas,
+        "logical_qubits": qubit_count,
+    }
+    return gates, {"components": components, "layout": layout}
+
+
+def verify_valuation_circuit(
+    width: int, data: dict, direct: list[tuple], orbit: list[tuple],
+    direct_layout: dict, orbit_layout: dict,
+) -> dict:
+    modulus = 1 << width
+    residue_count = modulus * modulus
+    cfg = CURVES[width]
+    input_wires = orbit_layout["input"]
+    output_wires = orbit_layout["output_point"]
+    scratch = (
+        orbit_layout["canonical_residue"] + orbit_layout["unit_descriptor"]
+        + orbit_layout["temporary_point"] + orbit_layout["ancillas"]
+    )
+    direct_output = direct_layout["output_point"]
+    direct_scratch = direct_layout["ancillas"]
+    point_mask = (1 << len(output_wires)) - 1
+    for index in range(residue_count):
+        a = index & (modulus - 1)
+        b = (index >> width) & (modulus - 1)
+        digit = data["digit_by_residue"][(a, b)]
+        expected = encode_point(point_for_digit(digit, cfg),
+                                cfg["coordinate_bits"])
+        prior = (index * 53 + 0x2A35) & point_mask
+
+        direct_initial = index
+        for bit, wire in enumerate(direct_output):
+            if prior & (1 << bit):
+                direct_initial |= 1 << wire
+        direct_result = apply_circuit(direct_initial, direct)
+        if register_value(direct_result, direct_layout["input"]) != index:
+            raise AssertionError("valuation direct QROM changed its input")
+        if register_value(direct_result, direct_output) != (prior ^ expected):
+            raise AssertionError("valuation direct QROM returned the wrong point")
+        if register_value(direct_result, direct_scratch) != 0:
+            raise AssertionError("valuation direct QROM left dirty ancillas")
+
+        orbit_initial = index
+        for bit, wire in enumerate(output_wires):
+            if prior & (1 << bit):
+                orbit_initial |= 1 << wire
+        orbit_result = apply_circuit(orbit_initial, orbit)
+        if register_value(orbit_result, input_wires) != index:
+            raise AssertionError("valuation orbit QROM changed its input")
+        if register_value(orbit_result, output_wires) != (prior ^ expected):
+            raise AssertionError("valuation orbit QROM returned the wrong point")
+        if register_value(orbit_result, scratch) != 0:
+            raise AssertionError("valuation orbit QROM left dirty scratch")
+        if apply_circuit(orbit_result, list(reversed(orbit))) != orbit_initial:
+            raise AssertionError("valuation orbit QROM inverse failed")
+        if apply_circuit(direct_result, list(reversed(direct))) != direct_initial:
+            raise AssertionError("valuation direct QROM inverse failed")
+    return {
+        "direct_basis_inputs_checked": residue_count,
+        "orbit_basis_inputs_checked": residue_count,
+        "inverse_restores_every_basis_case": True,
+        "nonzero_xor_targets_checked": residue_count,
+        "all_canonicalization_and_point_scratch_clean": True,
+        "all_outputs_match_valuation_minimum_norm_digit_points": True,
+        "physical_superposition_simulator_used": False,
+    }
+
 def build_width_report(width: int) -> dict:
     cfg = CURVES[width]
     data = build_ring_data(width)
@@ -621,10 +911,47 @@ def build_width_report(width: int) -> dict:
         name: gate_counts(gates, orbit_meta["layout"]["logical_qubits"])
         for name, gates in orbit_meta["components"].items()
     }
+
+    valuation_data = build_valuation_data(width)
+    valuation_check = verify_valuation_properties(width, valuation_data)
+    valuation_orbit_gates, valuation_orbit_meta = build_valuation_orbit_circuit(
+        width, valuation_data
+    )
+    valuation_direct_gates, valuation_direct_layout = build_direct_circuit(
+        width, data, valuation_data["digit_by_residue"]
+    )
+    valuation_verification = verify_valuation_circuit(
+        width, valuation_data, valuation_direct_gates, valuation_orbit_gates,
+        valuation_direct_layout, valuation_orbit_meta["layout"],
+    )
+    valuation_direct_counts = gate_counts(
+        valuation_direct_gates, valuation_direct_layout["logical_qubits"]
+    )
+    valuation_orbit_counts = gate_counts(
+        valuation_orbit_gates,
+        valuation_orbit_meta["layout"]["logical_qubits"],
+    )
+    valuation_component_counts = {
+        name: gate_counts(gates, valuation_orbit_meta["layout"]["logical_qubits"])
+        for name, gates in valuation_orbit_meta["components"].items()
+    }
+
     modulus = 1 << width
     residue_count = modulus * modulus
     orbit_points = len(data["representatives"])
     signed_points = residue_count // 2
+    direct_depth = direct_counts[
+        "asap_depth_all_to_all_emitted_order_upper_bound"
+    ]
+    orbit_depth = orbit_counts[
+        "asap_depth_all_to_all_emitted_order_upper_bound"
+    ]
+    valuation_direct_depth = valuation_direct_counts[
+        "asap_depth_all_to_all_emitted_order_upper_bound"
+    ]
+    valuation_orbit_depth = valuation_orbit_counts[
+        "asap_depth_all_to_all_emitted_order_upper_bound"
+    ]
     return {
         "width_per_coordinate": width,
         "curve": {
@@ -645,7 +972,12 @@ def build_width_report(width: int) -> dict:
             "orbit_histogram": {
                 str(k): v for k, v in data["orbit_histogram"].items()
             },
-            "representatives": [list(x) for x in data["representatives"]],
+            "lexicographic_representatives": [
+                list(x) for x in data["representatives"]
+            ],
+            "valuation_canonical_representatives": [
+                list(x) for x in valuation_data["canonical_representatives"]
+            ],
             "representative_lifts": {
                 f"{a},{b}": list(lift)
                 for (a, b), lift in data["lift_by_representative"].items()
@@ -659,15 +991,16 @@ def build_width_report(width: int) -> dict:
             "unit_orbit_reduction_vs_signed_percent": (
                 100 * (signed_points - orbit_points) / signed_points
             ),
-            "digit_properties": digit_check,
+            "lexicographic_digit_properties": digit_check,
+            "valuation_digit_properties": valuation_check,
         },
         "circuits": {
-            "direct": {
+            "direct_lexicographic_digits": {
                 "logical_qubits": direct_layout["logical_qubits"],
                 "gates": direct_counts,
-                "method": "direct residue-to-minimum-norm-digit-point QROM",
+                "method": "direct residue-to-lexicographic-minimum-norm-digit-point QROM",
             },
-            "orbit_compressed": {
+            "orbit_compressed_lexicographic": {
                 "logical_qubits": orbit_meta["layout"]["logical_qubits"],
                 "gates": orbit_counts,
                 "component_gate_counts": {
@@ -688,30 +1021,79 @@ def build_width_report(width: int) -> dict:
                     "curve unit; complete uncomputation"
                 ),
             },
+            "direct_valuation_digits": {
+                "logical_qubits": valuation_direct_layout["logical_qubits"],
+                "gates": valuation_direct_counts,
+                "method": "direct residue-to-valuation-canonical minimum-norm digit-point QROM",
+            },
+            "orbit_compressed_valuation": {
+                "logical_qubits": valuation_orbit_meta["layout"]["logical_qubits"],
+                "gates": valuation_orbit_counts,
+                "component_gate_counts": {
+                    name: counts["total_listed_gates"]
+                    for name, counts in valuation_component_counts.items()
+                },
+                "component_toffoli_counts": {
+                    name: counts["toffoli"]
+                    for name, counts in valuation_component_counts.items()
+                },
+                "component_asap_depths": {
+                    name: counts["asap_depth_all_to_all_emitted_order_upper_bound"]
+                    for name, counts in valuation_component_counts.items()
+                },
+                "method": (
+                    "valuation and bit-pair canonicalizer synthesized as Boolean "
+                    "ANF; canonical representative-point QROM; controlled curve "
+                    "unit; complete uncomputation"
+                ),
+            },
         },
         "comparison": {
-            "orbit_to_direct_toffoli_factor": (
+            "lexicographic_orbit_to_direct_toffoli_factor": (
                 orbit_counts["toffoli"] / direct_counts["toffoli"]
             ),
-            "orbit_to_direct_total_gate_factor": (
+            "lexicographic_orbit_to_direct_total_gate_factor": (
                 orbit_counts["total_listed_gates"]
                 / direct_counts["total_listed_gates"]
             ),
-            "orbit_to_direct_asap_depth_factor": (
-                orbit_counts["asap_depth_all_to_all_emitted_order_upper_bound"]
-                / direct_counts["asap_depth_all_to_all_emitted_order_upper_bound"]
+            "lexicographic_orbit_to_direct_asap_depth_factor": (
+                orbit_depth / direct_depth
             ),
-            "orbit_uses_more_logical_qubits": (
-                orbit_meta["layout"]["logical_qubits"]
-                > direct_layout["logical_qubits"]
+            "valuation_orbit_to_direct_toffoli_factor": (
+                valuation_orbit_counts["toffoli"]
+                / valuation_direct_counts["toffoli"]
+            ),
+            "valuation_orbit_to_direct_total_gate_factor": (
+                valuation_orbit_counts["total_listed_gates"]
+                / valuation_direct_counts["total_listed_gates"]
+            ),
+            "valuation_orbit_to_direct_asap_depth_factor": (
+                valuation_orbit_depth / valuation_direct_depth
+            ),
+            "valuation_canonicalizer_toffoli_count_one_direction": (
+                valuation_component_counts[
+                    "valuation_bit_pair_canonicalizer_one_direction"
+                ]["toffoli"]
+            ),
+            "valuation_unit_transform_is_dominant": (
+                valuation_component_counts[
+                    "controlled_curve_unit_transform"
+                ]["toffoli"]
+                > valuation_component_counts[
+                    "valuation_bit_pair_canonicalizer_one_direction"
+                ]["toffoli"]
             ),
         },
-        "verification": verification,
+        "verification": {
+            "lexicographic": verification,
+            "valuation": valuation_verification,
+        },
         "method_limits": [
             "This is a small finite-ring and toy-curve QROM, not a complete Shor run.",
-            "The lexicographic orbit representative is a reversible alternative, not the paper's valuation/bit-extraction canonicalizer.",
-            "The minimum-norm lift is found by exhaustive search over the centred representative and its eight nearest lattice translates.",
-            "The controlled unit is synthesized as Boolean ANF networks, not the paper's forward-ripple measured-carry implementation.",
+            "The lexicographic circuit is a reversible alternative and is not the paper's canonicalizer.",
+            "The valuation/bit-pair map follows the paper's residue-level rule, but its reversible network is synthesized from truth tables as ANF rather than reproducing the paper's optimized 340-Toffoli conversion.",
+            "Minimum-norm lifts are found by exhaustive search over the centred representative and its eight nearest lattice translates.",
+            "The controlled curve unit is synthesized as Boolean ANF networks, not the paper's forward-ripple measured-carry implementation.",
             "The ASAP depth preserves emitted gate order, assumes all-to-all connectivity, and assigns unit cost to X, CNOT, and primitive Toffoli.",
             "Toffoli counts are logical gate-list counts; the 7-T-per-Toffoli number is only a naive upper estimate, not a compiled T count.",
             "No point-addition accumulator, semiclassical QFT, phase correction, measurement-based cleanup, or full Shor period finding is included.",
