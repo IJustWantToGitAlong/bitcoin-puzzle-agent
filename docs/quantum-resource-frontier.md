@@ -372,3 +372,24 @@ The new implementation is an independent reversible construction, not the paper'
 The code exhaustively verifies all 16 and 64 ring residues, arbitrary XOR targets, inverse restoration, clean descriptor/payload/ancilla registers, and a three-branch basis permutation. See [the synthesizer](../scripts/toy_eisenstein_preexpanded_qrom.py), [seven regression tests](../tests/test_toy_eisenstein_preexpanded_qrom.py), and [the generated resource report](../reports/toy_eisenstein_preexpanded_qrom.json).
 
 **Next engineering target:** port the paper's actual pair-based \(x_T,\beta x_T\) arithmetic with forward-ripple measured carries and deferred phase correction. The pre-expanded lookup gives a useful upper-bound alternative against which that arithmetic implementation can be compared, but it does not substitute for it.
+
+
+## Reference implementation details: what the six-unit paper actually compiles
+
+A source-level recheck of Section V.2 and Appendix D of [arXiv:2611.31585](https://arxiv.org/abs/2611.31585) and its [public circuit implementation](https://github.com/a85tract/secp256k1-shor-runs) clarifies the architecture that the toy experiments must eventually reproduce:
+
+1. The residue conversion is **in place**: the \(2W\)-bit ring residue is transformed to \((x'',s,j)\), then restored. The paper reports **340 Toffoli gates for both directions together** and three extra qubits per window. This is not 340 gates per direction.
+2. The representative table loads \(x_T\) and \(\beta x_T\) (along with the point's \(y_T\) payload at the point-addition read sites). It does not store all three \(x\)-unit images.
+3. The selected \(x\)-image is formed by the sequence
+   \[
+   \operatorname{cswap}_{j_0}(D_x,D_\beta),\quad
+   D_\beta\leftarrow D_\beta+D_x\pmod p,\quad
+   D_\beta\leftarrow-D_\beta\pmod p,\quad
+   \operatorname{cswap}_{j_1}(D_x,D_\beta).
+   \]
+   Since \(\beta^2=-1-\beta\) in the endomorphism ring, the arithmetic produces \(\beta^2x_T\) without a third table payload. The sign bit controls \(y_T\mapsto-y_T\).
+4. The arithmetic uses forward-ripple carries and measurement-based uncomputation with conditional phase corrections. A purely coherent ANF truth-table circuit is not a faithful resource model for this construction.
+
+At \(W=9\), the paper's table contains 43,692 representatives rather than 262,144 residues; the unit-orbit window covers 18 exponent bits. The reported full unit-orbit run totals 12,626,051 Toffoli gates and peaks at 1,246 qubits. Its window point-addition cost includes a 726,000-Toffoli executed-core cap; the paper's full run count also includes the first lookup, five \(W=9\) windows, nine \(W=8\) windows, digit-register costs, and a last addition. The paper reports 563/563 successful 256-bit harness trials. These are compiled/resource and simulation/harness results, not a physical QPU demonstration.
+
+This source-level comparison explains the remaining gap in the toy work. The new pre-expanded toy QROM stores five payloads \((x,\beta x,\beta^2x,y,-y)\) and synthesizes a fresh-register truth-table descriptor. It is a useful independent upper-bound alternative, but it is not the paper's two-\(x\)-register arithmetic, in-place converter, measurement-aware QROM, or point-addition core. The next implementation should port the reference **cswap/modular-add/modular-negate** sequence and the in-place ring converter, with explicit measurement outcomes and phase checks, before claiming fidelity to the paper's resource model.
