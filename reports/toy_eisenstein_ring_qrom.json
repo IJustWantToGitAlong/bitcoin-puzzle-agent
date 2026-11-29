@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-29T19:02:13.116024+00:00",
+  "generated_utc": "2026-11-29T19:09:54.516347+00:00",
   "classification": "exact reversible toy Eisenstein-ring orbit QROM and minimum-norm digit verification; no cryptographic key search or QPU execution",
   "source": "https://arxiv.org/abs/2611.31585",
   "widths": {
@@ -42,7 +42,7 @@
           "3": 1,
           "6": 2
         },
-        "representatives": [
+        "lexicographic_representatives": [
           [
             0,
             0
@@ -58,6 +58,24 @@
           [
             1,
             2
+          ]
+        ],
+        "valuation_canonical_representatives": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
           ]
         ],
         "representative_lifts": {
@@ -83,8 +101,19 @@
         "unit_orbit_table_points": 4,
         "unit_orbit_reduction_vs_direct_percent": 75.0,
         "unit_orbit_reduction_vs_signed_percent": 50.0,
-        "digit_properties": {
+        "lexicographic_digit_properties": {
           "all_digits_congruent_to_input_residues": true,
+          "nonzero_minimum_norm_lifts_checked": 15,
+          "zero_class_uses_nonzero_modulus_lift": true,
+          "zero_class_digit": [
+            4,
+            0
+          ]
+        },
+        "valuation_digit_properties": {
+          "all_residues_reconstruct_from_canonical_and_unit": true,
+          "every_unit_orbit_has_one_canonical_residue": true,
+          "unit_orbits_checked": 4,
           "nonzero_minimum_norm_lifts_checked": 15,
           "zero_class_uses_nonzero_modulus_lift": true,
           "zero_class_digit": [
@@ -94,7 +123,7 @@
         }
       },
       "circuits": {
-        "direct": {
+        "direct_lexicographic_digits": {
           "logical_qubits": 16,
           "gates": {
             "toffoli": 260,
@@ -113,9 +142,9 @@
               "toffoli": 260
             }
           },
-          "method": "direct residue-to-minimum-norm-digit-point QROM"
+          "method": "direct residue-to-lexicographic-minimum-norm-digit-point QROM"
         },
-        "orbit_compressed": {
+        "orbit_compressed_lexicographic": {
           "logical_qubits": 29,
           "gates": {
             "toffoli": 692,
@@ -153,29 +182,102 @@
             "controlled_curve_unit_transform": 374
           },
           "method": "reversible residue-to-compact-orbit-code permutation; descriptor decode; representative-point QROM; controlled curve unit; complete uncomputation"
+        },
+        "direct_valuation_digits": {
+          "logical_qubits": 16,
+          "gates": {
+            "toffoli": 260,
+            "cnot": 0,
+            "x": 22,
+            "total_listed_gates": 282,
+            "naive_7t_per_toffoli_upper_estimate": 1820,
+            "t_count_is_compiled_or_measured": false,
+            "asap_depth_all_to_all_emitted_order_upper_bound": 274,
+            "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+            "depth_is_optimized_or_hardware_measured": false,
+            "maximum_parallel_gates_in_one_layer": 4,
+            "layers_containing_each_gate_type": {
+              "x": 18,
+              "cnot": 0,
+              "toffoli": 260
+            }
+          },
+          "method": "direct residue-to-valuation-canonical minimum-norm digit-point QROM"
+        },
+        "orbit_compressed_valuation": {
+          "logical_qubits": 31,
+          "gates": {
+            "toffoli": 620,
+            "cnot": 20,
+            "x": 24,
+            "total_listed_gates": 664,
+            "naive_7t_per_toffoli_upper_estimate": 4340,
+            "t_count_is_compiled_or_measured": false,
+            "asap_depth_all_to_all_emitted_order_upper_bound": 603,
+            "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+            "depth_is_optimized_or_hardware_measured": false,
+            "maximum_parallel_gates_in_one_layer": 4,
+            "layers_containing_each_gate_type": {
+              "x": 18,
+              "cnot": 19,
+              "toffoli": 589
+            }
+          },
+          "component_gate_counts": {
+            "valuation_bit_pair_canonicalizer_one_direction": 66,
+            "canonical_representative_lookup_one_direction": 67,
+            "controlled_curve_unit_transform": 398
+          },
+          "component_toffoli_counts": {
+            "valuation_bit_pair_canonicalizer_one_direction": 60,
+            "canonical_representative_lookup_one_direction": 55,
+            "controlled_curve_unit_transform": 390
+          },
+          "component_asap_depths": {
+            "valuation_bit_pair_canonicalizer_one_direction": 61,
+            "canonical_representative_lookup_one_direction": 60,
+            "controlled_curve_unit_transform": 374
+          },
+          "method": "valuation and bit-pair canonicalizer synthesized as Boolean ANF; canonical representative-point QROM; controlled curve unit; complete uncomputation"
         }
       },
       "comparison": {
-        "orbit_to_direct_toffoli_factor": 2.6615384615384614,
-        "orbit_to_direct_total_gate_factor": 2.8226950354609928,
-        "orbit_to_direct_asap_depth_factor": 2.5291970802919708,
-        "orbit_uses_more_logical_qubits": true
+        "lexicographic_orbit_to_direct_toffoli_factor": 2.6615384615384614,
+        "lexicographic_orbit_to_direct_total_gate_factor": 2.8226950354609928,
+        "lexicographic_orbit_to_direct_asap_depth_factor": 2.5291970802919708,
+        "valuation_orbit_to_direct_toffoli_factor": 2.3846153846153846,
+        "valuation_orbit_to_direct_total_gate_factor": 2.354609929078014,
+        "valuation_orbit_to_direct_asap_depth_factor": 2.2007299270072993,
+        "valuation_canonicalizer_toffoli_count_one_direction": 60,
+        "valuation_unit_transform_is_dominant": true
       },
       "verification": {
-        "direct_basis_inputs_checked": 16,
-        "orbit_basis_inputs_checked": 16,
-        "inverse_restores_every_basis_case": true,
-        "nonzero_xor_targets_checked": 16,
-        "all_descriptor_and_point_scratch_clean": true,
-        "three_branch_basis_permutation_preserved": true,
-        "all_outputs_match_minimum_norm_digit_points": true,
-        "physical_superposition_simulator_used": false
+        "lexicographic": {
+          "direct_basis_inputs_checked": 16,
+          "orbit_basis_inputs_checked": 16,
+          "inverse_restores_every_basis_case": true,
+          "nonzero_xor_targets_checked": 16,
+          "all_descriptor_and_point_scratch_clean": true,
+          "three_branch_basis_permutation_preserved": true,
+          "all_outputs_match_minimum_norm_digit_points": true,
+          "physical_superposition_simulator_used": false
+        },
+        "valuation": {
+          "direct_basis_inputs_checked": 16,
+          "orbit_basis_inputs_checked": 16,
+          "inverse_restores_every_basis_case": true,
+          "nonzero_xor_targets_checked": 16,
+          "all_canonicalization_and_point_scratch_clean": true,
+          "all_outputs_match_valuation_minimum_norm_digit_points": true,
+          "physical_superposition_simulator_used": false
+        }
       },
       "method_limits": [
         "This is a small finite-ring and toy-curve QROM, not a complete Shor run.",
-        "The lexicographic orbit representative is a reversible alternative, not the paper's valuation/bit-extraction canonicalizer.",
-        "The minimum-norm lift is found by exhaustive search over the centred representative and its eight nearest lattice translates.",
-        "The controlled unit is synthesized as Boolean ANF networks, not the paper's forward-ripple measured-carry implementation.",
+        "The lexicographic circuit is a reversible alternative and is not the paper's canonicalizer.",
+        "The valuation/bit-pair map follows the paper's residue-level rule, but its reversible network is synthesized from truth tables as ANF rather than reproducing the paper's optimized 340-Toffoli conversion.",
+        "Minimum-norm lifts are found by exhaustive search over the centred representative and its eight nearest lattice translates.",
+        "The controlled curve unit is synthesized as Boolean ANF networks, not the paper's forward-ripple measured-carry implementation.",
         "The ASAP depth preserves emitted gate order, assumes all-to-all connectivity, and assigns unit cost to X, CNOT, and primitive Toffoli.",
         "Toffoli counts are logical gate-list counts; the 7-T-per-Toffoli number is only a naive upper estimate, not a compiled T count.",
         "No point-addition accumulator, semiclassical QFT, phase correction, measurement-based cleanup, or full Shor period finding is included.",
@@ -226,7 +328,7 @@
           "3": 1,
           "6": 10
         },
-        "representatives": [
+        "lexicographic_representatives": [
           [
             0,
             0
@@ -274,6 +376,56 @@
           [
             2,
             5
+          ]
+        ],
+        "valuation_canonical_representatives": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
           ]
         ],
         "representative_lifts": {
@@ -331,8 +483,19 @@
         "unit_orbit_table_points": 12,
         "unit_orbit_reduction_vs_direct_percent": 81.25,
         "unit_orbit_reduction_vs_signed_percent": 62.5,
-        "digit_properties": {
+        "lexicographic_digit_properties": {
           "all_digits_congruent_to_input_residues": true,
+          "nonzero_minimum_norm_lifts_checked": 63,
+          "zero_class_uses_nonzero_modulus_lift": true,
+          "zero_class_digit": [
+            8,
+            0
+          ]
+        },
+        "valuation_digit_properties": {
+          "all_residues_reconstruct_from_canonical_and_unit": true,
+          "every_unit_orbit_has_one_canonical_residue": true,
+          "unit_orbits_checked": 12,
           "nonzero_minimum_norm_lifts_checked": 63,
           "zero_class_uses_nonzero_modulus_lift": true,
           "zero_class_digit": [
@@ -342,7 +505,7 @@
         }
       },
       "circuits": {
-        "direct": {
+        "direct_lexicographic_digits": {
           "logical_qubits": 27,
           "gates": {
             "toffoli": 3402,
@@ -361,9 +524,9 @@
               "toffoli": 3402
             }
           },
-          "method": "direct residue-to-minimum-norm-digit-point QROM"
+          "method": "direct residue-to-lexicographic-minimum-norm-digit-point QROM"
         },
-        "orbit_compressed": {
+        "orbit_compressed_lexicographic": {
           "logical_qubits": 48,
           "gates": {
             "toffoli": 15930,
@@ -401,29 +564,102 @@
             "controlled_curve_unit_transform": 10092
           },
           "method": "reversible residue-to-compact-orbit-code permutation; descriptor decode; representative-point QROM; controlled curve unit; complete uncomputation"
+        },
+        "direct_valuation_digits": {
+          "logical_qubits": 27,
+          "gates": {
+            "toffoli": 3447,
+            "cnot": 0,
+            "x": 74,
+            "total_listed_gates": 3521,
+            "naive_7t_per_toffoli_upper_estimate": 24129,
+            "t_count_is_compiled_or_measured": false,
+            "asap_depth_all_to_all_emitted_order_upper_bound": 3497,
+            "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+            "depth_is_optimized_or_hardware_measured": false,
+            "maximum_parallel_gates_in_one_layer": 6,
+            "layers_containing_each_gate_type": {
+              "x": 68,
+              "cnot": 0,
+              "toffoli": 3447
+            }
+          },
+          "method": "direct residue-to-valuation-canonical minimum-norm digit-point QROM"
+        },
+        "orbit_compressed_valuation": {
+          "logical_qubits": 50,
+          "gates": {
+            "toffoli": 12544,
+            "cnot": 32,
+            "x": 56,
+            "total_listed_gates": 12632,
+            "naive_7t_per_toffoli_upper_estimate": 87808,
+            "t_count_is_compiled_or_measured": false,
+            "asap_depth_all_to_all_emitted_order_upper_bound": 12482,
+            "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+            "depth_is_optimized_or_hardware_measured": false,
+            "maximum_parallel_gates_in_one_layer": 3,
+            "layers_containing_each_gate_type": {
+              "x": 44,
+              "cnot": 31,
+              "toffoli": 12457
+            }
+          },
+          "component_gate_counts": {
+            "valuation_bit_pair_canonicalizer_one_direction": 552,
+            "canonical_representative_lookup_one_direction": 685,
+            "controlled_curve_unit_transform": 10158
+          },
+          "component_toffoli_counts": {
+            "valuation_bit_pair_canonicalizer_one_direction": 543,
+            "canonical_representative_lookup_one_direction": 657,
+            "controlled_curve_unit_transform": 10144
+          },
+          "component_asap_depths": {
+            "valuation_bit_pair_canonicalizer_one_direction": 532,
+            "canonical_representative_lookup_one_direction": 666,
+            "controlled_curve_unit_transform": 10092
+          },
+          "method": "valuation and bit-pair canonicalizer synthesized as Boolean ANF; canonical representative-point QROM; controlled curve unit; complete uncomputation"
         }
       },
       "comparison": {
-        "orbit_to_direct_toffoli_factor": 4.682539682539683,
-        "orbit_to_direct_total_gate_factor": 5.371116225546605,
-        "orbit_to_direct_asap_depth_factor": 4.847045191193511,
-        "orbit_uses_more_logical_qubits": true
+        "lexicographic_orbit_to_direct_toffoli_factor": 4.682539682539683,
+        "lexicographic_orbit_to_direct_total_gate_factor": 5.371116225546605,
+        "lexicographic_orbit_to_direct_asap_depth_factor": 4.847045191193511,
+        "valuation_orbit_to_direct_toffoli_factor": 3.639106469393676,
+        "valuation_orbit_to_direct_total_gate_factor": 3.587617154217552,
+        "valuation_orbit_to_direct_asap_depth_factor": 3.5693451529882756,
+        "valuation_canonicalizer_toffoli_count_one_direction": 543,
+        "valuation_unit_transform_is_dominant": true
       },
       "verification": {
-        "direct_basis_inputs_checked": 64,
-        "orbit_basis_inputs_checked": 64,
-        "inverse_restores_every_basis_case": true,
-        "nonzero_xor_targets_checked": 64,
-        "all_descriptor_and_point_scratch_clean": true,
-        "three_branch_basis_permutation_preserved": true,
-        "all_outputs_match_minimum_norm_digit_points": true,
-        "physical_superposition_simulator_used": false
+        "lexicographic": {
+          "direct_basis_inputs_checked": 64,
+          "orbit_basis_inputs_checked": 64,
+          "inverse_restores_every_basis_case": true,
+          "nonzero_xor_targets_checked": 64,
+          "all_descriptor_and_point_scratch_clean": true,
+          "three_branch_basis_permutation_preserved": true,
+          "all_outputs_match_minimum_norm_digit_points": true,
+          "physical_superposition_simulator_used": false
+        },
+        "valuation": {
+          "direct_basis_inputs_checked": 64,
+          "orbit_basis_inputs_checked": 64,
+          "inverse_restores_every_basis_case": true,
+          "nonzero_xor_targets_checked": 64,
+          "all_canonicalization_and_point_scratch_clean": true,
+          "all_outputs_match_valuation_minimum_norm_digit_points": true,
+          "physical_superposition_simulator_used": false
+        }
       },
       "method_limits": [
         "This is a small finite-ring and toy-curve QROM, not a complete Shor run.",
-        "The lexicographic orbit representative is a reversible alternative, not the paper's valuation/bit-extraction canonicalizer.",
-        "The minimum-norm lift is found by exhaustive search over the centred representative and its eight nearest lattice translates.",
-        "The controlled unit is synthesized as Boolean ANF networks, not the paper's forward-ripple measured-carry implementation.",
+        "The lexicographic circuit is a reversible alternative and is not the paper's canonicalizer.",
+        "The valuation/bit-pair map follows the paper's residue-level rule, but its reversible network is synthesized from truth tables as ANF rather than reproducing the paper's optimized 340-Toffoli conversion.",
+        "Minimum-norm lifts are found by exhaustive search over the centred representative and its eight nearest lattice translates.",
+        "The controlled curve unit is synthesized as Boolean ANF networks, not the paper's forward-ripple measured-carry implementation.",
         "The ASAP depth preserves emitted gate order, assumes all-to-all connectivity, and assigns unit cost to X, CNOT, and primitive Toffoli.",
         "Toffoli counts are logical gate-list counts; the 7-T-per-Toffoli number is only a naive upper estimate, not a compiled T count.",
         "No point-addition accumulator, semiclassical QFT, phase correction, measurement-based cleanup, or full Shor period finding is included.",
