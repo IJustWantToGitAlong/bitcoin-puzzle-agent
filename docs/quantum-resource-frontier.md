@@ -308,3 +308,45 @@ Verification covers all 256 distinct low-four-bit exponent pairs, all 64 basis s
 **Resource boundary:** Toffoli remains a primitive gate; 15,582 T is only a naive decomposition estimate. The reported 2,454-layer depth is a greedy earliest-start schedule preserving the emitted gate order under all-to-all connectivity, with each Toffoli counted as one layer; it is an upper bound for this ordering, not a routed or hardware depth. No connectivity constraints, routing, optimized Clifford+T synthesis, noise, or physical execution are included. This is the modular-exponentiation oracle only: it has not yet been joined to state preparation, the two QFTs, measurement, and classical recovery as one circuit. It is still a toy multiplicative-group DLP, not elliptic-curve ECDLP or a Puzzle #71 oracle.
 
 See [the synthesizer](../scripts/toy_shor_reversible_oracle.py), [five regression tests](../tests/test_toy_shor_reversible_oracle.py), and [the machine-readable gate report](../reports/toy_shor_reversible_oracle.json).
+
+
+## Faithful Eisenstein-ring unit-orbit QROM on toy j=0 curves (29 November 2026)
+
+The new [reproducible report](../reports/toy_eisenstein_ring_qrom.json) implements the unit-orbit residue rule from Appendix D of [arXiv:2611.31585](https://arxiv.org/abs/2611.31585) at \(W=2\) and \(W=3\). It now includes both a lexicographic orbit encoding and the paper's valuation/bit-pair canonicalization rule.
+
+The ring is \(\mathbb Z[\omega]/2^W\), with \(\omega^2+\omega+1=0\). The exhaustive orbit counts are:
+
+| Width \(W\) | Residues \(4^W\) | Size-1 orbits | Size-3 orbits | Size-6 orbits | Table points |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 16 | 1 | 1 | 2 | 4 |
+| 3 | 64 | 1 | 1 | 10 | 12 |
+
+The table is 50% smaller than a signed half-table at \(W=2\) (4 vs 8 points) and 62.5% smaller at \(W=3\) (12 vs 32). This verifies the exceptional zero and size-three orbit structure, not the full secp256k1 window.
+
+Two small prime-order \(j=0\) curves make the unit action exact:
+
+- \(W=2\): \(y^2=x^3+2\) over \(\mathbb F_{13}\), group order 19, \(\beta=3\), \(\lambda=11\), generator \((1,4)\).
+- \(W=3\): \(y^2=x^3+2\) over \(\mathbb F_{67}\), group order 73, \(\beta=37\), \(\lambda=8\), generator \((2,12)\).
+
+For both curves, the experiment exhaustively checks all six identities \((x,y)\mapsto(\beta^j x,(-1)^s y)\) against scalar multiplication by \((-1)^s\lambda^j\). It chooses minimum-norm lifts for every nonzero residue and uses \(2^W\) for the zero class, so the table never loads the identity.
+
+### Direct versus orbit-coded circuits
+
+The current coherent-ANF valuation circuit is exact and fully uncomputed, but it is **not cheaper than the direct toy QROM**:
+
+| Width | Direct Toffoli / qubits / ASAP depth | Valuation orbit Toffoli / qubits / ASAP depth | Orbit/direct Toffoli factor |
+|---:|---:|---:|---:|
+| 2 | 260 / 16 / 274 | 620 / 31 / 603 | 2.38× |
+| 3 | 3,447 / 27 / 3,497 | 12,544 / 50 / 12,482 | 3.64× |
+
+The valuation circuit's one-direction components are 60 and 543 Toffolis for canonicalization, 55 and 657 for representative lookup, and 390 and 10,144 for the controlled curve-unit transform at \(W=2\) and \(W=3\), respectively. The unit transform dominates the unoptimized coherent implementation.
+
+The lexicographic alternative is more expensive still: 692 Toffolis at \(W=2\), and 15,930 at \(W=3\). The valuation/bit-pair mapping reduces the synthesis overhead, but the Boolean-ANF unit transform remains the main bottleneck.
+
+**Critical comparison boundary:** the paper reports 340 Toffolis for both directions of an *in-place* conversion between the window residue and \((x'',s,j)\), using three extra qubits. This repository's valuation map follows the paper's residue-level rule, but computes the canonical residue and unit descriptor into fresh registers using truth-table ANF, then uncomputes them. It does not reproduce the paper's optimized in-place 340-Toffoli network. The paper's point-unit operation uses forward ripples with measured carries and a deferred phase oracle; this repository instead uses a fully coherent ANF network. Those implementations are not resource-equivalent.
+
+All reported depths are greedy earliest-start schedules preserving emitted gate order, with all-to-all connectivity and primitive Toffoli as one layer. The Toffoli counts are logical gate-list counts; \(7T\) per Toffoli is only a naive upper estimate. No routing, optimized Clifford+T synthesis, point-addition accumulator, semiclassical QFT, phase correction, or physical QPU execution is included.
+
+Verification exhaustively covers all 16 and 64 ring residues, direct and orbit-coded output points, inverse restoration, nonzero XOR targets, clean scratch registers, and the six unit automorphisms. The sparse branch check is a reversible basis-permutation check, not a noisy or physical superposition experiment.
+
+**Next engineering target:** replace the coherent truth-table unit transform with the paper's \(x_T,\beta x_T\) construction, using \(\beta^2x_T=-x_T-\beta x_T\), then implement the measured-carry/phase-correction path. Separately, replace the fresh-register ANF canonicalizer with the paper's in-place 3-ancilla network. Only after those components are exhaustively verified should their counts be compared with the paper's \(W=8,9\) results.
