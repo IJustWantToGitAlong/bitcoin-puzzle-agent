@@ -81,7 +81,7 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
                                  (1 << width, 0))
                 report = self.width_reports[width]
                 self.assertTrue(
-                    report["ring"]["digit_properties"]
+                    report["ring"]["lexicographic_digit_properties"]
                     ["zero_class_uses_nonzero_modulus_lift"]
                 )
 
@@ -98,7 +98,7 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
     def test_all_basis_inputs_inverse_and_nonzero_xor_targets_verified(self):
         for width in (2, 3):
             with self.subTest(width=width):
-                result = self.width_reports[width]["verification"]
+                result = self.width_reports[width]["verification"]["lexicographic"]
                 residue_count = (1 << width) ** 2
                 self.assertEqual(result["direct_basis_inputs_checked"],
                                  residue_count)
@@ -123,8 +123,8 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
             with self.subTest(width=width):
                 report = self.width_reports[width]
                 ring = report["ring"]
-                direct = report["circuits"]["direct"]
-                orbit = report["circuits"]["orbit_compressed"]
+                direct = report["circuits"]["direct_lexicographic_digits"]
+                orbit = report["circuits"]["orbit_compressed_lexicographic"]
                 self.assertEqual(ring["unit_orbit_table_points"],
                                  expected[width]["representatives"])
                 self.assertEqual(direct["gates"]["toffoli"],
@@ -151,7 +151,7 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
         }
         for width in (2, 3):
             with self.subTest(width=width):
-                orbit = self.width_reports[width]["circuits"]["orbit_compressed"]
+                orbit = self.width_reports[width]["circuits"]["orbit_compressed_lexicographic"]
                 self.assertEqual(set(orbit["component_gate_counts"]), expected)
                 self.assertEqual(set(orbit["component_toffoli_counts"]), expected)
                 self.assertEqual(set(orbit["component_asap_depths"]), expected)
@@ -172,12 +172,74 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
                 section = self.width_reports[width]
                 self.assertTrue(any("not a complete Shor run" in item
                                     for item in section["method_limits"]))
-                self.assertTrue(any("not the paper's valuation" in item
+                self.assertTrue(any("valuation/bit-pair map follows" in item
                                     for item in section["method_limits"]))
                 self.assertFalse(section["safety"]["real_secp256k1_scalar_search_performed"])
                 self.assertFalse(section["safety"]["private_key_material_generated_or_stored"])
                 self.assertFalse(section["safety"]["transactions_constructed_or_signed"])
                 self.assertFalse(section["safety"]["physical_qpu_jobs_submitted"])
+
+
+
+    def test_valuation_canonicalizer_selects_one_residue_per_unit_orbit(self):
+        for width in (2, 3):
+            with self.subTest(width=width):
+                result = self.width_reports[width]["ring"]["valuation_digit_properties"]
+                self.assertTrue(result["all_residues_reconstruct_from_canonical_and_unit"])
+                self.assertTrue(result["every_unit_orbit_has_one_canonical_residue"])
+                self.assertEqual(
+                    result["unit_orbits_checked"],
+                    len(enumerate_ring_orbits(width)),
+                )
+                self.assertEqual(
+                    result["nonzero_minimum_norm_lifts_checked"],
+                    (1 << width) ** 2 - 1,
+                )
+
+    def test_valuation_orbit_circuit_is_exact_but_still_more_expensive_than_direct(self):
+        expected = {
+            2: {"orbit_toffoli": 620, "direct_toffoli": 260,
+                "orbit_qubits": 31, "direct_qubits": 16},
+            3: {"orbit_toffoli": 12544, "direct_toffoli": 3447,
+                "orbit_qubits": 50, "direct_qubits": 27},
+        }
+        for width in (2, 3):
+            with self.subTest(width=width):
+                report = self.width_reports[width]
+                orbit = report["circuits"]["orbit_compressed_valuation"]
+                direct = report["circuits"]["direct_valuation_digits"]
+                verification = report["verification"]["valuation"]
+                self.assertEqual(orbit["gates"]["toffoli"],
+                                 expected[width]["orbit_toffoli"])
+                self.assertEqual(direct["gates"]["toffoli"],
+                                 expected[width]["direct_toffoli"])
+                self.assertEqual(orbit["logical_qubits"],
+                                 expected[width]["orbit_qubits"])
+                self.assertEqual(direct["logical_qubits"],
+                                 expected[width]["direct_qubits"])
+                self.assertGreater(orbit["gates"]["toffoli"],
+                                   direct["gates"]["toffoli"])
+                self.assertTrue(verification["inverse_restores_every_basis_case"])
+                self.assertTrue(verification["all_canonicalization_and_point_scratch_clean"])
+
+    def test_valuation_unit_transform_is_the_dominant_unoptimized_component(self):
+        for width in (2, 3):
+            with self.subTest(width=width):
+                report = self.width_reports[width]
+                orbit = report["circuits"]["orbit_compressed_valuation"]
+                self.assertTrue(report["comparison"]["valuation_unit_transform_is_dominant"])
+                self.assertEqual(
+                    set(orbit["component_gate_counts"]),
+                    {
+                        "valuation_bit_pair_canonicalizer_one_direction",
+                        "canonical_representative_lookup_one_direction",
+                        "controlled_curve_unit_transform",
+                    },
+                )
+                self.assertGreater(
+                    orbit["component_toffoli_counts"]["controlled_curve_unit_transform"],
+                    orbit["component_toffoli_counts"]["valuation_bit_pair_canonicalizer_one_direction"],
+                )
 
     def test_direct_script_execution_writes_both_width_reports(self):
         root = Path(__file__).resolve().parents[1]
@@ -193,11 +255,11 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
             report = json.loads(output.read_text(encoding="utf-8"))
             self.assertEqual(set(report["widths"]), {"2", "3"})
             self.assertEqual(
-                report["widths"]["2"]["circuits"]["orbit_compressed"]["gates"]["toffoli"],
+                report["widths"]["2"]["circuits"]["orbit_compressed_lexicographic"]["gates"]["toffoli"],
                 692,
             )
             self.assertEqual(
-                report["widths"]["3"]["circuits"]["orbit_compressed"]["gates"]["toffoli"],
+                report["widths"]["3"]["circuits"]["orbit_compressed_lexicographic"]["gates"]["toffoli"],
                 15930,
             )
 
