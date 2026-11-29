@@ -329,3 +329,12 @@ Official references:
 - [QuantumGrad Qiskit Fall Fest 2026](https://www.quantumgrad.com/qiskit-fall-fest-2026/hackathon)
 - [IQM Quantum Error Correction School](https://schools.iqmacademy.com/)
 - [IQM Resonance pricing and Starter plan](https://iqm.tech/products/iqm-resonance/)
+
+
+### Status update — 29 November 2026
+
+The QuantumGrad Fall Fest submission deadline of 17:00 CET on 29 November has now passed. Do not treat its 100-credit signup offer as an open new project route; no project account or credits were claimed. If a user already claimed those credits, the portal balance and expiry remain authoritative.
+
+The IQM Quantum Error Correction School remains upcoming on 15–17 December 2026. Each day repeats the same session at 10:00–13:00 CET or 18:00–21:00 CET; for Pacific time, the latter is 09:00–12:00 PST. The 16 December session is the real-hardware memory/decoding/logical-gates lab. The school page confirms free attendance and hands-on real-hardware labs, but does not publish a per-user shot quota or promise a particular QPU model. A free IQM Resonance account is required and is created by school signup. Keep the account on a free tier and verify any account-specific balance before running anything.
+
+Current official check: [IQM school agenda and registration](https://schools.iqmacademy.com/).
