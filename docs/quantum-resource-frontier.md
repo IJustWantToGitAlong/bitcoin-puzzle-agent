@@ -350,3 +350,25 @@ All reported depths are greedy earliest-start schedules preserving emitted gate 
 Verification exhaustively covers all 16 and 64 ring residues, direct and orbit-coded output points, inverse restoration, nonzero XOR targets, clean scratch registers, and the six unit automorphisms. The sparse branch check is a reversible basis-permutation check, not a noisy or physical superposition experiment.
 
 **Next engineering target:** replace the coherent truth-table unit transform with the paper's \(x_T,\beta x_T\) construction, using \(\beta^2x_T=-x_T-\beta x_T\), then implement the measured-carry/phase-correction path. Separately, replace the fresh-register ANF canonicalizer with the paper's in-place 3-ancilla network. Only after those components are exhaustively verified should their counts be compared with the paper's \(W=8,9\) results.
+
+
+## Pre-expanded Eisenstein unit-orbit QROM (29 November 2026)
+
+A second reversible implementation tests a different tradeoff: keep one canonical representative per unit orbit, but precompute five payloads in the QROM table—\(x_T\), \(\beta x_T\), \(\beta^2x_T\), \(y_T\), and \(-y_T\). A compact representative index addresses the table, and a small controlled-X network selects the unit image. This avoids the large coherent-ANF unit-transform network in the earlier toy circuit.
+
+The exhaustive W=2 and W=3 experiment reports:
+
+| W | Direct Toffoli / qubits / ASAP depth | Previous coherent-ANF orbit | Pre-expanded orbit |
+|---:|---:|---:|---:|
+| 2 | 260 / 16 / 274 | 620 / 31 / 603 | **264 / 41 / 203** |
+| 3 | 3,447 / 27 / 3,497 | 12,544 / 50 / 12,482 | **3,401 / 69 / 3,416** |
+
+The pre-expanded construction reduces Toffoli count relative to the previous orbit-coded implementation by 57.4% at W=2 and 72.9% at W=3. At W=3 it is 46 Toffolis below direct lookup; at W=2 it is four Toffolis above direct lookup. The unit-orbit table still has only 4 of 16 or 12 of 64 representatives, but the payload width is five coordinate registers.
+
+**The space tradeoff dominates the logical volume proxy.** The pre-expanded circuit uses 41 versus 16 logical qubits at W=2 and 69 versus 27 at W=3. Its logical Toffoli-qubit volume is approximately 2.60× and 2.52× the direct circuit, respectively. Thus this is a substantial Toffoli reduction against the earlier ANF orbit circuit, but it is not a net resource win over direct lookup under the simple qubits-times-Toffoli metric.
+
+The new implementation is an independent reversible construction, not the paper's forward-ripple measured-carry unit gadget. It also retains a fresh-register truth-table canonicalizer rather than reproducing the paper's in-place 3-ancilla, 340-Toffoli conversion. The reported depths are greedy emitted-order ASAP bounds with all-to-all connectivity and primitive Toffoli cost one; they are not optimized or routed depths. No point-addition core, QFT, phase-correction layer, fault-tolerant synthesis, or physical QPU execution is included.
+
+The code exhaustively verifies all 16 and 64 ring residues, arbitrary XOR targets, inverse restoration, clean descriptor/payload/ancilla registers, and a three-branch basis permutation. See [the synthesizer](../scripts/toy_eisenstein_preexpanded_qrom.py), [seven regression tests](../tests/test_toy_eisenstein_preexpanded_qrom.py), and [the generated resource report](../reports/toy_eisenstein_preexpanded_qrom.json).
+
+**Next engineering target:** port the paper's actual pair-based \(x_T,\beta x_T\) arithmetic with forward-ripple measured carries and deferred phase correction. The pre-expanded lookup gives a useful upper-bound alternative against which that arithmetic implementation can be compared, but it does not substitute for it.
