@@ -98,7 +98,7 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
     def test_all_basis_inputs_inverse_and_nonzero_xor_targets_verified(self):
         for width in (2, 3):
             with self.subTest(width=width):
-                result = self.width_reports[width]["verification"]["lexicographic"]
+                result = self.width_reports[width]["verification"]["lexicographic"]["lexicographic"]
                 residue_count = (1 << width) ** 2
                 self.assertEqual(result["direct_basis_inputs_checked"],
                                  residue_count)
