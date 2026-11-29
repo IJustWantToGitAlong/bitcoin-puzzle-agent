@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-29T19:26:08.235959+00:00",
+  "classification": "exact reversible toy Eisenstein-ring QROM with pre-expanded unit images; exhaustive basis and inverse verification; no QPU execution",
+  "source": "https://arxiv.org/abs/2611.31585",
+  "widths": {
+    "2": {
+      "width_per_coordinate": 2,
+      "ring": "Z[omega]/2**W, omega**2+omega+1=0",
+      "residues": 16,
+      "unit_orbit_representatives": 4,
+      "representatives": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "table_point_reduction_vs_direct_percent": 75.0,
+      "direct": {
+        "logical_qubits": 16,
+        "resources": {
+          "toffoli": 260,
+          "cnot": 0,
+          "x": 22,
+          "total_listed_gates": 282,
+          "naive_7t_per_toffoli_upper_estimate": 1820,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 274,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 4,
+          "layers_containing_each_gate_type": {
+            "x": 18,
+            "cnot": 0,
+            "toffoli": 260
+          }
+        },
+        "toffoli_qubit_volume": 4160
+      },
+      "coherent_anf_orbit_baseline": {
+        "logical_qubits": 31,
+        "resources": {
+          "toffoli": 620,
+          "cnot": 20,
+          "x": 24,
+          "total_listed_gates": 664,
+          "naive_7t_per_toffoli_upper_estimate": 4340,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 603,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 4,
+          "layers_containing_each_gate_type": {
+            "x": 18,
+            "cnot": 19,
+            "toffoli": 589
+          }
+        },
+        "toffoli_qubit_volume": 19220
+      },
+      "preexpanded_orbit": {
+        "logical_qubits": 41,
+        "resources": {
+          "toffoli": 264,
+          "cnot": 16,
+          "x": 52,
+          "total_listed_gates": 332,
+          "naive_7t_per_toffoli_upper_estimate": 1848,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 203,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 4,
+          "layers_containing_each_gate_type": {
+            "x": 34,
+            "cnot": 16,
+            "toffoli": 181
+          }
+        },
+        "toffoli_qubit_volume": 10824,
+        "component_toffolis_one_direction": {
+          "compact_valuation_canonicalizer_one_direction": 76,
+          "preexpanded_representative_qrom_one_direction": 34,
+          "controlled_unit_select": 44
+        },
+        "component_depths_one_direction": {
+          "compact_valuation_canonicalizer_one_direction": 78,
+          "preexpanded_representative_qrom_one_direction": 39,
+          "controlled_unit_select": 56
+        }
+      },
+      "comparison": {
+        "preexpanded_to_direct_toffoli_factor": 1.0153846153846153,
+        "preexpanded_to_prior_orbit_toffoli_factor": 0.4258064516129032,
+        "preexpanded_to_direct_depth_factor": 0.7408759124087592,
+        "preexpanded_to_direct_toffoli_qubit_volume_factor": 2.601923076923077
+      },
+      "verification": {
+        "basis_residues_checked": 16,
+        "nonzero_xor_targets_checked": 16,
+        "inverse_restores_every_basis_case": true,
+        "all_descriptor_payload_and_ancilla_scratch_clean": true,
+        "three_branch_basis_permutation_preserved": true,
+        "all_outputs_match_classical_minimum_norm_digit_points": true,
+        "physical_superposition_simulator_used": false
+      },
+      "method_limits": [
+        "The table stores five payloads per representative: x, beta*x, beta**2*x, y, and -y.",
+        "The unit selection is an exact controlled-X network; it is not the paper's forward-ripple measured-carry arithmetic.",
+        "The compact valuation descriptor is synthesized from truth tables into fresh registers; it is not the paper's in-place three-ancilla 340-Toffoli conversion.",
+        "The zero class uses the nonzero 2**W lift, and infinity is preserved by an all-ones x sentinel.",
+        "ASAP depth preserves emitted gate order, assumes all-to-all connectivity, and assigns unit cost to X, CNOT, and primitive Toffoli.",
+        "Toffoli-qubit volume is a logical comparison proxy, not a physical spacetime or fault-tolerant volume.",
+        "No point-addition core, QFT, phase correction, full Shor period finding, or physical QPU execution is included."
+      ]
+    },
+    "3": {
+      "width_per_coordinate": 3,
+      "ring": "Z[omega]/2**W, omega**2+omega+1=0",
+      "residues": 64,
+      "unit_orbit_representatives": 12,
+      "representatives": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "table_point_reduction_vs_direct_percent": 81.25,
+      "direct": {
+        "logical_qubits": 27,
+        "resources": {
+          "toffoli": 3447,
+          "cnot": 0,
+          "x": 74,
+          "total_listed_gates": 3521,
+          "naive_7t_per_toffoli_upper_estimate": 24129,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 3497,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 6,
+          "layers_containing_each_gate_type": {
+            "x": 68,
+            "cnot": 0,
+            "toffoli": 3447
+          }
+        },
+        "toffoli_qubit_volume": 93069
+      },
+      "coherent_anf_orbit_baseline": {
+        "logical_qubits": 50,
+        "resources": {
+          "toffoli": 12544,
+          "cnot": 32,
+          "x": 56,
+          "total_listed_gates": 12632,
+          "naive_7t_per_toffoli_upper_estimate": 87808,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 12482,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 3,
+          "layers_containing_each_gate_type": {
+            "x": 44,
+            "cnot": 31,
+            "toffoli": 12457
+          }
+        },
+        "toffoli_qubit_volume": 627200
+      },
+      "preexpanded_orbit": {
+        "logical_qubits": 69,
+        "resources": {
+          "toffoli": 3401,
+          "cnot": 30,
+          "x": 110,
+          "total_listed_gates": 3541,
+          "naive_7t_per_toffoli_upper_estimate": 23807,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 3416,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 5,
+          "layers_containing_each_gate_type": {
+            "x": 82,
+            "cnot": 30,
+            "toffoli": 3352
+          }
+        },
+        "toffoli_qubit_volume": 234669,
+        "component_toffolis_one_direction": {
+          "compact_valuation_canonicalizer_one_direction": 757,
+          "preexpanded_representative_qrom_one_direction": 905,
+          "controlled_unit_select": 77
+        },
+        "component_depths_one_direction": {
+          "compact_valuation_canonicalizer_one_direction": 745,
+          "preexpanded_representative_qrom_one_direction": 917,
+          "controlled_unit_select": 98
+        }
+      },
+      "comparison": {
+        "preexpanded_to_direct_toffoli_factor": 0.986655062373078,
+        "preexpanded_to_prior_orbit_toffoli_factor": 0.27112563775510207,
+        "preexpanded_to_direct_depth_factor": 0.976837289104947,
+        "preexpanded_to_direct_toffoli_qubit_volume_factor": 2.5214518260645327
+      },
+      "verification": {
+        "basis_residues_checked": 64,
+        "nonzero_xor_targets_checked": 64,
+        "inverse_restores_every_basis_case": true,
+        "all_descriptor_payload_and_ancilla_scratch_clean": true,
+        "three_branch_basis_permutation_preserved": true,
+        "all_outputs_match_classical_minimum_norm_digit_points": true,
+        "physical_superposition_simulator_used": false
+      },
+      "method_limits": [
+        "The table stores five payloads per representative: x, beta*x, beta**2*x, y, and -y.",
+        "The unit selection is an exact controlled-X network; it is not the paper's forward-ripple measured-carry arithmetic.",
+        "The compact valuation descriptor is synthesized from truth tables into fresh registers; it is not the paper's in-place three-ancilla 340-Toffoli conversion.",
+        "The zero class uses the nonzero 2**W lift, and infinity is preserved by an all-ones x sentinel.",
+        "ASAP depth preserves emitted gate order, assumes all-to-all connectivity, and assigns unit cost to X, CNOT, and primitive Toffoli.",
+        "Toffoli-qubit volume is a logical comparison proxy, not a physical spacetime or fault-tolerant volume.",
+        "No point-addition core, QFT, phase correction, full Shor period finding, or physical QPU execution is included."
+      ]
+    }
+  },
+  "safety": {
+    "real_secp256k1_scalar_search_performed": false,
+    "private_key_material_generated_or_stored": false,
+    "transactions_constructed_or_signed": false,
+    "physical_qpu_jobs_submitted": false
+  }
+}
