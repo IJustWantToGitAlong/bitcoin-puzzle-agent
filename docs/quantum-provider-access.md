@@ -338,3 +338,17 @@ The QuantumGrad Fall Fest submission deadline of 17:00 CET on 29 November has no
 The IQM Quantum Error Correction School remains upcoming on 15–17 December 2026. Each day repeats the same session at 10:00–13:00 CET or 18:00–21:00 CET; for Pacific time, the latter is 09:00–12:00 PST. The 16 December session is the real-hardware memory/decoding/logical-gates lab. The school page confirms free attendance and hands-on real-hardware labs, but does not publish a per-user shot quota or promise a particular QPU model. A free IQM Resonance account is required and is created by school signup. Keep the account on a free tier and verify any account-specific balance before running anything.
 
 Current official check: [IQM school agenda and registration](https://schools.iqmacademy.com/).
+
+
+### Quote-only SDK safeguard (rechecked 29 November 2026)
+
+The current Open Quantum API reference clarifies an important distinction for any future preflight: the high-level `submit_job()` method wraps upload, preparation, quote approval, job creation, and polling. Setting `auto_approve_quote=False` displays a confirmation prompt, but it is not the strongest no-submission boundary for an unattended workflow.
+
+A genuinely quote-only preflight should use the lower-level `upload_job_input()` and `prepare_job()` calls, inspect the returned `quote_summary`, `estimated_credits`, `execution_plan_name`, `queue_priority_name`, and `spend_preview`, then stop. **Do not call `create_job()`, `submit_job()`, or any wait/poll method.** Force `execution_plan="public"` and `queue_priority="standard"` when preparing the quote; do not use `"auto"` if a deterministic no-spend plan is required. Spark credits are accepted only for Public Compute, expire after 90 days, and Public jobs consume Spark first then Full credits. The exact prepared quote and actual Spark balance must be checked; a price-list estimate is not an entitlement.
+
+This remains documentation only. No SDK credentials, account balance, backend status, quote, or QPU submission has been verified for this project.
+
+Official API references:
+- [Open Quantum SDK lifecycle and quote controls](https://docs.openquantum.com/api-reference/)
+- [Open Quantum credits, expiry, and Spark/Full consumption order](https://docs.openquantum.com/concepts/credits/)
+- [Open Quantum physical backend type and live status fields](https://docs.openquantum.com/concepts/backends/)
