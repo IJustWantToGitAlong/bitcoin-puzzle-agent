@@ -98,7 +98,7 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
     def test_all_basis_inputs_inverse_and_nonzero_xor_targets_verified(self):
         for width in (2, 3):
             with self.subTest(width=width):
-                result = self.width_reports[width]["verification"]["lexicographic"]["lexicographic"]
+                result = self.width_reports[width]["verification"]["lexicographic"]
                 residue_count = (1 << width) ** 2
                 self.assertEqual(result["direct_basis_inputs_checked"],
                                  residue_count)
@@ -161,7 +161,7 @@ class ToyEisensteinRingQROMTests(unittest.TestCase):
     def test_sparse_basis_branch_permutation_is_preserved(self):
         for width in (2, 3):
             with self.subTest(width=width):
-                result = self.width_reports[width]["verification"]
+                result = self.width_reports[width]["verification"]["lexicographic"]
                 self.assertTrue(result["three_branch_basis_permutation_preserved"])
                 self.assertFalse(result["physical_superposition_simulator_used"])
 
