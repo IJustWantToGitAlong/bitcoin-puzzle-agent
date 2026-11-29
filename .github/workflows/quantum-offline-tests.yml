@@ -42,6 +42,9 @@ on:
       - "scripts/toy_eisenstein_ring_qrom.py"
       - "tests/test_toy_eisenstein_ring_qrom.py"
       - "reports/toy_eisenstein_ring_qrom.json"
+      - "scripts/toy_eisenstein_preexpanded_qrom.py"
+      - "tests/test_toy_eisenstein_preexpanded_qrom.py"
+      - "reports/toy_eisenstein_preexpanded_qrom.json"
       - "tests/test_toy_glv_reversible_qrom.py"
       - "reports/toy_glv_reversible_qrom.json"
       - "scripts/portable_bell_qasm.py"
@@ -105,6 +108,9 @@ on:
       - "scripts/toy_eisenstein_ring_qrom.py"
       - "tests/test_toy_eisenstein_ring_qrom.py"
       - "reports/toy_eisenstein_ring_qrom.json"
+      - "scripts/toy_eisenstein_preexpanded_qrom.py"
+      - "tests/test_toy_eisenstein_preexpanded_qrom.py"
+      - "reports/toy_eisenstein_preexpanded_qrom.json"
       - "tests/test_odd_signed_window_recode.py"
       - "tests/test_unit_orbit_window.py"
       - "scripts/bell_state_mle.py"
@@ -217,6 +223,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_toy_six_unit_orbit_qrom.py' -v
       - name: Test faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3
         run: python -m unittest discover -s tests -p 'test_toy_eisenstein_ring_qrom.py' -v
+      - name: Test pre-expanded toy Eisenstein-ring unit-orbit QROM
+        run: python -m unittest discover -s tests -p 'test_toy_eisenstein_preexpanded_qrom.py' -v
       - name: Test provider-neutral Bell QASM bundle
         run: python -m unittest discover -s tests -p 'test_portable_bell_qasm.py' -v
       - name: Test Open Quantum result adapter
