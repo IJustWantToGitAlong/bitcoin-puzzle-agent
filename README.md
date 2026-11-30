@@ -61,3 +61,5 @@ The quantum experiments characterize small-device quantum correlations; they do 
 - `docs/FINITE-RING-ORBIT-COUNT-ANALYSIS.md`: derives the exact total orbit count for every modulus using Burnside's lemma; explains why scaling the existing fixed-answer enumeration does not establish a volunteer-computing research need.
 
 - `scripts/buda_orbit_burnside.py`: exact Burnside fixed-point formula for the total orbit count at any positive modulus; tested against direct orbit enumeration for small moduli. This is an analytic cross-check, not a new scientific result.
+
+- `docs/GENERAL-MODULUS-ORBIT-CLASSIFICATION.md`: derives the complete orbit-size distribution (sizes 1, 2, 3, and 6) for every positive modulus and documents the brute-force cross-checks.
