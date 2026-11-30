@@ -7,6 +7,7 @@ on:
       - "scripts/buda_orbit_job.py"
       - "scripts/aggregate_buda_orbit_jobs.py"
       - "scripts/make_buda_orbit_batch.py"
+      - "scripts/buda_orbit_burnside.py"
       - "tests/test_buda_orbit_jobs.py"
       - "containers/buda-orbit/**"
       - ".github/workflows/buda-orbit-tests.yml"
