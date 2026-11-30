@@ -55,3 +55,5 @@ The quantum experiments characterize small-device quantum correlations; they do 
 - `Run-BUDA-Partitioned-Test.cmd` (or `scripts/run_buda_partitioned_test.ps1`): one-click local simulation of independently partitioned worker jobs (default width 12, 1,048,576 residue pairs per job), followed by strict result aggregation. It verifies exact interval coverage, task hashes, safety flags, per-job counts, and the combined closed-form histogram. It never submits BOINC work.
 
 - `docs/BOINC-CENTRAL-APPLICATION-DRAFT.md`: candid draft application, preliminary inquiry, local validation evidence, and submission checklist. It records that the current repository is private and has no owner-approved open-source license; public release and license selection remain owner decisions. No application or volunteer jobs have been submitted.
+
+- `docs/BOINC-CENTRAL-FIT-ASSESSMENT.md`: candid no-go assessment explaining why the known orbit-histogram repeat test is not yet a defensible volunteer-science project, plus a path to independent mathematical review. The application draft is on hold; no jobs are submitted.
