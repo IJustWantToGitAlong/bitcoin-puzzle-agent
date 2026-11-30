@@ -12,6 +12,7 @@ QUERIES = [
     "finite rings automorphism groups orbit classification",
     "Burnside process importance sampling orbit counting",
     "computational algebra open problems finite groups",
+    "classification finite p-groups order p^8 computational",
 ]
 TITLE = "Research Radar: literature leads for independent review"
 
