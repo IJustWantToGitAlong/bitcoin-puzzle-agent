@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from buda_orbit_job import run_job
 from aggregate_buda_orbit_jobs import aggregate
 from make_buda_orbit_batch import make_batch
-from buda_orbit_burnside import orbit_count, fixed_point_counts
+from buda_orbit_burnside import orbit_count, fixed_point_counts, orbit_size_histogram
 
 
 class BudaOrbitJobTests(unittest.TestCase):
@@ -72,6 +72,33 @@ class BudaOrbitJobTests(unittest.TestCase):
             'I': 144, '-I': 4, 'A': 3, '-A': 1, 'A^2': 3, '-A^2': 1
         })
         self.assertEqual(orbit_count(2 ** 12), (4 ** 12 + 8) // 6)
+
+
+    def test_general_modulus_orbit_histogram_matches_direct_enumeration(self):
+        for modulus in range(1, 31):
+            observed = {}
+            for a in range(modulus):
+                for b in range(modulus):
+                    orbit = set()
+                    x, y = a, b
+                    for _ in range(3):
+                        orbit.add((x, y))
+                        orbit.add((-x % modulus, -y % modulus))
+                        x, y = (-y % modulus, (x - y) % modulus)
+                    if (a, b) == min(orbit):
+                        observed[len(orbit)] = observed.get(len(orbit), 0) + 1
+            expected = {
+                size: count
+                for size, count in orbit_size_histogram(modulus).items()
+                if count
+            }
+            self.assertEqual(expected, observed, f"modulus={modulus}")
+
+    def test_general_modulus_special_cases(self):
+        self.assertEqual(orbit_size_histogram(5), {1: 1, 2: 0, 3: 0, 6: 4})
+        self.assertEqual(orbit_size_histogram(6), {1: 1, 2: 1, 3: 1, 6: 5})
+        self.assertEqual(orbit_size_histogram(8), {1: 1, 2: 0, 3: 1, 6: 10})
+        self.assertEqual(orbit_size_histogram(9), {1: 1, 2: 1, 3: 0, 6: 13})
 
     def test_rejects_invalid_task(self):
         with self.assertRaises(ValueError):
