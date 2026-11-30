@@ -6,7 +6,7 @@ The free IBM Open Plan allowance is account-level and uses a 28-day rolling wind
 
 ## Default safety state
 
-`reports/ibm_quantum_budget.json` is intentionally committed with `enabled: false`, no verified timestamp, zero verified remaining runtime, and no reservations. Therefore **all physical QPU submissions are blocked by default**. Offline tests and simulations remain available.
+`reports/ibm_quantum_budget.json` is committed with `enabled: false` and no reservations. The latest owner-provided IBM dashboard screenshot (verified 2026-11-30 02:51:38 UTC) showed 4.02 RUs remaining. IBM defines 1 RU as 1 minute of standard QPU compute, so this is approximately 241 seconds—less than the guard's fixed 600-second reservation. The verified balance is recorded, but **all physical QPU submissions remain blocked**. Offline tests and simulations remain available.
 
 The ledger is not a live IBM quota API. The IBM dashboard is authoritative. A workflow checkbox is only an owner acknowledgement; it does not query or verify account quota.
 
@@ -26,7 +26,7 @@ The ledger is not a live IBM quota API. The IBM dashboard is authoritative. A wo
    - Only workflow `IBM Quantum Bell-State Tomography` on backend `ibm_kingston`.
 4. Open Actions → IBM Quantum Bell-State Tomography → Run workflow and check `confirm_free_quota` only after the dashboard verification. The workflow runs offline preflight tests first, then reserves the budget and commits that reservation to `main` before the hardware script can initialize Qiskit.
 
-The verification timestamp is valid for 24 hours. If it expires, submissions fail closed until the IBM dashboard is checked again. The full 600 seconds must be available because the guard reserves the entire Open Plan allowance rather than estimating runtime from shots.
+The verification timestamp is valid for 24 hours. If it expires, submissions fail closed until the IBM dashboard is checked again. The full 600 seconds must be available because the guard reserves the entire Open Plan allowance rather than estimating runtime from shots. The dashboard currently shows only 4.02 RUs (about 241 seconds), so do not enable the ledger or dispatch hardware jobs until a fresh dashboard check confirms at least 600 seconds are available.
 
 ## How reservations work
 
