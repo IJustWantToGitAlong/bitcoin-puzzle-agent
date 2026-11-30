@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from buda_orbit_job import run_job
 from aggregate_buda_orbit_jobs import aggregate
 from make_buda_orbit_batch import make_batch
+from buda_orbit_burnside import orbit_count, fixed_point_counts
 
 
 class BudaOrbitJobTests(unittest.TestCase):
@@ -49,6 +50,28 @@ class BudaOrbitJobTests(unittest.TestCase):
             self.assertEqual(report["job_count"], 4)
             with zipfile.ZipFile(path) as archive:
                 self.assertEqual(len([n for n in archive.namelist() if n.endswith("/task.json")]), 4)
+
+
+    def test_burnside_formula_matches_brute_force_for_small_moduli(self):
+        for modulus in range(1, 25):
+            representatives = 0
+            for a in range(modulus):
+                for b in range(modulus):
+                    orbit = set()
+                    x, y = a, b
+                    for _ in range(3):
+                        orbit.add((x, y))
+                        orbit.add((-x % modulus, -y % modulus))
+                        x, y = (-y % modulus, (x - y) % modulus)
+                    if (a, b) == min(orbit):
+                        representatives += 1
+            self.assertEqual(orbit_count(modulus), representatives, f'modulus={modulus}')
+
+    def test_burnside_fixed_point_counts(self):
+        self.assertEqual(fixed_point_counts(12), {
+            'I': 144, '-I': 4, 'A': 3, '-A': 1, 'A^2': 3, '-A^2': 1
+        })
+        self.assertEqual(orbit_count(2 ** 12), (4 ** 12 + 8) // 6)
 
     def test_rejects_invalid_task(self):
         with self.assertRaises(ValueError):
