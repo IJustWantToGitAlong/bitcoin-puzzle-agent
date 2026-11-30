@@ -65,3 +65,7 @@ The quantum experiments characterize small-device quantum correlations; they do 
 - `docs/GENERAL-MODULUS-ORBIT-CLASSIFICATION.md`: derives the complete orbit-size distribution (sizes 1, 2, 3, and 6) for every positive modulus and documents the brute-force cross-checks.
 
 - `docs/BOINC-CENTRAL-RESEARCH-FIT-BENCHMARK.md`: compares the orbit prototype with current BOINC Central math workloads, including the published dimension-subgroups project, and records a collaboration-first route without claiming another researcher's work.
+
+## Project Steward Agent
+
+- `scripts/project_steward.py` and `.github/workflows/project-steward.yml`: free deterministic project steward that runs weekly and on relevant changes, validates the BOINC prototype, publishes a report artifact, and maintains one persistent next-steps issue. It does not use a paid AI API, edit code, publish the repository, contact researchers, or submit volunteer jobs. See `docs/PROJECT-STEWARD-AGENT.md`.
