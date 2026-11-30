@@ -43,3 +43,9 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 ## Safety and interpretation
 
 The quantum experiments characterize small-device quantum correlations; they do not solve the Bitcoin puzzle. The Bitcoin research workflow validates public challenge metadata only. No private keys are stored, and no transactions are constructed or signed.
+## BOINC Central research prototype
+
+- `docs/buda-orbit-research.md`: proposed open computational-mathematics workload for validating six-unit orbit histograms over finite rings; eligibility is not guaranteed and no jobs should be submitted before BOINC Central approval.
+- `scripts/buda_orbit_job.py`, `scripts/make_buda_orbit_batch.py`, and `scripts/aggregate_buda_orbit_jobs.py`: deterministic BUDA task worker, batch ZIP generator, and strict coverage/result aggregator.
+- `containers/buda-orbit/Dockerfile`: BUDA variant definition; configure the worker as an app file and task/result as input/output files. `Dockerfile.local` is only for local Podman smoke tests.
+- `tests/test_buda_orbit_jobs.py` and `.github/workflows/buda-orbit-tests.yml`: automated correctness and container-build checks.
