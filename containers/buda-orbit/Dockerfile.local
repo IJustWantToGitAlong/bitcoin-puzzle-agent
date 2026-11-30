@@ -2,4 +2,5 @@
 FROM python:3.12-slim
 WORKDIR /app
 COPY scripts/buda_orbit_job.py /app/worker.py
+COPY scripts/aggregate_buda_orbit_jobs.py /app/aggregate.py
 CMD ["python", "worker.py", "--input", "task.json", "--output", "result.json"]
