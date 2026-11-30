@@ -16,7 +16,7 @@ function Invoke-Podman {
     param([string[]]$PodmanArgs)
     Write-Host ''
     Write-Host ('> podman ' + ($PodmanArgs -join ' ')) -ForegroundColor Cyan
-    & podman @PodmanArgs 2>&1 | Tee-Object -FilePath $logPath -Append
+    & podman @PodmanArgs
     if ($LASTEXITCODE -ne 0) {
         throw ('Podman failed with exit code ' + $LASTEXITCODE)
     }
