@@ -60,3 +60,7 @@ Do not submit jobs, claim scientific novelty, or imply BOINC Central approval be
 `docs/GENERAL-MODULUS-ORBIT-CLASSIFICATION.md` derives the full orbit-size distribution for all positive moduli using stabilizer counts. The accompanying `scripts/buda_orbit_burnside.py` computes it in constant-size arithmetic, and GitHub Actions compares it with direct enumeration for moduli 1 through 30. The test workflow passed (run 46450950787).
 
 This removes the most obvious proposed extension — moving from powers of two to arbitrary moduli — as a potential large-scale research workload. It is a useful exact result and software check, but not a reason to run BOINC. The current BOINC Central no-go decision therefore remains in force.
+
+## Current BOINC Central research comparison
+
+The official researcher page explicitly includes independent researchers, so institutional affiliation is not the blocker. The blocker is the scientific case and the open-source/public-data prerequisites. A comparison with current BOINC Central applications is recorded in `docs/BOINC-CENTRAL-RESEARCH-FIT-BENCHMARK.md`. In particular, the listed dimension-subgroups work is tied to a named open problem, a mathematical reduction, a large exact search, and a detailed replicated-job/result-collection design. We should use it as a quality benchmark, not copy or claim that project.
