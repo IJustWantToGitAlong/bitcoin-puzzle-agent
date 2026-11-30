@@ -1,6 +1,6 @@
 # BOINC Central application draft — finite-ring orbit verification
 
-**Status:** Draft only. Not submitted. No BOINC jobs have been created or dispatched.
+**Status:** HOLD — not suitable for submission in its current form. This is retained as a planning draft only. No BOINC jobs have been created or dispatched. See `docs/BOINC-CENTRAL-FIT-ASSESSMENT.md` for the current no-go assessment.
 
 ## Proposed project
 
@@ -14,7 +14,7 @@
 
 This project develops a reproducible computational check of the orbit structure induced by the six Eisenstein-unit transformations on the finite set (Z/2^W Z)^2. For each width W, the worker enumerates residue pairs, computes each six-element orbit, and counts one canonical representative per orbit. The proposed closed-form histogram is one orbit of size 1, one orbit of size 3, and (4^W-4)/6 orbits of size 6.
 
-The purpose is computational verification and independent reproducibility of this finite-ring classification, not discovery of a new theorem. The project will publish the code, task definitions, validation rules, aggregate results, and a technical report including limitations and any discrepancies.
+The purpose is computational verification and independent reproducibility of this finite-ring classification, not discovery of a new theorem. This purpose alone is currently too weak to justify volunteer computing: the predicted result is already known and the implementation has verified widths through 12 locally. This draft must not be submitted unless a separate, independently reviewed, nontrivial research question is established.
 
 ## Scientific question and honest scope
 
@@ -45,7 +45,7 @@ The following results were supplied from local Windows/Podman executions on 2026
 
 GitHub Actions validation on the working branch also passed (workflow run 46447372109). These are development tests, not BOINC volunteer-compute results.
 
-## Proposed volunteer-computing plan — conditional on BOINC Central approval
+## Proposed volunteer-computing plan — currently on hold
 
 - Begin with a small, explicitly approved pilot only.
 - Use disjoint, deterministic input intervals; no adaptive or unbounded job generation.
@@ -65,7 +65,7 @@ No final width range, chunk size, total job count, CPU-hour request, or GPU requ
 - The proposed container is CPU-only; no GPU acceleration is currently implemented.
 - The local development and test workflow uses free Podman and local hardware.
 - No paid cloud, QPU, or hosted compute is requested.
-- BOINC Central hosting is requested only if the project is accepted and a bounded pilot is approved.
+- BOINC Central hosting is not being requested at this stage. First establish a genuine scientific question and demonstrate why volunteer-scale throughput is needed.
 
 ## Open-source and public-release prerequisites — unresolved
 
@@ -86,7 +86,7 @@ Before applying, the owner must choose an appropriate open-source license and ex
 4. What public-source and licensing arrangements do you require before a project application can be considered?
 5. Is an independent researcher without institutional affiliation eligible to submit this type of project?
 
-## Suggested preliminary inquiry
+## Suggested preliminary inquiry (ask for advice only; do not apply)
 
 Subject: Preliminary suitability question — independent computational mathematics / BUDA
 
@@ -118,3 +118,7 @@ Thank you,
 - [ ] Confirm BUDA app/variant configuration with current BOINC Central instructions.
 - [ ] Submit the formal application only after the owner reviews and approves it.
 - [ ] Do not upload or submit any volunteer jobs until BOINC Central has granted access and the owner explicitly approves the pilot.
+
+## Current decision
+
+Do not submit this draft. BOINC Central's application catalog explicitly distinguishes repeat jobs with already-known results as having no scientific value when used only for application debugging. The present orbit workload is closest to that category. Use the code as an engineering proof-of-concept while seeking independent mathematical review of a genuinely open extension. See `docs/BOINC-CENTRAL-FIT-ASSESSMENT.md`.
