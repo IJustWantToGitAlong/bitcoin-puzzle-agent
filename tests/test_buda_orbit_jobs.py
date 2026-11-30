@@ -1,0 +1,59 @@
+import json
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from buda_orbit_job import run_job
+from aggregate_buda_orbit_jobs import aggregate
+from make_buda_orbit_batch import make_batch
+
+
+class BudaOrbitJobTests(unittest.TestCase):
+    def test_complete_small_ring_matches_closed_form(self):
+        width = 5
+        total = 4 ** width
+        result = run_job({"schema_version": 1, "width": width, "start_index": 0, "stop_index": total})
+        self.assertEqual(result["orbit_size_histogram"], {"1": 1, "3": 1, "6": (total - 4) // 6})
+        self.assertEqual(result["represented_residues"], total)
+
+    def test_partitioned_results_aggregate_and_validate_exact_coverage(self):
+        width, total, chunk = 4, 4 ** 4, 73
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for i, start in enumerate(range(0, total, chunk)):
+                stop = min(start + chunk, total)
+                result = run_job({"schema_version": 1, "width": width, "start_index": start, "stop_index": stop})
+                (folder / f"{i:03d}.json").write_text(json.dumps(result), encoding="utf-8")
+            report = aggregate(sorted(folder.glob("*.json")))
+            self.assertTrue(report["all_checks_passed"])
+            self.assertTrue(report["intervals_cover_exactly_once"])
+            self.assertEqual(report["residue_space_size"], total)
+
+    def test_aggregator_rejects_gap(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for start, stop in ((0, 100), (101, 256)):
+                result = run_job({"schema_version": 1, "width": 4, "start_index": start, "stop_index": stop})
+                (folder / f"{start}.json").write_text(json.dumps(result), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                aggregate(sorted(folder.glob("*.json")))
+
+    def test_batch_generator_creates_disjoint_job_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "batch.zip"
+            report = make_batch(path, [2], 4)
+            self.assertEqual(report["job_count"], 4)
+            with zipfile.ZipFile(path) as archive:
+                self.assertEqual(len([n for n in archive.namelist() if n.endswith("/task.json")]), 4)
+
+    def test_rejects_invalid_task(self):
+        with self.assertRaises(ValueError):
+            run_job({"schema_version": 1, "width": 16, "start_index": 0, "stop_index": 1})
+
+
+if __name__ == "__main__":
+    unittest.main()
