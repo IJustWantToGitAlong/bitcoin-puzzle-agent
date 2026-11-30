@@ -73,3 +73,5 @@ The quantum experiments characterize small-device quantum correlations; they do 
 ## Research Discovery Radar
 
 - `scripts/research_radar.py` and `.github/workflows/research-radar.yml`: free weekly Crossref metadata search for computational group theory, finite-ring actions, orbit counting, and computational algebra. It refreshes one research-leads issue and uploads a report. It is a literature-discovery aid only, not a systematic review or novelty detector; every candidate requires full-text and independent expert review. See `docs/RESEARCH-DISCOVERY-RADAR.md`.
+
+- `docs/FINITE-GROUP-RESEARCH-TRIAGE.md`: sourced initial review of three possible computational-group-theory directions, including the important correction that the 2025 survey's order-1024 problem statement needs reconciliation with later classification work. The p^8 direction is a review candidate only, not yet approved as a project.
