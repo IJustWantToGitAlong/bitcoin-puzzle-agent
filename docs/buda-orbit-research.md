@@ -32,7 +32,7 @@ From the repository root:
     podman build -f containers/buda-orbit/Dockerfile.local -t buda-orbit-worker .
     New-Item -ItemType Directory -Force .\buda-local-job | Out-Null
     Set-Content .\buda-local-job\task.json '{"schema_version":1,"width":10,"start_index":0,"stop_index":1048576}'
-    podman run --rm -v "${PWD}/buda-local-job:/app" buda-orbit-worker
+    podman run --rm -v "${PWD}/buda-local-job:/data" buda-orbit-worker python worker.py --input /data/task.json --output /data/result.json
 
 The output file is buda-local-job/result.json. Generate a full width-10 test batch with:
     python scripts/make_buda_orbit_batch.py --widths 10 --chunk-size 262144 --output .\buda-width10.zip
