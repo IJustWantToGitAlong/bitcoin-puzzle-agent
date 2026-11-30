@@ -100,6 +100,25 @@ class BudaOrbitJobTests(unittest.TestCase):
         self.assertEqual(orbit_size_histogram(8), {1: 1, 2: 0, 3: 1, 6: 10})
         self.assertEqual(orbit_size_histogram(9), {1: 1, 2: 1, 3: 0, 6: 13})
 
+
+    def test_orbit_histogram_sums_to_burnside_orbit_count(self):
+        for modulus in range(1, 101):
+            self.assertEqual(
+                sum(orbit_size_histogram(modulus).values()),
+                orbit_count(modulus),
+                f"modulus={modulus}",
+            )
+
+    def test_burnside_functions_reject_nonpositive_or_invalid_moduli(self):
+        for invalid in (0, -1, True, 3.5):
+            with self.subTest(modulus=invalid):
+                with self.assertRaises(ValueError):
+                    orbit_count(invalid)
+                with self.assertRaises(ValueError):
+                    fixed_point_counts(invalid)
+                with self.assertRaises(ValueError):
+                    orbit_size_histogram(invalid)
+
     def test_rejects_invalid_task(self):
         with self.assertRaises(ValueError):
             run_job({"schema_version": 1, "width": 16, "start_index": 0, "stop_index": 1})
