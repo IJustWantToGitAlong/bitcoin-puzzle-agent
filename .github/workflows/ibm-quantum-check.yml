@@ -2,6 +2,8 @@ name: IBM Quantum Connection Check
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
 
 permissions:
   contents: read
@@ -28,5 +30,5 @@ jobs:
       - name: Run IBM Quantum diagnostic
         env:
           IQP_API_KEY: ${{ secrets.IQP_API_KEY }}
-          IQP_INSTANCE_CRN: ${{ secrets.IQP_INSTANCE_CRN }}
+          IQP_INSTANCE_CRN: "crn:v1:bluemix:public:quantum-computing:us-east:a/37c82f00ac52401da99f1e745c6ef879:ac684992-0c2d-4018-9d41-cf157d1bc65f::"
         run: python scripts/ibm_quantum_check.py
