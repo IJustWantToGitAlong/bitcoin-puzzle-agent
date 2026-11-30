@@ -69,3 +69,7 @@ The quantum experiments characterize small-device quantum correlations; they do 
 ## Project Steward Agent
 
 - `scripts/project_steward.py` and `.github/workflows/project-steward.yml`: free deterministic project steward that runs weekly and on relevant changes, validates the BOINC prototype, publishes a report artifact, and maintains one persistent next-steps issue. It does not use a paid AI API, edit code, publish the repository, contact researchers, or submit volunteer jobs. See `docs/PROJECT-STEWARD-AGENT.md`.
+
+## Research Discovery Radar
+
+- `scripts/research_radar.py` and `.github/workflows/research-radar.yml`: free weekly Crossref metadata search for computational group theory, finite-ring actions, orbit counting, and computational algebra. It refreshes one research-leads issue and uploads a report. It is a literature-discovery aid only, not a systematic review or novelty detector; every candidate requires full-text and independent expert review. See `docs/RESEARCH-DISCOVERY-RADAR.md`.
