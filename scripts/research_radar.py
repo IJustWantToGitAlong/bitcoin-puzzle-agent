@@ -109,7 +109,8 @@ def main():
             issues = json.loads(response.read().decode())
         issue = next((x for x in issues if x.get("title") == TITLE and "pull_request" not in x), None)
         body = report + "\n\n_Automatically refreshed by the free Crossref metadata radar. Not a novelty assessment._"
-        payload = {"body": body} if issue else {"title": TITLE, "body": body}\n        data = json.dumps(payload).encode()
+        payload = {"body": body} if issue else {"title": TITLE, "body": body}
+        data = json.dumps(payload).encode()
         endpoint = f"https://api.github.com/repos/{repo}/issues" + (f"/{issue['number']}" if issue else "")
         req = urllib.request.Request(endpoint, data=data, method="PATCH" if issue else "POST",
             headers={"Accept":"application/vnd.github+json","Authorization":f"Bearer {token}","Content-Type":"application/json","User-Agent":"project-steward-research-radar"})
