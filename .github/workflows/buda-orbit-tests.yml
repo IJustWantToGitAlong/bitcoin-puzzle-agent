@@ -1,0 +1,39 @@
+name: BUDA Orbit Worker Tests
+
+on:
+  push:
+    branches: [boinc-local-container-smoke-test]
+    paths:
+      - "scripts/buda_orbit_job.py"
+      - "scripts/aggregate_buda_orbit_jobs.py"
+      - "scripts/make_buda_orbit_batch.py"
+      - "tests/test_buda_orbit_jobs.py"
+      - "containers/buda-orbit/**"
+      - ".github/workflows/buda-orbit-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/buda_orbit_job.py"
+      - "scripts/aggregate_buda_orbit_jobs.py"
+      - "scripts/make_buda_orbit_batch.py"
+      - "tests/test_buda_orbit_jobs.py"
+      - "containers/buda-orbit/**"
+      - ".github/workflows/buda-orbit-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run BUDA worker tests
+        run: python -m unittest discover -s tests -p 'test_buda_orbit_jobs.py' -v
+      - name: Build local test container
+        run: docker build -f containers/buda-orbit/Dockerfile.local -t buda-orbit-worker .
