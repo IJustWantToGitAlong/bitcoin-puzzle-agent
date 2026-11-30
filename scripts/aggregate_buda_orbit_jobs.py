@@ -81,7 +81,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("aggregate.json"))
     args = parser.parse_args()
     result = aggregate(sorted(args.input_dir.glob("*.json")))
-    args.output.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 if __name__ == "__main__":
