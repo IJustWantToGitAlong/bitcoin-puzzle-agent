@@ -11,6 +11,11 @@ The current worker computes a known orbit histogram for one fixed six-map action
 
 BOINC Central's own application catalog explicitly labels a repeat computation whose results are already known as having no scientific value when it is used only for application debugging. That is directly relevant to this prototype: scaling a known answer to a larger width is not, by itself, a sufficient research question.
 
+
+## Additional mathematical review
+
+A new note, `docs/FINITE-RING-ORBIT-COUNT-ANALYSIS.md`, derives the total orbit count for every modulus n using Burnside's lemma and fixed-point counts. In particular, for n=2^W it recovers the exact total number of orbits directly, without enumerating the residue space. This strengthens the no-go conclusion for the current stated objective: the total count is not a computationally open target. The note does not claim a full arbitrary-modulus orbit classification or identify a new research problem.
+
 ## What is already proven technically
 
 - Worker and aggregator execute in local Podman containers.
