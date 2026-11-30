@@ -1,0 +1,58 @@
+name: Project Steward Agent
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [boinc-local-container-smoke-test]
+    paths:
+      - "scripts/project_steward.py"
+      - "docs/BOINC-CENTRAL-FIT-ASSESSMENT.md"
+      - "docs/GENERAL-MODULUS-ORBIT-CLASSIFICATION.md"
+      - "docs/BOINC-CENTRAL-RESEARCH-FIT-BENCHMARK.md"
+      - "tests/test_buda_orbit_jobs.py"
+      - ".github/workflows/project-steward.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  steward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out working branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run project tests
+        id: tests
+        continue-on-error: true
+        run: python -m unittest discover -s tests -p 'test_buda_orbit_jobs.py' -v
+      - name: Build local worker container
+        id: container
+        continue-on-error: true
+        run: docker build -f containers/buda-orbit/Dockerfile.local -t buda-orbit-worker .
+      - name: Generate report and maintain one next-steps issue
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          TEST_STATUS: ${{ steps.tests.outcome }}
+          CONTAINER_STATUS: ${{ steps.container.outcome }}
+        run: python scripts/project_steward.py
+      - name: Upload steward report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-steward-report
+          path: project-steward-report.md
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Fail workflow if validation failed
+        if: steps.tests.outcome != 'success' || steps.container.outcome != 'success'
+        run: exit 1
