@@ -51,3 +51,4 @@ The quantum experiments characterize small-device quantum correlations; they do 
 - `tests/test_buda_orbit_jobs.py` and `.github/workflows/buda-orbit-tests.yml`: automated correctness and container-build checks.
 
 - `Run-BUDA-Local-Test.cmd` (or `scripts/run_buda_local.ps1`): one-click Windows local test runner; builds with Podman, runs the full width-10 test by default, validates the expected histogram, and saves timestamped artifacts/logs. It never submits BOINC jobs.
+- `Run-BUDA-Scale-Tests.cmd` (or `scripts/run_buda_scale_tests.ps1`): one-click sequential width-11 and width-12 local scale tests; each run uses the validated Podman worker and records a JSON summary plus logs. Pass custom widths as arguments if needed, for example `Run-BUDA-Scale-Tests.cmd -Widths 10 11`. It does not submit volunteer jobs.
