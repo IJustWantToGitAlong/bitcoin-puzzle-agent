@@ -55,3 +55,8 @@ These are software-validation results only. They are not BOINC Central results a
 **No-go for submission today.** The current code may be retained as a local BUDA engineering test. Reconsider a BOINC Central application only after a specific, independently reviewed scientific question exists, the required computation genuinely benefits from distributed throughput, the output can be independently validated, and a clean public release is ready.
 
 Do not submit jobs, claim scientific novelty, or imply BOINC Central approval before those conditions are met.
+## Follow-up result: the orbit-size question is now solved for every modulus
+
+`docs/GENERAL-MODULUS-ORBIT-CLASSIFICATION.md` derives the full orbit-size distribution for all positive moduli using stabilizer counts. The accompanying `scripts/buda_orbit_burnside.py` computes it in constant-size arithmetic, and GitHub Actions compares it with direct enumeration for moduli 1 through 30. The test workflow passed (run 46450950787).
+
+This removes the most obvious proposed extension — moving from powers of two to arbitrary moduli — as a potential large-scale research workload. It is a useful exact result and software check, but not a reason to run BOINC. The current BOINC Central no-go decision therefore remains in force.
