@@ -537,6 +537,8 @@ def resource_count(width: int) -> dict:
     sign, j0, j1 = conversion_forward(circuit, xa, xb, width)
     forward_toffoli = circuit.toffoli
     conversion_inverse(circuit, xa, xb, sign, j0, j1, width)
+    input_restored = circuit.read(xa) == [0] and circuit.read(xb) == [0]
+    phase_is_global = circuit.phase_mask in (0, circuit.all_lanes)
     return {
         "width": width,
         "residues_in_ring": str(1 << (2 * width)),
@@ -548,7 +550,12 @@ def resource_count(width: int) -> dict:
         "temporary_workspace_peak": circuit.peak_live - (2 * width + 3),
         "x_measurements_both_directions": circuit.measurements,
         "basis_validation": "zero-input round trip only; resource count is width-parametric",
-        "clean_round_trip": circuit.live == 2 * width and circuit.freed_nonzero == 0,
+        "input_restored": input_restored,
+        "phase_is_global": phase_is_global,
+        "clean_round_trip": (
+            input_restored and phase_is_global
+            and circuit.live == 2 * width and circuit.freed_nonzero == 0
+        ),
     }
 
 
@@ -592,6 +599,8 @@ def build_report() -> dict:
     resource_frontier = [resource_count(width) for width in RESOURCE_WIDTHS]
     if resource_frontier[-1]["both_directions_toffoli"] != PAPER_W9_TOFFOLI:
         raise AssertionError("W=9 count no longer matches the paper's 340-Toffoli result")
+    if not all(row["clean_round_trip"] for row in resource_frontier):
+        raise AssertionError("resource-only round trip left input data, phase, or garbage")
 
     return {
         "schema_version": 1,
