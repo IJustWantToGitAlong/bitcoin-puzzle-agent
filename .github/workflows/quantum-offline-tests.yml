@@ -102,6 +102,10 @@ on:
       - "tests/test_toy_eisenstein_pair_unit_conversion.py"
       - "reports/toy_eisenstein_pair_unit_conversion.json"
       - "docs/pair-based-unit-conversion.md"
+      - "scripts/toy_eisenstein_structured_conversion.py"
+      - "tests/test_toy_eisenstein_structured_conversion.py"
+      - "reports/toy_eisenstein_structured_conversion.json"
+      - "docs/structured-eisenstein-conversion.md"
   pull_request:
     paths:
       - "scripts/odd_signed_window_recode.py"
@@ -171,6 +175,10 @@ on:
       - "tests/test_toy_eisenstein_pair_unit_conversion.py"
       - "reports/toy_eisenstein_pair_unit_conversion.json"
       - "docs/pair-based-unit-conversion.md"
+      - "scripts/toy_eisenstein_structured_conversion.py"
+      - "tests/test_toy_eisenstein_structured_conversion.py"
+      - "reports/toy_eisenstein_structured_conversion.json"
+      - "docs/structured-eisenstein-conversion.md"
   workflow_dispatch:
 
 permissions:
@@ -237,6 +245,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_pair_unit_conversion.py' -v
           python scripts/toy_eisenstein_pair_unit_conversion.py --width all --output /tmp/toy_eisenstein_pair_unit_conversion.json
+      - name: Test structured in-place Eisenstein conversion and measurement phase feed-forward
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_eisenstein_structured_conversion.py' -v
+          python scripts/toy_eisenstein_structured_conversion.py --output /tmp/toy_eisenstein_structured_conversion.json
       - name: Test provider-neutral Bell QASM bundle
         run: python -m unittest discover -s tests -p 'test_portable_bell_qasm.py' -v
       - name: Test Open Quantum result adapter
