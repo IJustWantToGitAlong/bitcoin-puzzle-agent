@@ -90,6 +90,10 @@ on:
       - "tests/test_toy_eisenstein_paper_phase_oracle.py"
       - "reports/toy_eisenstein_paper_phase_oracle.json"
       - "docs/paper-eisenstein-phase-oracle.md"
+      - "scripts/toy_eisenstein_point_accumulator.py"
+      - "tests/test_toy_eisenstein_point_accumulator.py"
+      - "reports/toy_eisenstein_point_accumulator.json"
+      - "docs/toy-eisenstein-point-accumulator.md"
 
 permissions:
   contents: write
@@ -224,6 +228,11 @@ jobs:
           python -m unittest discover -s tests -p 'test_toy_eisenstein_paper_phase_oracle.py' -v
           python scripts/toy_eisenstein_paper_phase_oracle.py --output reports/toy_eisenstein_paper_phase_oracle.json
 
+      - name: Integrate sequential x/y QROM reads and toy group accumulator
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_eisenstein_point_accumulator.py' -v
+          python scripts/toy_eisenstein_point_accumulator.py --output reports/toy_eisenstein_point_accumulator.json
+
 
       - name: Build portable Bell QASM circuit bundle
         run: |
@@ -264,7 +273,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_chain_status.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/toy_shor_dlp.json reports/toy_shor_reversible_oracle.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/unit_orbit_window.json reports/toy_glv_decomposition.json reports/toy_glv_reversible_qrom.json reports/toy_six_unit_orbit_qrom.json reports/toy_eisenstein_ring_qrom.json reports/toy_eisenstein_preexpanded_qrom.json reports/toy_eisenstein_pair_unit_conversion.json reports/toy_eisenstein_structured_conversion.json reports/toy_eisenstein_pair_selection.json reports/toy_eisenstein_paper_phase_oracle.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json reports/classical_ecdlp_frontier.json reports/shor_run_splitting_frontier.json reports/cat_qubit_ecdlp_frontier.json reports/github_actions_audit.json
+          git add reports/latest.md reports/state.json reports/puzzle71_analysis.md reports/puzzle71_analysis.json reports/puzzle71_chain_status.json reports/puzzle71_benchmark.json reports/puzzle71_gpu_feasibility.json reports/puzzle71_grover_estimate.json reports/grover_toy_simulation.json reports/toy_shor_dlp.json reports/toy_shor_reversible_oracle.json reports/puzzle71_grover_oracle_component_sensitivity.json reports/odd_signed_window_recode.json reports/unit_orbit_window.json reports/toy_glv_decomposition.json reports/toy_glv_reversible_qrom.json reports/toy_six_unit_orbit_qrom.json reports/toy_eisenstein_ring_qrom.json reports/toy_eisenstein_preexpanded_qrom.json reports/toy_eisenstein_pair_unit_conversion.json reports/toy_eisenstein_structured_conversion.json reports/toy_eisenstein_pair_selection.json reports/toy_eisenstein_paper_phase_oracle.json reports/portable_bell_qasm reports/external_shor_ecdlp_snapshot_validation.json reports/classical_ecdlp_frontier.json reports/shor_run_splitting_frontier.json reports/cat_qubit_ecdlp_frontier.json reports/github_actions_audit.json reports/toy_eisenstein_point_accumulator.json
 
           if git diff --cached --quiet; then
             echo "No report changes to save."
