@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-01T19:45:38.008539+00:00",
+  "generated_utc": "2026-12-01T19:50:16.754620+00:00",
   "classification": "exact reversible toy modular-exponentiation circuit over F17*; not a full Shor circuit or physical QPU result",
   "problem": {
     "group": "multiplicative subgroup of F_17^*",
