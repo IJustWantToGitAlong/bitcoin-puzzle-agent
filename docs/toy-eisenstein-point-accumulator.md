@@ -17,7 +17,7 @@ Two separate reversible XOR-QROM reads use the canonical \((a,b)\) address:
 1. Read \((x_T,\beta x_T)\), then run the forward measured-carry select_mcarry x-coordinate selection and apply the published canonical-residue caterpillar phase oracle to correct its deferred measurement phase.
 2. Read \((y_T,k_T,\lambda k_T,\text{infinity})\), apply controlled \(y\mapsto(-1)^s y\), and select \((-1)^s\lambda^j k_T\) with the same pair identity over the toy group order.
 
-The selected group scalar is added reversibly to an accumulator modulo the toy group order. Both table payloads are then uncomputed, the x/y selection registers are restored, and the Eisenstein descriptor conversion is inverted.
+The selected group scalar is added reversibly to an accumulator modulo the toy group order. The y/group payload is uncomputed after copying selected y and the infinity flag to output registers. The forward-only measured-carry x-selection pair (selected x plus residual) is deliberately retained as output: attempting to apply the reference pair inverse to its noncanonical residual representation leaves one nonzero carry ancilla. The Eisenstein descriptor conversion is still inverted, restoring the raw ring input.
 
 The QROM is deliberately a simple equality-chain baseline: each row computes a clean multi-bit address flag with a Toffoli ladder, XORs its payload, and uncomputes the ladder. It is not the paper's resource-optimized unary-iteration QROM.
 
@@ -36,13 +36,13 @@ For each width, the runner checks all basis lanes under ten common measurement b
 - controlled y-negation and the six-unit group scalar;
 - modular accumulator addition for every initial accumulator state;
 - an independent affine-curve check \(P_{\rm acc}+P_{\rm selected}=P_{\rm result}\);
-- inverse restoration, global final phase, and clean payload/work ancillas.
+- inverse restoration, global final phase, clean work ancillas, and retained selected-point outputs.
 
 The zero ring residue is represented by the point at infinity with an explicit flag. This intentionally tests the identity case and differs from the existing ring-QROM report's special nonzero lift for the zero residue.
 
 ## Important accounting boundary
 
-The accumulator is stored in the cyclic group coordinate relative to the known toy generator. Modular addition of these indices is isomorphic to the toy elliptic-curve group law. The affine point_add routine is used only as an independent classical cross-check; **it is not implemented as a reversible affine-coordinate point-addition circuit**.
+The accumulator is stored in the cyclic group coordinate relative to the known toy generator. Modular addition of these indices is isomorphic to the toy elliptic-curve group law. The affine point_add routine is used only as an independent classical cross-check; **it is not implemented as a reversible affine-coordinate point-addition circuit**. The forward-only x pair is retained as output rather than forced through an inverse that leaves a dirty carry ancilla for noncanonical residuals.
 
 The reported Toffoli counts are logical counts from the bit-sliced branch simulator. They do not include physical routing, error correction, a secp256k1 arithmetic circuit, or a complete Shor run. The measurement simulator is phase-aware but is not a general noisy state-vector simulator.
 
