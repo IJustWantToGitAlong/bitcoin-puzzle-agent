@@ -344,6 +344,257 @@ def run_controlled_y_negation_case(modulus: int, *,
     }
 
 
+class _CarryDot:
+    """Parity of measured X outcomes selected by a classical carry-vector bitset."""
+
+    def __init__(self, outcomes: list[int]):
+        self.outcomes = list(outcomes)
+
+    def __call__(self, carry_vector: int) -> int:
+        parity = 0
+        for bit, outcome in enumerate(self.outcomes):
+            if (carry_vector >> bit) & 1:
+                parity ^= outcome
+        return parity
+
+
+def _spread_measurements(outcomes: list[int], positions: list[int]) -> list[int]:
+    spread = [0] * (max(positions) + 1 if positions else 0)
+    for outcome, position in zip(outcomes, positions):
+        spread[position] = outcome
+    return spread
+
+
+def _carry_vector(first: int, second: int, width: int) -> int:
+    """Bit i is the carry into bit i of first+second; bit zero is always clear."""
+    return (((first + second) ^ first ^ second) & ((1 << (width + 1)) - 1)) & ~1
+
+
+def _forward_add_measured(circuit: LaneCircuit, operand, target: list[int],
+                          records: list, carry_function) -> None:
+    """Forward-only ripple add; each carry is X-measured after its last use."""
+    width = len(target)
+    padded = list(operand) + [K0] * (width - len(operand))
+    carry = None
+    outcomes = []
+    positions = []
+    for bit in range(width):
+        next_carry = (
+            _majority(circuit, padded[bit], target[bit], carry)
+            if bit < width - 1 else None
+        )
+        if carry is not None:
+            circuit.cx(carry, target[bit])
+        value, cleanup = _materialize_operand(circuit, padded[bit])
+        if value is K1:
+            circuit.x(target[bit])
+        elif value is not K0:
+            circuit.cx(value, target[bit])
+        if cleanup:
+            cleanup()
+        if carry is not None:
+            circuit.measure_x(carry)
+            outcomes.append(circuit.measurement_record[-1])
+            positions.append(bit)
+        carry = next_carry
+    records.append((
+        _CarryDot(_spread_measurements(outcomes, positions)),
+        carry_function,
+    ))
+
+
+def _forward_carry_out_measured(circuit: LaneCircuit, operand, target: list[int],
+                                output: int, records: list, carry_function) -> None:
+    """Compute only the carry-out, X-measuring every carry after its last use."""
+    width = len(target)
+    padded = list(operand) + [K0] * (width - len(operand))
+    carry = None
+    outcomes = []
+    positions = []
+    for bit in range(width):
+        next_carry = _majority(circuit, padded[bit], target[bit], carry)
+        if carry is not None:
+            circuit.measure_x(carry)
+            outcomes.append(circuit.measurement_record[-1])
+            positions.append(bit)
+        carry = next_carry
+    if carry is not None:
+        circuit.cx(carry, output)
+        circuit.measure_x(carry)
+        outcomes.append(circuit.measurement_record[-1])
+        positions.append(width)
+    records.append((
+        _CarryDot(_spread_measurements(outcomes, positions)),
+        carry_function,
+    ))
+
+
+def select_mcarry(circuit: LaneCircuit, dx: list[int], db: list[int],
+                  j0: int, j1: int, modulus: int, width: int,
+                  xs: list[int], beta_xs: list[int], records: list,
+                  multiplier: int = 1) -> None:
+    """Port of the paper's forward-only select_mcarry carry schedule.
+
+    The data map is computed in place. Measurement-dependent phases are recorded
+    in records and must be corrected by apply_deferred_phase before using the
+    selected point coherently.
+    """
+    extra, reduce_flag = circuit.alloc(2)
+    _controlled_swap(circuit, j0, dx, db)
+
+    def values(key: int, unit: int) -> tuple[int, int]:
+        x_value = multiplier * xs[key] % modulus
+        beta_value = multiplier * beta_xs[key] % modulus
+        return (beta_value, x_value) if unit == 1 else (x_value, beta_value)
+
+    total = list(db) + [extra]
+    extended_width = width + 1
+    _forward_add_measured(
+        circuit, list(dx), total, records,
+        lambda key, sign, unit: _carry_vector(
+            *values(key, unit), extended_width
+        ),
+    )
+    negative_modulus = (1 << extended_width) - modulus
+    _forward_carry_out_measured(
+        circuit, _constant_bits(negative_modulus, extended_width),
+        total, reduce_flag, records,
+        lambda key, sign, unit: _carry_vector(
+            negative_modulus, sum(values(key, unit)), extended_width
+        ),
+    )
+    for wire in total:
+        circuit.x(wire)
+
+    def value_sum(key: int, unit: int) -> int:
+        return sum(values(key, unit))
+
+    _forward_add_measured(
+        circuit, _constant_bits(1, extended_width), total, records,
+        lambda key, sign, unit: _carry_vector(
+            1, ((1 << extended_width) - 1) ^ value_sum(key, unit),
+            extended_width,
+        ),
+    )
+    _forward_add_measured(
+        circuit, _constant_bits(modulus, extended_width), total, records,
+        lambda key, sign, unit: _carry_vector(
+            modulus, (-value_sum(key, unit)) % (1 << extended_width),
+            extended_width,
+        ),
+    )
+    _forward_add_measured(
+        circuit,
+        [reduce_flag if (modulus >> bit) & 1 else K0
+         for bit in range(extended_width)],
+        total,
+        records,
+        lambda key, sign, unit: _carry_vector(
+            modulus if value_sum(key, unit) >= modulus else 0,
+            (modulus - value_sum(key, unit)) % (1 << extended_width),
+            extended_width,
+        ),
+    )
+    circuit.measure_x(reduce_flag)
+    records.append((
+        _CarryDot([circuit.measurement_record[-1]]),
+        lambda key, sign, unit: (
+            1 if value_sum(key, unit) >= modulus else 0
+        ),
+    ))
+    circuit.free([extra])
+    _controlled_swap(circuit, j1, dx, db)
+
+
+def apply_deferred_phase(circuit: LaneCircuit, records: list,
+                         inputs: list[tuple[int, int]]) -> int:
+    """Apply the recorded phase function as a direct toy truth-table phase mask.
+
+    This validates the deferred phase function, but does not synthesize its QROM
+    or unary-iteration circuit.
+    """
+    correction = 0
+    for lane, (key, unit) in enumerate(inputs):
+        parity = 0
+        for dot, carry_function in records:
+            parity ^= dot(carry_function(key, 0, unit))
+        if parity:
+            correction |= 1 << lane
+    circuit.phase_mask ^= correction
+    return correction
+
+
+def run_optimized_select_mcarry_case(
+    modulus: int, beta: int, multiplier: int = 1, *,
+    force_outcome: int | None = None, seed: int = 0,
+) -> dict:
+    width = modulus.bit_length()
+    inputs = [(key, unit) for key in range(modulus) for unit in range(3)]
+    xs = list(range(modulus))
+    beta_xs = [(beta * value) % modulus for value in xs]
+    circuit = LaneCircuit(len(inputs), seed=seed, force_outcome=force_outcome)
+    dx = circuit.load(
+        [multiplier * xs[key] % modulus for key, unit in inputs], width
+    )
+    db = circuit.load(
+        [multiplier * beta_xs[key] % modulus for key, unit in inputs], width
+    )
+    j0 = circuit.load([int(unit == 1) for key, unit in inputs], 1)[0]
+    j1 = circuit.load([int(unit == 2) for key, unit in inputs], 1)[0]
+    initial_live = circuit.live
+    records = []
+    select_mcarry(
+        circuit, dx, db, j0, j1, modulus, width,
+        xs, beta_xs, records, multiplier,
+    )
+
+    selected = circuit.read(dx)
+    residual = circuit.read(db)
+    exact = True
+    for (key, unit), selected_value, residual_value in zip(inputs, selected, residual):
+        x_value = multiplier * xs[key] % modulus
+        beta_value = beta * x_value % modulus
+        third_value = (-x_value - beta_value) % modulus
+        expected = (
+            (x_value, third_value) if unit == 0
+            else (beta_value, third_value) if unit == 1
+            else (third_value, x_value)
+        )
+        if (selected_value % modulus, residual_value % modulus) != expected:
+            exact = False
+            break
+
+    phase_before = circuit.phase_mask
+    phase_before_global = phase_before in (0, circuit.all_lanes)
+    correction = apply_deferred_phase(circuit, records, inputs)
+    phase_after_global = circuit.phase_mask in (0, circuit.all_lanes)
+    controls_unchanged = (
+        circuit.read([j0]) == [int(unit == 1) for key, unit in inputs]
+        and circuit.read([j1]) == [int(unit == 2) for key, unit in inputs]
+    )
+    return {
+        "modulus": modulus,
+        "beta": beta,
+        "multiplier": multiplier,
+        "input_x_unit_cases_checked": len(inputs),
+        "forward_matches_classical_pair_rule_mod_p": exact,
+        "phase_before_correction_global": phase_before_global,
+        "phase_bits_before_correction": phase_before.bit_count(),
+        "phase_correction_applied_lanes": correction.bit_count(),
+        "phase_after_correction_global": phase_after_global,
+        "deferred_phase_records": len(records),
+        "x_measurements": circuit.measurements,
+        "toffoli": circuit.toffoli,
+        "standalone_peak_live_qubits": circuit.peak_live,
+        "temporary_workspace_peak": circuit.peak_live - initial_live,
+        "unit_controls_unchanged": controls_unchanged,
+        "all_internal_ancillas_clean": (
+            circuit.freed_nonzero == 0 and circuit.live == initial_live
+        ),
+        "zero_may_be_encoded_as_modulus": True,
+    }
+
+
 def _branch_cases(run, modulus: int, beta: int | None = None) -> list[dict]:
     def invoke(force, seed):
         if beta is None:
@@ -365,6 +616,24 @@ def build_report() -> dict:
         add_cases = _branch_cases(run_modular_add_case, p)
         pair_cases = _branch_cases(run_pair_selection_case, p, beta)
         y_cases = _branch_cases(run_controlled_y_negation_case, p)
+        optimized_cases = []
+        for multiplier in (1, 3):
+            optimized_cases.extend(
+                [
+                    run_optimized_select_mcarry_case(
+                        p, beta, multiplier, force_outcome=0
+                    ),
+                    run_optimized_select_mcarry_case(
+                        p, beta, multiplier, force_outcome=1
+                    ),
+                ]
+            )
+            optimized_cases.extend(
+                run_optimized_select_mcarry_case(
+                    p, beta, multiplier, seed=seed
+                )
+                for seed in range(8)
+            )
         if not all(
             case["exact"] and case["relative_phase_absent"] and case["clean_ancillas"]
             for case in add_cases + y_cases
@@ -379,15 +648,29 @@ def build_report() -> dict:
             and case["all_internal_ancillas_clean"]
             for case in pair_cases
         ):
-            raise AssertionError(f"pair selection failed for p={p}")
+            raise AssertionError(f"reference pair selection failed for p={p}")
+        if not all(
+            case["forward_matches_classical_pair_rule_mod_p"]
+            and case["phase_after_correction_global"]
+            and case["unit_controls_unchanged"]
+            and case["all_internal_ancillas_clean"]
+            for case in optimized_cases
+        ):
+            raise AssertionError(f"optimized select_mcarry failed for p={p}")
 
         add_counts = add_cases[0]
         pair_counts = pair_cases[0]
         y_counts = y_cases[0]
+        optimized_counts = optimized_cases[0]
+        if not any(
+            not case["phase_before_correction_global"] for case in optimized_cases
+        ):
+            raise AssertionError("deferred phase correction was never nontrivial")
         for cases, keys in (
             (add_cases, ("toffoli", "cnot", "standalone_peak_live_qubits")),
             (pair_cases, ("forward_counts", "both_directions")),
             (y_cases, ("toffoli", "cnot", "standalone_peak_live_qubits")),
+            (optimized_cases, ("toffoli", "x_measurements", "deferred_phase_records", "standalone_peak_live_qubits")),
         ):
             first = cases[0]
             if any(any(case[key] != first[key] for key in keys) for case in cases[1:]):
@@ -425,6 +708,24 @@ def build_report() -> dict:
                 "standalone_peak_live_qubits": y_counts["standalone_peak_live_qubits"],
                 "temporary_workspace_peak": y_counts["temporary_workspace_peak"],
             },
+            "optimized_select_mcarry": {
+                "multipliers_checked": [1, 3],
+                "all_x_and_unit_cases_checked_per_multiplier": 3 * p,
+                "measurement_branches_per_multiplier": 10,
+                "all_outputs_exact_mod_p": True,
+                "deferred_phase_correction_removes_relative_phase": True,
+                "some_branches_require_deferred_phase": True,
+                "phase_records": optimized_counts["deferred_phase_records"],
+                "forward_toffoli": optimized_counts["toffoli"],
+                "x_measurements": optimized_counts["x_measurements"],
+                "standalone_peak_live_qubits": optimized_counts["standalone_peak_live_qubits"],
+                "temporary_workspace_peak": optimized_counts["temporary_workspace_peak"],
+                "reference_forward_toffoli": pair_counts["forward_counts"]["toffoli"],
+                "forward_toffoli_reduction_percent": round(
+                    100 * (pair_counts["forward_counts"]["toffoli"] - optimized_counts["toffoli"])
+                    / pair_counts["forward_counts"]["toffoli"], 2
+                ),
+            },
         }
 
     return {
@@ -454,22 +755,28 @@ def build_report() -> dict:
                 "bit-sliced equal-amplitude basis lanes with one common measurement outcome "
                 "per operation and phase masks for relative-phase checks"
             ),
-            "not_the_optimized_paper_gadget": (
-                "This is a reversible modular-add/modular-negate reference implementation. "
-                "The paper's select_mcarry uses forward-only measured carries and a deferred "
-                "phase oracle; its optimized resource count is not reproduced here."
+            "optimized_select_mcarry": (
+                "Ports the paper's forward-only measured-carry schedule and records six "
+                "deferred phase functions. The phase function is applied as a direct toy "
+                "truth-table mask, not as a synthesized QROM/unary-iteration circuit."
+            ),
+            "reference_vs_optimized": (
+                "The modular-add/modular-negate circuit remains as a reversible baseline; "
+                "the optimized select_mcarry is a forward-only measured-carry construction."
             ),
         },
         "toy_curves": curves,
         "limitations": [
             "Only the small toy fields F_13 and F_67 are tested; no 256-bit secp256k1 field circuit is compiled.",
-            "No table QROM, point-addition accumulator, deferred digit phase oracle, semiclassical QFT, or full Shor ECDLP circuit is included.",
+            "The deferred phase function is evaluated directly as a truth-table phase mask; the paper's QROM/unary-iteration phase-oracle circuit is not synthesized.",
+            "No point-addition accumulator, semiclassical QFT, or full Shor ECDLP circuit is included.",
             "Standalone workspace counts are not integrated point-addition-core peak-qubit estimates.",
             "No physical QPU, noise model, private-key search, Puzzle #71 candidate search, or transaction operation is performed.",
         ],
         "next_milestone": (
-            "Port the paper's forward-only select_mcarry carry schedule and deferred digit phase oracle, "
-            "then integrate it with the in-place descriptor conversion and QROM payload reads."
+            "Synthesize the deferred phase function as a reversible QROM/unary-iteration phase oracle, "
+            "then integrate the in-place descriptor conversion, pair selection, controlled y-negation, "
+            "and toy point-addition accumulator."
         ),
     }
 
