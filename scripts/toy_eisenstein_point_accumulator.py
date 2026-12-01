@@ -467,12 +467,15 @@ def run_case(
         table["y_group_rows"],
     )
     x_qrom_uncompute = qrom_xor(circuit, xa + xb, dx + db, table["x_rows"])
-    payloads_zero = all(
-        circuit.read(register) == [0] * lanes
-        for register in (
-            dx, db, y, group_scalar, lambda_scalar, infinity_wire
-        )
-    )
+    payload_zero_by_register = {
+        "dx": circuit.read(dx) == [0] * lanes,
+        "db": circuit.read(db) == [0] * lanes,
+        "y": circuit.read(y) == [0] * lanes,
+        "group_scalar": circuit.read(group_scalar) == [0] * lanes,
+        "lambda_scalar": circuit.read(lambda_scalar) == [0] * lanes,
+        "infinity": circuit.read(infinity_wire) == [0] * lanes,
+    }
+    payloads_zero = all(payload_zero_by_register.values())
 
     conversion_inverse_start = circuit.toffoli
     conversion_inverse(circuit, xa, xb, sign, j0, j1, width)
@@ -481,12 +484,21 @@ def run_case(
     input_restored = circuit.read(xa) == raw_a and circuit.read(xb) == raw_b
     phase_after_all_global = circuit.phase_mask in (0, circuit.all_lanes)
     circuit.free(dx + db + y + group_scalar + lambda_scalar + infinity_wire)
+    cleanup_diagnostics = {
+        "payload_zero_by_register": payload_zero_by_register,
+        "qrom_scratch_clean": {
+            "x_load": x_qrom["scratch_clean"],
+            "y_load": y_qrom["scratch_clean"],
+            "y_uncompute": y_qrom_uncompute["scratch_clean"],
+            "x_uncompute": x_qrom_uncompute["scratch_clean"],
+        },
+        "freed_nonzero_qubits": circuit.freed_nonzero,
+        "final_live_qubits": circuit.live,
+        "expected_persistent_live_qubits": input_live,
+    }
     ancillas_clean = (
         payloads_zero
-        and x_qrom["scratch_clean"]
-        and y_qrom["scratch_clean"]
-        and y_qrom_uncompute["scratch_clean"]
-        and x_qrom_uncompute["scratch_clean"]
+        and all(cleanup_diagnostics["qrom_scratch_clean"].values())
         and circuit.freed_nonzero == 0
         and circuit.live == input_live
     )
@@ -523,6 +535,7 @@ def run_case(
         "inverse_restores_raw_residues": input_restored,
         "all_final_phases_global": phase_after_all_global,
         "all_payloads_and_internal_ancillas_clean": ancillas_clean,
+        "cleanup_diagnostics": cleanup_diagnostics,
         "phase_before_correction_global": phase_before_global,
         "phase_correction_lanes": expected_correction.bit_count(),
         "phase_oracle": phase_stats,
@@ -574,8 +587,20 @@ def build_report() -> dict:
             "all_final_phases_global",
             "all_payloads_and_internal_ancillas_clean",
         )
-        if not all(all(case[key] for key in checks) for case in cases):
-            raise AssertionError(f"integrated point-selection/accumulator failed at W={width}")
+        failed_cases = [
+            {
+                "branch": case["branch_mode"],
+                "failed_checks": [key for key in checks if not case[key]],
+                "cleanup": case["cleanup_diagnostics"],
+            }
+            for case in cases
+            if not all(case[key] for key in checks)
+        ]
+        if failed_cases:
+            raise AssertionError(
+                f"integrated point-selection/accumulator failed at W={width}: "
+                f"{failed_cases[:3]}"
+            )
 
         resource_keys = tuple(cases[0]["resources"])
         if any(
