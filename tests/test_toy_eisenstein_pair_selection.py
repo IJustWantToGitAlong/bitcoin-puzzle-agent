@@ -6,6 +6,7 @@ from scripts.toy_eisenstein_pair_selection import (
     run_controlled_y_negation_case,
     run_modular_add_case,
     run_pair_selection_case,
+    run_optimized_select_mcarry_case,
 )
 
 
@@ -58,6 +59,43 @@ class EisensteinPairSelectionTests(unittest.TestCase):
                 self.assertTrue(result["relative_phase_absent"])
                 self.assertTrue(result["clean_ancillas"])
 
+    def test_optimized_select_mcarry_all_branches_and_multipliers(self):
+        for curve in CURVES:
+            p, beta = curve["field_prime"], curve["beta"]
+            for multiplier in (1, 3):
+                for force in (0, 1):
+                    result = run_optimized_select_mcarry_case(
+                        p, beta, multiplier, force_outcome=force
+                    )
+                    self.assertTrue(result["forward_matches_classical_pair_rule_mod_p"])
+                    self.assertTrue(result["phase_after_correction_global"])
+                    self.assertTrue(result["unit_controls_unchanged"])
+                    self.assertTrue(result["all_internal_ancillas_clean"])
+                    if force == 1:
+                        self.assertFalse(result["phase_before_correction_global"])
+                for seed in range(8):
+                    result = run_optimized_select_mcarry_case(
+                        p, beta, multiplier, seed=seed
+                    )
+                    self.assertTrue(result["forward_matches_classical_pair_rule_mod_p"])
+                    self.assertTrue(result["phase_after_correction_global"])
+                    self.assertTrue(result["unit_controls_unchanged"])
+                    self.assertTrue(result["all_internal_ancillas_clean"])
+
+    def test_optimized_select_mcarry_resource_counts_and_deferred_records(self):
+        expected = {
+            "W=2": {"toffoli": 26, "measurements": 22, "peak": 14},
+            "W=3": {"toffoli": 47, "measurements": 37, "peak": 20},
+        }
+        report = build_report()
+        for label, values in expected.items():
+            optimized = report["toy_curves"][label]["optimized_select_mcarry"]
+            self.assertEqual(optimized["forward_toffoli"], values["toffoli"])
+            self.assertEqual(optimized["x_measurements"], values["measurements"])
+            self.assertEqual(optimized["phase_records"], 6)
+            self.assertEqual(optimized["standalone_peak_live_qubits"], values["peak"])
+            self.assertTrue(optimized["some_branches_require_deferred_phase"])
+
     def test_reference_toffoli_counts(self):
         expected = {
             "W=2": {"modular_add": 15, "pair_forward": 31, "pair_both": 62, "y_negation": 10},
@@ -73,9 +111,9 @@ class EisensteinPairSelectionTests(unittest.TestCase):
 
     def test_report_distinguishes_reference_from_optimized_paper_gadget(self):
         report = build_report()
-        self.assertIn("not_the_optimized_paper_gadget", report["method"])
+        self.assertIn("optimized_select_mcarry", report["method"])
         self.assertTrue(any("No physical QPU" in item for item in report["limitations"]))
-        self.assertIn("deferred digit phase oracle", report["next_milestone"])
+        self.assertIn("QROM/unary-iteration phase oracle", report["next_milestone"])
 
 
 if __name__ == "__main__":
