@@ -110,6 +110,10 @@ on:
       - "tests/test_toy_eisenstein_pair_selection.py"
       - "reports/toy_eisenstein_pair_selection.json"
       - "docs/pair-selection-arithmetic.md"
+      - "scripts/toy_eisenstein_paper_phase_oracle.py"
+      - "tests/test_toy_eisenstein_paper_phase_oracle.py"
+      - "reports/toy_eisenstein_paper_phase_oracle.json"
+      - "docs/paper-eisenstein-phase-oracle.md"
   pull_request:
     paths:
       - "scripts/odd_signed_window_recode.py"
@@ -187,6 +191,10 @@ on:
       - "tests/test_toy_eisenstein_pair_selection.py"
       - "reports/toy_eisenstein_pair_selection.json"
       - "docs/pair-selection-arithmetic.md"
+      - "scripts/toy_eisenstein_paper_phase_oracle.py"
+      - "tests/test_toy_eisenstein_paper_phase_oracle.py"
+      - "reports/toy_eisenstein_paper_phase_oracle.json"
+      - "docs/paper-eisenstein-phase-oracle.md"
   workflow_dispatch:
 
 permissions:
@@ -261,6 +269,11 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_pair_selection.py' -v
           python scripts/toy_eisenstein_pair_selection.py --output /tmp/toy_eisenstein_pair_selection.json
+
+      - name: Test paper-specific canonical-residue phase oracle integration
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_eisenstein_paper_phase_oracle.py' -v
+          python scripts/toy_eisenstein_paper_phase_oracle.py --output /tmp/toy_eisenstein_paper_phase_oracle.json
       - name: Test provider-neutral Bell QASM bundle
         run: python -m unittest discover -s tests -p 'test_portable_bell_qasm.py' -v
       - name: Test Open Quantum result adapter
