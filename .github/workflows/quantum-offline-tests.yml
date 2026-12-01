@@ -114,6 +114,10 @@ on:
       - "tests/test_toy_eisenstein_paper_phase_oracle.py"
       - "reports/toy_eisenstein_paper_phase_oracle.json"
       - "docs/paper-eisenstein-phase-oracle.md"
+      - "scripts/toy_eisenstein_point_accumulator.py"
+      - "tests/test_toy_eisenstein_point_accumulator.py"
+      - "reports/toy_eisenstein_point_accumulator.json"
+      - "docs/toy-eisenstein-point-accumulator.md"
   pull_request:
     paths:
       - "scripts/odd_signed_window_recode.py"
@@ -195,6 +199,10 @@ on:
       - "tests/test_toy_eisenstein_paper_phase_oracle.py"
       - "reports/toy_eisenstein_paper_phase_oracle.json"
       - "docs/paper-eisenstein-phase-oracle.md"
+      - "scripts/toy_eisenstein_point_accumulator.py"
+      - "tests/test_toy_eisenstein_point_accumulator.py"
+      - "reports/toy_eisenstein_point_accumulator.json"
+      - "docs/toy-eisenstein-point-accumulator.md"
   workflow_dispatch:
 
 permissions:
@@ -286,3 +294,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_quantum_statistics.py' -v
       - name: Test provider-neutral result adapter
         run: python -m unittest discover -s tests -p 'test_quantum_result_adapter.py' -v
+      - name: Test integrated toy Eisenstein QROM and group accumulator
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_eisenstein_point_accumulator.py' -v
+          python scripts/toy_eisenstein_point_accumulator.py --output /tmp/toy_eisenstein_point_accumulator.json
