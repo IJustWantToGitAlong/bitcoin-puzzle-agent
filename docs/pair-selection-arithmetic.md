@@ -68,9 +68,24 @@ python -m unittest discover -s tests -p 'test_toy_eisenstein_pair_selection.py' 
 python scripts/toy_eisenstein_pair_selection.py --output reports/toy_eisenstein_pair_selection.json
 ~~~
 
+## Paper forward-only measured-carry selection
+
+The pair-selection script now also ports the paper's Appendix D forward-only select_mcarry carry schedule. It computes the pair selection in place while measuring each carry after its last use, so only a constant number of carry ancillas are live. The measurement outcomes are stored in six deferred phase records.
+
+The tests cover both multipliers 1 and 3, every table address and unit power, and ten common-measurement branches per multiplier: forced-zero, forced-one, and eight seeded sequences.
+
+| Field | Reference forward Toffoli | Forward-only select_mcarry Toffoli | X measurements | Deferred records | Peak live qubits |
+|---|---:|---:|---:|---:|---:|
+| \(\mathbb F_{13}\) | 31 | **26** | 22 | 6 | 14 |
+| \(\mathbb F_{67}\) | 57 | **47** | 37 | 6 | 20 |
+
+The forward-only circuit's output pair matches the classical unit-selection rule modulo p. The residual register may encode zero as p rather than 0; the comparison therefore uses canonical field residues. The phase mask is generally input-dependent before correction for nonzero measurement outcomes. Applying the six recorded phase functions as a direct truth-table phase mask removes all relative phase in every tested branch, and all temporary ancillas are clean.
+
+**Important boundary:** the carry schedule is ported, but the deferred phase function is currently evaluated directly as a truth-table mask in the simulator. The paper's QROM/unary-iteration phase-oracle circuit has not yet been synthesized. The Toffoli counts above are our local toy-field port counts, not published resource estimates for the 256-bit circuit.
+
 ## Remaining gap
 
-The paper's optimized selection uses forward-only carry propagation, X-measures the carries, and records the input-dependent phase terms for one deferred phase oracle over the digit descriptor. The next task is to port that exact schedule and phase oracle, then integrate:
+The remaining task is to synthesize the deferred phase function as the paper's reversible QROM/unary-iteration phase oracle, then integrate:
 
 1. the in-place \((a,b)\leftrightarrow(x'',s,j)\) converter;
 2. the two-register \(x_T,\beta x_T\) selection;
