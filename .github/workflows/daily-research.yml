@@ -76,8 +76,12 @@ on:
       - ".github/workflows/daily-research.yml"
       - "scripts/toy_eisenstein_pair_unit_conversion.py"
       - "tests/test_toy_eisenstein_pair_unit_conversion.py"
-      - "reports/toy_eisenstein_pair_unit_conversion.json"
+      - "reports/toy_eisenstein_pair_unit_conversion.json reports/toy_eisenstein_structured_conversion.json"
       - "docs/pair-based-unit-conversion.md"
+      - "scripts/toy_eisenstein_structured_conversion.py"
+      - "tests/test_toy_eisenstein_structured_conversion.py"
+      - "reports/toy_eisenstein_structured_conversion.json"
+      - "docs/structured-eisenstein-conversion.md"
 
 permissions:
   contents: write
@@ -196,6 +200,11 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_pair_unit_conversion.py' -v
           python scripts/toy_eisenstein_pair_unit_conversion.py --width all --output reports/toy_eisenstein_pair_unit_conversion.json
+
+      - name: Reproduce structured in-place Eisenstein conversion with phase-aware measurement feed-forward
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_eisenstein_structured_conversion.py' -v
+          python scripts/toy_eisenstein_structured_conversion.py --output reports/toy_eisenstein_structured_conversion.json
 
 
       - name: Build portable Bell QASM circuit bundle
