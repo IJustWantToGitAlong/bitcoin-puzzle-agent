@@ -25,7 +25,9 @@ The sign descriptor controls \(y_T\mapsto-y_T\pmod p\). The implementation also 
 
 ## Circuit implementation
 
-The new pair-selection script builds a reversible field-arithmetic circuit from:
+Implementation: [pair-selection circuit](../scripts/toy_eisenstein_pair_selection.py). Regression tests: [pair-selection tests](../tests/test_toy_eisenstein_pair_selection.py). Generated resource data: [JSON report](../reports/toy_eisenstein_pair_selection.json).
+
+The pair-selection script builds a reversible field-arithmetic circuit from:
 
 - controlled Fredkin swaps;
 - a ripple modular adder;
