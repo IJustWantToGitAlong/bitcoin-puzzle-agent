@@ -91,4 +91,4 @@ The workflow runs both commands and commits the generated JSON report.
 - The pair-based point selection \(D_\beta\leftarrow -D_\beta-D_x\bmod p\), controlled y-negation, QROM payload reads and deferred digit phase oracle are not yet integrated.
 - No full Shor ECDLP run, private-key search, Puzzle #71 candidate search or transaction operation is performed.
 
-**Next milestone:** compile the paper's two-x-register unit selection into the same measurement-aware model: controlled swaps, reversible modular addition and negation, and controlled y-negation. Then integrate the descriptor conversion, table payload and digit-dependent phase correction into one exact toy window.
+**Next milestone:** the two-x-register reference selection and controlled y-negation are now implemented in [pair-selection-arithmetic.md](pair-selection-arithmetic.md). The remaining step is to replace the reference modular-add/modular-negate sequence with the paper's forward-only select_mcarry carry schedule and deferred digit phase oracle, then integrate the descriptor conversion, table payload and point-addition accumulator into one exact toy window.
