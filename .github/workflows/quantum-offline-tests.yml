@@ -106,6 +106,10 @@ on:
       - "tests/test_toy_eisenstein_structured_conversion.py"
       - "reports/toy_eisenstein_structured_conversion.json"
       - "docs/structured-eisenstein-conversion.md"
+      - "scripts/toy_eisenstein_pair_selection.py"
+      - "tests/test_toy_eisenstein_pair_selection.py"
+      - "reports/toy_eisenstein_pair_selection.json"
+      - "docs/pair-selection-arithmetic.md"
   pull_request:
     paths:
       - "scripts/odd_signed_window_recode.py"
@@ -179,6 +183,10 @@ on:
       - "tests/test_toy_eisenstein_structured_conversion.py"
       - "reports/toy_eisenstein_structured_conversion.json"
       - "docs/structured-eisenstein-conversion.md"
+      - "scripts/toy_eisenstein_pair_selection.py"
+      - "tests/test_toy_eisenstein_pair_selection.py"
+      - "reports/toy_eisenstein_pair_selection.json"
+      - "docs/pair-selection-arithmetic.md"
   workflow_dispatch:
 
 permissions:
@@ -249,6 +257,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_structured_conversion.py' -v
           python scripts/toy_eisenstein_structured_conversion.py --output /tmp/toy_eisenstein_structured_conversion.json
+      - name: Test reversible pair-based Eisenstein selection and controlled y-negation
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_eisenstein_pair_selection.py' -v
+          python scripts/toy_eisenstein_pair_selection.py --output /tmp/toy_eisenstein_pair_selection.json
       - name: Test provider-neutral Bell QASM bundle
         run: python -m unittest discover -s tests -p 'test_portable_bell_qasm.py' -v
       - name: Test Open Quantum result adapter
