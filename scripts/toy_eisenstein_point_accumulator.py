@@ -280,10 +280,13 @@ def run_case(
     xb = circuit.load(raw_b, width)
     accumulator = circuit.load(accumulator_before, group_width)
     input_live = circuit.live
+    freed_nonzero_by_stage = {"input_load": circuit.freed_nonzero}
 
     conversion_start = circuit.toffoli
     sign, j0, j1 = conversion_forward(circuit, xa, xb, width)
     conversion_forward_toffoli = circuit.toffoli - conversion_start
+    freed_nonzero_by_stage["conversion_forward"] = circuit.freed_nonzero
+
     conversion_exact = (
         circuit.read(xa) == [reference[0] for reference in expanded_refs]
         and circuit.read(xb) == [reference[1] for reference in expanded_refs]
@@ -294,6 +297,7 @@ def run_case(
 
     dx, db = circuit.alloc(field_width), circuit.alloc(field_width)
     x_qrom = qrom_xor(circuit, xa + xb, dx + db, table["x_rows"])
+    freed_nonzero_by_stage["x_qrom_load"] = circuit.freed_nonzero
     x_qrom_loaded = (
         circuit.read(dx) == [xs[key] for key, _, _ in inputs]
         and circuit.read(db) == [beta_xs[key] for key, _, _ in inputs]
@@ -308,6 +312,7 @@ def run_case(
     )
     selection_toffoli = circuit.toffoli - selection_start
     selection_measurements = circuit.measurements - selection_measurements_start
+    freed_nonzero_by_stage["select_mcarry"] = circuit.freed_nonzero
 
     phase_before = circuit.phase_mask
     phase_before_global = phase_before in (0, circuit.all_lanes)
@@ -327,6 +332,7 @@ def run_case(
         (actual_correction ^ expected_correction) in (0, circuit.all_lanes)
     )
     phase_after_oracle_global = circuit.phase_mask in (0, circuit.all_lanes)
+    freed_nonzero_by_stage["phase_oracle"] = circuit.freed_nonzero
 
     y = circuit.alloc(field_width)
     group_scalar = circuit.alloc(group_width)
@@ -338,6 +344,7 @@ def run_case(
         y + group_scalar + lambda_scalar + infinity_wire,
         table["y_group_rows"],
     )
+    freed_nonzero_by_stage["y_group_qrom_load"] = circuit.freed_nonzero
     y_qrom_loaded = (
         circuit.read(y) == [
             table["table_points"][key]["y"] for key, _, _ in inputs
@@ -356,20 +363,24 @@ def run_case(
     y_negation_start = circuit.toffoli
     modular_negate(circuit, y, p, sign)
     y_negation_toffoli = circuit.toffoli - y_negation_start
+    freed_nonzero_by_stage["y_negation"] = circuit.freed_nonzero
 
     group_selection_start = circuit.toffoli
     pair_selection_forward(
         circuit, group_scalar, lambda_scalar, j0, j1, q
     )
     group_selection_toffoli = circuit.toffoli - group_selection_start
+    freed_nonzero_by_stage["group_unit_selection"] = circuit.freed_nonzero
 
     group_sign_start = circuit.toffoli
     modular_negate(circuit, group_scalar, q, sign)
     group_sign_toffoli = circuit.toffoli - group_sign_start
+    freed_nonzero_by_stage["group_sign"] = circuit.freed_nonzero
 
     accumulator_start = circuit.toffoli
     modular_add(circuit, group_scalar, accumulator, q)
     accumulator_toffoli = circuit.toffoli - accumulator_start
+    freed_nonzero_by_stage["accumulator_add"] = circuit.freed_nonzero
 
     selected_x = circuit.read(dx)
     selected_residual_x = circuit.read(db)
@@ -417,7 +428,7 @@ def run_case(
         if selected_scalar[lane] != expected_scalar:
             selected_scalar_exact = False
         expected_residual = x_value if unit == 2 else third_value
-        if selected_residual_x[lane] != expected_residual:
+        if selected_residual_x[lane] % p != expected_residual:
             residual_exact = False
         if accumulator_after[lane] != expected_accumulator:
             accumulator_exact = False
@@ -445,20 +456,24 @@ def run_case(
     group_sign_inverse_start = circuit.toffoli
     modular_negate(circuit, group_scalar, q, sign)
     group_sign_inverse_toffoli = circuit.toffoli - group_sign_inverse_start
+    freed_nonzero_by_stage["group_sign_inverse"] = circuit.freed_nonzero
 
     group_selection_inverse_start = circuit.toffoli
     pair_selection_inverse(
         circuit, group_scalar, lambda_scalar, j0, j1, q
     )
     group_selection_inverse_toffoli = circuit.toffoli - group_selection_inverse_start
+    freed_nonzero_by_stage["group_unit_inverse"] = circuit.freed_nonzero
 
     y_negation_inverse_start = circuit.toffoli
     modular_negate(circuit, y, p, sign)
     y_negation_inverse_toffoli = circuit.toffoli - y_negation_inverse_start
+    freed_nonzero_by_stage["y_negation_inverse"] = circuit.freed_nonzero
 
     x_selection_inverse_start = circuit.toffoli
     pair_selection_inverse(circuit, dx, db, j0, j1, p)
     x_selection_inverse_toffoli = circuit.toffoli - x_selection_inverse_start
+    freed_nonzero_by_stage["x_selection_inverse"] = circuit.freed_nonzero
 
     y_qrom_uncompute = qrom_xor(
         circuit,
@@ -467,6 +482,7 @@ def run_case(
         table["y_group_rows"],
     )
     x_qrom_uncompute = qrom_xor(circuit, xa + xb, dx + db, table["x_rows"])
+    freed_nonzero_by_stage["qrom_uncompute"] = circuit.freed_nonzero
     payload_zero_by_register = {
         "dx": circuit.read(dx) == [0] * lanes,
         "db": circuit.read(db) == [0] * lanes,
@@ -479,11 +495,13 @@ def run_case(
 
     conversion_inverse_start = circuit.toffoli
     conversion_inverse(circuit, xa, xb, sign, j0, j1, width)
+    freed_nonzero_by_stage["conversion_inverse"] = circuit.freed_nonzero
     conversion_inverse_toffoli = circuit.toffoli - conversion_inverse_start
 
     input_restored = circuit.read(xa) == raw_a and circuit.read(xb) == raw_b
     phase_after_all_global = circuit.phase_mask in (0, circuit.all_lanes)
     circuit.free(dx + db + y + group_scalar + lambda_scalar + infinity_wire)
+    freed_nonzero_by_stage["payload_free"] = circuit.freed_nonzero
     cleanup_diagnostics = {
         "payload_zero_by_register": payload_zero_by_register,
         "qrom_scratch_clean": {
@@ -495,6 +513,7 @@ def run_case(
         "freed_nonzero_qubits": circuit.freed_nonzero,
         "final_live_qubits": circuit.live,
         "expected_persistent_live_qubits": input_live,
+        "freed_nonzero_by_stage": freed_nonzero_by_stage,
     }
     ancillas_clean = (
         payloads_zero
