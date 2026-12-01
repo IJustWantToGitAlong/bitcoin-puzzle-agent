@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-01T19:38:25.990378+00:00",
+  "classification": "independent small-width port of the published in-place Eisenstein descriptor conversion; exact phase-aware toy checks and logical Toffoli counts; no QPU execution",
+  "paper_reference": {
+    "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
+    "arxiv": "https://arxiv.org/abs/2611.31585",
+    "current_version_date": "2026-11-26",
+    "appendix": "Appendix D, Unit-orbit digits",
+    "reported_w9_both_directions_toffoli": 340,
+    "reported_persistent_descriptor_qubits": 3,
+    "public_implementation": "https://github.com/a85tract/secp256k1-shor-runs/blob/main/src/o1/hexwin_add.py"
+  },
+  "simulator": {
+    "model": "bit-sliced phase-aware measurement-branch simulator",
+    "lanes": "one computational-basis component per lane; every X-basis measurement outcome is shared across all lanes, so phase masks test relative phase over an equal-amplitude input superposition",
+    "feed_forward": "measurement outcome controls CZ phase corrections",
+    "not_a_general_statevector_simulator": true
+  },
+  "exhaustive_toy_verification": {
+    "2": {
+      "residues_checked_per_branch": 16,
+      "measurement_branches_checked": 10,
+      "branch_modes": [
+        "forced_zero",
+        "forced_one",
+        "seeded_common_outcomes:0",
+        "seeded_common_outcomes:1",
+        "seeded_common_outcomes:2",
+        "seeded_common_outcomes:3",
+        "seeded_common_outcomes:4",
+        "seeded_common_outcomes:5",
+        "seeded_common_outcomes:6",
+        "seeded_common_outcomes:7"
+      ],
+      "all_basis_maps_exact": true,
+      "all_forward_and_inverse_phases_global": true,
+      "all_inverse_round_trips_exact": true,
+      "all_internal_ancillas_clean": true,
+      "forward_toffoli": 24,
+      "both_directions": {
+        "toffoli": 48,
+        "cnot": 66,
+        "x": 40,
+        "x_measurements": 36,
+        "standalone_peak_live_qubits": 12,
+        "persistent_descriptor_qubits": 3,
+        "temporary_workspace_peak": 5
+      }
+    },
+    "3": {
+      "residues_checked_per_branch": 64,
+      "measurement_branches_checked": 10,
+      "branch_modes": [
+        "forced_zero",
+        "forced_one",
+        "seeded_common_outcomes:0",
+        "seeded_common_outcomes:1",
+        "seeded_common_outcomes:2",
+        "seeded_common_outcomes:3",
+        "seeded_common_outcomes:4",
+        "seeded_common_outcomes:5",
+        "seeded_common_outcomes:6",
+        "seeded_common_outcomes:7"
+      ],
+      "all_basis_maps_exact": true,
+      "all_forward_and_inverse_phases_global": true,
+      "all_inverse_round_trips_exact": true,
+      "all_internal_ancillas_clean": true,
+      "forward_toffoli": 44,
+      "both_directions": {
+        "toffoli": 88,
+        "cnot": 142,
+        "x": 72,
+        "x_measurements": 66,
+        "standalone_peak_live_qubits": 18,
+        "persistent_descriptor_qubits": 3,
+        "temporary_workspace_peak": 9
+      }
+    }
+  },
+  "resource_frontier": [
+    {
+      "width": 2,
+      "residues_in_ring": "16",
+      "forward_toffoli": 24,
+      "inverse_toffoli": 24,
+      "both_directions_toffoli": 48,
+      "standalone_peak_live_qubits": 12,
+      "persistent_descriptor_qubits": 3,
+      "temporary_workspace_peak": 5,
+      "x_measurements_both_directions": 36,
+      "basis_validation": "zero-input round trip only; resource count is width-parametric",
+      "input_restored": true,
+      "phase_is_global": true,
+      "clean_round_trip": true
+    },
+    {
+      "width": 3,
+      "residues_in_ring": "64",
+      "forward_toffoli": 44,
+      "inverse_toffoli": 44,
+      "both_directions_toffoli": 88,
+      "standalone_peak_live_qubits": 18,
+      "persistent_descriptor_qubits": 3,
+      "temporary_workspace_peak": 9,
+      "x_measurements_both_directions": 66,
+      "basis_validation": "zero-input round trip only; resource count is width-parametric",
+      "input_restored": true,
+      "phase_is_global": true,
+      "clean_round_trip": true
+    },
+    {
+      "width": 4,
+      "residues_in_ring": "256",
+      "forward_toffoli": 65,
+      "inverse_toffoli": 65,
+      "both_directions_toffoli": 130,
+      "standalone_peak_live_qubits": 24,
+      "persistent_descriptor_qubits": 3,
+      "temporary_workspace_peak": 13,
+      "x_measurements_both_directions": 98,
+      "basis_validation": "zero-input round trip only; resource count is width-parametric",
+      "input_restored": true,
+      "phase_is_global": true,
+      "clean_round_trip": true
+    },
+    {
+      "width": 5,
+      "residues_in_ring": "1024",
+      "forward_toffoli": 86,
+      "inverse_toffoli": 86,
+      "both_directions_toffoli": 172,
+      "standalone_peak_live_qubits": 30,
+      "persistent_descriptor_qubits": 3,
+      "temporary_workspace_peak": 17,
+      "x_measurements_both_directions": 130,
+      "basis_validation": "zero-input round trip only; resource count is width-parametric",
+      "input_restored": true,
+      "phase_is_global": true,
+      "clean_round_trip": true
+    },
+    {
+      "width": 6,
+      "residues_in_ring": "4096",
+      "forward_toffoli": 107,
+      "inverse_toffoli": 107,
+      "both_directions_toffoli": 214,
+      "standalone_peak_live_qubits": 36,
+      "persistent_descriptor_qubits": 3,
+      "temporary_workspace_peak": 21,
+      "x_measurements_both_directions": 162,
+      "basis_validation": "zero-input round trip only; resource count is width-parametric",
+      "input_restored": true,
+      "phase_is_global": true,
+      "clean_round_trip": true
+    },
+    {
+      "width": 7,
+      "residues_in_ring": "16384",
+      "forward_toffoli": 128,
+      "inverse_toffoli": 128,
+      "both_directions_toffoli": 256,
+      "standalone_peak_live_qubits": 42,
+      "persistent_descriptor_qubits": 3,
+      "temporary_workspace_peak": 25,
+      "x_measurements_both_directions": 194,
+      "basis_validation": "zero-input round trip only; resource count is width-parametric",
+      "input_restored": true,
+      "phase_is_global": true,
+      "clean_round_trip": true
+    },
+    {
+      "width": 8,
+      "residues_in_ring": "65536",
+      "forward_toffoli": 149,
+      "inverse_toffoli": 149,
+      "both_directions_toffoli": 298,
+      "standalone_peak_live_qubits": 48,
+      "persistent_descriptor_qubits": 3,
+      "temporary_workspace_peak": 29,
+      "x_measurements_both_directions": 226,
+      "basis_validation": "zero-input round trip only; resource count is width-parametric",
+      "input_restored": true,
+      "phase_is_global": true,
+      "clean_round_trip": true
+    },
+    {
+      "width": 9,
+      "residues_in_ring": "262144",
+      "forward_toffoli": 170,
+      "inverse_toffoli": 170,
+      "both_directions_toffoli": 340,
+      "standalone_peak_live_qubits": 54,
+      "persistent_descriptor_qubits": 3,
+      "temporary_workspace_peak": 33,
+      "x_measurements_both_directions": 258,
+      "basis_validation": "zero-input round trip only; resource count is width-parametric",
+      "input_restored": true,
+      "phase_is_global": true,
+      "clean_round_trip": true
+    }
+  ],
+  "w9_toffoli_count_matches_paper": true,
+  "interpretation": [
+    "The W=9 340-Toffoli count includes the forward and inverse conversion together.",
+    "The three persistent descriptor bits are sign, [j=1], and [j=2].",
+    "Standalone peak qubits include temporary ripple/carry workspace; they are not an integrated point-addition-core peak estimate.",
+    "W=2 and W=3 are exhaustively checked over every ring residue; W=4 through W=9 are width-parametric resource counts with a zero-input round trip, not exhaustive residue checks."
+  ],
+  "limitations": [
+    "No secp256k1 point-addition core, pair-based table-point arithmetic, digit phase oracle, semiclassical QFT, or complete Shor run is included.",
+    "No physical QPU, noisy simulator, or fault-tolerant layout is used.",
+    "No Bitcoin private-key or Puzzle #71 candidate-scalar search is performed."
+  ]
+}
