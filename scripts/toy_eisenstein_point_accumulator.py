@@ -250,6 +250,20 @@ class _Dot:
         return parity
 
 
+def _phase_alignment(mask: int, expected: int, all_lanes: int) -> dict:
+    difference = mask ^ expected
+    return {
+        "matches_up_to_global_phase": difference in (0, all_lanes),
+        "phase_one_lanes": mask.bit_count(),
+        "expected_one_lanes": expected.bit_count(),
+        "mismatch_lanes": difference.bit_count(),
+        "mismatch_sample": [
+            index for index in range(min(all_lanes.bit_length(), 32))
+            if (difference >> index) & 1
+        ],
+    }
+
+
 def run_case(
     width: int,
     *,
@@ -337,6 +351,13 @@ def run_case(
     selection_toffoli = circuit.toffoli - selection_start
     selection_measurements = circuit.measurements - selection_measurements_start
     freed_nonzero_by_stage["select_mcarry"] = circuit.freed_nonzero
+    phase_after_select = circuit.phase_mask
+    expected_after_select = _deferred_phase_mask(records, inputs)
+    phase_alignment_by_stage = {
+        "after_select_mcarry": _phase_alignment(
+            phase_after_select, expected_after_select, circuit.all_lanes
+        )
+    }
 
     # Read the data map before X-basis measurement. The residual is compared
     # modulo p because the measured-carry representation may use a noncanonical
@@ -368,6 +389,11 @@ def run_case(
 
     db_masks = [circuit.measure_x(wire) for wire in db]
     records.append((_Dot(db_masks), residual_value))
+    phase_after_db = circuit.phase_mask
+    expected_after_db = _deferred_phase_mask(records, inputs)
+    phase_alignment_by_stage["after_Db_measurement"] = _phase_alignment(
+        phase_after_db, expected_after_db, circuit.all_lanes
+    )
 
     # Controlled y negation, followed by a reversible toy group-coordinate
     # accumulator standing in for the affine point-addition core.
@@ -415,6 +441,10 @@ def run_case(
     selected_scalar = circuit.read(group_scalar)
     selected_infinity = circuit.read(infinity_wire)
     accumulator_after = circuit.read(accumulator)
+    phase_after_group_arithmetic = circuit.phase_mask
+    phase_alignment_by_stage["after_group_arithmetic"] = _phase_alignment(
+        phase_after_group_arithmetic, expected_after_db, circuit.all_lanes
+    )
 
     selected_y_exact = True
     selected_scalar_exact = True
@@ -511,6 +541,11 @@ def run_case(
 
     dx_masks = [circuit.measure_x(wire) for wire in dx]
     records.append((_Dot(dx_masks), selected_x_value))
+    phase_after_dx = circuit.phase_mask
+    expected_after_dx = _deferred_phase_mask(records, inputs)
+    phase_alignment_by_stage["after_Dx_measurement"] = _phase_alignment(
+        phase_after_dx, expected_after_dx, circuit.all_lanes
+    )
     y_masks = [circuit.measure_x(wire) for wire in y]
     records.append((_Dot(y_masks), selected_y_value))
     freed_nonzero_by_stage["x_y_payload_measurements"] = circuit.freed_nonzero
@@ -518,6 +553,9 @@ def run_case(
     phase_before = circuit.phase_mask
     phase_before_global = phase_before in (0, circuit.all_lanes)
     expected_correction = _deferred_phase_mask(records, inputs)
+    phase_alignment_by_stage["before_combined_oracle"] = _phase_alignment(
+        phase_before, expected_correction, circuit.all_lanes
+    )
 
     def phase_function(pair, sign_value: int, unit: int) -> int:
         key = representative_index.get(tuple(pair))
@@ -553,6 +591,7 @@ def run_case(
         "final_live_qubits": circuit.live,
         "expected_persistent_live_qubits": input_live,
         "freed_nonzero_by_stage": freed_nonzero_by_stage,
+        "phase_alignment_by_stage": phase_alignment_by_stage,
     }
     ancillas_clean = (
         group_payloads_zero
