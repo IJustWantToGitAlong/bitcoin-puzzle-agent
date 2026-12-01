@@ -101,10 +101,23 @@ The direct bit-sliced truth table remains an independent reference. Tests cover 
 
 The phase-oracle Toffoli count follows the explicit split: two unary-iteration passes over \(L\) low address bits plus one pass over \((W-L)+3\) high address/descriptor bits, where \(L=\lfloor W/2\rfloor\) for the address register width. The measurements are the corresponding measured-uncompute operations. The combined counts include the select_mcarry data map and this one toy phase correction.
 
-**Boundary:** this is a generic split-unary decomposition over a one-coordinate toy key. It is not yet the paper's specialized caterpillar tree over canonical two-coordinate Eisenstein residues, and it does not combine the later QROM payload-read phase records from a full point addition. The 34/138 Toffoli counts are local toy-circuit counts, not 256-bit estimates.
+**Boundary:** this generic one-coordinate scalar-key decomposition is a reference construction, not the paper-specific phase tree. Its 34/138 Toffoli counts are local toy-circuit counts and should not be treated as a same-address comparison with the canonical-residue tree below.
+
+## Paper-specific canonical-residue phase oracle (1 December 2026)
+
+The Appendix D phase tree is now integrated with the existing in-place Eisenstein conversion and measured-carry three-unit selection. For every raw residue at W=2 and W=3, the runner converts \((a,b)\) to \((x'',s,j)\), performs the toy table selection, synthesizes the paper's one-hot/caterpillar phase oracle, compares it with an independent bit-sliced truth table, and applies the inverse conversion.
+
+| Width | Raw residues | Canonical reps | Conversion forward / inverse | select_mcarry | Paper phase oracle | Combined Toffoli | Combined peak live qubits |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| W=2 | 16 | 4 | 24 / 24 | 26 | **16** | **90** | 21 |
+| W=3 | 64 | 12 | 44 / 44 | 47 | **32** | **167** | 32 |
+
+All 16/64 raw residues pass the conversion, selection, phase, and inverse checks. Each width passes ten measurement branches (forced 0, forced 1, and eight seeded common-outcome branches); all relative phases are removed up to global phase, the descriptor/address registers remain unchanged during phase correction, the inverse restores every raw residue, and all temporary ancillas are clean.
+
+This is the paper-specific canonical-residue tree, not the generic one-coordinate split-unary construction above. It remains a toy payload-table experiment: no sequential QROM x/y payload reads, controlled y-negation, or point-addition accumulator is included.
 
 ## Remaining gap
 
-The next task is to port the paper's exact caterpillar-tree phase oracle over canonical two-coordinate Eisenstein residues, then combine the in-place \((a,b)\leftrightarrow(x'',s,j)\) conversion, pair selection, controlled y-negation, and sequential QROM payload-read phase records into one deferred correction oracle. After that, integrate the toy point-addition accumulator and inverse cleanup.
+The next task is to integrate sequential QROM x/y payload reads, controlled y-negation, and the point-addition accumulator while merging every measurement-dependent phase record into one exact correction oracle. Then extend exhaustive toy verification to the largest feasible ring width before any secp256k1 resource extrapolation.
 
 No physical QPU, full secp256k1 point-addition circuit, Shor ECDLP run, Puzzle #71 candidate search, private-key generation or transaction operation is included.

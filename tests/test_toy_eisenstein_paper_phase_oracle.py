@@ -12,8 +12,16 @@ class PaperCanonicalPhaseOracleTests(unittest.TestCase):
     def test_full_small_width_report_is_exhaustive_and_phase_clean(self):
         report = build_report()
         expected = {
-            "2": {"raw": 16, "representatives": 4, "onehot": 2},
-            "3": {"raw": 64, "representatives": 12, "onehot": 4},
+            "2": {
+                "raw": 16, "representatives": 4, "onehot": 2,
+                "forward": 24, "selection": 26, "phase": 16,
+                "inverse": 24, "total": 90, "peak": 21,
+            },
+            "3": {
+                "raw": 64, "representatives": 12, "onehot": 4,
+                "forward": 44, "selection": 47, "phase": 32,
+                "inverse": 44, "total": 167, "peak": 32,
+            },
         }
         for width, values in expected.items():
             curve = report["toy_curves"][width]
@@ -31,6 +39,13 @@ class PaperCanonicalPhaseOracleTests(unittest.TestCase):
             self.assertTrue(curve["conversion_inverse_restores_all_raw_residues"])
             self.assertTrue(curve["all_internal_ancillas_clean"])
             resources = curve["resources"]
+            self.assertEqual(resources["conversion_forward_toffoli"], values["forward"])
+            self.assertEqual(resources["select_mcarry_toffoli"], values["selection"])
+            self.assertEqual(resources["phase_oracle_toffoli"], values["phase"])
+            self.assertEqual(resources["conversion_inverse_toffoli"], values["inverse"])
+            self.assertEqual(resources["combined_total_toffoli"], values["total"])
+            self.assertEqual(resources["combined_peak_live_qubits"], values["peak"])
+            self.assertEqual(curve["phase_oracle"]["x_measurements"], values["phase"])
             self.assertEqual(
                 resources["combined_total_toffoli"],
                 resources["conversion_forward_toffoli"]
