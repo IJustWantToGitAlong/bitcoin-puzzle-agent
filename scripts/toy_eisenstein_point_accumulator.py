@@ -177,7 +177,8 @@ def build_toy_table(width: int) -> dict:
     xs = []
     beta_xs = []
     x_rows = []
-    y_group_rows = []
+    y_rows = []
+    group_rows = []
     table_points = []
     for representative in representatives:
         lift = minimum_norm_lift(representative, width)
@@ -194,16 +195,16 @@ def build_toy_table(width: int) -> dict:
         lambda_scalar = lam * scalar % q
         address = representative[0] | (representative[1] << width)
         x_payload = x_value | (beta_x_value << field_width)
-        y_group_payload = (
-            y_value
-            | (scalar << field_width)
-            | (lambda_scalar << (field_width + group_width))
-            | (infinity << (field_width + 2 * group_width))
+        group_payload = (
+            scalar
+            | (lambda_scalar << group_width)
+            | (infinity << (2 * group_width))
         )
         xs.append(x_value)
         beta_xs.append(beta_x_value)
         x_rows.append((address, x_payload))
-        y_group_rows.append((address, y_group_payload))
+        y_rows.append((address, y_value))
+        group_rows.append((address, group_payload))
         table_points.append({
             "representative": list(representative),
             "lift": list(lift),
@@ -225,11 +226,28 @@ def build_toy_table(width: int) -> dict:
         "xs": xs,
         "beta_xs": beta_xs,
         "x_rows": x_rows,
-        "y_group_rows": y_group_rows,
+        "y_rows": y_rows,
+        "group_rows": group_rows,
         "table_points": table_points,
         "field_width": field_width,
         "group_width": group_width,
     }
+
+
+class _Dot:
+    """XOR of measured X-basis outcome masks selected by set bits of a value."""
+    def __init__(self, masks: list[int]):
+        self.masks = masks
+
+    def __call__(self, value: int) -> int:
+        parity = 0
+        bit = 0
+        while value:
+            if value & 1:
+                parity ^= self.masks[bit]
+            value >>= 1
+            bit += 1
+        return parity
 
 
 def run_case(
@@ -252,6 +270,7 @@ def run_case(
     representative_index = table["representative_index"]
     xs = table["xs"]
     beta_xs = table["beta_xs"]
+    table_points = table["table_points"]
 
     raw_pairs = table["raw_pairs"]
     references = table["references"]
@@ -286,7 +305,6 @@ def run_case(
     sign, j0, j1 = conversion_forward(circuit, xa, xb, width)
     conversion_forward_toffoli = circuit.toffoli - conversion_start
     freed_nonzero_by_stage["conversion_forward"] = circuit.freed_nonzero
-
     conversion_exact = (
         circuit.read(xa) == [reference[0] for reference in expanded_refs]
         and circuit.read(xb) == [reference[1] for reference in expanded_refs]
@@ -295,17 +313,23 @@ def run_case(
         and circuit.read([j1]) == [int(reference[3] == 2) for reference in expanded_refs]
     )
 
+    # Sequential point-table reads: x/beta*x first, then y.
     dx, db = circuit.alloc(field_width), circuit.alloc(field_width)
     x_qrom = qrom_xor(circuit, xa + xb, dx + db, table["x_rows"])
-    freed_nonzero_by_stage["x_qrom_load"] = circuit.freed_nonzero
     x_qrom_loaded = (
         circuit.read(dx) == [xs[key] for key, _, _ in inputs]
         and circuit.read(db) == [beta_xs[key] for key, _, _ in inputs]
     )
+    y = circuit.alloc(field_width)
+    y_qrom = qrom_xor(circuit, xa + xb, y, table["y_rows"])
+    y_qrom_loaded = (
+        circuit.read(y) == [table_points[key]["y"] for key, _, _ in inputs]
+    )
+    freed_nonzero_by_stage["x_y_qrom_load"] = circuit.freed_nonzero
 
+    records = []
     selection_start = circuit.toffoli
     selection_measurements_start = circuit.measurements
-    records = []
     select_mcarry(
         circuit, dx, db, j0, j1, p, field_width,
         xs, beta_xs, records,
@@ -313,6 +337,177 @@ def run_case(
     selection_toffoli = circuit.toffoli - selection_start
     selection_measurements = circuit.measurements - selection_measurements_start
     freed_nonzero_by_stage["select_mcarry"] = circuit.freed_nonzero
+
+    # Read the data map before X-basis measurement. The residual is compared
+    # modulo p because the measured-carry representation may use a noncanonical
+    # n-bit representative; its phase is corrected using the canonical residue.
+    selected_x = circuit.read(dx)
+    selected_residual_x = circuit.read(db)
+    selected_x_exact = True
+    residual_exact = True
+    for lane, (key, sign_value, unit) in enumerate(inputs):
+        x_value = xs[key]
+        beta_x_value = beta_xs[key]
+        expected_x = pow(beta, unit, p) * x_value % p
+        expected_residual = (
+            x_value if unit == 2 else (-x_value - beta_x_value) % p
+        )
+        if selected_x[lane] % p != expected_x:
+            selected_x_exact = False
+        if selected_residual_x[lane] % p != expected_residual:
+            residual_exact = False
+
+    def residual_value(key: int, sign_value: int, unit: int) -> int:
+        x_value = xs[key]
+        beta_x_value = beta_xs[key]
+        return x_value if unit == 2 else (-x_value - beta_x_value) % p
+
+    db_masks = [circuit.measure_x(wire) for wire in db]
+    records.append((_Dot(db_masks), residual_value))
+
+    # Controlled y negation, followed by a reversible toy group-coordinate
+    # accumulator standing in for the affine point-addition core.
+    y_negation_start = circuit.toffoli
+    modular_negate(circuit, y, p, sign)
+    y_negation_toffoli = circuit.toffoli - y_negation_start
+    selected_y = circuit.read(y)
+
+    group_scalar = circuit.alloc(group_width)
+    lambda_scalar = circuit.alloc(group_width)
+    infinity_wire = circuit.alloc(1)
+    group_qrom = qrom_xor(
+        circuit,
+        xa + xb,
+        group_scalar + lambda_scalar + infinity_wire,
+        table["group_rows"],
+    )
+    group_qrom_loaded = (
+        circuit.read(group_scalar) == [
+            table_points[key]["group_scalar"] for key, _, _ in inputs
+        ]
+        and circuit.read(lambda_scalar) == [
+            table_points[key]["lambda_group_scalar"] for key, _, _ in inputs
+        ]
+        and circuit.read(infinity_wire) == [
+            int(table_points[key]["infinity"]) for key, _, _ in inputs
+        ]
+    )
+    freed_nonzero_by_stage["group_qrom_load"] = circuit.freed_nonzero
+
+    group_selection_start = circuit.toffoli
+    pair_selection_forward(
+        circuit, group_scalar, lambda_scalar, j0, j1, q
+    )
+    group_selection_toffoli = circuit.toffoli - group_selection_start
+
+    group_sign_start = circuit.toffoli
+    modular_negate(circuit, group_scalar, q, sign)
+    group_sign_toffoli = circuit.toffoli - group_sign_start
+
+    accumulator_start = circuit.toffoli
+    modular_add(circuit, group_scalar, accumulator, q)
+    accumulator_toffoli = circuit.toffoli - accumulator_start
+
+    selected_scalar = circuit.read(group_scalar)
+    selected_infinity = circuit.read(infinity_wire)
+    accumulator_after = circuit.read(accumulator)
+
+    selected_y_exact = True
+    selected_scalar_exact = True
+    infinity_exact = True
+    accumulator_exact = True
+    affine_addition_crosscheck = True
+    multiples = [
+        point_mul(k, generator, p, curve_b, q)
+        for k in range(q)
+    ]
+    for lane, ((_, accumulator_in), (key, sign_value, unit)) in enumerate(
+        zip(lane_data, inputs)
+    ):
+        point_row = table_points[key]
+        expected_x = pow(beta, unit, p) * point_row["x"] % p
+        expected_y = (
+            point_row["y"]
+            if sign_value == 0
+            else (-point_row["y"]) % p
+        )
+        expected_infinity = int(point_row["infinity"])
+        expected_scalar = (
+            (-1 if sign_value else 1)
+            * pow(lam, unit, q)
+            * point_row["group_scalar"]
+        ) % q
+        expected_accumulator = (accumulator_in + expected_scalar) % q
+
+        if selected_y[lane] % p != expected_y:
+            selected_y_exact = False
+        if selected_scalar[lane] != expected_scalar:
+            selected_scalar_exact = False
+        if selected_infinity[lane] != expected_infinity:
+            infinity_exact = False
+        if accumulator_after[lane] != expected_accumulator:
+            accumulator_exact = False
+
+        lift = tuple(point_row["lift"])
+        transformed_digit = unit_action_integer(lift, 2 * unit + sign_value)
+        expected_point = point_for_digit(transformed_digit, cfg)
+        selected_point = (
+            None if expected_infinity
+            else (selected_x[lane] % p, selected_y[lane] % p)
+        )
+        if selected_point != expected_point:
+            selected_y_exact = False
+
+        affine_sum = point_add(
+            multiples[accumulator_in],
+            expected_point,
+            p,
+            curve_b,
+        )
+        if affine_sum != multiples[expected_accumulator]:
+            affine_addition_crosscheck = False
+
+    # Restore and clear the group-coordinate lookup; its output has already
+    # been accumulated. The x/y payloads are instead measured and phase-fixed.
+    group_sign_inverse_start = circuit.toffoli
+    modular_negate(circuit, group_scalar, q, sign)
+    group_sign_inverse_toffoli = circuit.toffoli - group_sign_inverse_start
+
+    group_selection_inverse_start = circuit.toffoli
+    pair_selection_inverse(
+        circuit, group_scalar, lambda_scalar, j0, j1, q
+    )
+    group_selection_inverse_toffoli = circuit.toffoli - group_selection_inverse_start
+
+    group_qrom_uncompute = qrom_xor(
+        circuit,
+        xa + xb,
+        group_scalar + lambda_scalar + infinity_wire,
+        table["group_rows"],
+    )
+    group_payloads_zero = (
+        circuit.read(group_scalar) == [0] * lanes
+        and circuit.read(lambda_scalar) == [0] * lanes
+        and circuit.read(infinity_wire) == [0] * lanes
+    )
+    circuit.free(group_scalar + lambda_scalar + infinity_wire)
+    freed_nonzero_by_stage["group_qrom_uncompute"] = circuit.freed_nonzero
+
+    # The x and y QROM payloads are measured in X, exactly as the paper's
+    # lookup_xy pattern. Their measurement phases are appended to the same
+    # record list as select_mcarry's carry phases.
+    def selected_x_value(key: int, sign_value: int, unit: int) -> int:
+        return pow(beta, unit, p) * xs[key] % p
+
+    def selected_y_value(key: int, sign_value: int, unit: int) -> int:
+        y_value = table_points[key]["y"]
+        return y_value if sign_value == 0 else (-y_value) % p
+
+    dx_masks = [circuit.measure_x(wire) for wire in dx]
+    records.append((_Dot(dx_masks), selected_x_value))
+    y_masks = [circuit.measure_x(wire) for wire in y]
+    records.append((_Dot(y_masks), selected_y_value))
+    freed_nonzero_by_stage["x_y_payload_measurements"] = circuit.freed_nonzero
 
     phase_before = circuit.phase_mask
     phase_before_global = phase_before in (0, circuit.all_lanes)
@@ -332,197 +527,32 @@ def run_case(
         (actual_correction ^ expected_correction) in (0, circuit.all_lanes)
     )
     phase_after_oracle_global = circuit.phase_mask in (0, circuit.all_lanes)
-    freed_nonzero_by_stage["phase_oracle"] = circuit.freed_nonzero
-
-    y = circuit.alloc(field_width)
-    group_scalar = circuit.alloc(group_width)
-    lambda_scalar = circuit.alloc(group_width)
-    infinity_wire = circuit.alloc(1)
-    y_qrom = qrom_xor(
-        circuit,
-        xa + xb,
-        y + group_scalar + lambda_scalar + infinity_wire,
-        table["y_group_rows"],
-    )
-    freed_nonzero_by_stage["y_group_qrom_load"] = circuit.freed_nonzero
-    y_qrom_loaded = (
-        circuit.read(y) == [
-            table["table_points"][key]["y"] for key, _, _ in inputs
-        ]
-        and circuit.read(group_scalar) == [
-            table["table_points"][key]["group_scalar"] for key, _, _ in inputs
-        ]
-        and circuit.read(lambda_scalar) == [
-            table["table_points"][key]["lambda_group_scalar"] for key, _, _ in inputs
-        ]
-        and circuit.read(infinity_wire) == [
-            int(table["table_points"][key]["infinity"]) for key, _, _ in inputs
-        ]
-    )
-
-    y_negation_start = circuit.toffoli
-    modular_negate(circuit, y, p, sign)
-    y_negation_toffoli = circuit.toffoli - y_negation_start
-    freed_nonzero_by_stage["y_negation"] = circuit.freed_nonzero
-
-    # The selected point coordinates are outputs; copy y/infinity before
-    # uncomputing the y/group QROM payload registers.
-    y_output = circuit.alloc(field_width)
-    infinity_output = circuit.alloc(1)
-    for source, target in zip(y, y_output):
-        circuit.cx(source, target)
-    circuit.cx(infinity_wire, infinity_output[0])
-
-    group_selection_start = circuit.toffoli
-    pair_selection_forward(
-        circuit, group_scalar, lambda_scalar, j0, j1, q
-    )
-    group_selection_toffoli = circuit.toffoli - group_selection_start
-    freed_nonzero_by_stage["group_unit_selection"] = circuit.freed_nonzero
-
-    group_sign_start = circuit.toffoli
-    modular_negate(circuit, group_scalar, q, sign)
-    group_sign_toffoli = circuit.toffoli - group_sign_start
-    freed_nonzero_by_stage["group_sign"] = circuit.freed_nonzero
-
-    accumulator_start = circuit.toffoli
-    modular_add(circuit, group_scalar, accumulator, q)
-    accumulator_toffoli = circuit.toffoli - accumulator_start
-    freed_nonzero_by_stage["accumulator_add"] = circuit.freed_nonzero
-
-    selected_x = circuit.read(dx)
-    selected_residual_x = circuit.read(db)
-    selected_y = circuit.read(y_output)
-    selected_scalar = circuit.read(group_scalar)
-    selected_infinity = circuit.read(infinity_output)
-    accumulator_after = circuit.read(accumulator)
-
-    selected_x_exact = True
-    selected_y_exact = True
-    selected_scalar_exact = True
-    residual_exact = True
-    accumulator_exact = True
-    affine_addition_crosscheck = True
-
-    multiples = [
-        point_mul(k, generator, p, curve_b, q)
-        for k in range(q)
-    ]
-    for lane, ((_, accumulator_in), (key, sign_value, unit)) in enumerate(
-        zip(lane_data, inputs)
-    ):
-        point_row = table["table_points"][key]
-        x_value = point_row["x"]
-        beta_x_value = point_row["beta_x"]
-        third_value = (-x_value - beta_x_value) % p
-        expected_x = pow(beta, unit, p) * x_value % p
-        expected_y = (
-            point_row["y"]
-            if sign_value == 0
-            else (-point_row["y"]) % p
-        )
-        expected_infinity = int(point_row["infinity"])
-        expected_scalar = (
-            (-1 if sign_value else 1)
-            * pow(lam, unit, q)
-            * point_row["group_scalar"]
-        ) % q
-        expected_accumulator = (accumulator_in + expected_scalar) % q
-
-        if selected_x[lane] != expected_x:
-            selected_x_exact = False
-        if selected_y[lane] != expected_y or selected_infinity[lane] != expected_infinity:
-            selected_y_exact = False
-        if selected_scalar[lane] != expected_scalar:
-            selected_scalar_exact = False
-        expected_residual = x_value if unit == 2 else third_value
-        if selected_residual_x[lane] % p != expected_residual:
-            residual_exact = False
-        if accumulator_after[lane] != expected_accumulator:
-            accumulator_exact = False
-
-        lift = tuple(point_row["lift"])
-        transformed_digit = unit_action_integer(lift, 2 * unit + sign_value)
-        expected_point = point_for_digit(transformed_digit, cfg)
-        selected_point = (
-            None if expected_infinity
-            else (selected_x[lane], selected_y[lane])
-        )
-        if selected_point != expected_point:
-            selected_y_exact = False
-
-        affine_sum = point_add(
-            multiples[accumulator_in],
-            expected_point,
-            p,
-            curve_b,
-        )
-        indexed_sum = multiples[expected_accumulator]
-        if affine_sum != indexed_sum:
-            affine_addition_crosscheck = False
-
-    group_sign_inverse_start = circuit.toffoli
-    modular_negate(circuit, group_scalar, q, sign)
-    group_sign_inverse_toffoli = circuit.toffoli - group_sign_inverse_start
-    freed_nonzero_by_stage["group_sign_inverse"] = circuit.freed_nonzero
-
-    group_selection_inverse_start = circuit.toffoli
-    pair_selection_inverse(
-        circuit, group_scalar, lambda_scalar, j0, j1, q
-    )
-    group_selection_inverse_toffoli = circuit.toffoli - group_selection_inverse_start
-    freed_nonzero_by_stage["group_unit_inverse"] = circuit.freed_nonzero
-
-    y_negation_inverse_start = circuit.toffoli
-    modular_negate(circuit, y, p, sign)
-    y_negation_inverse_toffoli = circuit.toffoli - y_negation_inverse_start
-    freed_nonzero_by_stage["y_negation_inverse"] = circuit.freed_nonzero
-
-    y_qrom_uncompute = qrom_xor(
-        circuit,
-        xa + xb,
-        y + group_scalar + lambda_scalar + infinity_wire,
-        table["y_group_rows"],
-    )
-    freed_nonzero_by_stage["y_group_qrom_uncompute"] = circuit.freed_nonzero
-    payload_zero_by_register = {
-        "y": circuit.read(y) == [0] * lanes,
-        "group_scalar": circuit.read(group_scalar) == [0] * lanes,
-        "lambda_scalar": circuit.read(lambda_scalar) == [0] * lanes,
-        "infinity": circuit.read(infinity_wire) == [0] * lanes,
-    }
-    payloads_zero = all(payload_zero_by_register.values())
+    freed_nonzero_by_stage["combined_phase_oracle"] = circuit.freed_nonzero
 
     conversion_inverse_start = circuit.toffoli
     conversion_inverse(circuit, xa, xb, sign, j0, j1, width)
-    freed_nonzero_by_stage["conversion_inverse"] = circuit.freed_nonzero
     conversion_inverse_toffoli = circuit.toffoli - conversion_inverse_start
-
     input_restored = circuit.read(xa) == raw_a and circuit.read(xb) == raw_b
     phase_after_all_global = circuit.phase_mask in (0, circuit.all_lanes)
-    expected_live = input_live + 3 * field_width + 1
-    circuit.free(y + group_scalar + lambda_scalar + infinity_wire)
-    freed_nonzero_by_stage["y_group_payload_free"] = circuit.freed_nonzero
+
     cleanup_diagnostics = {
-        "y_group_payload_zero_by_register": payload_zero_by_register,
+        "group_qrom_payloads_zero": group_payloads_zero,
         "qrom_scratch_clean": {
             "x_load": x_qrom["scratch_clean"],
             "y_load": y_qrom["scratch_clean"],
-            "y_uncompute": y_qrom_uncompute["scratch_clean"],
+            "group_load": group_qrom["scratch_clean"],
+            "group_uncompute": group_qrom_uncompute["scratch_clean"],
         },
         "freed_nonzero_qubits": circuit.freed_nonzero,
         "final_live_qubits": circuit.live,
-        "expected_persistent_live_qubits": expected_live,
-        "retained_x_pair_output_qubits": len(dx) + len(db),
-        "retained_y_output_qubits": len(y_output),
-        "retained_infinity_output_qubits": len(infinity_output),
+        "expected_persistent_live_qubits": input_live,
         "freed_nonzero_by_stage": freed_nonzero_by_stage,
     }
     ancillas_clean = (
-        payloads_zero
+        group_payloads_zero
         and all(cleanup_diagnostics["qrom_scratch_clean"].values())
         and circuit.freed_nonzero == 0
-        and circuit.live == expected_live
+        and circuit.live == input_live
     )
 
     return {
@@ -545,42 +575,46 @@ def run_case(
         "forced_outcome": force_outcome,
         "conversion_map_exact": conversion_exact,
         "x_qrom_payload_exact": x_qrom_loaded,
-        "y_group_qrom_payload_exact": y_qrom_loaded,
+        "y_qrom_payload_exact": y_qrom_loaded,
+        "group_qrom_payload_exact": group_qrom_loaded,
         "x_selection_exact": selected_x_exact,
-        "x_residual_exact": residual_exact,
-        "deferred_phase_oracle_matches_truth_table": phase_oracle_matches,
-        "deferred_phase_removed": phase_after_oracle_global,
+        "x_residual_exact_mod_p": residual_exact,
         "controlled_y_negation_exact": selected_y_exact,
         "group_unit_selection_exact": selected_scalar_exact,
+        "identity_flag_exact": infinity_exact,
         "group_index_accumulator_exact": accumulator_exact,
         "affine_point_addition_crosscheck_exact": affine_addition_crosscheck,
+        "deferred_phase_oracle_matches_truth_table": phase_oracle_matches,
+        "deferred_phase_removed": phase_after_oracle_global,
+        "deferred_phase_oracle_calls": 1,
+        "deferred_phase_records": len(records),
+        "x_y_payloads_measured_in_x_basis": True,
+        "group_qrom_payloads_uncomputed": group_payloads_zero,
         "inverse_restores_raw_residues": input_restored,
         "all_final_phases_global": phase_after_all_global,
         "all_internal_ancillas_clean": ancillas_clean,
-        "x_pair_retained_as_output": True,
-        "selected_point_outputs_exact": selected_y_exact,
-        "cleanup_diagnostics": cleanup_diagnostics,
         "phase_before_correction_global": phase_before_global,
         "phase_correction_lanes": expected_correction.bit_count(),
         "phase_oracle": phase_stats,
+        "cleanup_diagnostics": cleanup_diagnostics,
         "resources": {
             "conversion_forward_toffoli": conversion_forward_toffoli,
             "x_qrom_toffoli": x_qrom["toffoli"],
+            "y_qrom_toffoli": y_qrom["toffoli"],
             "select_mcarry_toffoli": selection_toffoli,
             "paper_phase_oracle_toffoli": phase_stats["toffoli"],
-            "y_group_qrom_toffoli": y_qrom["toffoli"],
             "controlled_y_negation_toffoli": y_negation_toffoli,
+            "group_qrom_toffoli": group_qrom["toffoli"],
             "group_unit_selection_toffoli": group_selection_toffoli,
             "group_sign_negation_toffoli": group_sign_toffoli,
             "group_index_accumulator_toffoli": accumulator_toffoli,
             "group_sign_uncompute_toffoli": group_sign_inverse_toffoli,
             "group_unit_uncompute_toffoli": group_selection_inverse_toffoli,
-            "y_negation_uncompute_toffoli": y_negation_inverse_toffoli,
-            "y_group_qrom_uncompute_toffoli": y_qrom_uncompute["toffoli"],
+            "group_qrom_uncompute_toffoli": group_qrom_uncompute["toffoli"],
             "conversion_inverse_toffoli": conversion_inverse_toffoli,
-            "retained_x_pair_output_qubits": len(dx) + len(db),
-            "retained_y_output_qubits": len(y_output),
-            "retained_infinity_output_qubits": len(infinity_output),
+            "payload_x_measurements": 3 * field_width,
+            "deferred_phase_records": len(records),
+            "deferred_phase_oracle_calls": 1,
             "total_toffoli": circuit.toffoli,
             "total_x_measurements": circuit.measurements,
             "peak_live_qubits": circuit.peak_live,
