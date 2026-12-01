@@ -42,6 +42,8 @@ Readout-corrected linear inversion is diagnostic only: it can produce nonphysica
 - The experiment supports a high-fidelity two-qubit Bell-state preparation/measurement result on ibm_kingston under this measurement model.
 - It does not demonstrate a cryptographic algorithm, Shor, Grover, a quantum advantage, or progress toward solving Bitcoin Puzzle #71.
 - The artifact does not contain QPU runtime seconds or account usage before/after the run. The account's remaining IBM Open Plan quota is **not verified** here. No additional hardware job is authorized by this report.
+
+A separate owner-verified dashboard snapshot on 30 November 2026 later recorded 4.02 RUs (about 241 seconds) remaining, below the repository's 600-second reservation. That snapshot is now older than the 24-hour freshness gate, and the local budget policy remains disabled. It does not retroactively reveal the runtime consumed by this historical acquisition and does not authorize another QPU job; see [the hardware usage review](ibm-quantum-hardware-usage-review.md) and [the budget ledger](ibm_quantum_budget.json).
 - Older artifacts do not contain the raw counts/calibration data needed for the joint bootstrap; they cannot be retroactively analyzed with the same method.
 
 The provider-neutral result schema and IBM adapter are now implemented and tested on the actual third-acquisition artifact. The next milestone is a second gate-model provider adapter, only after free physical-QPU access and quota/billing are verified, to compare the same Bell experiment across architectures.
