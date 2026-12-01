@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-01T19:10:06.851Z",
+  "classification": "exact toy canonical-descriptor permutation and pair-based six-unit arithmetic verification; one generic X-basis/CZ uncomputation primitive simulated; no physical QPU execution",
+  "paper_reference": {
+    "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
+    "arxiv": "2611.31585v1",
+    "url": "https://arxiv.org/abs/2611.31585",
+    "published_conversion_claim": "340 Toffoli gates for both conversion directions and three descriptor qubits per window"
+  },
+  "widths": {
+    "2": {
+      "modulus": 4,
+      "residue_count": 16,
+      "canonical_representatives": 4,
+      "conversion": {
+        "data_qubits": 7,
+        "descriptor_qubits": 3,
+        "clean_work_ancillas": 4,
+        "total_qubits": 11,
+        "valid_basis_inputs_checked": 16,
+        "all_work_ancillas_clean": true,
+        "inverse_restores_input_and_descriptor_ancillas": true,
+        "forward": {
+          "toffoli": 702,
+          "cnot": 0,
+          "x": 722,
+          "total_listed_gates": 1424,
+          "naive_7t_per_toffoli_upper_estimate": 4914,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 825,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 5,
+          "layers_containing_each_gate_type": {
+            "x": 442,
+            "cnot": 0,
+            "toffoli": 702
+          }
+        },
+        "inverse": {
+          "toffoli": 702,
+          "cnot": 0,
+          "x": 722,
+          "total_listed_gates": 1424,
+          "naive_7t_per_toffoli_upper_estimate": 4914,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 825,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 5,
+          "layers_containing_each_gate_type": {
+            "x": 442,
+            "cnot": 0,
+            "toffoli": 702
+          }
+        },
+        "both_directions_toffoli": 1404,
+        "synthesis": "generic full-permutation synthesis using X/CNOT/Toffoli gates; not an optimized valuation/rotation circuit"
+      },
+      "pair_selection": {
+        "residues_checked": 16,
+        "field_pair_identity_checks": 39,
+        "pair_inverse_checks": 39,
+        "curve_point_selection_checks": 16,
+        "minimum_norm_nonzero_lifts_checked": 15,
+        "all_digits_congruent_to_input_residues": true,
+        "all_selected_points_match_direct_toy_scalar_multiplication": true,
+        "all_pair_and_y_sign_operations_invertible": true,
+        "table_payload_registers": 3,
+        "preexpanded_table_payload_registers": 5,
+        "table_payload_register_reduction_percent": 40,
+        "payloads": [
+          "x_T",
+          "beta*x_T",
+          "y_T"
+        ],
+        "computed_instead_of_stored": [
+          "beta**2*x_T = -x_T - beta*x_T (mod p)",
+          "-y_T (mod p), controlled by the sign bit"
+        ],
+        "pair_arithmetic_compiled_to_toffoli": false
+      }
+    },
+    "3": {
+      "modulus": 8,
+      "residue_count": 64,
+      "canonical_representatives": 12,
+      "conversion": {
+        "data_qubits": 9,
+        "descriptor_qubits": 3,
+        "clean_work_ancillas": 6,
+        "total_qubits": 15,
+        "valid_basis_inputs_checked": 64,
+        "all_work_ancillas_clean": true,
+        "inverse_restores_input_and_descriptor_ancillas": true,
+        "forward": {
+          "toffoli": 7553,
+          "cnot": 0,
+          "x": 6818,
+          "total_listed_gates": 14371,
+          "naive_7t_per_toffoli_upper_estimate": 52871,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 8522,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 7,
+          "layers_containing_each_gate_type": {
+            "x": 4352,
+            "cnot": 0,
+            "toffoli": 7553
+          }
+        },
+        "inverse": {
+          "toffoli": 7553,
+          "cnot": 0,
+          "x": 6818,
+          "total_listed_gates": 14371,
+          "naive_7t_per_toffoli_upper_estimate": 52871,
+          "t_count_is_compiled_or_measured": false,
+          "asap_depth_all_to_all_emitted_order_upper_bound": 8522,
+          "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
+          "depth_is_optimized_or_hardware_measured": false,
+          "maximum_parallel_gates_in_one_layer": 7,
+          "layers_containing_each_gate_type": {
+            "x": 4352,
+            "cnot": 0,
+            "toffoli": 7553
+          }
+        },
+        "both_directions_toffoli": 15106,
+        "synthesis": "generic full-permutation synthesis using X/CNOT/Toffoli gates; not an optimized valuation/rotation circuit"
+      },
+      "pair_selection": {
+        "residues_checked": 64,
+        "field_pair_identity_checks": 201,
+        "pair_inverse_checks": 201,
+        "curve_point_selection_checks": 64,
+        "minimum_norm_nonzero_lifts_checked": 63,
+        "all_digits_congruent_to_input_residues": true,
+        "all_selected_points_match_direct_toy_scalar_multiplication": true,
+        "all_pair_and_y_sign_operations_invertible": true,
+        "table_payload_registers": 3,
+        "preexpanded_table_payload_registers": 5,
+        "table_payload_register_reduction_percent": 40,
+        "payloads": [
+          "x_T",
+          "beta*x_T",
+          "y_T"
+        ],
+        "computed_instead_of_stored": [
+          "beta**2*x_T = -x_T - beta*x_T (mod p)",
+          "-y_T (mod p), controlled by the sign bit"
+        ],
+        "pair_arithmetic_compiled_to_toffoli": false
+      }
+    }
+  },
+  "measurement_assisted_uncompute": {
+    "primitive": "Toffoli compute-AND into scratch; H plus Z-measure scratch; apply outcome-conditioned CZ to the data register",
+    "simulator": "exact three-qubit statevector",
+    "measurement_basis": "X",
+    "outcomes_uniform": true,
+    "branches": [
+      {
+        "measurement_outcome": 0,
+        "probability": 0.5,
+        "uncorrected_data_fidelity": 1,
+        "data_fidelity_after_feed_forward_cz": 1
+      },
+      {
+        "measurement_outcome": 1,
+        "probability": 0.5,
+        "uncorrected_data_fidelity": 0.25,
+        "data_fidelity_after_feed_forward_cz": 1
+      }
+    ],
+    "corrected_state_fidelity_for_every_branch": 1,
+    "negative_control_m1_fidelity_without_cz": 0.25,
+    "demonstrates_generic_measurement_assisted_uncomputation": true,
+    "reproduces_paper_unit_orbit_carry_network": false
+  },
+  "limits": [
+    "The in-place descriptor circuit is generic permutation synthesis, not the paper's optimized valuation circuit.",
+    "The generic converter uses 2W clean work ancillas in addition to the 3 descriptor qubits.",
+    "Pair selection is functionally verified over toy fields but its modular arithmetic has not been decomposed into a Toffoli circuit.",
+    "The X-basis/CZ simulation is a standalone AND-uncompute primitive, not the paper's full carry-measurement and deferred phase-oracle layer.",
+    "Toy curves at W=2 and W=3 do not establish secp256k1 resource counts or cryptanalytic capability.",
+    "No candidate private-key search, candidate-scalar enumeration, or Bitcoin transaction operation is performed."
+  ]
+}
