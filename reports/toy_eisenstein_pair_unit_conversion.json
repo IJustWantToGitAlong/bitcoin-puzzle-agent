@@ -1,12 +1,17 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-01T19:10:06.851Z",
+  "generated_utc": "2026-12-01T19:16:11.596277+00:00",
   "classification": "exact toy canonical-descriptor permutation and pair-based six-unit arithmetic verification; one generic X-basis/CZ uncomputation primitive simulated; no physical QPU execution",
   "paper_reference": {
     "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
     "arxiv": "2611.31585v1",
     "url": "https://arxiv.org/abs/2611.31585",
-    "published_conversion_claim": "340 Toffoli gates for both conversion directions and three descriptor qubits per window"
+    "relevant_sections": [
+      "Section V.B.1.c: pair-based unit selection",
+      "Appendix D.a: in-place residue-to-(x'', sign, j) conversion",
+      "Appendix C: X-basis measurement and deferred phase correction"
+    ],
+    "published_conversion_claim": "The paper reports 340 Toffoli gates for conversion in both directions and three descriptor qubits per window."
   },
   "widths": {
     "2": {
@@ -48,9 +53,9 @@
           "asap_depth_all_to_all_emitted_order_upper_bound": 825,
           "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
           "depth_is_optimized_or_hardware_measured": false,
-          "maximum_parallel_gates_in_one_layer": 5,
+          "maximum_parallel_gates_in_one_layer": 4,
           "layers_containing_each_gate_type": {
-            "x": 442,
+            "x": 443,
             "cnot": 0,
             "toffoli": 702
           }
@@ -69,7 +74,7 @@
         "all_pair_and_y_sign_operations_invertible": true,
         "table_payload_registers": 3,
         "preexpanded_table_payload_registers": 5,
-        "table_payload_register_reduction_percent": 40,
+        "table_payload_register_reduction_percent": 40.0,
         "payloads": [
           "x_T",
           "beta*x_T",
@@ -80,6 +85,10 @@
           "-y_T (mod p), controlled by the sign bit"
         ],
         "pair_arithmetic_compiled_to_toffoli": false
+      },
+      "compiled_conversion_gate_counts": {
+        "toffoli": 702,
+        "x": 722
       }
     },
     "3": {
@@ -121,9 +130,9 @@
           "asap_depth_all_to_all_emitted_order_upper_bound": 8522,
           "depth_model": "greedy earliest-start schedule preserving emitted gate order; X, CNOT, and primitive Toffoli each count as one layer; all-to-all connectivity assumed; no gate reordering or routing",
           "depth_is_optimized_or_hardware_measured": false,
-          "maximum_parallel_gates_in_one_layer": 7,
+          "maximum_parallel_gates_in_one_layer": 5,
           "layers_containing_each_gate_type": {
-            "x": 4352,
+            "x": 4354,
             "cnot": 0,
             "toffoli": 7553
           }
@@ -142,7 +151,7 @@
         "all_pair_and_y_sign_operations_invertible": true,
         "table_payload_registers": 3,
         "preexpanded_table_payload_registers": 5,
-        "table_payload_register_reduction_percent": 40,
+        "table_payload_register_reduction_percent": 40.0,
         "payloads": [
           "x_T",
           "beta*x_T",
@@ -153,32 +162,80 @@
           "-y_T (mod p), controlled by the sign bit"
         ],
         "pair_arithmetic_compiled_to_toffoli": false
+      },
+      "compiled_conversion_gate_counts": {
+        "toffoli": 7553,
+        "x": 6818
       }
     }
   },
   "measurement_assisted_uncompute": {
     "primitive": "Toffoli compute-AND into scratch; H plus Z-measure scratch; apply outcome-conditioned CZ to the data register",
-    "simulator": "exact three-qubit statevector",
+    "simulator": "exact three-qubit statevector (pure Python)",
     "measurement_basis": "X",
     "outcomes_uniform": true,
     "branches": [
       {
         "measurement_outcome": 0,
-        "probability": 0.5,
-        "uncorrected_data_fidelity": 1,
-        "data_fidelity_after_feed_forward_cz": 1
+        "probability": 0.4999999999999998,
+        "uncorrected_data_fidelity": 1.0,
+        "data_fidelity_after_feed_forward_cz": 1.0
       },
       {
         "measurement_outcome": 1,
-        "probability": 0.5,
+        "probability": 0.4999999999999998,
         "uncorrected_data_fidelity": 0.25,
-        "data_fidelity_after_feed_forward_cz": 1
+        "data_fidelity_after_feed_forward_cz": 1.0
       }
     ],
-    "corrected_state_fidelity_for_every_branch": 1,
+    "corrected_state_fidelity_for_every_branch": 1.0,
     "negative_control_m1_fidelity_without_cz": 0.25,
     "demonstrates_generic_measurement_assisted_uncomputation": true,
     "reproduces_paper_unit_orbit_carry_network": false
+  },
+  "split_address_qrom_uncompute": {
+    "primitive": "two-bit-address, one-bit QROM; X-measure payload; split address into one-hot low/high decoders; measurement-conditioned CZ per table-one row; uncompute decoders",
+    "simulator": "exact six-qubit post-measurement statevector (pure Python)",
+    "measurement_basis": "X",
+    "table_payload_bits": 1,
+    "table": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "address_bits": 2,
+    "address_split": [
+      1,
+      1
+    ],
+    "one_hot_decoder_flags": 4,
+    "decoder_toffolis_per_branch": 4,
+    "cz_fixups_when_measurement_is_one": 3,
+    "fixup_cost_formula": "2*(2**floor(w/2)+2**ceil(w/2))-4",
+    "outcomes_uniform": true,
+    "branches": [
+      {
+        "measurement_outcome": 0,
+        "probability": 0.4999999999999998,
+        "uncorrected_data_fidelity": 1.0,
+        "data_fidelity_after_split_address_fixup": 1.0,
+        "clean_decoder_flag_probability": 1.0,
+        "cz_fixup_count": 0
+      },
+      {
+        "measurement_outcome": 1,
+        "probability": 0.4999999999999998,
+        "uncorrected_data_fidelity": 0.25,
+        "data_fidelity_after_split_address_fixup": 1.0,
+        "clean_decoder_flag_probability": 1.0,
+        "cz_fixup_count": 3
+      }
+    ],
+    "corrected_state_fidelity_for_every_branch": 1.0,
+    "negative_control_m1_fidelity_without_fixup": 0.25,
+    "demonstrates_split_address_qrom_measurement_cleanup": true,
+    "scales_to_full_256_bit_payload_or_16_bit_address": false
   },
   "limits": [
     "The in-place descriptor circuit is generic permutation synthesis, not the paper's optimized valuation circuit.",
