@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-01T19:44:33.079788+00:00",
+  "classification": "exact small-field reversible modular arithmetic, pair-based six-unit selection and controlled y-negation; phase-aware toy checks; no physical QPU execution",
+  "paper_reference": {
+    "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
+    "arxiv": "https://arxiv.org/abs/2611.31585",
+    "current_version_date": "2026-11-26",
+    "appendix": "Appendix D, Unit-orbit digits",
+    "public_implementation": "https://github.com/a85tract/secp256k1-shor-runs/blob/main/src/o1/hexwin_add.py"
+  },
+  "method": {
+    "x_selection": "controlled swap j0; reversible modular addition B <- B+A mod p; modular negation B <- -B mod p; controlled swap j1",
+    "y_selection": "controlled modular negation y <- (-1)^s y mod p",
+    "carry_cleanup": "X-basis measurement with outcome-conditioned CZ feed-forward",
+    "simulator": "bit-sliced equal-amplitude basis lanes with one common measurement outcome per operation and phase masks for relative-phase checks",
+    "not_the_optimized_paper_gadget": "This is a reversible modular-add/modular-negate reference implementation. The paper's select_mcarry uses forward-only measured carries and a deferred phase oracle; its optimized resource count is not reproduced here."
+  },
+  "toy_curves": {
+    "W=2": {
+      "label": "W=2",
+      "width": 2,
+      "field_prime": 13,
+      "beta": 3,
+      "group_order": 19,
+      "modular_add": {
+        "all_field_input_pairs_checked": 169,
+        "measurement_branches_checked": 10,
+        "all_outputs_exact": true,
+        "all_relative_phases_global": true,
+        "all_ancillas_clean": true,
+        "forward_toffoli": 15,
+        "standalone_peak_live_qubits": 14,
+        "temporary_workspace_peak": 6
+      },
+      "pair_unit_selection": {
+        "all_x_and_unit_cases_checked": 39,
+        "measurement_branches_checked": 10,
+        "forward_exact_against_existing_classical_rule": true,
+        "inverse_restores_inputs_and_controls": true,
+        "all_relative_phases_global": true,
+        "all_ancillas_clean": true,
+        "forward_counts": {
+          "toffoli": 31,
+          "cnot": 140,
+          "x": 40,
+          "x_measurements": 23,
+          "standalone_peak_live_qubits": 16
+        },
+        "both_directions": {
+          "toffoli": 62,
+          "cnot": 280,
+          "x": 80,
+          "x_measurements": 46,
+          "standalone_peak_live_qubits": 16,
+          "temporary_workspace_peak": 6
+        }
+      },
+      "controlled_y_negation": {
+        "all_y_and_sign_cases_checked": 26,
+        "measurement_branches_checked": 10,
+        "all_outputs_exact": true,
+        "all_relative_phases_global": true,
+        "all_ancillas_clean": true,
+        "forward_toffoli": 10,
+        "standalone_peak_live_qubits": 9,
+        "temporary_workspace_peak": 4
+      }
+    },
+    "W=3": {
+      "label": "W=3",
+      "width": 3,
+      "field_prime": 67,
+      "beta": 37,
+      "group_order": 73,
+      "modular_add": {
+        "all_field_input_pairs_checked": 4489,
+        "measurement_branches_checked": 10,
+        "all_outputs_exact": true,
+        "all_relative_phases_global": true,
+        "all_ancillas_clean": true,
+        "forward_toffoli": 27,
+        "standalone_peak_live_qubits": 23,
+        "temporary_workspace_peak": 9
+      },
+      "pair_unit_selection": {
+        "all_x_and_unit_cases_checked": 201,
+        "measurement_branches_checked": 10,
+        "forward_exact_against_existing_classical_rule": true,
+        "inverse_restores_inputs_and_controls": true,
+        "all_relative_phases_global": true,
+        "all_ancillas_clean": true,
+        "forward_counts": {
+          "toffoli": 57,
+          "cnot": 218,
+          "x": 91,
+          "x_measurements": 43,
+          "standalone_peak_live_qubits": 25
+        },
+        "both_directions": {
+          "toffoli": 114,
+          "cnot": 436,
+          "x": 182,
+          "x_measurements": 86,
+          "standalone_peak_live_qubits": 25,
+          "temporary_workspace_peak": 9
+        }
+      },
+      "controlled_y_negation": {
+        "all_y_and_sign_cases_checked": 134,
+        "measurement_branches_checked": 10,
+        "all_outputs_exact": true,
+        "all_relative_phases_global": true,
+        "all_ancillas_clean": true,
+        "forward_toffoli": 18,
+        "standalone_peak_live_qubits": 15,
+        "temporary_workspace_peak": 7
+      }
+    }
+  },
+  "limitations": [
+    "Only the small toy fields F_13 and F_67 are tested; no 256-bit secp256k1 field circuit is compiled.",
+    "No table QROM, point-addition accumulator, deferred digit phase oracle, semiclassical QFT, or full Shor ECDLP circuit is included.",
+    "Standalone workspace counts are not integrated point-addition-core peak-qubit estimates.",
+    "No physical QPU, noise model, private-key search, Puzzle #71 candidate search, or transaction operation is performed."
+  ],
+  "next_milestone": "Port the paper's forward-only select_mcarry carry schedule and deferred digit phase oracle, then integrate it with the in-place descriptor conversion and QROM payload reads."
+}
