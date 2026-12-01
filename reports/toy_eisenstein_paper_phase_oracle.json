@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-01T20:17:45.630332+00:00",
+  "classification": "exact small-width integration of the published canonical-residue phase-oracle tree, in-place Eisenstein conversion, and measured-carry unit selection; no physical QPU execution",
+  "paper_reference": {
+    "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
+    "arxiv": "https://arxiv.org/abs/2611.31585",
+    "appendix": "Appendix D, phase_oracle and unit-orbit digits",
+    "source_implementation": "https://github.com/a85tract/secp256k1-shor-runs/blob/main/src/o1/hexwin_add.py"
+  },
+  "simulator": {
+    "model": "bit-sliced phase-aware measurement-branch simulator",
+    "measurement_rule": "one common X-basis outcome is shared across all basis lanes per measurement operation",
+    "not_a_general_statevector_simulator": true
+  },
+  "toy_payload_model": {
+    "description": "canonical Eisenstein representatives index a toy finite-field table; beta is a nontrivial cube root of unity so beta^2*x = -x-beta*x",
+    "not_a_curve_point_table": true,
+    "not_a_full_qrom_payload_read_or_point_addition": true
+  },
+  "toy_curves": {
+    "2": {
+      "field_prime": 13,
+      "beta": 3,
+      "raw_residues_checked": 16,
+      "canonical_representatives": 4,
+      "measurement_branches_checked": 10,
+      "branch_modes": [
+        "forced_zero",
+        "forced_one",
+        "seeded_common_outcomes:0",
+        "seeded_common_outcomes:1",
+        "seeded_common_outcomes:2",
+        "seeded_common_outcomes:3",
+        "seeded_common_outcomes:4",
+        "seeded_common_outcomes:5",
+        "seeded_common_outcomes:6",
+        "seeded_common_outcomes:7"
+      ],
+      "all_conversion_maps_match_reference": true,
+      "all_unit_selection_outputs_exact": true,
+      "paper_phase_oracle_matches_independent_truth_table": true,
+      "phase_correction_removes_all_relative_phase": true,
+      "conversion_inverse_restores_all_raw_residues": true,
+      "all_internal_ancillas_clean": true,
+      "phase_oracle": {
+        "toffoli": 16,
+        "x_measurements": 16,
+        "onehot_qubits": 2,
+        "tree_internal_nodes": 17,
+        "tree_leaves": 18,
+        "phase_function_calls": 16,
+        "maximum_nonzero_cz_terms_over_branches": 15,
+        "peak_live_qubits": 21
+      },
+      "resources": {
+        "conversion_forward_toffoli": 24,
+        "select_mcarry_toffoli": 26,
+        "phase_oracle_toffoli": 16,
+        "conversion_inverse_toffoli": 24,
+        "combined_total_toffoli": 90,
+        "combined_total_x_measurements": 74,
+        "combined_peak_live_qubits": 21
+      }
+    },
+    "3": {
+      "field_prime": 67,
+      "beta": 29,
+      "raw_residues_checked": 64,
+      "canonical_representatives": 12,
+      "measurement_branches_checked": 10,
+      "branch_modes": [
+        "forced_zero",
+        "forced_one",
+        "seeded_common_outcomes:0",
+        "seeded_common_outcomes:1",
+        "seeded_common_outcomes:2",
+        "seeded_common_outcomes:3",
+        "seeded_common_outcomes:4",
+        "seeded_common_outcomes:5",
+        "seeded_common_outcomes:6",
+        "seeded_common_outcomes:7"
+      ],
+      "all_conversion_maps_match_reference": true,
+      "all_unit_selection_outputs_exact": true,
+      "paper_phase_oracle_matches_independent_truth_table": true,
+      "phase_correction_removes_all_relative_phase": true,
+      "conversion_inverse_restores_all_raw_residues": true,
+      "all_internal_ancillas_clean": true,
+      "phase_oracle": {
+        "toffoli": 32,
+        "x_measurements": 32,
+        "onehot_qubits": 4,
+        "tree_internal_nodes": 29,
+        "tree_leaves": 30,
+        "phase_function_calls": 64,
+        "maximum_nonzero_cz_terms_over_branches": 45,
+        "peak_live_qubits": 32
+      },
+      "resources": {
+        "conversion_forward_toffoli": 44,
+        "select_mcarry_toffoli": 47,
+        "phase_oracle_toffoli": 32,
+        "conversion_inverse_toffoli": 44,
+        "combined_total_toffoli": 167,
+        "combined_total_x_measurements": 135,
+        "combined_peak_live_qubits": 32
+      }
+    }
+  },
+  "limitations": [
+    "Only widths W=2 and W=3 are exhaustively checked.",
+    "The table payload is a toy finite-field value, not a secp256k1 point or QROM point-addition accumulator.",
+    "Controlled y-negation, sequential QROM payload reads, and the point-addition core are not integrated.",
+    "No Shor ECDLP circuit, Grover oracle, Puzzle #71 candidate search, private-key generation, transaction, or QPU job is included."
+  ],
+  "next_milestone": "Integrate sequential QROM x/y payload reads, controlled y-negation, and the point-addition accumulator while preserving one merged deferred phase oracle and the exact canonical-residue descriptor map."
+}
