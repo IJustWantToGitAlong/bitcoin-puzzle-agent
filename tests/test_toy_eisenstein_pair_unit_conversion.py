@@ -13,6 +13,7 @@ from scripts.toy_eisenstein_pair_unit_conversion import (
     pair_unit_select_x,
     pair_unit_select_x_inverse,
     simulate_x_basis_uncompute,
+    simulate_split_address_qrom_uncompute,
 )
 from scripts.toy_eisenstein_ring_qrom import CURVES, enumerate_ring_orbits
 
@@ -127,8 +128,28 @@ class ToyEisensteinPairUnitConversionTests(unittest.TestCase):
                 branch["data_fidelity_after_feed_forward_cz"], 1.0
             )
 
+    def test_split_address_qrom_measurement_cleanup_restores_coherence(self):
+        result = simulate_split_address_qrom_uncompute()
+        self.assertTrue(result["outcomes_uniform"])
+        self.assertTrue(result["demonstrates_split_address_qrom_measurement_cleanup"])
+        self.assertFalse(result["scales_to_full_256_bit_payload_or_16_bit_address"])
+        self.assertEqual(result["address_split"], [1, 1])
+        self.assertEqual(result["decoder_toffolis_per_branch"], 4)
+        self.assertEqual(result["cz_fixups_when_measurement_is_one"], 3)
+        self.assertAlmostEqual(
+            result["negative_control_m1_fidelity_without_fixup"], 0.25
+        )
+        for branch in result["branches"]:
+            self.assertAlmostEqual(branch["probability"], 0.5)
+            self.assertAlmostEqual(
+                branch["data_fidelity_after_split_address_fixup"], 1.0
+            )
+            self.assertAlmostEqual(
+                branch["clean_decoder_flag_probability"], 1.0
+            )
+
     def test_report_labels_uncompiled_and_non_hardware_components(self):
-        self.assertIn("no physical-QPU execution", self.report["classification"])
+        self.assertIn("no physical QPU execution", self.report["classification"])
         self.assertTrue(any(
             "not the paper's optimized valuation circuit" in item
             for item in self.report["limits"]
