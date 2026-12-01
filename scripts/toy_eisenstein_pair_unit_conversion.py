@@ -18,7 +18,6 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
 
 try:
     from scripts.toy_eisenstein_ring_qrom import (
@@ -363,10 +362,10 @@ def _pair_selection_checks(width: int) -> dict:
     }
 
 
-def _apply_hadamard(state: np.ndarray, wire: int) -> np.ndarray:
-    result = state.copy()
+def _apply_hadamard(state: list[complex], wire: int) -> list[complex]:
+    result = [0j] * len(state)
     bit = 1 << wire
-    scale = 1.0 / np.sqrt(2.0)
+    scale = 1.0 / (2.0 ** 0.5)
     for base in range(len(state)):
         if base & bit:
             continue
@@ -377,31 +376,82 @@ def _apply_hadamard(state: np.ndarray, wire: int) -> np.ndarray:
     return result
 
 
+def _apply_x_statevector(state: list[complex], wire: int) -> list[complex]:
+    result = list(state)
+    bit = 1 << wire
+    for index in range(len(state)):
+        partner = index ^ bit
+        if index < partner:
+            result[index], result[partner] = state[partner], state[index]
+    return result
+
+
+def _apply_cnot_statevector(
+    state: list[complex], control: int, target: int
+) -> list[complex]:
+    result = list(state)
+    for index in range(len(state)):
+        if (index >> control) & 1:
+            partner = index ^ (1 << target)
+            if index < partner:
+                result[index], result[partner] = state[partner], state[index]
+    return result
+
+
 def _apply_toffoli_statevector(
-    state: np.ndarray, control_a: int, control_b: int, target: int
-) -> np.ndarray:
-    result = state.copy()
+    state: list[complex], control_a: int, control_b: int, target: int
+) -> list[complex]:
+    result = list(state)
     for index in range(len(state)):
         if ((index >> control_a) & 1) and ((index >> control_b) & 1):
             partner = index ^ (1 << target)
             if index < partner:
-                result[index] = state[partner]
-                result[partner] = state[index]
+                result[index], result[partner] = state[partner], state[index]
+    return result
+
+
+def _apply_cz_statevector(
+    state: list[complex], control_a: int, control_b: int
+) -> list[complex]:
+    result = list(state)
+    for index in range(len(state)):
+        if ((index >> control_a) & 1) and ((index >> control_b) & 1):
+            result[index] = -result[index]
     return result
 
 
 def _measure_z_branch(
-    state: np.ndarray, wire: int, outcome: int
-) -> tuple[np.ndarray, float]:
-    projected = np.zeros_like(state)
-    for index, amplitude in enumerate(state):
-        if ((index >> wire) & 1) == outcome:
-            projected[index] = amplitude
-    probability = float(np.vdot(projected, projected).real)
+    state: list[complex], wire: int, outcome: int
+) -> tuple[list[complex], float]:
+    projected = [
+        amplitude if ((index >> wire) & 1) == outcome else 0j
+        for index, amplitude in enumerate(state)
+    ]
+    probability = sum(abs(amplitude) ** 2 for amplitude in projected)
     if probability <= 0:
         raise AssertionError("measurement branch has zero probability")
-    projected /= np.sqrt(probability)
-    return projected, probability
+    scale = probability ** -0.5
+    return [amplitude * scale for amplitude in projected], probability
+
+
+def _remove_measured_qubit(
+    state: list[complex], wire: int, outcome: int, remaining_qubits: int
+) -> list[complex]:
+    reduced = [0j] * (1 << remaining_qubits)
+    low_mask = (1 << wire) - 1
+    for new_index in range(1 << remaining_qubits):
+        low = new_index & low_mask
+        high = new_index >> wire
+        old_index = low | (outcome << wire) | (high << (wire + 1))
+        reduced[new_index] = state[old_index]
+    return reduced
+
+
+def _state_fidelity(
+    ideal: list[complex], actual: list[complex]
+) -> float:
+    overlap = sum(a.conjugate() * b for a, b in zip(ideal, actual))
+    return float(abs(overlap) ** 2)
 
 
 def simulate_x_basis_uncompute() -> dict:
@@ -412,27 +462,24 @@ def simulate_x_basis_uncompute() -> dict:
     contributes (-1)**(m*x0*x1); a CZ on the two data qubits for m=1 removes
     that phase and restores the coherent |++> state.
     """
-    initial = np.zeros(8, dtype=np.complex128)
+    initial = [0j] * 8
     initial[0] = 1.0
     initial = _apply_hadamard(initial, 0)
     initial = _apply_hadamard(initial, 1)
     initial = _apply_toffoli_statevector(initial, 0, 1, 2)
     initial = _apply_hadamard(initial, 2)
 
-    ideal_data = np.ones(4, dtype=np.complex128) / 2.0
+    ideal_data = [0.5 + 0j] * 4
     branches = []
     for outcome in (0, 1):
         projected, probability = _measure_z_branch(initial, 2, outcome)
-        data_state = np.asarray(
-            [projected[index | (outcome << 2)] for index in range(4)],
-            dtype=np.complex128,
-        )
-        uncorrected_fidelity = float(abs(np.vdot(ideal_data, data_state)) ** 2)
+        data_state = _remove_measured_qubit(projected, 2, outcome, 2)
+        uncorrected_fidelity = _state_fidelity(ideal_data, data_state)
 
-        corrected = data_state.copy()
+        corrected = data_state
         if outcome == 1:
-            corrected[3] *= -1.0  # feed-forward CZ on |11>
-        corrected_fidelity = float(abs(np.vdot(ideal_data, corrected)) ** 2)
+            corrected = _apply_cz_statevector(corrected, 0, 1)
+        corrected_fidelity = _state_fidelity(ideal_data, corrected)
         branches.append({
             "measurement_outcome": outcome,
             "probability": probability,
@@ -453,7 +500,7 @@ def simulate_x_basis_uncompute() -> dict:
             "Toffoli compute-AND into scratch; H plus Z-measure scratch; "
             "apply outcome-conditioned CZ to the data register"
         ),
-        "simulator": "exact three-qubit statevector",
+        "simulator": "exact three-qubit statevector (pure Python)",
         "measurement_basis": "X",
         "outcomes_uniform": True,
         "branches": branches,
@@ -463,6 +510,134 @@ def simulate_x_basis_uncompute() -> dict:
         "reproduces_paper_unit_orbit_carry_network": False,
     }
 
+
+def simulate_split_address_qrom_uncompute() -> dict:
+    """Exact small QROM example of split-address measurement-based cleanup.
+
+    The two-bit address selects one classical payload bit. After loading the
+    payload, it is measured in X. The measurement-conditioned phase is removed
+    by decoding the low/high address halves to one-hot flags, applying CZ for
+    each table row whose payload bit is one, then uncomputing both decoders.
+    """
+    table = (1, 0, 1, 1)
+    initial = [0j] * 8
+    initial[0] = 1.0
+    initial = _apply_hadamard(initial, 0)
+    initial = _apply_hadamard(initial, 1)
+
+    # Reversible two-control QROM load: payload ^= table[address].
+    loaded = initial
+    for row, payload_bit in enumerate(table):
+        if not payload_bit:
+            continue
+        controls = (0, 1)  # low address bit, high address bit
+        zero_controls = [
+            wire for wire, value in zip(controls, (row & 1, (row >> 1) & 1))
+            if value == 0
+        ]
+        for wire in zero_controls:
+            loaded = _apply_x_statevector(loaded, wire)
+        loaded = _apply_toffoli_statevector(loaded, 0, 1, 2)
+        for wire in reversed(zero_controls):
+            loaded = _apply_x_statevector(loaded, wire)
+
+    measured = _apply_hadamard(loaded, 2)
+    ideal_address = [0.5 + 0j] * 4
+    branches = []
+    for outcome in (0, 1):
+        projected, probability = _measure_z_branch(measured, 2, outcome)
+        address_state = _remove_measured_qubit(projected, 2, outcome, 2)
+        uncorrected_fidelity = _state_fidelity(ideal_address, address_state)
+
+        # Reinsert four clean decoder flags: low root/child, high root/child.
+        work = [0j] * 64
+        for address, amplitude in enumerate(address_state):
+            work[address] = amplitude
+
+        # Decode low and high one-bit address halves to [not-bit, bit].
+        work = _apply_x_statevector(work, 2)
+        work = _apply_toffoli_statevector(work, 2, 0, 3)
+        work = _apply_cnot_statevector(work, 3, 2)
+        work = _apply_x_statevector(work, 4)
+        work = _apply_toffoli_statevector(work, 4, 1, 5)
+        work = _apply_cnot_statevector(work, 5, 4)
+
+        cz_count = 0
+        if outcome == 1:
+            for row, payload_bit in enumerate(table):
+                if not payload_bit:
+                    continue
+                high_value, low_value = row >> 1, row & 1
+                high_flag = 4 + high_value
+                low_flag = 2 + low_value
+                work = _apply_cz_statevector(work, high_flag, low_flag)
+                cz_count += 1
+
+        # Clear high decoder, then low decoder, exactly reversing each map.
+        work = _apply_cnot_statevector(work, 5, 4)
+        work = _apply_toffoli_statevector(work, 4, 1, 5)
+        work = _apply_x_statevector(work, 4)
+        work = _apply_cnot_statevector(work, 3, 2)
+        work = _apply_toffoli_statevector(work, 2, 0, 3)
+        work = _apply_x_statevector(work, 2)
+
+        clean_flag_probability = sum(
+            abs(amplitude) ** 2
+            for index, amplitude in enumerate(work)
+            if (index >> 2) != 0
+        )
+        final_address = work[:4]
+        corrected_fidelity = _state_fidelity(ideal_address, final_address)
+        branches.append({
+            "measurement_outcome": outcome,
+            "probability": probability,
+            "uncorrected_data_fidelity": uncorrected_fidelity,
+            "data_fidelity_after_split_address_fixup": corrected_fidelity,
+            "clean_decoder_flag_probability": 1.0 - clean_flag_probability,
+            "cz_fixup_count": cz_count,
+        })
+
+    expected_fixup_toffolis = (
+        2 * ((1 << 1) + (1 << 1)) - 4
+    )
+    if expected_fixup_toffolis != 4:
+        raise AssertionError("unexpected width-2 split decoder cost")
+    if any(abs(row["probability"] - 0.5) > 1e-12 for row in branches):
+        raise AssertionError("split-QROM measurement outcomes are not uniform")
+    if any(abs(row["data_fidelity_after_split_address_fixup"] - 1.0) > 1e-12
+           for row in branches):
+        raise AssertionError("split-address fixup did not restore the address state")
+    if any(abs(row["clean_decoder_flag_probability"] - 1.0) > 1e-12
+           for row in branches):
+        raise AssertionError("split-address decoder flags were not cleaned")
+    if abs(branches[1]["uncorrected_data_fidelity"] - 0.25) > 1e-12:
+        raise AssertionError("negative control did not expose the table phase")
+    if branches[1]["cz_fixup_count"] != sum(table):
+        raise AssertionError("split-address CZ count does not match table payload")
+
+    return {
+        "primitive": (
+            "two-bit-address, one-bit QROM; X-measure payload; split address "
+            "into one-hot low/high decoders; measurement-conditioned CZ "
+            "per table-one row; uncompute decoders"
+        ),
+        "simulator": "exact six-qubit post-measurement statevector (pure Python)",
+        "measurement_basis": "X",
+        "table_payload_bits": 1,
+        "table": list(table),
+        "address_bits": 2,
+        "address_split": [1, 1],
+        "one_hot_decoder_flags": 4,
+        "decoder_toffolis_per_branch": expected_fixup_toffolis,
+        "cz_fixups_when_measurement_is_one": sum(table),
+        "fixup_cost_formula": "2*(2**floor(w/2)+2**ceil(w/2))-4",
+        "outcomes_uniform": True,
+        "branches": branches,
+        "corrected_state_fidelity_for_every_branch": 1.0,
+        "negative_control_m1_fidelity_without_fixup": 0.25,
+        "demonstrates_split_address_qrom_measurement_cleanup": True,
+        "scales_to_full_256_bit_payload_or_16_bit_address": False,
+    }
 
 def build_report(widths: tuple[int, ...] = SUPPORTED_WIDTHS) -> dict:
     if not widths or any(width not in SUPPORTED_WIDTHS for width in widths):
@@ -509,6 +684,7 @@ def build_report(widths: tuple[int, ...] = SUPPORTED_WIDTHS) -> dict:
         },
         "widths": width_reports,
         "measurement_assisted_uncompute": simulate_x_basis_uncompute(),
+        "split_address_qrom_uncompute": simulate_split_address_qrom_uncompute(),
         "limits": [
             "The in-place descriptor circuit is generic permutation synthesis, not the paper's optimized valuation circuit.",
             "The generic converter uses 2W clean work ancillas in addition to the 3 descriptor qubits.",
