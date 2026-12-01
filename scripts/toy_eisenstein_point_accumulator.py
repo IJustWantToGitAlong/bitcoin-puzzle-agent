@@ -366,6 +366,7 @@ def run_case(
     selected_residual_x = circuit.read(db)
     selected_x_exact = True
     residual_exact = True
+    residual_raw_mismatches = []
     for lane, (key, sign_value, unit) in enumerate(inputs):
         x_value = xs[key]
         beta_x_value = beta_xs[key]
@@ -386,6 +387,15 @@ def run_case(
 
     def residual_value(key: int, sign_value: int, unit: int) -> int:
         return xs[key] if unit == 2 else measured_b2x_value(key)
+
+    for lane, (key, sign_value, unit) in enumerate(inputs):
+        expected_raw = residual_value(key, sign_value, unit)
+        if selected_residual_x[lane] != expected_raw and len(residual_raw_mismatches) < 20:
+            residual_raw_mismatches.append({
+                "lane": lane, "key": key, "sign": sign_value, "unit": unit,
+                "x": xs[key], "beta_x": beta_xs[key],
+                "actual": selected_residual_x[lane], "expected": expected_raw,
+            })
 
     db_masks = [circuit.measure_x(wire) for wire in db]
     records.append((_Dot(db_masks), residual_value))
@@ -624,6 +634,11 @@ def run_case(
         "group_qrom_payload_exact": group_qrom_loaded,
         "x_selection_exact": selected_x_exact,
         "x_residual_exact_mod_p": residual_exact,
+        "residual_raw_mismatch_count": sum(
+            1 for lane, (key, sign_value, unit) in enumerate(inputs)
+            if selected_residual_x[lane] != residual_value(key, sign_value, unit)
+        ),
+        "residual_raw_mismatch_examples": residual_raw_mismatches,
         "measured_canonical_zero_slots_use_p": True,
         "controlled_y_negation_exact": selected_y_exact,
         "group_unit_selection_exact": selected_scalar_exact,
