@@ -45,7 +45,7 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
             ):
                 self.assertTrue(curve[key], f"{width=}, {key=}")
 
-    def test_forced_measurement_branch_corrects_phase_and_retains_point_outputs(self):
+    def test_forced_measurement_branch_corrects_combined_phase_and_cleans_payloads(self):
         result = run_case(3, force_outcome=1, seed=19)
         self.assertFalse(result["phase_before_correction_global"])
         self.assertTrue(result["deferred_phase_oracle_matches_truth_table"])
