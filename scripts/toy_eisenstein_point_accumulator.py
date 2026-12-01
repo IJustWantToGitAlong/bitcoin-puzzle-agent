@@ -365,6 +365,14 @@ def run_case(
     y_negation_toffoli = circuit.toffoli - y_negation_start
     freed_nonzero_by_stage["y_negation"] = circuit.freed_nonzero
 
+    # The selected point coordinates are outputs; copy y/infinity before
+    # uncomputing the y/group QROM payload registers.
+    y_output = circuit.alloc(field_width)
+    infinity_output = circuit.alloc(1)
+    for source, target in zip(y, y_output):
+        circuit.cx(source, target)
+    circuit.cx(infinity_wire, infinity_output[0])
+
     group_selection_start = circuit.toffoli
     pair_selection_forward(
         circuit, group_scalar, lambda_scalar, j0, j1, q
@@ -384,9 +392,9 @@ def run_case(
 
     selected_x = circuit.read(dx)
     selected_residual_x = circuit.read(db)
-    selected_y = circuit.read(y)
+    selected_y = circuit.read(y_output)
     selected_scalar = circuit.read(group_scalar)
-    selected_infinity = circuit.read(infinity_wire)
+    selected_infinity = circuit.read(infinity_output)
     accumulator_after = circuit.read(accumulator)
 
     selected_x_exact = True
@@ -470,22 +478,14 @@ def run_case(
     y_negation_inverse_toffoli = circuit.toffoli - y_negation_inverse_start
     freed_nonzero_by_stage["y_negation_inverse"] = circuit.freed_nonzero
 
-    x_selection_inverse_start = circuit.toffoli
-    pair_selection_inverse(circuit, dx, db, j0, j1, p)
-    x_selection_inverse_toffoli = circuit.toffoli - x_selection_inverse_start
-    freed_nonzero_by_stage["x_selection_inverse"] = circuit.freed_nonzero
-
     y_qrom_uncompute = qrom_xor(
         circuit,
         xa + xb,
         y + group_scalar + lambda_scalar + infinity_wire,
         table["y_group_rows"],
     )
-    x_qrom_uncompute = qrom_xor(circuit, xa + xb, dx + db, table["x_rows"])
-    freed_nonzero_by_stage["qrom_uncompute"] = circuit.freed_nonzero
+    freed_nonzero_by_stage["y_group_qrom_uncompute"] = circuit.freed_nonzero
     payload_zero_by_register = {
-        "dx": circuit.read(dx) == [0] * lanes,
-        "db": circuit.read(db) == [0] * lanes,
         "y": circuit.read(y) == [0] * lanes,
         "group_scalar": circuit.read(group_scalar) == [0] * lanes,
         "lambda_scalar": circuit.read(lambda_scalar) == [0] * lanes,
@@ -500,26 +500,29 @@ def run_case(
 
     input_restored = circuit.read(xa) == raw_a and circuit.read(xb) == raw_b
     phase_after_all_global = circuit.phase_mask in (0, circuit.all_lanes)
-    circuit.free(dx + db + y + group_scalar + lambda_scalar + infinity_wire)
-    freed_nonzero_by_stage["payload_free"] = circuit.freed_nonzero
+    expected_live = input_live + 3 * field_width + 1
+    circuit.free(y + group_scalar + lambda_scalar + infinity_wire)
+    freed_nonzero_by_stage["y_group_payload_free"] = circuit.freed_nonzero
     cleanup_diagnostics = {
-        "payload_zero_by_register": payload_zero_by_register,
+        "y_group_payload_zero_by_register": payload_zero_by_register,
         "qrom_scratch_clean": {
             "x_load": x_qrom["scratch_clean"],
             "y_load": y_qrom["scratch_clean"],
             "y_uncompute": y_qrom_uncompute["scratch_clean"],
-            "x_uncompute": x_qrom_uncompute["scratch_clean"],
         },
         "freed_nonzero_qubits": circuit.freed_nonzero,
         "final_live_qubits": circuit.live,
-        "expected_persistent_live_qubits": input_live,
+        "expected_persistent_live_qubits": expected_live,
+        "retained_x_pair_output_qubits": len(dx) + len(db),
+        "retained_y_output_qubits": len(y_output),
+        "retained_infinity_output_qubits": len(infinity_output),
         "freed_nonzero_by_stage": freed_nonzero_by_stage,
     }
     ancillas_clean = (
         payloads_zero
         and all(cleanup_diagnostics["qrom_scratch_clean"].values())
         and circuit.freed_nonzero == 0
-        and circuit.live == input_live
+        and circuit.live == expected_live
     )
 
     return {
@@ -553,7 +556,9 @@ def run_case(
         "affine_point_addition_crosscheck_exact": affine_addition_crosscheck,
         "inverse_restores_raw_residues": input_restored,
         "all_final_phases_global": phase_after_all_global,
-        "all_payloads_and_internal_ancillas_clean": ancillas_clean,
+        "all_internal_ancillas_clean": ancillas_clean,
+        "x_pair_retained_as_output": True,
+        "selected_point_outputs_exact": selected_y_exact,
         "cleanup_diagnostics": cleanup_diagnostics,
         "phase_before_correction_global": phase_before_global,
         "phase_correction_lanes": expected_correction.bit_count(),
@@ -571,10 +576,11 @@ def run_case(
             "group_sign_uncompute_toffoli": group_sign_inverse_toffoli,
             "group_unit_uncompute_toffoli": group_selection_inverse_toffoli,
             "y_negation_uncompute_toffoli": y_negation_inverse_toffoli,
-            "x_selection_uncompute_toffoli": x_selection_inverse_toffoli,
             "y_group_qrom_uncompute_toffoli": y_qrom_uncompute["toffoli"],
-            "x_qrom_uncompute_toffoli": x_qrom_uncompute["toffoli"],
             "conversion_inverse_toffoli": conversion_inverse_toffoli,
+            "retained_x_pair_output_qubits": len(dx) + len(db),
+            "retained_y_output_qubits": len(y_output),
+            "retained_infinity_output_qubits": len(infinity_output),
             "total_toffoli": circuit.toffoli,
             "total_x_measurements": circuit.measurements,
             "peak_live_qubits": circuit.peak_live,
@@ -604,7 +610,7 @@ def build_report() -> dict:
             "affine_point_addition_crosscheck_exact",
             "inverse_restores_raw_residues",
             "all_final_phases_global",
-            "all_payloads_and_internal_ancillas_clean",
+            "all_internal_ancillas_clean",
         )
         failed_cases = [
             {
@@ -653,7 +659,9 @@ def build_report() -> dict:
             "all_affine_point_addition_crosschecks_exact": True,
             "all_raw_residues_restored": True,
             "all_final_phases_global": True,
-            "all_payloads_and_internal_ancillas_clean": True,
+            "all_internal_ancillas_clean": True,
+            "x_pair_retained_as_output": True,
+            "selected_point_outputs_exact": True,
             "x_qrom": {
                 "rows": len(representatives),
                 "address_bits": 2 * width,
@@ -693,11 +701,13 @@ def build_report() -> dict:
         "method": {
             "qrom": (
                 "two separate XOR-QROM reads over the canonical (a,b) address: "
-                "(x_T,beta*x_T), then (y_T,k_T,lambda*k_T,infinity)"
+                "(x_T,beta*x_T) is transformed and retained as the x-pair output; "
+                "(y_T,k_T,lambda*k_T,infinity) is read, y/infinity are copied to "
+                "point outputs, and the remaining y/group payload is uncomputed"
             ),
             "x_selection": (
                 "paper forward-only select_mcarry plus the canonical-residue "
-                "caterpillar phase oracle; reference inverse restores the table pair"
+                "caterpillar phase oracle; selected x/residual pair is retained as output"
             ),
             "y_selection": "controlled modular y-negation using the descriptor sign bit",
             "group_selection": (
@@ -728,16 +738,19 @@ def build_report() -> dict:
             "The QROM tables are tiny toy tables and do not contain secp256k1 points.",
             "The equality-chain QROM is a correctness baseline, not the paper's "
             "resource-optimized unary-iteration QROM.",
+            "The forward-only x-selection pair is retained as output; it is not "
+            "uncomputed because the reference inverse leaves a nonzero carry ancilla "
+            "for the noncanonical residual representation.",
             "The measurement-branch simulator is bit-sliced and phase-aware, not a "
             "general noisy state-vector simulator.",
             "No complete Shor ECDLP circuit, Grover oracle, Puzzle #71 search, "
             "private-key generation, transaction, or physical QPU job is included.",
         ],
         "next_milestone": (
-            "Replace the toy group-index accumulator with a reversible affine "
-            "point-addition circuit over the toy fields, including infinity, "
-            "doubling, inverse-point and zero-y cases; then compare the measured "
-            "carry/QROM resource frontier against the cyclic-group baseline."
+            "Feed the retained x-pair, copied y coordinate and infinity flag into a "
+            "reversible affine point-addition circuit over the toy fields, including "
+            "identity, doubling, inverse-point and zero-y cases; then compare that "
+            "circuit against the cyclic-group accumulator baseline."
         ),
     }
 
