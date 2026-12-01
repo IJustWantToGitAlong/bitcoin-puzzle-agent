@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-01T19:17:36.287165+00:00",
+  "generated_utc": "2026-12-01T19:18:23.853443+00:00",
   "classification": "exact toy canonical-descriptor permutation and pair-based six-unit arithmetic verification; one generic X-basis/CZ uncomputation primitive simulated; no physical QPU execution",
   "paper_reference": {
     "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
