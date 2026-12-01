@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-01T19:51:08.329311+00:00",
+  "generated_utc": "2026-12-01T20:06:37.340790+00:00",
   "classification": "exact small-field reversible modular arithmetic, pair-based six-unit selection and controlled y-negation; phase-aware toy checks; no physical QPU execution",
   "paper_reference": {
     "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
@@ -14,7 +14,7 @@
     "y_selection": "controlled modular negation y <- (-1)^s y mod p",
     "carry_cleanup": "X-basis measurement with outcome-conditioned CZ feed-forward",
     "simulator": "bit-sliced equal-amplitude basis lanes with one common measurement outcome per operation and phase masks for relative-phase checks",
-    "optimized_select_mcarry": "Ports the paper's forward-only measured-carry schedule and records six deferred phase functions. The phase function is applied as a direct toy truth-table mask, not as a synthesized QROM/unary-iteration circuit.",
+    "optimized_select_mcarry": "Ports the paper's forward-only measured-carry schedule and records six deferred phase functions. The phase correction is synthesized as a generic split-unary QROM-style phase oracle and checked against an independent bit-sliced truth-table reference.",
     "reference_vs_optimized": "The modular-add/modular-negate circuit remains as a reversible baseline; the optimized select_mcarry is a forward-only measured-carry construction."
   },
   "toy_curves": {
@@ -72,9 +72,10 @@
           1,
           3
         ],
-        "all_x_and_unit_cases_checked_per_multiplier": 39,
+        "all_x_sign_unit_cases_checked_per_multiplier": 78,
         "measurement_branches_per_multiplier": 10,
         "all_outputs_exact_mod_p": true,
+        "deferred_phase_oracle_matches_independent_truth_table": true,
         "deferred_phase_correction_removes_relative_phase": true,
         "some_branches_require_deferred_phase": true,
         "phase_records": 6,
@@ -82,6 +83,20 @@
         "x_measurements": 22,
         "standalone_peak_live_qubits": 14,
         "temporary_workspace_peak": 4,
+        "phase_oracle": {
+          "architecture": "split unary iteration: low-address one-hot QROM plus high-address/sign/unit unary tree",
+          "low_address_bits": 2,
+          "high_control_bits": 5,
+          "onehot_qubits": 4,
+          "toffoli": 34,
+          "x_measurements": 34,
+          "conditional_cz_terms_max_over_tested_branches": 66,
+          "workspace_peak_qubits": 8,
+          "peak_live_qubits": 23,
+          "combined_peak_live_qubits": 23
+        },
+        "total_forward_toffoli_including_phase_oracle": 60,
+        "total_x_measurements_including_phase_oracle": 56,
         "reference_forward_toffoli": 31,
         "forward_toffoli_reduction_percent": 16.13
       }
@@ -140,9 +155,10 @@
           1,
           3
         ],
-        "all_x_and_unit_cases_checked_per_multiplier": 201,
+        "all_x_sign_unit_cases_checked_per_multiplier": 402,
         "measurement_branches_per_multiplier": 10,
         "all_outputs_exact_mod_p": true,
+        "deferred_phase_oracle_matches_independent_truth_table": true,
         "deferred_phase_correction_removes_relative_phase": true,
         "some_branches_require_deferred_phase": true,
         "phase_records": 6,
@@ -150,6 +166,20 @@
         "x_measurements": 37,
         "standalone_peak_live_qubits": 20,
         "temporary_workspace_peak": 4,
+        "phase_oracle": {
+          "architecture": "split unary iteration: low-address one-hot QROM plus high-address/sign/unit unary tree",
+          "low_address_bits": 3,
+          "high_control_bits": 7,
+          "onehot_qubits": 8,
+          "toffoli": 138,
+          "x_measurements": 138,
+          "conditional_cz_terms_max_over_tested_branches": 234,
+          "workspace_peak_qubits": 14,
+          "peak_live_qubits": 38,
+          "combined_peak_live_qubits": 38
+        },
+        "total_forward_toffoli_including_phase_oracle": 185,
+        "total_x_measurements_including_phase_oracle": 175,
         "reference_forward_toffoli": 57,
         "forward_toffoli_reduction_percent": 17.54
       }
@@ -157,10 +187,10 @@
   },
   "limitations": [
     "Only the small toy fields F_13 and F_67 are tested; no 256-bit secp256k1 field circuit is compiled.",
-    "The deferred phase function is evaluated directly as a truth-table phase mask; the paper's QROM/unary-iteration phase-oracle circuit is not synthesized.",
+    "The phase oracle uses a generic split-unary decomposition of a one-coordinate toy key; it is not the paper's specialized caterpillar tree over canonical two-coordinate Eisenstein residues.",
     "No point-addition accumulator, semiclassical QFT, or full Shor ECDLP circuit is included.",
     "Standalone workspace counts are not integrated point-addition-core peak-qubit estimates.",
     "No physical QPU, noise model, private-key search, Puzzle #71 candidate search, or transaction operation is performed."
   ],
-  "next_milestone": "Synthesize the deferred phase function as a reversible QROM/unary-iteration phase oracle, then integrate the in-place descriptor conversion, pair selection, controlled y-negation, and toy point-addition accumulator."
+  "next_milestone": "Port the paper's specialized caterpillar-tree phase oracle over canonical two-coordinate Eisenstein residues, then merge the conversion and sequential payload-read phase records before integrating the toy point-addition accumulator."
 }
