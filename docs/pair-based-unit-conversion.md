@@ -92,9 +92,9 @@ The toy simulator uses a two-bit address and one-bit QROM payload:
 
 For the test table `[1, 0, 1, 1]`, each measurement outcome has probability 1/2. Without phase fixup, the outcome-1 address state has fidelity 0.25 with the original uniform superposition; the split-address CZ network restores fidelity 1.0 and returns every decoder flag to zero. The width-2 decoder uses four Toffolis, matching the paper's fixup-cost expression
 
-[
+$
 2\left(2^{\lfloor w/2\rfloor}+2^{\lceil w/2\rceil}\right)-4.
-]
+$
 
 This is an exact small statevector demonstration of the split-address phase correction, not a full 16-bit-address/256-bit-payload QROM or a full point-addition circuit.
 
