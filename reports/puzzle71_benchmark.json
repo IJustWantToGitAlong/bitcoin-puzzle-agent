@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T19:50:12.073541+00:00",
+  "generated_utc": "2026-12-01T19:50:53.501594+00:00",
   "benchmark_scope": "fixed scalar=1 known-answer repetition; not a key search",
   "known_answer": {
     "scalar": "1 (public test vector only)",
@@ -11,32 +11,32 @@
   "measurements": [
     {
       "workers": 1,
-      "elapsed_seconds": 2.008624,
-      "checks": 61420,
-      "checks_per_second": 30578.149
+      "elapsed_seconds": 2.009334,
+      "checks": 45269,
+      "checks_per_second": 22529.355
     },
     {
       "workers": 2,
-      "elapsed_seconds": 2.013133,
-      "checks": 74534,
-      "checks_per_second": 37023.891
+      "elapsed_seconds": 2.014003,
+      "checks": 54881,
+      "checks_per_second": 27249.712
     }
   ],
-  "parallel_speedup": 1.211,
+  "parallel_speedup": 1.21,
   "puzzle71_candidate_count": "1180591620717411303424",
   "expected_checks_under_uniform_key_assumption": "590295810358705651712.5",
   "expected_checks_formula": "(N+1)/2",
   "projection_using_best_measured_rate": {
-    "rate_checks_per_second": 37023.891,
+    "rate_checks_per_second": 27249.712,
     "full_interval": {
-      "seconds": 3.1887291930429764e+16,
-      "days": 369065878824.4186,
-      "years_365d": 1010447306.8430351
+      "seconds": 4.332492103833653e+16,
+      "days": 501445845351.11725,
+      "years_365d": 1372883902.3986783
     },
     "expected_hit": {
-      "seconds": 1.5943645965214882e+16,
-      "days": 184532939412.2093,
-      "years_365d": 505223653.42151755
+      "seconds": 2.1662460519168264e+16,
+      "days": 250722922675.55862,
+      "years_365d": 686441951.1993392
     }
   },
   "limitations": [
