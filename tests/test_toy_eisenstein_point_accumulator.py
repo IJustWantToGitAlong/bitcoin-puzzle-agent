@@ -62,6 +62,16 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
         )
 
     def test_zero_digit_uses_explicit_identity_flag(self):
+        from toy_eisenstein_point_accumulator import build_toy_table
+
+        table = build_toy_table(2)
+        zero_index = table["representative_index"][(0, 0)]
+        zero_row = table["table_points"][zero_index]
+        self.assertTrue(zero_row["infinity"])
+        self.assertEqual(zero_row["group_scalar"], 0)
+        self.assertEqual(zero_row["x"], 0)
+        self.assertEqual(zero_row["y"], 0)
+
         report = build_report()
         w2 = report["toy_curves"]["2"]
         self.assertTrue(w2["all_y_group_qrom_payloads_exact"])
