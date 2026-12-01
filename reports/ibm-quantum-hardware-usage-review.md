@@ -42,6 +42,11 @@ IBM Open Plan currently documents 10 minutes of QPU runtime per 28-day rolling w
 
 No additional hardware run should be submitted until the IBM account dashboard confirms remaining runtime and any active credits. To prevent accidental dispatch, all QPU workflows are now manual-only and require a quota-confirmation checkbox; the tomography workflow defaults to 5 repetitions, and the higher-power CHSH workflow defaults to 5 repetitions at 512 shots. This is an acknowledgement gate, not an API-based quota check.
 
+
+## Owner-verified dashboard snapshot (30 Nov 2026)
+
+A later owner-provided dashboard snapshot recorded 10.00 RUs allocated, 5.98 used, 4.02 remaining (about 241 seconds), 69 workloads and 0 pending. This is below the repository's full 600-second reservation. The ledger records `verified_at_utc=2026-11-30T02:51:38Z`, `enabled=false`, `runtime_reservation_seconds=600`, and `verification_max_age_hours=24`. As of the 1 December review this snapshot is older than 24 hours, so it is now stale and cannot authorize a run. No quota reset, reservation reduction, paid fallback or QPU submission is permitted. A fresh owner dashboard check is required before any future run.
+
 These CHSH runs are finite-sample, preselected measurement experiments without a loophole-free protocol. They show Bell-state correlations on hardware; they do not demonstrate quantum advantage, device-independent security, cryptanalytic capability, or progress toward Puzzle #71.
 
 
