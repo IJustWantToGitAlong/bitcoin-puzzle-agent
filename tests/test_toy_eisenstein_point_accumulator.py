@@ -35,7 +35,7 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
                 "all_affine_point_addition_crosschecks_exact",
                 "all_raw_residues_restored",
                 "all_final_phases_global",
-                "all_payloads_and_internal_ancillas_clean",
+                "all_internal_ancillas_clean",
             ):
                 self.assertTrue(curve[key], f"{width=}, {key=}")
 
@@ -45,7 +45,9 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
         self.assertTrue(result["deferred_phase_oracle_matches_truth_table"])
         self.assertTrue(result["deferred_phase_removed"])
         self.assertTrue(result["all_final_phases_global"])
-        self.assertTrue(result["all_payloads_and_internal_ancillas_clean"])
+        self.assertTrue(result["all_internal_ancillas_clean"])
+        self.assertTrue(result["x_pair_retained_as_output"])
+        self.assertTrue(result["selected_point_outputs_exact"])
         self.assertTrue(result["inverse_restores_raw_residues"])
 
     def test_qrom_and_resource_counts_are_measurement_branch_invariant(self):
