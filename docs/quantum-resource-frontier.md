@@ -422,4 +422,29 @@ The generic permutation baseline used 1,404 Toffolis at W=2 and 15,106 at W=3 fo
 
 See the implementation, six regression tests, and the detailed method note in docs/structured-eisenstein-conversion.md.
 
-**Next target:** compile the paper's pair-based table-point selection and controlled y-negation, including measurement-aware carry uncomputation and the deferred digit phase correction. No QPU job or Puzzle #71 candidate search is authorized or required for this toy milestone.
+**Next target:** the reversible pair-selection and controlled y-negation reference circuits are now implemented; the remaining optimization is the paper's forward-only select_mcarry carry schedule and deferred digit phase oracle. No QPU job or Puzzle #71 candidate search is authorized or required for this toy milestone.
+
+
+## Reversible pair-based unit selection and controlled y-negation (1 December 2026)
+
+The new [pair-selection report](../reports/toy_eisenstein_pair_selection.json) compiles the paper's two-register identity into a reversible small-field circuit:
+
+\[
+\operatorname{cswap}_{j_0}(A,B),\quad
+B\leftarrow B+A\pmod p,\quad
+B\leftarrow-B\pmod p,\quad
+\operatorname{cswap}_{j_1}(A,B).
+\]
+
+It also implements controlled \(y\mapsto-y\pmod p\) for the sign bit. The modular adder and negator use ripple carries, X-basis measurement of temporary carry/AND wires, and conditional CZ feed-forward. The inverse uses the same middle affine map because \(B\mapsto-A-B\) is an involution for fixed \(A\).
+
+| Toy field | All modular-add pairs | Pair-selection cases | Pair forward Toffoli | Pair + inverse Toffoli | Controlled y-negation Toffoli |
+|---|---:|---:|---:|---:|---:|
+| \(\mathbb F_{13}\), \(\beta=3\) | 169 | 39 | 31 | 62 | 10 |
+| \(\mathbb F_{67}\), \(\beta=37\) | 4,489 | 201 | 57 | 114 | 18 |
+
+For both fields, every modular-add input pair, every \(x_T\) and unit power, and every y-coordinate/sign combination is checked under forced-zero, forced-one, and eight seeded common measurement sequences. The phase-aware simulator verifies exact outputs, no input-dependent relative phase, inverse restoration, unchanged unit controls, and clean ancillas.
+
+This is a **reference reversible arithmetic construction**, not the paper's optimized forward-only select_mcarry gadget. The paper's gadget uses a specialized measured-carry schedule and a deferred digit phase oracle. The counts above therefore must not be substituted for the paper's optimized point-addition resource counts.
+
+The implementation is limited to the toy fields \(\mathbb F_{13}\) and \(\mathbb F_{67}\). It is not a 256-bit secp256k1 field circuit, QROM, point-addition accumulator, full Shor run, or physical QPU result. See the implementation, regression tests, and detailed [pair-selection method note](pair-selection-arithmetic.md).
