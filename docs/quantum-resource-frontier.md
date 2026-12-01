@@ -422,7 +422,7 @@ The generic permutation baseline used 1,404 Toffolis at W=2 and 15,106 at W=3 fo
 
 See the implementation, six regression tests, and the detailed method note in docs/structured-eisenstein-conversion.md.
 
-**Next target:** the reversible pair-selection and controlled y-negation reference circuits are now implemented; the remaining optimization is the paper's forward-only select_mcarry carry schedule and deferred digit phase oracle. No QPU job or Puzzle #71 candidate search is authorized or required for this toy milestone.
+**Next target:** the paper's forward-only select_mcarry carry schedule is now ported and its deferred phase function is validated as a truth-table mask. The remaining optimization is to synthesize that function as the paper's reversible QROM/unary-iteration phase oracle. No QPU job or Puzzle #71 candidate search is authorized or required for this toy milestone.
 
 
 ## Reversible pair-based unit selection and controlled y-negation (1 December 2026)
@@ -448,3 +448,17 @@ For both fields, every modular-add input pair, every \(x_T\) and unit power, and
 This is a **reference reversible arithmetic construction**, not the paper's optimized forward-only select_mcarry gadget. The paper's gadget uses a specialized measured-carry schedule and a deferred digit phase oracle. The counts above therefore must not be substituted for the paper's optimized point-addition resource counts.
 
 The implementation is limited to the toy fields \(\mathbb F_{13}\) and \(\mathbb F_{67}\). It is not a 256-bit secp256k1 field circuit, QROM, point-addition accumulator, full Shor run, or physical QPU result. See the implementation, regression tests, and detailed [pair-selection method note](pair-selection-arithmetic.md).
+
+### Forward-only measured-carry port
+
+The same pair-selection script now ports the paper's forward-only select_mcarry schedule. It measures carries after their last use, retains six phase records, and uses a constant number of live carry ancillas. A direct truth-table phase-mask simulator evaluates the six deferred phase functions for each toy address/unit lane.
+
+| Toy field | Reference forward Toffoli | Forward-only select_mcarry | X measurements | Phase records | Peak live qubits |
+|---|---:|---:|---:|---:|---:|
+| \(\mathbb F_{13}\) | 31 | **26** | 22 | 6 | 14 |
+| \(\mathbb F_{67}\) | 57 | **47** | 37 | 6 | 20 |
+
+Both multipliers 1 and 3 are tested for every table address and unit power under forced-zero, forced-one, and eight seeded common measurement sequences. The output pair matches the classical rule modulo p; after applying the deferred phase mask, every tested branch has no input-dependent relative phase and all temporary ancillas are clean.
+
+This is a port of the paper's carry schedule, but **not** a synthesis of the deferred phase oracle. The phase function is currently evaluated directly as a truth-table mask. The reversible QROM/unary-iteration phase-oracle circuit, descriptor-conditioned table reads, and full point-addition accumulator remain outstanding.
+
