@@ -26,13 +26,19 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
             for key in (
                 "all_conversion_maps_exact",
                 "all_x_qrom_payloads_exact",
-                "all_y_group_qrom_payloads_exact",
+                "all_y_qrom_payloads_exact",
+                "all_group_qrom_payloads_exact",
                 "all_x_unit_selections_exact",
+                "all_x_residuals_exact_mod_p",
                 "all_deferred_phases_corrected",
+                "one_combined_deferred_phase_oracle_per_run",
                 "all_controlled_y_negations_exact",
                 "all_group_unit_selections_exact",
+                "all_identity_flags_exact",
                 "all_group_index_accumulations_exact",
                 "all_affine_point_addition_crosschecks_exact",
+                "all_x_y_payloads_measured_in_x_basis",
+                "all_group_qrom_payloads_uncomputed",
                 "all_raw_residues_restored",
                 "all_final_phases_global",
                 "all_internal_ancillas_clean",
@@ -46,21 +52,22 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
         self.assertTrue(result["deferred_phase_removed"])
         self.assertTrue(result["all_final_phases_global"])
         self.assertTrue(result["all_internal_ancillas_clean"])
-        self.assertTrue(result["x_pair_retained_as_output"])
-        self.assertTrue(result["selected_point_outputs_exact"])
+        self.assertEqual(result["deferred_phase_oracle_calls"], 1)
+        self.assertTrue(result["x_y_payloads_measured_in_x_basis"])
+        self.assertTrue(result["group_qrom_payloads_uncomputed"])
         self.assertTrue(result["inverse_restores_raw_residues"])
 
     def test_qrom_and_resource_counts_are_measurement_branch_invariant(self):
         zero = run_case(2, force_outcome=0)
         one = run_case(2, force_outcome=1)
         self.assertEqual(zero["resources"], one["resources"])
+        expected_qrom_toffoli = 2 * (2 * 2 - 1) * 4
+        self.assertEqual(zero["resources"]["x_qrom_toffoli"], expected_qrom_toffoli)
+        self.assertEqual(zero["resources"]["y_qrom_toffoli"], expected_qrom_toffoli)
+        self.assertEqual(zero["resources"]["group_qrom_toffoli"], expected_qrom_toffoli)
         self.assertEqual(
-            zero["resources"]["x_qrom_toffoli"],
-            2 * (2 * 2 - 1) * 4,
-        )
-        self.assertEqual(
-            zero["resources"]["y_group_qrom_toffoli"],
-            2 * (2 * 2 - 1) * 4,
+            zero["resources"]["group_qrom_uncompute_toffoli"],
+            expected_qrom_toffoli,
         )
 
     def test_zero_digit_uses_explicit_identity_flag(self):
@@ -76,7 +83,8 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
 
         report = build_report()
         w2 = report["toy_curves"]["2"]
-        self.assertTrue(w2["all_y_group_qrom_payloads_exact"])
+        self.assertTrue(w2["all_group_qrom_payloads_exact"])
+        self.assertTrue(w2["all_group_qrom_payloads_uncomputed"])
         self.assertTrue(w2["all_affine_point_addition_crosschecks_exact"])
         self.assertIn("point at infinity", report["zero_digit_policy"])
 
