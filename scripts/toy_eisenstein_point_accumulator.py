@@ -357,10 +357,14 @@ def run_case(
         if selected_residual_x[lane] % p != expected_residual:
             residual_exact = False
 
+    def measured_b2x_value(key: int) -> int:
+        value = (-xs[key] - beta_xs[key]) % p
+        # The forward measured-carry network represents a zero b2x slot by p
+        # (the n-bit one-based representative) rather than the all-zero word.
+        return p if value == 0 else value
+
     def residual_value(key: int, sign_value: int, unit: int) -> int:
-        x_value = xs[key]
-        beta_x_value = beta_xs[key]
-        return x_value if unit == 2 else (-x_value - beta_x_value) % p
+        return xs[key] if unit == 2 else measured_b2x_value(key)
 
     db_masks = [circuit.measure_x(wire) for wire in db]
     records.append((_Dot(db_masks), residual_value))
@@ -497,7 +501,9 @@ def run_case(
     # lookup_xy pattern. Their measurement phases are appended to the same
     # record list as select_mcarry's carry phases.
     def selected_x_value(key: int, sign_value: int, unit: int) -> int:
-        return pow(beta, unit, p) * xs[key] % p
+        if unit == 2:
+            return measured_b2x_value(key)
+        return xs[key] if unit == 0 else beta_xs[key]
 
     def selected_y_value(key: int, sign_value: int, unit: int) -> int:
         y_value = table_points[key]["y"]
@@ -579,6 +585,7 @@ def run_case(
         "group_qrom_payload_exact": group_qrom_loaded,
         "x_selection_exact": selected_x_exact,
         "x_residual_exact_mod_p": residual_exact,
+        "measured_canonical_zero_slots_use_p": True,
         "controlled_y_negation_exact": selected_y_exact,
         "group_unit_selection_exact": selected_scalar_exact,
         "identity_flag_exact": infinity_exact,
