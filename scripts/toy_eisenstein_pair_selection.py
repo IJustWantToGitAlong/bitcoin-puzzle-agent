@@ -436,8 +436,8 @@ def select_mcarry(circuit: LaneCircuit, dx: list[int], db: list[int],
     """Port of the paper's forward-only select_mcarry carry schedule.
 
     The data map is computed in place. Measurement-dependent phases are recorded
-    in records and must be corrected by apply_deferred_phase before using the
-    selected point coherently.
+    in records and must be corrected by the synthesized split-unary phase oracle
+    before using the selected point coherently.
     """
     extra, reduce_flag = circuit.alloc(2)
     _controlled_swap(circuit, j0, dx, db)
@@ -506,22 +506,133 @@ def select_mcarry(circuit: LaneCircuit, dx: list[int], db: list[int],
     _controlled_swap(circuit, j1, dx, db)
 
 
-def apply_deferred_phase(circuit: LaneCircuit, records: list,
-                         inputs: list[tuple[int, int]]) -> int:
-    """Apply the recorded phase function as a direct toy truth-table phase mask.
+def _deferred_phase_value(records: list, key: int, sign: int, unit: int) -> int:
+    parity = 0
+    for dot, carry_function in records:
+        parity ^= dot(carry_function(key, sign, unit))
+    return parity
 
-    This validates the deferred phase function, but does not synthesize its QROM
-    or unary-iteration circuit.
+
+def _deferred_phase_mask(records: list, inputs: list[tuple[int, int, int]]) -> int:
+    """Independent bit-sliced truth-table reference for the phase oracle."""
+    mask = 0
+    for lane, (key, sign, unit) in enumerate(inputs):
+        if _deferred_phase_value(records, key, sign, unit):
+            mask |= 1 << lane
+    return mask
+
+
+def _unary_iterate(circuit: LaneCircuit, control: int | None, bits: list[int],
+                   callback, index: int = 0) -> None:
+    """Measurement-assisted unary iteration, following the paper's QROM pattern."""
+    if not bits:
+        callback(control, index)
+        return
+    bit, rest = bits[0], bits[1:]
+    shift = len(rest)
+    if control is None:
+        _unary_iterate(circuit, bit, rest, callback, index | (1 << shift))
+        circuit.x(bit)
+        _unary_iterate(circuit, bit, rest, callback, index)
+        circuit.x(bit)
+    else:
+        temporary = circuit.and_(control, bit)
+        _unary_iterate(circuit, temporary, rest, callback, index | (1 << shift))
+        circuit.cx(control, temporary)
+        _unary_iterate(circuit, temporary, rest, callback, index)
+        outcome = circuit.measure_x(temporary)
+        circuit.x(bit)
+        circuit.cz(control, bit, condition=outcome)
+        circuit.x(bit)
+
+
+def synthesize_split_unary_phase_oracle(
+    circuit: LaneCircuit,
+    address: list[int],
+    sign: int,
+    j0: int,
+    j1: int,
+    records: list,
+    modulus: int,
+    low_address_bits: int | None = None,
+) -> dict:
+    """Synthesize the toy deferred phase function as a split-unary QROM oracle.
+
+    Low address bits are converted to a one-hot register. The remaining address
+    bits and (sign,j0,j1) are traversed by unary iteration; each leaf applies
+    controlled-Z gates to the one-hot entries selected by the recorded phase
+    function. The one-hot register is then uncomputed by the same measured
+    unary-iteration network.
+
+    This is a generic one-coordinate toy decomposition, not the paper's
+    specialized caterpillar tree over canonical two-coordinate Eisenstein
+    residues.
     """
-    correction = 0
-    for lane, (key, unit) in enumerate(inputs):
-        parity = 0
-        for dot, carry_function in records:
-            parity ^= dot(carry_function(key, 0, unit))
-        if parity:
-            correction |= 1 << lane
-    circuit.phase_mask ^= correction
-    return correction
+    width = len(address)
+    if width < 2:
+        raise ValueError("split-unary phase oracle requires at least two address bits")
+    if low_address_bits is None:
+        low_address_bits = width // 2
+    if not 1 <= low_address_bits < width:
+        raise ValueError("low_address_bits must split the address register")
+
+    high_bits = list(reversed(address[low_address_bits:]))
+    low_bits = list(reversed(address[:low_address_bits]))
+    high_control_bits = len(high_bits) + 3
+    onehot_count = 1 << low_address_bits
+    base_live = circuit.live
+    peak_before = circuit.peak_live
+    toffoli_before = circuit.toffoli
+    measurements_before = circuit.measurements
+    onehot = circuit.alloc(onehot_count)
+
+    _unary_iterate(
+        circuit, None, low_bits,
+        lambda path, index: circuit.cx(path, onehot[index]),
+    )
+
+    phase_terms = 0
+
+    def phase_leaf(path: int, packed: int) -> None:
+        nonlocal phase_terms
+        j1_value = packed & 1
+        j0_value = (packed >> 1) & 1
+        sign_value = (packed >> 2) & 1
+        high_value = packed >> 3
+        unit = j0_value + 2 * j1_value
+        for low_value in range(onehot_count):
+            key = (high_value << low_address_bits) | low_value
+            if key >= modulus or unit == 3:
+                continue
+            if _deferred_phase_value(records, key, sign_value, unit):
+                circuit.cz(path, onehot[low_value])
+                phase_terms += 1
+
+    _unary_iterate(circuit, None, high_bits + [sign, j0, j1], phase_leaf)
+    _unary_iterate(
+        circuit, None, low_bits,
+        lambda path, index: circuit.cx(path, onehot[index]),
+    )
+    onehot_clean = all(circuit.wires[wire] == 0 for wire in onehot)
+    circuit.free(onehot)
+
+    workspace_peak = onehot_count + max(
+        low_address_bits - 1, high_control_bits - 1
+    )
+    oracle_peak = base_live + workspace_peak
+    if circuit.peak_live != max(peak_before, oracle_peak):
+        raise AssertionError("split-unary phase-oracle peak workspace mismatch")
+    return {
+        "low_address_bits": low_address_bits,
+        "high_control_bits": high_control_bits,
+        "onehot_qubits": onehot_count,
+        "toffoli": circuit.toffoli - toffoli_before,
+        "x_measurements": circuit.measurements - measurements_before,
+        "conditional_cz_terms": phase_terms,
+        "workspace_peak_qubits": workspace_peak,
+        "peak_live_qubits": oracle_peak,
+        "onehot_register_clean": onehot_clean,
+    }
 
 
 def run_optimized_select_mcarry_case(
@@ -529,18 +640,23 @@ def run_optimized_select_mcarry_case(
     force_outcome: int | None = None, seed: int = 0,
 ) -> dict:
     width = modulus.bit_length()
-    inputs = [(key, unit) for key in range(modulus) for unit in range(3)]
+    inputs = [
+        (key, sign, unit)
+        for key in range(modulus)
+        for sign in (0, 1)
+        for unit in range(3)
+    ]
     xs = list(range(modulus))
     beta_xs = [(beta * value) % modulus for value in xs]
     circuit = LaneCircuit(len(inputs), seed=seed, force_outcome=force_outcome)
     dx = circuit.load(
-        [multiplier * xs[key] % modulus for key, unit in inputs], width
+        [multiplier * xs[key] % modulus for key, sign, unit in inputs], width
     )
     db = circuit.load(
-        [multiplier * beta_xs[key] % modulus for key, unit in inputs], width
+        [multiplier * beta_xs[key] % modulus for key, sign, unit in inputs], width
     )
-    j0 = circuit.load([int(unit == 1) for key, unit in inputs], 1)[0]
-    j1 = circuit.load([int(unit == 2) for key, unit in inputs], 1)[0]
+    j0 = circuit.load([int(unit == 1) for key, sign, unit in inputs], 1)[0]
+    j1 = circuit.load([int(unit == 2) for key, sign, unit in inputs], 1)[0]
     initial_live = circuit.live
     records = []
     select_mcarry(
@@ -551,7 +667,9 @@ def run_optimized_select_mcarry_case(
     selected = circuit.read(dx)
     residual = circuit.read(db)
     exact = True
-    for (key, unit), selected_value, residual_value in zip(inputs, selected, residual):
+    for (key, sign_value, unit), selected_value, residual_value in zip(
+        inputs, selected, residual
+    ):
         x_value = multiplier * xs[key] % modulus
         beta_value = beta * x_value % modulus
         third_value = (-x_value - beta_value) % modulus
@@ -564,33 +682,65 @@ def run_optimized_select_mcarry_case(
             exact = False
             break
 
+    selection_toffoli = circuit.toffoli
+    selection_measurements = circuit.measurements
+    selection_peak = circuit.peak_live
+    address = circuit.load([key for key, sign, unit in inputs], width)
+    sign_wire = circuit.load([sign for key, sign, unit in inputs], 1)[0]
     phase_before = circuit.phase_mask
     phase_before_global = phase_before in (0, circuit.all_lanes)
-    correction = apply_deferred_phase(circuit, records, inputs)
+    expected_correction = _deferred_phase_mask(records, inputs)
+    oracle = synthesize_split_unary_phase_oracle(
+        circuit, address, sign_wire, j0, j1, records, modulus
+    )
+    actual_correction = circuit.phase_mask ^ phase_before
+    oracle_matches_expected = (
+        (actual_correction ^ expected_correction) in (0, circuit.all_lanes)
+    )
     phase_after_global = circuit.phase_mask in (0, circuit.all_lanes)
     controls_unchanged = (
-        circuit.read([j0]) == [int(unit == 1) for key, unit in inputs]
-        and circuit.read([j1]) == [int(unit == 2) for key, unit in inputs]
+        circuit.read([j0]) == [int(unit == 1) for key, sign, unit in inputs]
+        and circuit.read([j1]) == [int(unit == 2) for key, sign, unit in inputs]
+    )
+    address_sign_unchanged = (
+        circuit.read(address) == [key for key, sign, unit in inputs]
+        and circuit.read([sign_wire]) == [sign for key, sign, unit in inputs]
+    )
+    ancillas_clean = (
+        oracle["onehot_register_clean"]
+        and circuit.freed_nonzero == 0
+        and circuit.live == initial_live + width + 1
     )
     return {
         "modulus": modulus,
         "beta": beta,
         "multiplier": multiplier,
-        "input_x_unit_cases_checked": len(inputs),
+        "input_x_sign_unit_cases_checked": len(inputs),
         "forward_matches_classical_pair_rule_mod_p": exact,
         "phase_before_correction_global": phase_before_global,
         "phase_bits_before_correction": phase_before.bit_count(),
-        "phase_correction_applied_lanes": correction.bit_count(),
+        "phase_correction_applied_lanes": expected_correction.bit_count(),
+        "phase_oracle_matches_expected_truth_table": oracle_matches_expected,
         "phase_after_correction_global": phase_after_global,
         "deferred_phase_records": len(records),
-        "x_measurements": circuit.measurements,
-        "toffoli": circuit.toffoli,
-        "standalone_peak_live_qubits": circuit.peak_live,
-        "temporary_workspace_peak": circuit.peak_live - initial_live,
+        "x_measurements": selection_measurements,
+        "toffoli": selection_toffoli,
+        "standalone_peak_live_qubits": selection_peak,
+        "temporary_workspace_peak": selection_peak - initial_live,
+        "phase_oracle_toffoli": oracle["toffoli"],
+        "phase_oracle_x_measurements": oracle["x_measurements"],
+        "phase_oracle_cz_terms": oracle["conditional_cz_terms"],
+        "phase_oracle_low_address_bits": oracle["low_address_bits"],
+        "phase_oracle_high_control_bits": oracle["high_control_bits"],
+        "phase_oracle_onehot_qubits": oracle["onehot_qubits"],
+        "phase_oracle_workspace_peak": oracle["workspace_peak_qubits"],
+        "phase_oracle_peak_live_qubits": oracle["peak_live_qubits"],
+        "combined_peak_live_qubits": circuit.peak_live,
+        "total_toffoli": circuit.toffoli,
+        "total_x_measurements": circuit.measurements,
         "unit_controls_unchanged": controls_unchanged,
-        "all_internal_ancillas_clean": (
-            circuit.freed_nonzero == 0 and circuit.live == initial_live
-        ),
+        "address_and_sign_unchanged": address_sign_unchanged,
+        "all_internal_ancillas_clean": ancillas_clean,
         "zero_may_be_encoded_as_modulus": True,
     }
 
@@ -651,8 +801,10 @@ def build_report() -> dict:
             raise AssertionError(f"reference pair selection failed for p={p}")
         if not all(
             case["forward_matches_classical_pair_rule_mod_p"]
+            and case["phase_oracle_matches_expected_truth_table"]
             and case["phase_after_correction_global"]
             and case["unit_controls_unchanged"]
+            and case["address_and_sign_unchanged"]
             and case["all_internal_ancillas_clean"]
             for case in optimized_cases
         ):
@@ -661,7 +813,9 @@ def build_report() -> dict:
         add_counts = add_cases[0]
         pair_counts = pair_cases[0]
         y_counts = y_cases[0]
-        optimized_counts = optimized_cases[0]
+        optimized_counts = max(
+            optimized_cases, key=lambda case: case["phase_oracle_cz_terms"]
+        )
         if not any(
             not case["phase_before_correction_global"] for case in optimized_cases
         ):
@@ -670,7 +824,12 @@ def build_report() -> dict:
             (add_cases, ("toffoli", "cnot", "standalone_peak_live_qubits")),
             (pair_cases, ("forward_counts", "both_directions")),
             (y_cases, ("toffoli", "cnot", "standalone_peak_live_qubits")),
-            (optimized_cases, ("toffoli", "x_measurements", "deferred_phase_records", "standalone_peak_live_qubits")),
+            (optimized_cases, (
+                "toffoli", "x_measurements", "deferred_phase_records",
+                "standalone_peak_live_qubits", "phase_oracle_toffoli",
+                "phase_oracle_x_measurements", "phase_oracle_peak_live_qubits",
+                "combined_peak_live_qubits", "total_toffoli",
+            )),
         ):
             first = cases[0]
             if any(any(case[key] != first[key] for key in keys) for case in cases[1:]):
@@ -710,9 +869,10 @@ def build_report() -> dict:
             },
             "optimized_select_mcarry": {
                 "multipliers_checked": [1, 3],
-                "all_x_and_unit_cases_checked_per_multiplier": 3 * p,
+                "all_x_sign_unit_cases_checked_per_multiplier": 6 * p,
                 "measurement_branches_per_multiplier": 10,
                 "all_outputs_exact_mod_p": True,
+                "deferred_phase_oracle_matches_independent_truth_table": True,
                 "deferred_phase_correction_removes_relative_phase": True,
                 "some_branches_require_deferred_phase": True,
                 "phase_records": optimized_counts["deferred_phase_records"],
@@ -720,6 +880,23 @@ def build_report() -> dict:
                 "x_measurements": optimized_counts["x_measurements"],
                 "standalone_peak_live_qubits": optimized_counts["standalone_peak_live_qubits"],
                 "temporary_workspace_peak": optimized_counts["temporary_workspace_peak"],
+                "phase_oracle": {
+                    "architecture": (
+                        "split unary iteration: low-address one-hot QROM plus "
+                        "high-address/sign/unit unary tree"
+                    ),
+                    "low_address_bits": optimized_counts["phase_oracle_low_address_bits"],
+                    "high_control_bits": optimized_counts["phase_oracle_high_control_bits"],
+                    "onehot_qubits": optimized_counts["phase_oracle_onehot_qubits"],
+                    "toffoli": optimized_counts["phase_oracle_toffoli"],
+                    "x_measurements": optimized_counts["phase_oracle_x_measurements"],
+                    "conditional_cz_terms_max_over_tested_branches": optimized_counts["phase_oracle_cz_terms"],
+                    "workspace_peak_qubits": optimized_counts["phase_oracle_workspace_peak"],
+                    "peak_live_qubits": optimized_counts["phase_oracle_peak_live_qubits"],
+                    "combined_peak_live_qubits": optimized_counts["combined_peak_live_qubits"],
+                },
+                "total_forward_toffoli_including_phase_oracle": optimized_counts["total_toffoli"],
+                "total_x_measurements_including_phase_oracle": optimized_counts["total_x_measurements"],
                 "reference_forward_toffoli": pair_counts["forward_counts"]["toffoli"],
                 "forward_toffoli_reduction_percent": round(
                     100 * (pair_counts["forward_counts"]["toffoli"] - optimized_counts["toffoli"])
@@ -757,8 +934,9 @@ def build_report() -> dict:
             ),
             "optimized_select_mcarry": (
                 "Ports the paper's forward-only measured-carry schedule and records six "
-                "deferred phase functions. The phase function is applied as a direct toy "
-                "truth-table mask, not as a synthesized QROM/unary-iteration circuit."
+                "deferred phase functions. The phase correction is synthesized as a generic "
+                "split-unary QROM-style phase oracle and checked against an independent "
+                "bit-sliced truth-table reference."
             ),
             "reference_vs_optimized": (
                 "The modular-add/modular-negate circuit remains as a reversible baseline; "
@@ -768,15 +946,15 @@ def build_report() -> dict:
         "toy_curves": curves,
         "limitations": [
             "Only the small toy fields F_13 and F_67 are tested; no 256-bit secp256k1 field circuit is compiled.",
-            "The deferred phase function is evaluated directly as a truth-table phase mask; the paper's QROM/unary-iteration phase-oracle circuit is not synthesized.",
+            "The phase oracle uses a generic split-unary decomposition of a one-coordinate toy key; it is not the paper's specialized caterpillar tree over canonical two-coordinate Eisenstein residues.",
             "No point-addition accumulator, semiclassical QFT, or full Shor ECDLP circuit is included.",
             "Standalone workspace counts are not integrated point-addition-core peak-qubit estimates.",
             "No physical QPU, noise model, private-key search, Puzzle #71 candidate search, or transaction operation is performed.",
         ],
         "next_milestone": (
-            "Synthesize the deferred phase function as a reversible QROM/unary-iteration phase oracle, "
-            "then integrate the in-place descriptor conversion, pair selection, controlled y-negation, "
-            "and toy point-addition accumulator."
+            "Port the paper's specialized caterpillar-tree phase oracle over canonical two-coordinate "
+            "Eisenstein residues, then merge the conversion and sequential payload-read phase records "
+            "before integrating the toy point-addition accumulator."
         ),
     }
 

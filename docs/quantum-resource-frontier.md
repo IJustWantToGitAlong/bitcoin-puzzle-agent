@@ -460,5 +460,12 @@ The same pair-selection script now ports the paper's forward-only select_mcarry 
 
 Both multipliers 1 and 3 are tested for every table address and unit power under forced-zero, forced-one, and eight seeded common measurement sequences. The output pair matches the classical rule modulo p; after applying the deferred phase mask, every tested branch has no input-dependent relative phase and all temporary ancillas are clean.
 
-This is a port of the paper's carry schedule, but **not** a synthesis of the deferred phase oracle. The phase function is currently evaluated directly as a truth-table mask. The reversible QROM/unary-iteration phase-oracle circuit, descriptor-conditioned table reads, and full point-addition accumulator remain outstanding.
+The deferred phase is now synthesized as a generic split-unary QROM-style phase oracle over a one-coordinate toy key. It uses a low-address one-hot register and a unary tree over the remaining address bits plus sign/unit controls. Its phase mask is checked against an independent bit-sliced truth table for every toy address, both sign values, all three unit powers, both multipliers, and ten measurement branches per multiplier.
+
+| Toy field | select_mcarry Toffoli | Split-unary phase-oracle Toffoli | Combined Toffoli | Combined peak live qubits |
+|---|---:|---:|---:|---:|
+| \(\mathbb F_{13}\) | 26 | 34 | 60 | 23 |
+| \(\mathbb F_{67}\) | 47 | 138 | 185 | 38 |
+
+The generic toy oracle is **not** the paper's specialized caterpillar tree over canonical two-coordinate Eisenstein residues. The exact paper-specific phase tree, combined payload-read phase records, and full point-addition accumulator remain outstanding.
 

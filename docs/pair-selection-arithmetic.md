@@ -83,14 +83,28 @@ The forward-only circuit's output pair matches the classical unit-selection rule
 
 **Important boundary:** the carry schedule is ported, but the deferred phase function is currently evaluated directly as a truth-table mask in the simulator. The paper's QROM/unary-iteration phase-oracle circuit has not yet been synthesized. The Toffoli counts above are our local toy-field port counts, not published resource estimates for the 256-bit circuit.
 
+## Split-unary deferred-phase QROM oracle (1 December 2026)
+
+The deferred carry phase is now synthesized as a reversible split-unary phase oracle instead of being applied only as a direct truth-table mask.
+
+1. The low address bits are converted to a one-hot register using measured unary iteration.
+2. The remaining address bits and the sign/unit descriptor are traversed by a second unary-iteration tree.
+3. Each high-address/descriptor leaf applies controlled-Z gates to the one-hot entries selected by the six measured-carry phase records.
+4. The one-hot register is uncomputed with the same measured unary-iteration network.
+
+The direct bit-sliced truth table remains an independent reference. Tests cover every toy address, both sign bits, all three unit values, both multipliers, and ten common measurement branches per multiplier. The synthesized phase mask matches the independent reference up to a global phase, the input address and descriptor are restored, and all temporary ancillas are clean.
+
+| Field | select_mcarry Toffoli | Split-unary phase-oracle Toffoli | Combined Toffoli | Phase-oracle X measurements | Combined peak live qubits |
+|---|---:|---:|---:|---:|---:|
+| \(\mathbb F_{13}\) | 26 | **34** | **60** | 34 | 23 |
+| \(\mathbb F_{67}\) | 47 | **138** | **185** | 138 | 38 |
+
+The phase-oracle Toffoli count follows the explicit split: two unary-iteration passes over \(L\) low address bits plus one pass over \((W-L)+3\) high address/descriptor bits, where \(L=\lfloor W/2\rfloor\) for the address register width. The measurements are the corresponding measured-uncompute operations. The combined counts include the select_mcarry data map and this one toy phase correction.
+
+**Boundary:** this is a generic split-unary decomposition over a one-coordinate toy key. It is not yet the paper's specialized caterpillar tree over canonical two-coordinate Eisenstein residues, and it does not combine the later QROM payload-read phase records from a full point addition. The 34/138 Toffoli counts are local toy-circuit counts, not 256-bit estimates.
+
 ## Remaining gap
 
-The remaining task is to synthesize the deferred phase function as the paper's reversible QROM/unary-iteration phase oracle, then integrate:
-
-1. the in-place \((a,b)\leftrightarrow(x'',s,j)\) converter;
-2. the two-register \(x_T,\beta x_T\) selection;
-3. the \(y_T\) sign selection;
-4. the sequential QROM payload reads and their phase corrections;
-5. the toy point-addition accumulator and inverse cleanup.
+The next task is to port the paper's exact caterpillar-tree phase oracle over canonical two-coordinate Eisenstein residues, then combine the in-place \((a,b)\leftrightarrow(x'',s,j)\) conversion, pair selection, controlled y-negation, and sequential QROM payload-read phase records into one deferred correction oracle. After that, integrate the toy point-addition accumulator and inverse cleanup.
 
 No physical QPU, full secp256k1 point-addition circuit, Shor ECDLP run, Puzzle #71 candidate search, private-key generation or transaction operation is included.

@@ -68,8 +68,10 @@ class EisensteinPairSelectionTests(unittest.TestCase):
                         p, beta, multiplier, force_outcome=force
                     )
                     self.assertTrue(result["forward_matches_classical_pair_rule_mod_p"])
+                    self.assertTrue(result["phase_oracle_matches_expected_truth_table"])
                     self.assertTrue(result["phase_after_correction_global"])
                     self.assertTrue(result["unit_controls_unchanged"])
+                    self.assertTrue(result["address_and_sign_unchanged"])
                     self.assertTrue(result["all_internal_ancillas_clean"])
                     if force == 1:
                         self.assertFalse(result["phase_before_correction_global"])
@@ -78,14 +80,24 @@ class EisensteinPairSelectionTests(unittest.TestCase):
                         p, beta, multiplier, seed=seed
                     )
                     self.assertTrue(result["forward_matches_classical_pair_rule_mod_p"])
+                    self.assertTrue(result["phase_oracle_matches_expected_truth_table"])
                     self.assertTrue(result["phase_after_correction_global"])
                     self.assertTrue(result["unit_controls_unchanged"])
+                    self.assertTrue(result["address_and_sign_unchanged"])
                     self.assertTrue(result["all_internal_ancillas_clean"])
 
     def test_optimized_select_mcarry_resource_counts_and_deferred_records(self):
         expected = {
-            "W=2": {"toffoli": 26, "measurements": 22, "peak": 14},
-            "W=3": {"toffoli": 47, "measurements": 37, "peak": 20},
+            "W=2": {
+                "toffoli": 26, "measurements": 22, "peak": 14,
+                "phase_toffoli": 34, "phase_measurements": 34, "phase_peak": 23,
+                "combined_peak": 23, "total_toffoli": 60,
+            },
+            "W=3": {
+                "toffoli": 47, "measurements": 37, "peak": 20,
+                "phase_toffoli": 138, "phase_measurements": 138, "phase_peak": 38,
+                "combined_peak": 38, "total_toffoli": 185,
+            },
         }
         report = build_report()
         for label, values in expected.items():
@@ -94,6 +106,13 @@ class EisensteinPairSelectionTests(unittest.TestCase):
             self.assertEqual(optimized["x_measurements"], values["measurements"])
             self.assertEqual(optimized["phase_records"], 6)
             self.assertEqual(optimized["standalone_peak_live_qubits"], values["peak"])
+            self.assertEqual(optimized["phase_oracle"]["toffoli"], values["phase_toffoli"])
+            self.assertEqual(optimized["phase_oracle"]["x_measurements"], values["phase_measurements"])
+            self.assertEqual(optimized["phase_oracle"]["peak_live_qubits"], values["phase_peak"])
+            self.assertEqual(optimized["phase_oracle"]["combined_peak_live_qubits"], values["combined_peak"])
+            self.assertEqual(optimized["total_forward_toffoli_including_phase_oracle"], values["total_toffoli"])
+            self.assertEqual(optimized["all_x_sign_unit_cases_checked_per_multiplier"], 6 * optimized["field_prime"])
+            self.assertTrue(optimized["deferred_phase_oracle_matches_independent_truth_table"])
             self.assertTrue(optimized["some_branches_require_deferred_phase"])
 
     def test_reference_toffoli_counts(self):
