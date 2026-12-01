@@ -111,7 +111,7 @@ class EisensteinPairSelectionTests(unittest.TestCase):
             self.assertEqual(optimized["phase_oracle"]["peak_live_qubits"], values["phase_peak"])
             self.assertEqual(optimized["phase_oracle"]["combined_peak_live_qubits"], values["combined_peak"])
             self.assertEqual(optimized["total_forward_toffoli_including_phase_oracle"], values["total_toffoli"])
-            self.assertEqual(optimized["all_x_sign_unit_cases_checked_per_multiplier"], 6 * optimized["field_prime"])
+            self.assertEqual(optimized["all_x_sign_unit_cases_checked_per_multiplier"], 6 * report["toy_curves"][label]["field_prime"])
             self.assertTrue(optimized["deferred_phase_oracle_matches_independent_truth_table"])
             self.assertTrue(optimized["some_branches_require_deferred_phase"])
 
@@ -132,7 +132,7 @@ class EisensteinPairSelectionTests(unittest.TestCase):
         report = build_report()
         self.assertIn("optimized_select_mcarry", report["method"])
         self.assertTrue(any("No physical QPU" in item for item in report["limitations"]))
-        self.assertIn("QROM/unary-iteration phase oracle", report["next_milestone"])
+        self.assertIn("caterpillar-tree phase oracle", report["next_milestone"])
 
 
 if __name__ == "__main__":
