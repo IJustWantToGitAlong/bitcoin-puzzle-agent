@@ -1,0 +1,79 @@
+# Reversible pair-based Eisenstein unit selection
+
+**Status: exhaustive exact toy-field verification at p=13 and p=67.**
+
+Reference: [How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1](https://arxiv.org/abs/2611.31585), Appendix D, and its public circuit implementation in [hexwin_add.py](https://github.com/a85tract/secp256k1-shor-runs/blob/main/src/o1/hexwin_add.py).
+
+## Arithmetic identity
+
+For a canonical table point with \(A=x_T\) and \(B=\beta x_T\), the third unit image follows from
+
+\[
+\beta^2x_T=-x_T-\beta x_T\pmod p.
+\]
+
+The unit descriptor uses \(j_0=[j=1]\), \(j_1=[j=2]\). The reversible selection is:
+
+1. Controlled-swap \(A,B\) on \(j_0\).
+2. Compute \(B\leftarrow A+B\pmod p\).
+3. Compute \(B\leftarrow-B\pmod p\).
+4. Controlled-swap \(A,B\) on \(j_1\).
+
+The first register then contains \(\beta^j x_T\). The inverse swaps in the reverse order and applies the same middle arithmetic, because \(B\mapsto-A-B\) is an involution for fixed \(A\).
+
+The sign descriptor controls \(y_T\mapsto-y_T\pmod p\). The implementation also tests the zero input explicitly, where modular negation must leave zero unchanged.
+
+## Circuit implementation
+
+The new pair-selection script builds a reversible field-arithmetic circuit from:
+
+- controlled Fredkin swaps;
+- a ripple modular adder;
+- modular negation using a clean nonzero flag;
+- X-basis measurement of temporary carry/AND wires;
+- measurement-conditioned CZ feed-forward.
+
+This is a clear reversible reference circuit. It does **not** reproduce the paper's optimized forward-only select_mcarry gadget, which uses a specialized carry schedule and defers the measurement-dependent phase correction to a digit phase oracle. Its resource counts must not be presented as the paper's optimized counts.
+
+## Exhaustive toy results
+
+The toy curves use:
+
+| Ring width | Field | Nontrivial cube root \(\beta\) | Group order |
+|---:|---:|---:|---:|
+| W=2 | \(\mathbb F_{13}\) | 3 | 19 |
+| W=3 | \(\mathbb F_{67}\) | 37 | 73 |
+
+For each field, the tests exhaust:
+
+- every pair \((A,B)\in\mathbb F_p^2\) for modular addition;
+- every \(x_T\in\mathbb F_p\) and all three unit powers \(j\);
+- every \(y\in\mathbb F_p\) and both sign-bit values.
+
+Each operation is tested with all measurement outcomes forced to zero, all forced to one, and eight seeded common measurement sequences. Every branch checks exact output, absence of input-dependent relative phase, and clean ancillas. Pair selection additionally checks the classical pair rule, exact inverse restoration of both data registers, and unchanged unit controls.
+
+| Field | Modular-add Toffoli | Pair select forward | Pair select + inverse | Controlled y-negation |
+|---|---:|---:|---:|---:|
+| \(\mathbb F_{13}\) | 15 | 31 | 62 | 10 |
+| \(\mathbb F_{67}\) | 27 | 57 | 114 | 18 |
+
+These are logical counts for this reversible reference implementation. They are not the optimized paper gadget's cost and are not extrapolated to the 256-bit secp256k1 field.
+
+## Reproduction
+
+~~~bash
+python -m unittest discover -s tests -p 'test_toy_eisenstein_pair_selection.py' -v
+python scripts/toy_eisenstein_pair_selection.py --output reports/toy_eisenstein_pair_selection.json
+~~~
+
+## Remaining gap
+
+The paper's optimized selection uses forward-only carry propagation, X-measures the carries, and records the input-dependent phase terms for one deferred phase oracle over the digit descriptor. The next task is to port that exact schedule and phase oracle, then integrate:
+
+1. the in-place \((a,b)\leftrightarrow(x'',s,j)\) converter;
+2. the two-register \(x_T,\beta x_T\) selection;
+3. the \(y_T\) sign selection;
+4. the sequential QROM payload reads and their phase corrections;
+5. the toy point-addition accumulator and inverse cleanup.
+
+No physical QPU, full secp256k1 point-addition circuit, Shor ECDLP run, Puzzle #71 candidate search, private-key generation or transaction operation is included.
