@@ -343,11 +343,19 @@ The IQM Quantum Error Correction School remains upcoming on 15–17 December 202
 Current official check: [IQM school agenda and registration](https://schools.iqmacademy.com/).
 
 
-### Quote-only SDK safeguard (rechecked 29 November 2026)
+### Quote-only SDK safeguard (rechecked 1 December 2026)
 
-The current Open Quantum API reference clarifies an important distinction for any future preflight: the high-level `submit_job()` method wraps upload, preparation, quote approval, job creation, and polling. Setting `auto_approve_quote=False` displays a confirmation prompt, but it is not the strongest no-submission boundary for an unattended workflow.
+The current Open Quantum API reference distinguishes a preparation quote from a submitted execution job. The high-level `submit_job()` wraps upload, preparation, quote approval, job creation, and polling; `auto_approve_quote` defaults to `True`. Do not use this high-level method for a no-spend preflight.
 
-A genuinely quote-only preflight should use the lower-level `upload_job_input()` and `prepare_job()` calls, inspect the returned `quote_summary`, `estimated_credits`, `execution_plan_name`, `queue_priority_name`, and `spend_preview`, then stop. **Do not call `create_job()`, `submit_job()`, or any wait/poll method.** Force `execution_plan="public"` and `queue_priority="standard"` when preparing the quote; do not use `"auto"` if a deterministic no-spend plan is required. Spark credits are accepted only for Public Compute, expire after 90 days, and Public jobs consume Spark first then Full credits. The exact prepared quote and actual Spark balance must be checked; a price-list estimate is not an entitlement.
+A safe quote-only sequence is:
+
+1. `upload_job_input()` uploads the circuit and returns an upload ID.
+2. `prepare_job()` validates the input, calculates pricing, and returns a preparation ID.
+3. Poll that preparation with `get_preparation_result()` (or the `wait_for_preparation()` helper) until it is `Completed`; this only retrieves the preparation status and quote, it does **not** create or submit an execution job.
+4. Inspect the returned `quote` and use `choose_plan_and_priority(..., execution_plan="public", queue_priority="standard")` to verify the intended Public + Standard selection. This selects a quote option but still does not submit.
+5. Stop. **Do not call `create_job()`, `submit_job()`, or `wait_for_job()`.** The API reference states that `create_job()` deducts credits and places the job in the execution queue.
+
+Spark credits are accepted only for Public Compute, expire after 90 days, and Public jobs consume Spark first then purchased Full credits. A price-list estimate is not an entitlement: before any future submission, the exact prepared quote and actual Spark/Full balances must be verified. Never allow a job to fall through to Full credits.
 
 This remains documentation only. No SDK credentials, account balance, backend status, quote, or QPU submission has been verified for this project.
 
