@@ -394,4 +394,32 @@ A source-level recheck of Section V.2 and Appendix D of [arXiv:2611.31585](https
 
 At \(W=9\), the paper's table contains 43,692 representatives rather than 262,144 residues; the unit-orbit window covers 18 exponent bits. The reported full unit-orbit run totals 12,626,051 Toffoli gates and peaks at 1,246 qubits. Its window point-addition cost includes a 726,000-Toffoli executed-core cap; the paper's full run count also includes the first lookup, five \(W=9\) windows, nine \(W=8\) windows, digit-register costs, and a last addition. The paper reports 563/563 successful 256-bit harness trials. These are compiled/resource and simulation/harness results, not a physical QPU demonstration.
 
-This source-level comparison explains the remaining gap in the toy work. The new pre-expanded toy QROM stores five payloads \((x,\beta x,\beta^2x,y,-y)\) and synthesizes a fresh-register truth-table descriptor. It is a useful independent upper-bound alternative, but it is not the paper's two-\(x\)-register arithmetic, in-place converter, measurement-aware QROM, or point-addition core. The next implementation should port the reference **cswap/modular-add/modular-negate** sequence and the in-place ring converter, with explicit measurement outcomes and phase checks, before claiming fidelity to the paper's resource model.
+The structured in-place converter is now reproduced as a separate phase-aware toy circuit; see the 1 December result below. The pre-expanded toy QROM remains a useful five-payload alternative, but it is not the paper's two-\(x\)-register arithmetic, measurement-aware QROM, or point-addition core. The remaining arithmetic milestone is the reference **cswap/modular-add/modular-negate** sequence and controlled y-negation, followed by the digit-dependent phase oracle.
+
+
+## Structured in-place Eisenstein conversion reproduction (1 December 2026)
+
+The new [structured conversion report](../reports/toy_eisenstein_structured_conversion.json) ports the paper's Appendix D valuation/bit-pair converter into a measurement-aware bit-sliced simulator. Unlike the generic permutation baseline above, it performs the residue conversion in place and erases the descriptor in reverse.
+
+| W | Exhaustive residues | Forward Toffoli | Both directions | Standalone peak qubits |
+|---:|---:|---:|---:|---:|
+| 2 | 16 | 24 | **48** | 12 |
+| 3 | 64 | 44 | **88** | 18 |
+| 4 | resource-only | 65 | 130 | 24 |
+| 5 | resource-only | 86 | 172 | 30 |
+| 6 | resource-only | 107 | 214 | 36 |
+| 7 | resource-only | 128 | 256 | 42 |
+| 8 | resource-only | 149 | 298 | 48 |
+| 9 | resource-only | 170 | **340** | 54 |
+
+The W=9 count matches the paper's **340 Toffoli gates for both directions together**. W=2 and W=3 exhaustively test every residue under forced-zero, forced-one and eight seeded common X-measurement sequences. Each branch checks the exact descriptor map, absence of input-dependent phase, inverse restoration and clean ancillas. W=4 through W=9 are resource-only zero-input round trips; they are not exhaustive residue checks.
+
+The simulator shares each measurement outcome across all basis lanes and tracks phase masks. It therefore checks coherent relative-phase behavior for the sampled measurement branches, but it is not a general amplitude/statevector simulator and does not model noise or hardware.
+
+The three persistent descriptor qubits are counted separately from the temporary carry workspace. The isolated converter's peak reaches 54 qubits at W=9 because its local ripple workspace is included. This does not reproduce the paper's integrated point-addition-core peak accounting or prove that only three total additional live qubits are needed in a standalone implementation.
+
+The generic permutation baseline used 1,404 Toffolis at W=2 and 15,106 at W=3 for both directions; the structured implementation uses 48 and 88. This is a large improvement for the conversion component, not a full window or point-addition result.
+
+See the implementation, six regression tests, and the detailed method note in docs/structured-eisenstein-conversion.md.
+
+**Next target:** compile the paper's pair-based table-point selection and controlled y-negation, including measurement-aware carry uncomputation and the deferred digit phase correction. No QPU job or Puzzle #71 candidate search is authorized or required for this toy milestone.
