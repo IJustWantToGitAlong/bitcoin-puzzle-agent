@@ -78,6 +78,28 @@ Both outcomes occur with probability \(1/2\). Without the feed-forward CZ, the \
 
 This is a minimal exact demonstration of the phase correction required when a computed bit is erased by X-basis measurement. It is **not** the paper's full forward-ripple carry network, its digit-dependent deferred phase oracle, or a complete unit-orbit window.
 
+### 3.1 Split-address QROM cleanup
+
+The project also models the more relevant split-address method described by Long et al. in [Efficient Record-and-Replay Arithmetic for Quantum Elliptic-Curve Point Addition](https://arxiv.org/abs/2609.28882), Section 6.3.1, and implemented in their [pinned split-phase QROM source](https://github.com/jieyilong/ecdsafail-circuit-evidence/blob/d6a93d1baaa2cc472278d2b419ef41d2d4708074/experiments/10-targeted-repair/source/src/point_add/trailmix_ludicrous/qrom_split_phase.rs).
+
+The toy simulator uses a two-bit address and one-bit QROM payload:
+
+- Load the table bit into a scratch payload.
+- Apply H and measure the payload in the X basis.
+- Decode the low and high address bits into four one-hot flags.
+- For measurement outcome 1, apply CZ for each table row whose payload bit is 1.
+- Uncompute both decoders and verify all flags are clean.
+
+For the test table `[1, 0, 1, 1]`, each measurement outcome has probability 1/2. Without phase fixup, the outcome-1 address state has fidelity 0.25 with the original uniform superposition; the split-address CZ network restores fidelity 1.0 and returns every decoder flag to zero. The width-2 decoder uses four Toffolis, matching the paper's fixup-cost expression
+
+[
+2\left(2^{\lfloor w/2\rfloor}+2^{\lceil w/2\rceil}\right)-4.
+]
+
+This is an exact small statevector demonstration of the split-address phase correction, not a full 16-bit-address/256-bit-payload QROM or a full point-addition circuit.
+
+The external record-and-replay paper reports 9.56% and 12.50% reductions in mean executed Toffolis for Jump-2 and ping-pong lookup cleanup, respectively, without increasing peak width. Its fresh-input study also retains important correctness caveats: 0/100,000 sampled failures for the conservative circuit is not an all-input proof, and structured supported-input counterexamples remain. Its point-addition kernels are not complete Shor runs.
+
 ## 4. Reproduction
 
 Run:
@@ -87,8 +109,8 @@ python -m unittest discover -s tests -p 'test_toy_eisenstein_pair_unit_conversio
 python scripts/toy_eisenstein_pair_unit_conversion.py --width all --output reports/toy_eisenstein_pair_unit_conversion.json
 \`\`\`
 
-The generated JSON distinguishes exact toy checks, generic synthesized gate counts, and the standalone statevector measurement primitive. No candidate scalar search, private-key generation, or transaction operation is performed.
+The generated JSON distinguishes exact toy checks, generic synthesized gate counts, a standalone AND-uncompute primitive, and split-address QROM phase correction. No candidate scalar search, private-key generation, or transaction operation is performed.
 
 ## 5. Next engineering milestone
 
-The next implementation should replace the generic permutation synthesis with a structured reversible valuation/rotation/sign circuit, then compile the pair arithmetic into controlled swaps, modular add/negate, and controlled y negation. Only after the complete digit layer has exact inverse, clean-ancilla, measurement-record, and phase-oracle tests should its resource counts be compared with the paper's 340-Toffoli conversion and the five-payload pre-expanded QROM.
+The next implementation should replace the generic permutation synthesis with a structured reversible valuation/rotation/sign circuit, then compile the pair arithmetic into controlled swaps, modular add/negate, and controlled y negation. The split-address method should next be generalized from the two-bit/one-bit toy to a small multi-bit QROM and compared against reverse lookup. Only after the complete digit layer has exact inverse, clean-ancilla, measurement-record, and phase-oracle tests should its resource counts be compared with the paper's 340-Toffoli conversion and the five-payload pre-expanded QROM.
