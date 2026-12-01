@@ -633,15 +633,19 @@ def build_report() -> dict:
         checks = (
             "conversion_map_exact",
             "x_qrom_payload_exact",
-            "y_group_qrom_payload_exact",
+            "y_qrom_payload_exact",
+            "group_qrom_payload_exact",
             "x_selection_exact",
-            "x_residual_exact",
-            "deferred_phase_oracle_matches_truth_table",
-            "deferred_phase_removed",
+            "x_residual_exact_mod_p",
             "controlled_y_negation_exact",
             "group_unit_selection_exact",
+            "identity_flag_exact",
             "group_index_accumulator_exact",
             "affine_point_addition_crosscheck_exact",
+            "deferred_phase_oracle_matches_truth_table",
+            "deferred_phase_removed",
+            "x_y_payloads_measured_in_x_basis",
+            "group_qrom_payloads_uncomputed",
             "inverse_restores_raw_residues",
             "all_final_phases_global",
             "all_internal_ancillas_clean",
@@ -660,6 +664,8 @@ def build_report() -> dict:
                 f"integrated point-selection/accumulator failed at W={width}: "
                 f"{failed_cases[:3]}"
             )
+        if any(case["deferred_phase_oracle_calls"] != 1 for case in cases):
+            raise AssertionError("the integrated lookup must use exactly one deferred phase oracle")
 
         resource_keys = tuple(cases[0]["resources"])
         if any(
@@ -672,6 +678,8 @@ def build_report() -> dict:
             raise AssertionError("test branches did not exercise a nontrivial deferred phase")
 
         representative = max(cases, key=lambda case: case["phase_correction_lanes"])
+        field_width = CURVES[width]["field_prime"].bit_length()
+        group_width = CURVES[width]["group_order"].bit_length()
         curves[str(width)] = {
             "field_prime": representative["field_prime"],
             "group_order": representative["group_order"],
@@ -684,34 +692,43 @@ def build_report() -> dict:
             "measurement_branches_checked": len(cases),
             "all_conversion_maps_exact": True,
             "all_x_qrom_payloads_exact": True,
-            "all_y_group_qrom_payloads_exact": True,
+            "all_y_qrom_payloads_exact": True,
+            "all_group_qrom_payloads_exact": True,
             "all_x_unit_selections_exact": True,
+            "all_x_residuals_exact_mod_p": True,
             "all_deferred_phases_corrected": True,
+            "one_combined_deferred_phase_oracle_per_run": True,
             "all_controlled_y_negations_exact": True,
             "all_group_unit_selections_exact": True,
+            "all_identity_flags_exact": True,
             "all_group_index_accumulations_exact": True,
             "all_affine_point_addition_crosschecks_exact": True,
+            "all_x_y_payloads_measured_in_x_basis": True,
+            "all_group_qrom_payloads_uncomputed": True,
             "all_raw_residues_restored": True,
             "all_final_phases_global": True,
             "all_internal_ancillas_clean": True,
-            "x_pair_retained_as_output": True,
-            "selected_point_outputs_exact": True,
             "x_qrom": {
                 "rows": len(representatives),
                 "address_bits": 2 * width,
-                "payload_bits": 2 * CURVES[width]["field_prime"].bit_length(),
+                "payload_bits": 2 * field_width,
                 "toffoli": representative["resources"]["x_qrom_toffoli"],
             },
-            "y_group_qrom": {
+            "y_qrom": {
                 "rows": len(representatives),
                 "address_bits": 2 * width,
-                "payload_bits": (
-                    CURVES[width]["field_prime"].bit_length()
-                    + 2 * CURVES[width]["group_order"].bit_length()
-                    + 1
-                ),
-                "toffoli": representative["resources"]["y_group_qrom_toffoli"],
+                "payload_bits": field_width,
+                "toffoli": representative["resources"]["y_qrom_toffoli"],
             },
+            "group_qrom": {
+                "rows": len(representatives),
+                "address_bits": 2 * width,
+                "payload_bits": 2 * group_width + 1,
+                "toffoli": representative["resources"]["group_qrom_toffoli"],
+                "uncompute_toffoli": representative["resources"]["group_qrom_uncompute_toffoli"],
+            },
+            "deferred_phase_oracle_calls": 1,
+            "deferred_phase_records": representative["deferred_phase_records"],
             "resources": representative["resources"],
             "branch_modes": [mode for mode, _, _ in BRANCH_MODES],
         }
@@ -721,10 +738,11 @@ def build_report() -> dict:
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "classification": (
             "exact small-field integration of canonical Eisenstein conversion, "
-            "separate x/y-group QROM reads, measured-carry unit selection, "
-            "controlled y-negation and a reversible toy group-index accumulator; "
-            "affine point addition is an independent classical cross-check; "
-            "no physical QPU execution"
+            "separate x/y/group QROM reads, measured-carry unit selection, "
+            "X-basis measurement of x/y payloads, one combined deferred phase "
+            "oracle, controlled y-negation and a reversible toy group-index "
+            "accumulator; affine point addition is an independent classical "
+            "cross-check; no physical QPU execution"
         ),
         "paper_reference": {
             "arxiv": "https://arxiv.org/abs/2611.31585",
@@ -734,16 +752,22 @@ def build_report() -> dict:
         },
         "method": {
             "qrom": (
-                "two separate XOR-QROM reads over the canonical (a,b) address: "
-                "(x_T,beta*x_T) is transformed and retained as the x-pair output; "
-                "(y_T,k_T,lambda*k_T,infinity) is read, y/infinity are copied to "
-                "point outputs, and the remaining y/group payload is uncomputed"
+                "three separate XOR-QROM reads over the canonical (a,b) address: "
+                "(x_T,beta*x_T), y_T, and (k_T,lambda*k_T,infinity)"
             ),
             "x_selection": (
-                "paper forward-only select_mcarry plus the canonical-residue "
-                "caterpillar phase oracle; selected x/residual pair is retained as output"
+                "paper forward-only select_mcarry; the residual Db is X-measured "
+                "immediately and Dx is X-measured after the accumulator operation"
             ),
-            "y_selection": "controlled modular y-negation using the descriptor sign bit",
+            "y_selection": (
+                "controlled modular y-negation; Dy is X-measured after the "
+                "accumulator operation"
+            ),
+            "phase_correction": (
+                "carry records from select_mcarry and X-basis measurement records "
+                "for Db, Dx and Dy are combined into one canonical-residue "
+                "caterpillar phase oracle"
+            ),
             "group_selection": (
                 "the same pair identity over the toy group order q, using "
                 "lambda^2=-lambda-1, followed by controlled sign negation"
@@ -753,15 +777,16 @@ def build_report() -> dict:
                 "an accumulator modulo q; affine EC addition is checked independently"
             ),
             "qrom_synthesis": (
-                "clean equality-chain Toffoli ladder per row; no measurement-based "
-                "QROM cleanup and no hardware routing"
+                "clean equality-chain Toffoli ladder per row; x/y payloads are "
+                "measurement-uncomputed with the combined phase oracle; the group "
+                "scalar payload is reversibly uncomputed"
             ),
         },
         "zero_digit_policy": (
             "The exact zero Eisenstein representative maps to the point at infinity "
-            "and is carried with an explicit infinity flag. This intentionally tests "
-            "identity handling; it differs from the existing ring-QROM report's "
-            "special nonzero lift for the zero residue."
+            "and is carried with an explicit infinity flag in the group QROM. "
+            "This intentionally tests identity handling; it differs from the "
+            "existing ring-QROM report's special nonzero lift for the zero residue."
         ),
         "toy_curves": curves,
         "limitations": [
@@ -772,19 +797,16 @@ def build_report() -> dict:
             "The QROM tables are tiny toy tables and do not contain secp256k1 points.",
             "The equality-chain QROM is a correctness baseline, not the paper's "
             "resource-optimized unary-iteration QROM.",
-            "The forward-only x-selection pair is retained as output; it is not "
-            "uncomputed because the reference inverse leaves a nonzero carry ancilla "
-            "for the noncanonical residual representation.",
             "The measurement-branch simulator is bit-sliced and phase-aware, not a "
             "general noisy state-vector simulator.",
             "No complete Shor ECDLP circuit, Grover oracle, Puzzle #71 search, "
             "private-key generation, transaction, or physical QPU job is included.",
         ],
         "next_milestone": (
-            "Feed the retained x-pair, copied y coordinate and infinity flag into a "
-            "reversible affine point-addition circuit over the toy fields, including "
-            "identity, doubling, inverse-point and zero-y cases; then compare that "
-            "circuit against the cyclic-group accumulator baseline."
+            "Replace the cyclic group-index accumulator with a reversible affine "
+            "point-addition core over the toy fields, consuming the x/y payloads "
+            "before X-basis measurement and explicitly handling identity, doubling, "
+            "inverse-point and zero-y cases."
         ),
     }
 
