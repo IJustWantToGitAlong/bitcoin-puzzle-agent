@@ -602,6 +602,11 @@ def run_case(
         "expected_persistent_live_qubits": input_live,
         "freed_nonzero_by_stage": freed_nonzero_by_stage,
         "phase_alignment_by_stage": phase_alignment_by_stage,
+        "residual_raw_mismatch_count": sum(
+            1 for lane, (key, sign_value, unit) in enumerate(inputs)
+            if selected_residual_x[lane] != residual_value(key, sign_value, unit)
+        ),
+        "residual_raw_mismatch_examples": residual_raw_mismatches,
     }
     ancillas_clean = (
         group_payloads_zero
