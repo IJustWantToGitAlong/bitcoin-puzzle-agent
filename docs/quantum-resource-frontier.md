@@ -482,3 +482,15 @@ The paper-specific Appendix D tree is now integrated with the in-place conversio
 
 All conversion maps, unit selections, phase corrections, and inverse restorations pass; all temporary ancillas are clean. The phase oracle uses 2/4 one-hot qubits at these widths. This is still a toy finite-field payload model, not a secp256k1 point table or full point-addition circuit.
 
+## Integrated QROM / accumulator attempt — blocked (2 December 2026)
+
+The first end-to-end toy integration is present in [toy_eisenstein_point_accumulator.py](../scripts/toy_eisenstein_point_accumulator.py) with five regression tests, but it is **not a passing result** and no successful resource report was generated. Both the research and offline workflows on commit `350df3e8db2b758e0594724da5adc4427c247632` failed in the integrated accumulator test:
+
+- [Research run 46742596952](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46742596952)
+- [Offline run 46742596909](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/46742596909)
+
+The failure is specifically in the deferred measurement-phase correction, not in the tested classical data map or scratch cleanup. The failing cases report `deferred_phase_removed=false` and `all_final_phases_global=false`. For the recorded failing branches, the phase-aware simulator agrees with the carry-record truth table immediately after `select_mcarry`, then disagrees after X-measuring the residual `Db` register. Group arithmetic does not change that discrepancy. Later `Dx`/y payload measurements add further phase differences. The reported QROM scratch registers and group payloads are clean, and the live-qubit count returns to the persistent input registers.
+
+This is a hard correctness blocker: the integrated circuit must not be described as a successful measurement-uncomputed QROM or used for resource extrapolation until every branch passes. The current model still uses a reversible toy group-index accumulator; its affine point-addition check is classical, not a reversible affine point-addition circuit.
+
+A follow-up diagnostic commit, [5373a59](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/commit/5373a59a48af5584b785ee40b6bf6178b1435fe2), adds raw `Db` mismatch counts/examples to the failure payload so the next test run can distinguish a wrong measured-register representation from a phase-record/oracle mapping error. That diagnostic change has not yet been validated by a new Actions run. The next debugging step is to expose the actual and expected raw `Db` values per canonical representative/unit/sign, then separately audit raw `Dx` and `y` values before changing the phase tree. Do not weaken the phase assertions or suppress the failing branches.
