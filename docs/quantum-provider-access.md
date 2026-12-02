@@ -422,3 +422,18 @@ Official API references:
 | NERSC QCAN | NERSC allocation plus the awarded IBM QIC or QuEra provider SDK | Eligible institutional research project, NERSC account and accepted call. The 2026 cycle is treated as closed; no next-cycle allocation is verified. | **No dispatch** until a future call and award are confirmed. |
 
 The adapters must emit a common result record (provider, backend, device calibration timestamp, circuit hash, transpiled circuit metadata, shots, measurement counts, job ID, execution timestamp, pricing/credit receipt, and error/status fields). The same circuit families may be run sequentially on separate devices and compared; QPUs are not physically pooled. A provider remains excluded from automatic dispatch until eligibility, account authorization, credentials, quota, billing safeguards and a successful non-billable preflight are all independently confirmed.
+
+## Clarification: the two organizations abbreviated AQT (checked 2 December 2026)
+
+Do not conflate the AQT backend exposed by Open Quantum with Berkeley Lab's Advanced Quantum Testbed:
+
+- **Alpine Quantum Technologies (AQT), Innsbruck, Austria** is the commercial trapped-ion hardware provider. Its **IBEX Q1** (12 fully connected qubits) is exposed through Open Quantum and Amazon Braket. Open Quantum lists it as a trapped-ion target. The $50/90-day Spark offer can be used on its Public Compute route, subject to the same quote, credit-balance and no-paid-fallback checks as the other Open Quantum QPUs. See [AQT's official IBEX Q1 announcement](https://www.aqt.eu/quantum-rings-and-aqt-partner-to-bring-the-ibex-q1-trapped-ion-quantum-computer-to-open-quantum-platform/) and [Open Quantum's IBEX Q1 page](https://www.openquantum.com/providers/aqt).
+- **Advanced Quantum Testbed (AQT), Lawrence Berkeley National Laboratory, California** is a separate DOE-funded superconducting-circuit research testbed. Its User Program page currently says it is being restructured and will not issue the usual annual open call. It invites prospective collaborators to contact aqt@lbl.gov; accepted non-proprietary publication-oriented work has historically received no-cost access. See [the current LBNL User Program status](https://aqt.lbl.gov/about-aqt/collaborate-with-us/).
+
+The acronym overlap is not a shared organization, backend, processor, account, or access entitlement. The Open Quantum/Braket **IBEX Q1** route must not be described as access to the Berkeley Lab testbed.
+
+### Open Quantum quote-only lifecycle recheck
+
+The current SDK reference says `submit_job()` handles upload, preparation, submission, and waiting, and `auto_approve_quote` defaults to `True`. Therefore a safe cost preflight must stop at `prepare_job` (which uploads the circuit and returns a quote but does not create a job or spend credits); do not call `submit_job()` or the high-level `submit_job()` convenience method during a quote-only check. Public jobs consume Spark first and then purchased Full credits, so no paid fallback requires confirming that there are no Full credits and no Auto Refill/payment method that can top up the balance. Explicitly choose Public + Standard and compare the exact quote against Spark balance. The Open Quantum MCP server's documented default hard cap is 10 credits; do not override it.
+
+Official references: [current pricing](https://www.openquantum.com/pricing), [credit consumption](https://docs.openquantum.com/concepts/credits/), [SDK job submission](https://docs.openquantum.com/core-sdk/job-submission/), and [MCP spend policy](https://docs.openquantum.com/mcp/tools/). No account or hardware job was created or submitted for this project.
