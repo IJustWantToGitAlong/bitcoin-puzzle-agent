@@ -57,6 +57,16 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
         self.assertTrue(result["group_qrom_payloads_uncomputed"])
         self.assertTrue(result["inverse_restores_raw_residues"])
 
+    def test_phase_diagnostics_report_mismatches_after_lane_31(self):
+        from toy_eisenstein_point_accumulator import _phase_alignment
+
+        lane_count = 304
+        all_lanes = (1 << lane_count) - 1
+        mismatch = (1 << 113) | (1 << 250)
+        result = _phase_alignment(mismatch, 0, all_lanes)
+        self.assertEqual(result["mismatch_lanes"], 2)
+        self.assertEqual(result["mismatch_sample"], [113, 250])
+
     def test_qrom_and_resource_counts_are_measurement_branch_invariant(self):
         zero = run_case(2, force_outcome=0)
         one = run_case(2, force_outcome=1)
