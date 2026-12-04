@@ -1,6 +1,6 @@
 # bitcoin-puzzle-agent
 
-Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quantum experiment track.
+Automated Bitcoin puzzle research and progress reports, plus a separate quantum experiment track across multiple providers.
 
 ## Bitcoin Puzzle #71
 
@@ -14,6 +14,13 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 - `scripts/odd_signed_window_recode.py`, `tests/test_odd_signed_window_recode.py`, and `reports/odd_signed_window_recode.json`: exhaustively verify centered signed-half-table and odd-only recoding bijections/fixed-offset identities on all 65,536 16-bit windows using a toy cyclic group; no EC circuit or key search.
 - The scheduled workflow runs the metadata verifier and its unit tests. It does not generate or search private keys or sign transactions.
 
+## IonQ simulator and research credits
+
+- `scripts/ionq_simulator_validation.py`: fixed-backend IonQ simulator-only validation suite (Bell pair, 3-qubit GHZ, and product-state control), with actual job IDs and counts written to JSON. It has no QPU selection or paid fallback.
+- `docs/ionq-simulator-and-research-credits.md`: IonQ's 4 December 2026 instructions, no-cost simulator workflow, planned circuit sizes/shots, hardware-study rationale, and credit/billing safeguards.
+- IonQ Developer Relations confirmed that independent researchers may apply for Research Credits; simulator job IDs and a public repository are requested before application. No IonQ hardware credits have been awarded, and no simulator jobs are claimed until real job IDs are recorded.
+- Simulator validation is exploratory circuit engineering only. It does not solve Bitcoin Puzzle #71 or demonstrate a practical cryptographic attack.
+
 ## IBM Quantum experiments
 
 - Every physical QPU workflow uses the shared fail-closed gate in `scripts/ibm_quantum_budget.py` and the committed ledger `reports/ibm_quantum_budget.json`. A workflow must reserve budget and push that reservation to `main` before its hardware script can initialize Qiskit.
@@ -21,22 +28,23 @@ Automated Bitcoin puzzle research and progress reports, plus a separate IBM Quan
 - The default guard reserves the full 600-second Open Plan allowance and permits one allowlisted tomography workflow per 28-day rolling window, with 5 backend jobs and 107,520 total measurement shots (5 repetitions × 21 circuits × 1,024 shots) on `ibm_kingston`. This shot cap is a workload safeguard, not a conversion to IBM runtime. Other IBM hardware workflows are rejected by the exact workflow/backend allowlist; all six share the `ibm-qpu-28-day-window` concurrency group.
 - Workflow reruns are blocked to prevent duplicate QPU submissions. Reservations are fail-closed and are not automatically refunded after failed/cancelled runs. Reconcile the ledger against IBM's dashboard before enabling a new 28-day window; do not reset by calendar month.
 - See `docs/ibm-quantum-budget-guard.md` for the owner setup and reconciliation procedure.
-
 - Hardware experiments are manual only; the tomography workflow requires an explicit free-quota confirmation and defaults to 5 repetitions at 1,024 shots. It no longer has an automatic QPU schedule.
 - `scripts/ibm_quantum_bell_tomography.py`: nine-basis Bell-state tomography and physical MLE; now retains raw tomography and calibration counts.
 - `scripts/bell_tomography_bootstrap.py`: resamples acquisition repetitions and multinomial outcomes, recomputes readout calibration matrices per replicate, and reports bootstrap intervals for fidelity, concurrence, and negativity.
 - `schemas/quantum-experiment-result.schema.json` and `scripts/quantum_result_adapter.py`: normalize IBM raw counts, metrics, device metadata, and quota/billing status into a provider-neutral result record.
 - `scripts/portable_bell_qasm.py`: generate a 21-circuit OpenQASM 2.0 Bell-tomography/calibration suite that is provider-neutral and does not dispatch jobs.
+
+## Open Quantum and portable experiments
+
 - `scripts/openquantum_result_adapter.py`: validate downloaded Open Quantum count records and normalize them to the same schema; preserves raw provider strings and emits `counts_logical` in ascending logical-qubit order with classical-bit mapping/order metadata. No tomography metrics until a common analysis step is run.
 - `docs/open-quantum-portable-experiment.md`: experiment bundle, safe account setup, and normalization instructions.
-- The tomography workflow runs the bootstrap and schema validation after a manually confirmed hardware acquisition. Existing older artifacts without raw counts cannot be retrospectively bootstrapped.
+- `docs/quantum-result-schema.md`: provider-neutral experiment record and adapter.
 
 ## Research reports and provider access
 
 - `reports/ibm-quantum-hardware-usage-review.md`: CHSH backend comparison, logged QPU shots, and free-quota caution.
 - `reports/ibm-quantum-bell-tomography-summary.md`: three physical tomography acquisitions and joint-bootstrap results.
-- `docs/quantum-provider-access.md`: current no-cost and sponsored QPU access matrix, including Open Quantum's $50 Spark credits (Public Compute only, 90-day expiry) and explicit quote/credit safeguards.
-- `docs/quantum-result-schema.md`: provider-neutral experiment record and adapter.
+- `docs/quantum-provider-access.md`: current no-cost and sponsored QPU access matrix, including access eligibility, credit limits, and explicit billing safeguards.
 - `reports/puzzle71_gpu_feasibility.json`: optimistic third-party GPU throughput scenarios (not project benchmarks).
 - `reports/puzzle71_benchmark.json`: fixed public-vector CPU throughput benchmark, with exact uniform random-order expectation `(N+1)/2`; not a candidate search.
 
