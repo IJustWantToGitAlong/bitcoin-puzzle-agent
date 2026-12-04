@@ -257,10 +257,14 @@ def _phase_alignment(mask: int, expected: int, all_lanes: int) -> dict:
         "phase_one_lanes": mask.bit_count(),
         "expected_one_lanes": expected.bit_count(),
         "mismatch_lanes": difference.bit_count(),
+        # Report the first actual mismatching lane indices, not merely
+        # mismatches among the first 32 lanes. The bit-sliced simulator often
+        # places all discrepancies beyond lane 31, which made the old sample
+        # misleadingly empty despite a nonzero mismatch count.
         "mismatch_sample": [
-            index for index in range(min(all_lanes.bit_length(), 32))
+            index for index in range(all_lanes.bit_length())
             if (difference >> index) & 1
-        ],
+        ][:20],
     }
 
 
