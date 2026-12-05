@@ -13,7 +13,11 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from scripts.reversible_f17_addition import build_f17_modular_addition
+try:
+    from scripts.reversible_f17_addition import build_f17_modular_addition
+except ModuleNotFoundError:
+    # Direct execution places the scripts directory, not the repository root, on sys.path.
+    from reversible_f17_addition import build_f17_modular_addition
 
 A_BASE = 0
 Z_BASE = 5
