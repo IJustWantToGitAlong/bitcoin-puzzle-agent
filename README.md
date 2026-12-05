@@ -78,6 +78,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - `reports/ibm-quantum-hardware-usage-review.md`: CHSH backend comparison, logged QPU shots, and free-quota caution.
 - `reports/ibm-quantum-bell-tomography-summary.md`: three physical tomography acquisitions and joint-bootstrap results.
 - `docs/quantum-provider-access.md`: current no-cost and sponsored QPU access matrix, including access eligibility, credit limits, and explicit billing safeguards.
+- `docs/btcpuzzle-v2-client-source-security-audit-2026-12-05.md`: source-level review of the v2.0.1 solo-pool client, credential handling, RSA protection, release-verification requirements, and no-cost participation gates.
 - `reports/puzzle71_gpu_feasibility.json`: optimistic third-party GPU throughput scenarios (not project benchmarks).
 - `reports/puzzle71_benchmark.json`: fixed public-vector CPU throughput benchmark, with exact uniform random-order expectation `(N+1)/2`; not a candidate search.
 
