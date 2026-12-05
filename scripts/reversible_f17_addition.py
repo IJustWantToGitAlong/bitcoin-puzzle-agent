@@ -150,6 +150,20 @@ def build_f17_constant_translation(amount: int) -> ReversibleCircuit:
     return ReversibleCircuit(prefix + base.gates + tuple(reversed(prefix)))
 
 
+def build_f17_constant_multiply_accumulate(multiplier: int) -> ReversibleCircuit:
+    """Build |a,z,0^3> -> |a,z+multiplier*a mod 17,0^3> by repeated reversible addition.
+
+    This is a multiply-accumulate primitive with a classical fixed multiplier,
+    not a variable-by-variable multiplier. Repeated addition keeps the input
+    a register intact and uses no precomputed multiplication-result table.
+    """
+    if not isinstance(multiplier, int):
+        raise TypeError("multiplier must be an integer")
+    multiplier %= 17
+    adder = build_f17_modular_addition()
+    return ReversibleCircuit(adder.gates * multiplier)
+
+
 def build_f17_modular_subtraction() -> ReversibleCircuit:
     """Build |x,z,0^3> -> |x,z-x mod 17,0^3> as the exact inverse of addition."""
     return build_f17_modular_addition().inverse()
@@ -218,6 +232,7 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
         "classification": "gate-level reversible F17 modular addition and subtraction; toy arithmetic only",
         "addition": "|x,z,000> -> |x,(z+x) mod 17,000>",
         "subtraction": "|x,z,000> -> |x,(z-x) mod 17,000>",
+        "multiply_accumulate_c3": "|a,z,000> -> |a,(z+3a) mod 17,000>",
         "valid_operand_values": 17,
         "exhaustive_addition_input_pairs": cases,
         "exhaustive_subtraction_input_pairs": subtraction_cases,
@@ -229,6 +244,8 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
         "addition_total_gates": len(circuit.gates),
         "subtraction_total_gates": len(subtract.gates),
         "constant_translation_gate_counts": build_f17_constant_translation(1).gate_counts(),
+        "multiply_accumulate_c3_gate_counts": build_f17_constant_multiply_accumulate(3).gate_counts(),
+        "multiply_accumulate_c3_total_gates": len(build_f17_constant_multiply_accumulate(3).gates),
         "gate_set": ["X", "CCX"],
         "construction": "controlled constant increments; Gray-path transpositions; subtraction is exact inverse; no arithmetic result table",
         "inverse_restoration_checked": True,
