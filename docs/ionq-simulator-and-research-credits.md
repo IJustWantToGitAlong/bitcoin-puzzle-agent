@@ -1,40 +1,38 @@
 # IonQ simulator validation and Research Credits preparation
 
-Status: preparation only. No IonQ jobs have been submitted by this repository, no job IDs are claimed, and no hardware credits have been awarded.
+Status: simulator validation complete; Research Credits application not yet submitted; no IonQ hardware credits have been awarded and no QPU jobs have been run.
 
 ## What IonQ asked for
 
-On 4 December 2026, IonQ Developer Relations confirmed by email that independent researchers may apply to the Research Credits Program. Before applying, IonQ asked for:
+On 4 December 2026, IonQ Developer Relations confirmed by email that independent researchers may apply to the Research Credits Program and will be considered under the same criteria as other applicants.
 
+IonQ requested:
 1. A public, accessible project repository.
-2. Working IonQ simulator runs and their job IDs.
-3. A description of the circuits (qubits, gates, shots) and what physical hardware would add beyond simulation.
+2. Working IonQ simulator runs and their actual job IDs.
+3. A description of the proposed circuits (qubits, gates, shots) and what physical hardware would demonstrate beyond simulation.
 
-The project owner replied that the repository was public and would run simulator tests. This document tracks that work.
+The repository was made public, and three simulator jobs were completed and sent to IonQ by email on 5 December 2026. A follow-up question is pending about how an unaffiliated applicant should complete the institution/profile fields in the application.
 
-## Safety and billing boundary
+## Completed simulator experiment set
 
-- Use the direct IonQ Quantum Cloud account at https://cloud.ionq.com/.
-- IonQ advertises free access to its ideal and noisy simulators. Simulator jobs are distinct from QPU hardware jobs.
-- The companion script below hard-codes the backend name ionq_simulator; it has no hardware backend selection or fallback.
-- Never change the backend to a QPU, use a hardware target, or approve a paid quote as part of this simulator-validation stage.
-- Keep IONQ_API_KEY in a local environment variable or a GitHub Actions secret only. Never commit the key, paste it into an issue, or include it in reports.
-- Verify the account console identifies the selected target as a simulator before submitting. If the SDK/account presents a charge, credit requirement, or hardware choice, stop.
-- Job IDs and result files must be copied from actual completed jobs. Do not fabricate IDs or infer successful completion from a submission response.
+All three jobs completed successfully on the `ionq_simulator` backend at 512 shots per circuit (1,536 shots total). These are simulator results, not physical-device measurements.
 
-## Initial simulator experiment set
+| Circuit | Qubits | Main gates | Shots | Actual job ID | Returned counts |
+|---|---:|---|---:|---|---|
+| Bell pair | 2 | H, CNOT | 512 | `01a24384-b469-7549-9c83-26af2960b9f3` | `00: 276, 11: 236` |
+| GHZ state | 3 | H, CNOT, CNOT | 512 | `01a24384-d385-762a-a272-b38ae90e12bc` | `000: 260, 111: 252` |
+| Product-state control | 2 | X on qubit 0 | 512 | `01a24384-ee76-7350-b8c2-a5c29f1e9746` | `01: 512` |
 
-Run three small circuits at 512 shots each. They validate the SDK connection, entanglement preparation, and measurement pipeline; they do not attack Bitcoin Puzzle #71 or demonstrate a cryptographic speedup.
+The product-state count string follows Qiskit's displayed classical-bit ordering. The counts are copied from the completed simulator results and were sent to IonQ.
 
-| Circuit | Qubits | Main gates | Shots | Purpose |
-|---|---:|---|---:|---|
-| Bell pair | 2 | H, CNOT | 512 | Two-qubit correlation baseline |
-| GHZ state | 3 | H, CNOT, CNOT | 512 | Multi-qubit entanglement and measurement |
-| Product-state control | 2 | X on qubit 0 | 512 | Measurement/readout control |
+Interpretation:
+- The Bell and GHZ circuits returned the expected correlated outcome families.
+- The product-state control returned the expected deterministic outcome.
+- This validates the simulator submission/results path and basic circuit construction. It does not validate physical QPU performance, demonstrate quantum advantage, recover a Bitcoin key, or solve/search Puzzle #71.
 
-Total planned simulator shots: 1,536. Record the actual SDK/compiler versions, job IDs, returned counts, timestamps, and backend label.
+## Reproduction from Windows PowerShell
 
-## Run from Windows PowerShell
+The validation script is deliberately fixed to `ionq_simulator`. It has no QPU selection or paid fallback.
 
 Create a free IonQ Quantum Cloud account and generate an API key in its console. In PowerShell, set the key for the current terminal session (replace the placeholder locally; do not commit it):
 
@@ -44,21 +42,24 @@ py -m pip install --upgrade qiskit qiskit-ionq
 py scripts/ionq_simulator_validation.py --shots 512 --output reports/ionq_simulator_validation.json
 ~~~
 
-The script uses only the IonQ simulator backend. It writes actual job IDs and counts to the output JSON after each job completes. Review the console target and the script before running. If the package API has changed, stop and update the script against the current official SDK documentation rather than switching targets.
+The script writes actual job IDs and counts to the output JSON as each job completes. Keep the API key in a local environment variable or a GitHub Actions secret only. Never commit the key, paste it into an issue, or include it in reports.
 
-## What to send IonQ after simulator validation
+## Proposed first hardware evaluation
 
-Submit the three real job IDs and the generated JSON report with the Research Credits application. A modest initial hardware request should be justified as a comparison against the simulator, not as an attempt to solve the 256-bit puzzle.
+Subject to written credit approval and confirmation of a zero-cost billing path, request a small, bounded comparison:
+- Repeat the 2-qubit Bell pair, 3-qubit GHZ, and 2-qubit product-state control circuits on one named IonQ QPU, using 512 shots per circuit if IonQ considers that sufficient.
+- Compare ideal simulator, noisy simulator (if available at no cost), and physical-QPU distributions.
+- Preserve raw counts, circuit definitions, job IDs, device/calibration context, and execution metadata.
+- Report deviations from ideal correlations and repeatability with suitable uncertainty estimates.
+- Do not describe these small circuits as a test of Bitcoin key recovery or as evidence of practical cryptanalytic capability.
 
-A possible hardware study, subject to IonQ's advice and an approved credit allocation:
+The hardware run is not authorized by this plan. It may occur only after written credit approval, confirmation of the covered target/quota/expiry, and a verified zero out-of-pocket billing path. Do not switch the simulator script to a QPU backend.
 
-- Repeat the Bell and GHZ circuits on one named IonQ QPU, using the same shot count and circuit definitions.
-- Compare ideal simulator, noisy simulator, and physical QPU distributions.
-- Report raw counts, confidence intervals, calibration context, job IDs, and any mitigation settings.
-- Quantify how hardware noise changes the observed correlations and how repeatable the results are.
-- Do not claim that these small circuits solve, or materially advance solving, Bitcoin Puzzle #71.
+## Application and publication cautions
 
-The hardware run is not authorized by this plan. It may occur only after written credit approval, confirmation of the covered target/quota/expiry, and a verified zero out-of-pocket billing path.
+The application asks for organization/institution and profile information. The applicant has asked IonQ how an unaffiliated independent researcher should complete those fields and is waiting for guidance. Do not invent an institution, job title, or faculty profile.
+
+Before accepting credits, review the current Research Credits terms and access agreement, including any publication-review, benchmarking-publication, or publicity provisions. Obtain clarification in writing if a provision could affect independent publication of methods and results. Do not accept terms or marketing permissions on the researcher's behalf.
 
 ## Official references
 
