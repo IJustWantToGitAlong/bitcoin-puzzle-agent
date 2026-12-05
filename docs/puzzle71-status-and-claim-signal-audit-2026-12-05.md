@@ -15,7 +15,7 @@ These values match the established project target and the current puzzle catalog
 
 ## Public chain-status snapshot
 
-Written in Bitcoin's puzzle #71 page reports the prize as **unclaimed** and says its own node checked the puzzle outputs at chain tip **block 978,836 on 2026-12-05**. Its page lists the three funding outputs (the original 0.071 BTC? No: the #71 allocation and two later top-ups) as unspent at its latest scan. Treat this as a dated third-party node snapshot, not as a cryptographic proof of the creator's identity or of the puzzle's solution status forever.
+Written in Bitcoin's puzzle #71 page reports the prize as **unclaimed** and says its own node checked the puzzle outputs at chain tip **block 978,836 on 2026-12-05**. Its page lists the three funding outputs—the original 0.071 BTC output and later 0.639 BTC and 6.39 BTC top-ups—as unspent at its latest scan. Treat this as a dated third-party node snapshot, not as a cryptographic proof of the creator's identity or of the puzzle's solution status forever.
 
 Source: https://writteninbitcoin.com/en/puzzles/bitcoin-puzzle-transaction/71
 
