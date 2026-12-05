@@ -139,6 +139,11 @@ def build_f17_modular_addition() -> ReversibleCircuit:
     return _Builder().build()
 
 
+def build_f17_modular_subtraction() -> ReversibleCircuit:
+    """Build |x,z,0^3> -> |x,z-x mod 17,0^3> as the exact inverse of addition."""
+    return build_f17_modular_addition().inverse()
+
+
 def pack_state(x: int, z: int, ancillas: int = 0) -> int:
     if not 0 <= x < 32 or not 0 <= z < 32 or not 0 <= ancillas < 8:
         raise ValueError("register value does not fit its declared width")
@@ -168,17 +173,36 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
             if restored != initial:
                 raise AssertionError(f"inverse failed for x={x}, z={z}")
             cases += 1
+    subtract = build_f17_modular_subtraction()
+    subtraction_cases = 0
+    for x in range(17):
+        for z in range(17):
+            initial = pack_state(x, z)
+            output = subtract.apply_basis(initial)
+            got_x, got_z, got_ancillas = unpack_state(output)
+            if (got_x, got_z, got_ancillas) != (x, (z - x) % 17, 0):
+                raise AssertionError(
+                    f"subtraction mismatch for x={x}, z={z}: "
+                    f"got {(got_x, got_z, got_ancillas)}"
+                )
+            if subtract.inverse().apply_basis(output) != initial:
+                raise AssertionError(f"subtraction inverse failed for x={x}, z={z}")
+            subtraction_cases += 1
     return {
-        "classification": "gate-level reversible F17 in-place modular addition; toy arithmetic only",
-        "operation": "|x,z,000> -> |x,(z+x) mod 17,000>",
+        "classification": "gate-level reversible F17 modular addition and subtraction; toy arithmetic only",
+        "addition": "|x,z,000> -> |x,(z+x) mod 17,000>",
+        "subtraction": "|x,z,000> -> |x,(z-x) mod 17,000>",
         "valid_operand_values": 17,
-        "exhaustive_input_pairs": cases,
+        "exhaustive_addition_input_pairs": cases,
+        "exhaustive_subtraction_input_pairs": subtraction_cases,
         "qubits": circuit.qubit_count,
         "clean_ancillas": ANCILLA_COUNT,
-        "gate_counts": circuit.gate_counts(),
-        "total_gates": len(circuit.gates),
+        "addition_gate_counts": circuit.gate_counts(),
+        "subtraction_gate_counts": subtract.gate_counts(),
+        "addition_total_gates": len(circuit.gates),
+        "subtraction_total_gates": len(subtract.gates),
         "gate_set": ["X", "CCX"],
-        "construction": "controlled constant increments; Gray-path transpositions; no arithmetic result table",
+        "construction": "controlled constant increments; Gray-path transpositions; subtraction is exact inverse; no arithmetic result table",
         "inverse_restoration_checked": True,
         "scope_limit": "not elliptic-curve point addition, not secp256k1, not a Bitcoin key search",
     }
