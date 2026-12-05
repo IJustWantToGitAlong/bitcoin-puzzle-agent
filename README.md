@@ -5,6 +5,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 ## Bitcoin Puzzle #71
 
 - `scripts/research.py`: monitors the public puzzle catalog.
+- `scripts/cpython_mt19937_reference.py` and `tests/test_cpython_mt19937_reference.py`: independent pure-Python MT19937 reference for CPython integer seeding and `getrandbits(k)` word order, checked against fixed known-answer vectors and the standard-library `random.Random` implementation. Audit/reference only; not a seed scanner or puzzle solver.
 - `scripts/classical_ecdlp_frontier.py` and `reports/classical_ecdlp_frontier.json`: reproduce the exact Lean-checked asymptotic ECDLP crossover arithmetic from the 2026 fast-ecdlp research artifact; this is not practical for 256-bit secp256k1 and does not attack HASH160.
 - `scripts/github_actions_audit.py` and `reports/github_actions_audit.json`: read-only snapshot of the 12 most recent Actions runs, job/step statuses, failed jobs, and artifact metadata; it never dispatches or changes workflows.
 - `scripts/puzzle71_analysis.py`: validates the published address, Base58Check checksum, HASH160, and exact 2^70 interval; writes reproducible analysis reports.
