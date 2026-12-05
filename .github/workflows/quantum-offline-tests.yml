@@ -121,6 +121,8 @@ on:
       - "tests/test_toy_elliptic_curve_oracle.py"
       - "scripts/toy_elliptic_curve_affine_oracle.py"
       - "tests/test_toy_elliptic_curve_affine_oracle.py"
+      - "scripts/reversible_f17_addition.py"
+      - "tests/test_reversible_f17_addition.py"
       - "scripts/toy_eisenstein_point_accumulator.py"
       - "tests/test_toy_eisenstein_point_accumulator.py"
       - "reports/toy_eisenstein_point_accumulator.json"
@@ -320,6 +322,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_toy_elliptic_curve_affine_oracle.py' -v
           python scripts/toy_elliptic_curve_affine_oracle.py --output /tmp/toy_elliptic_curve_affine_oracle.json
+      - name: Test gate-level reversible F17 modular addition
+        run: |
+          python -m unittest discover -s tests -p 'test_reversible_f17_addition.py' -v
+          python scripts/reversible_f17_addition.py --output /tmp/reversible_f17_addition.json
       - name: Test integrated toy Eisenstein QROM and group accumulator
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_point_accumulator.py' -v
