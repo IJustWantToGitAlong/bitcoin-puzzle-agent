@@ -783,19 +783,19 @@ def build_report() -> dict:
             "all_final_phases_global": True,
             "all_internal_ancillas_clean": True,
             "x_qrom": {
-                "rows": len(representatives),
+                "rows": representative["canonical_representatives"],
                 "address_bits": 2 * width,
                 "payload_bits": 2 * field_width,
                 "toffoli": representative["resources"]["x_qrom_toffoli"],
             },
             "y_qrom": {
-                "rows": len(representatives),
+                "rows": representative["canonical_representatives"],
                 "address_bits": 2 * width,
                 "payload_bits": field_width,
                 "toffoli": representative["resources"]["y_qrom_toffoli"],
             },
             "group_qrom": {
-                "rows": len(representatives),
+                "rows": representative["canonical_representatives"],
                 "address_bits": 2 * width,
                 "payload_bits": 2 * group_width + 1,
                 "toffoli": representative["resources"]["group_qrom_toffoli"],
