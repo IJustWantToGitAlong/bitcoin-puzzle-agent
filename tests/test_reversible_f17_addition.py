@@ -4,6 +4,7 @@ from scripts.reversible_f17_addition import (
     ANCILLA_COUNT,
     TOTAL_QUBITS,
     build_f17_modular_addition,
+    build_f17_modular_subtraction,
     pack_state,
     unpack_state,
     validate_circuit,
@@ -21,6 +22,14 @@ class ReversibleF17AdditionTests(unittest.TestCase):
         self.assertTrue(report["inverse_restoration_checked"])
         self.assertEqual(report["qubits"], TOTAL_QUBITS)
         self.assertEqual(report["clean_ancillas"], ANCILLA_COUNT)
+
+    def test_inverse_circuit_performs_exhaustive_subtraction(self) -> None:
+        circuit = build_f17_modular_subtraction()
+        for x in range(17):
+            for z in range(17):
+                output = circuit.apply_basis(pack_state(x, z))
+                self.assertEqual(unpack_state(output), (x, (z - x) % 17, 0))
+                self.assertEqual(circuit.inverse().apply_basis(output), pack_state(x, z))
 
     def test_gate_level_network_uses_only_x_and_ccx(self) -> None:
         self.assertGreater(len(self.circuit.gates), 0)
