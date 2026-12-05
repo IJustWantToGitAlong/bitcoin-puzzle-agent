@@ -4,6 +4,7 @@ from scripts.reversible_f17_addition import (
     ANCILLA_COUNT,
     TOTAL_QUBITS,
     build_f17_modular_addition,
+    build_f17_constant_translation,
     build_f17_modular_subtraction,
     pack_state,
     unpack_state,
@@ -30,6 +31,15 @@ class ReversibleF17AdditionTests(unittest.TestCase):
                 output = circuit.apply_basis(pack_state(x, z))
                 self.assertEqual(unpack_state(output), (x, (z - x) % 17, 0))
                 self.assertEqual(circuit.inverse().apply_basis(output), pack_state(x, z))
+
+    def test_all_constant_translations_exhaustively(self) -> None:
+        for amount in range(17):
+            circuit = build_f17_constant_translation(amount)
+            for z in range(17):
+                initial = pack_state(0, z)
+                output = circuit.apply_basis(initial)
+                self.assertEqual(unpack_state(output), (0, (z + amount) % 17, 0))
+                self.assertEqual(circuit.inverse().apply_basis(output), initial)
 
     def test_gate_level_network_uses_only_x_and_ccx(self) -> None:
         self.assertGreater(len(self.circuit.gates), 0)
