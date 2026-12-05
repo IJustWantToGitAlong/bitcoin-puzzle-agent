@@ -64,3 +64,8 @@ This gives a concrete, historically documented generator family to compare **if*
 No such creator link or root material is known. The address-only target still does not reveal the public point needed for ordinary ECDLP methods. No candidate scalar interval reduction follows from this source archaeology.
 
 No seed scan was run. No key was found. No paid compute, cloud job, or QPU job was used.
+
+
+## Reproducible reference implementation
+
+The repository now includes scripts/armory_legacy_chain_reference.py and tests/test_armory_legacy_chain_reference.py. The implementation follows the source formula: derive the version-1.35a chain code as HMAC-SHA256(HASH256(root_private), ASCII label), then repeatedly compute multiplier = chain_code XOR HASH256(uncompressed_previous_public_key), and multiply the previous private scalar/public point by that multiplier modulo the secp256k1 group order. It includes a fixed root-scalar-1 known-answer sequence and checks private/public-only sequence agreement for three successive children. These are synthetic reference vectors, not original-wallet data or evidence about Puzzle #71.
