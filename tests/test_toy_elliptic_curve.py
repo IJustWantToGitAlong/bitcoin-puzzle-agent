@@ -55,7 +55,7 @@ class ToyEllipticCurveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.curve.discrete_log(self.generator, self.target, order=6)
         with self.assertRaises(ValueError):
-            self.curve.discrete_log(self.generator, (0, 0), order=7)
+            self.curve.discrete_log(self.generator, (0, 2), order=7)
 
     def test_point_order_limit(self) -> None:
         with self.assertRaises(ValueError):
