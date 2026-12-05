@@ -139,6 +139,17 @@ def build_f17_modular_addition() -> ReversibleCircuit:
     return _Builder().build()
 
 
+def build_f17_constant_translation(amount: int) -> ReversibleCircuit:
+    """Build |z,0^8> -> |z+amount mod 17,0^8> using a clean constant addend register."""
+    if not isinstance(amount, int):
+        raise TypeError("amount must be an integer")
+    amount %= 17
+    base = build_f17_modular_addition()
+    prefix = tuple(("X", X_BASE + bit) for bit in range(X_WIDTH) if (amount >> bit) & 1)
+    # The constant is prepared, used as the addend, then unprepared.
+    return ReversibleCircuit(prefix + base.gates + tuple(reversed(prefix)))
+
+
 def build_f17_modular_subtraction() -> ReversibleCircuit:
     """Build |x,z,0^3> -> |x,z-x mod 17,0^3> as the exact inverse of addition."""
     return build_f17_modular_addition().inverse()
@@ -173,6 +184,21 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
             if restored != initial:
                 raise AssertionError(f"inverse failed for x={x}, z={z}")
             cases += 1
+    constant_translation_cases = 0
+    for amount in range(17):
+        translation = build_f17_constant_translation(amount)
+        for z in range(17):
+            initial = pack_state(0, z)
+            output = translation.apply_basis(initial)
+            got_x, got_z, got_ancillas = unpack_state(output)
+            if (got_x, got_z, got_ancillas) != (0, (z + amount) % 17, 0):
+                raise AssertionError(
+                    f"constant translation mismatch for amount={amount}, z={z}: "
+                    f"got {(got_x, got_z, got_ancillas)}"
+                )
+            if translation.inverse().apply_basis(output) != initial:
+                raise AssertionError(f"constant translation inverse failed for amount={amount}, z={z}")
+            constant_translation_cases += 1
     subtract = build_f17_modular_subtraction()
     subtraction_cases = 0
     for x in range(17):
@@ -195,12 +221,14 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
         "valid_operand_values": 17,
         "exhaustive_addition_input_pairs": cases,
         "exhaustive_subtraction_input_pairs": subtraction_cases,
+        "exhaustive_constant_translation_cases": constant_translation_cases,
         "qubits": circuit.qubit_count,
         "clean_ancillas": ANCILLA_COUNT,
         "addition_gate_counts": circuit.gate_counts(),
         "subtraction_gate_counts": subtract.gate_counts(),
         "addition_total_gates": len(circuit.gates),
         "subtraction_total_gates": len(subtract.gates),
+        "constant_translation_gate_counts": build_f17_constant_translation(1).gate_counts(),
         "gate_set": ["X", "CCX"],
         "construction": "controlled constant increments; Gray-path transpositions; subtraction is exact inverse; no arithmetic result table",
         "inverse_restoration_checked": True,
