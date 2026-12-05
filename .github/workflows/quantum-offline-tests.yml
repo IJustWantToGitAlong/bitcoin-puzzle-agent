@@ -116,6 +116,8 @@ on:
       - "docs/paper-eisenstein-phase-oracle.md"
       - "scripts/toy_elliptic_curve.py"
       - "tests/test_toy_elliptic_curve.py"
+      - "scripts/toy_elliptic_curve_oracle.py"
+      - "tests/test_toy_elliptic_curve_oracle.py"
       - "scripts/toy_eisenstein_point_accumulator.py"
       - "tests/test_toy_eisenstein_point_accumulator.py"
       - "reports/toy_eisenstein_point_accumulator.json"
@@ -203,6 +205,8 @@ on:
       - "docs/paper-eisenstein-phase-oracle.md"
       - "scripts/toy_elliptic_curve.py"
       - "tests/test_toy_elliptic_curve.py"
+      - "scripts/toy_elliptic_curve_oracle.py"
+      - "tests/test_toy_elliptic_curve_oracle.py"
       - "scripts/toy_eisenstein_point_accumulator.py"
       - "tests/test_toy_eisenstein_point_accumulator.py"
       - "reports/toy_eisenstein_point_accumulator.json"
@@ -300,6 +304,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_quantum_result_adapter.py' -v
       - name: Test toy elliptic-curve arithmetic and F17 DLP reference
         run: python -m unittest discover -s tests -p 'test_toy_elliptic_curve.py' -v
+      - name: Test reversible toy elliptic-curve subgroup lookup oracle
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_elliptic_curve_oracle.py' -v
+          python scripts/toy_elliptic_curve_oracle.py --output /tmp/toy_elliptic_curve_oracle.json
       - name: Test integrated toy Eisenstein QROM and group accumulator
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_point_accumulator.py' -v
