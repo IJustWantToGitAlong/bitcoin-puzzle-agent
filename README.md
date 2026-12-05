@@ -26,6 +26,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 ## External Bitcoin Puzzle #71 research audit
 
 - `docs/third-party-research-audit-tanakotoshiro-2026-12-05.md`: review of a newly updated archive's mask-transform, PRNG, signature, key-position and historical transaction findings. It records which results could affect a #71 strategy and which remain conditional or non-predictive.
+- `docs/multibit-classic-0518-source-audit-2026-12-05.md`: source-level audit of the April 2014 MultiBit Classic release-preparation snapshot. Bulk key creation is confirmed, but each entry is a fresh `ECKey()` rather than an HD child; exact RNG behavior in its custom bitcoinj fork remains unverified.
 
 - `docs/puzzle71-chain-rule-crosscheck-2026-12-05.md`: cross-check of the 2017 creator-claim post against the 2015/2017/2023 transaction rules; it corroborates the announced redistribution and tenfold density changes but does not identify the wallet, seed, mask, or creator identity.
 
