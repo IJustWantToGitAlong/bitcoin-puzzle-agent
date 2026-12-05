@@ -23,6 +23,10 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - `scripts/odd_signed_window_recode.py`, `tests/test_odd_signed_window_recode.py`, and `reports/odd_signed_window_recode.json`: exhaustively verify centered signed-half-table and odd-only recoding bijections/fixed-offset identities on all 65,536 16-bit windows using a toy cyclic group; no EC circuit or key search.
 - The scheduled workflow runs the metadata verifier and its unit tests. It does not generate or search private keys or sign transactions.
 
+## External Bitcoin Puzzle #71 research audit
+
+- `docs/external-research-audit-2026-12-05.md`: review of recent DLP/quantum papers, AI research efforts, historical deterministic-wallet hypotheses, GPU repositories and live pool evidence. It separates address-only search from public-key ECDLP and sets the next research priorities.
+
 ## IonQ simulator and research credits
 
 - `scripts/ionq_simulator_validation.py`: fixed-backend IonQ simulator-only validation suite (Bell pair, 3-qubit GHZ, and product-state control), with actual job IDs and counts written to JSON. It has no QPU selection or paid fallback.
