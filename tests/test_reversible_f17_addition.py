@@ -5,6 +5,7 @@ from scripts.reversible_f17_addition import (
     TOTAL_QUBITS,
     build_f17_modular_addition,
     build_f17_constant_translation,
+    build_f17_constant_multiply_accumulate,
     build_f17_modular_subtraction,
     pack_state,
     unpack_state,
@@ -40,6 +41,21 @@ class ReversibleF17AdditionTests(unittest.TestCase):
                 output = circuit.apply_basis(initial)
                 self.assertEqual(unpack_state(output), (0, (z + amount) % 17, 0))
                 self.assertEqual(circuit.inverse().apply_basis(output), initial)
+
+    def test_constant_multiply_accumulate_by_three_exhaustively(self) -> None:
+        circuit = build_f17_constant_multiply_accumulate(3)
+        for a in range(17):
+            for z in range(17):
+                initial = pack_state(a, z)
+                output = circuit.apply_basis(initial)
+                self.assertEqual(unpack_state(output), (a, (z + 3 * a) % 17, 0))
+                self.assertEqual(circuit.inverse().apply_basis(output), initial)
+
+    def test_multiply_accumulate_multiplier_reduces_modulo_seventeen(self) -> None:
+        circuit = build_f17_constant_multiply_accumulate(20)
+        for a, z in ((0, 0), (1, 2), (8, 9), (16, 16)):
+            output = circuit.apply_basis(pack_state(a, z))
+            self.assertEqual(unpack_state(output), (a, (z + 3 * a) % 17, 0))
 
     def test_gate_level_network_uses_only_x_and_ccx(self) -> None:
         self.assertGreater(len(self.circuit.gates), 0)
