@@ -118,6 +118,8 @@ on:
       - "tests/test_toy_elliptic_curve.py"
       - "scripts/toy_elliptic_curve_oracle.py"
       - "tests/test_toy_elliptic_curve_oracle.py"
+      - "scripts/toy_elliptic_curve_affine_oracle.py"
+      - "tests/test_toy_elliptic_curve_affine_oracle.py"
       - "scripts/toy_eisenstein_point_accumulator.py"
       - "tests/test_toy_eisenstein_point_accumulator.py"
       - "reports/toy_eisenstein_point_accumulator.json"
@@ -207,6 +209,8 @@ on:
       - "tests/test_toy_elliptic_curve.py"
       - "scripts/toy_elliptic_curve_oracle.py"
       - "tests/test_toy_elliptic_curve_oracle.py"
+      - "scripts/toy_elliptic_curve_affine_oracle.py"
+      - "tests/test_toy_elliptic_curve_affine_oracle.py"
       - "scripts/toy_eisenstein_point_accumulator.py"
       - "tests/test_toy_eisenstein_point_accumulator.py"
       - "reports/toy_eisenstein_point_accumulator.json"
@@ -308,6 +312,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_toy_elliptic_curve_oracle.py' -v
           python scripts/toy_elliptic_curve_oracle.py --output /tmp/toy_elliptic_curve_oracle.json
+      - name: Test reversible toy affine-point output lookup oracle
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_elliptic_curve_affine_oracle.py' -v
+          python scripts/toy_elliptic_curve_affine_oracle.py --output /tmp/toy_elliptic_curve_affine_oracle.json
       - name: Test integrated toy Eisenstein QROM and group accumulator
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_point_accumulator.py' -v
