@@ -116,6 +116,7 @@ on:
       - "docs/paper-eisenstein-phase-oracle.md"
       - "scripts/toy_elliptic_curve.py"
       - "tests/test_toy_elliptic_curve.py"
+      - "tests/test_toy_elliptic_curve_exhaustive.py"
       - "scripts/toy_elliptic_curve_oracle.py"
       - "tests/test_toy_elliptic_curve_oracle.py"
       - "scripts/toy_elliptic_curve_affine_oracle.py"
@@ -207,6 +208,7 @@ on:
       - "docs/paper-eisenstein-phase-oracle.md"
       - "scripts/toy_elliptic_curve.py"
       - "tests/test_toy_elliptic_curve.py"
+      - "tests/test_toy_elliptic_curve_exhaustive.py"
       - "scripts/toy_elliptic_curve_oracle.py"
       - "tests/test_toy_elliptic_curve_oracle.py"
       - "scripts/toy_elliptic_curve_affine_oracle.py"
@@ -308,6 +310,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_quantum_result_adapter.py' -v
       - name: Test toy elliptic-curve arithmetic and F17 DLP reference
         run: python -m unittest discover -s tests -p 'test_toy_elliptic_curve.py' -v
+      - name: Exhaustively test F17 elliptic-curve group law and exceptional cases
+        run: python -m unittest discover -s tests -p 'test_toy_elliptic_curve_exhaustive.py' -v
       - name: Test reversible toy elliptic-curve subgroup lookup oracle
         run: |
           python -m unittest discover -s tests -p 'test_toy_elliptic_curve_oracle.py' -v
