@@ -12,6 +12,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - `scripts/grover_query_estimator.py` and `scripts/grover_toy_simulator.py`: ideal query counts and small generic state-vector simulation (not a cryptographic oracle).
 - `scripts/puzzle71_grover_oracle_component_sensitivity.py` and `reports/puzzle71_grover_oracle_component_sensitivity.json`: updated literature-based point-addition and HASH160 component sensitivities, with correctness caveats.
 - `docs/toy-elliptic-curve-dlp-bridge.md`: specifies a checkable F17 elliptic-curve DLP example (curve, prime-order point, multiples, and known-answer target) and distinguishes it from the existing multiplicative-group Shor demonstrations; arithmetic baseline only, not a quantum circuit or Bitcoin attack.
+- `scripts/toy_elliptic_curve.py` and `tests/test_toy_elliptic_curve.py`: standard-library-only finite-field point arithmetic, scalar multiplication, point-order verification, and an exhaustive F17 known-answer DLP test; classical toy reference only.
 - `scripts/odd_signed_window_recode.py`, `tests/test_odd_signed_window_recode.py`, and `reports/odd_signed_window_recode.json`: exhaustively verify centered signed-half-table and odd-only recoding bijections/fixed-offset identities on all 65,536 16-bit windows using a toy cyclic group; no EC circuit or key search.
 - The scheduled workflow runs the metadata verifier and its unit tests. It does not generate or search private keys or sign transactions.
 
