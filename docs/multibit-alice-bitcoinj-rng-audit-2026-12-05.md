@@ -25,10 +25,10 @@ This closes the narrow source-inspection gap enough to downgrade the specific th
 5. SparkBit's README independently says its bitcoinj base is MultiBit 0.5.18's `bcj-0.11.2-mb-alice` branch:
    https://github.com/coinspark/sparkbit/blob/18c45bafc7b7aa213e7a54e0afd8fb4b60a75df8/README.md
 
-6. The KeepKey Maven repository metadata records the `0.11.2-MB-ALICE` binary and source JAR artifacts, with repository metadata dated 24 April 2014. The source JAR itself has not yet been downloaded and hash-verified:
-   https://github.com/keepkey/mbhd-maven/tree/aa95e0a2?tab=readme-ov-file
+6. The KeepKey Maven repository metadata for `0.11.2-MB-ALICE` is dated 24 April 2014 and records the POM and binary JAR. It does **not** list a sources JAR for this exact version; an earlier `0.11.1-MB-ALICE` metadata record does list a sources JAR, but that is not the version MultiBit 0.5.18 pins:
+   https://github.com/keepkey/mbhd-maven/blob/aa95e0a3d6ef0097aaaf006074810cca95f770c8/releases/com/google/bitcoinj/0.11.2-MB-ALICE/_remote.repositories
 
-**Provenance limit:** the vendored source copy is a strong lineage match, but its outer GitHub commit is dated after the January 2015 Puzzle funding transaction. The SparkBit statement and 2014 Maven artifact metadata strengthen the connection to the named MultiBit fork, but this audit does not claim a cryptographic or byte-for-byte identity proof against the original Google Code branch. Recovering and hashing the archived 2014 source JAR remains the best final provenance check.
+**Provenance limit:** the vendored source copy is a strong lineage match, but its outer GitHub commit is dated after the January 2015 Puzzle funding transaction. The SparkBit statement and 2014 Maven artifact metadata strengthen the connection to the named MultiBit fork, but this audit does not claim a cryptographic or byte-for-byte identity proof against the original Google Code branch. The exact 0.11.2 source JAR has not been located in the inspected Maven archive; recovering the original Google Code branch or another contemporaneous source snapshot remains the best final provenance check.
 
 ## RNG implementation in the recovered fork
 
