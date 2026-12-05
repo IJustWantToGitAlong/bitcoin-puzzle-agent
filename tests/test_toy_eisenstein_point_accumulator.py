@@ -57,6 +57,17 @@ class EisensteinPointAccumulatorTests(unittest.TestCase):
         self.assertTrue(result["group_qrom_payloads_uncomputed"])
         self.assertTrue(result["inverse_restores_raw_residues"])
 
+    def test_payload_measurement_dot_returns_scalar_outcome_parity(self):
+        from toy_eisenstein_point_accumulator import _Dot
+
+        # A measurement outcome mask is either zero or all lanes. The
+        # descriptor truth table needs the scalar outcome bit, not that mask.
+        dot = _Dot([0b1111, 0, 0b1111])
+        self.assertEqual(dot(0b001), 1)
+        self.assertEqual(dot(0b010), 0)
+        self.assertEqual(dot(0b101), 0)
+        self.assertEqual(dot(0b111), 0)
+
     def test_phase_diagnostics_report_mismatches_after_lane_31(self):
         from toy_eisenstein_point_accumulator import _phase_alignment
 
