@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - "scripts/research.py"
+      - "scripts/cpython_mt19937_reference.py"
+      - "tests/test_cpython_mt19937_reference.py"
       - "scripts/ibm_quantum_budget.py"
       - "tests/test_ibm_quantum_budget.py"
       - "reports/ibm_quantum_budget.json"
@@ -121,6 +123,9 @@ jobs:
 
       - name: Run research check
         run: python scripts/research.py
+
+      - name: Verify CPython MT19937 seed and getrandbits compatibility
+        run: python -m unittest discover -s tests -p 'test_cpython_mt19937_reference.py' -v
  
       - name: Test fail-closed IBM QPU budget and test-environment isolation
         run: python -m unittest discover -s tests -p 'test_ibm_quantum_budget.py' -v
