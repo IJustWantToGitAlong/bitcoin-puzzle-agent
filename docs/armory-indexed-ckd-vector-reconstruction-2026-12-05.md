@@ -56,3 +56,8 @@ The older 2012 upstream CryptoECDSA::ComputeChainedPrivateKey/PublicKey routines
 ## Puzzle #71 impact
 
 This verifies an old Armory indexed deterministic-wallet algorithm, not a Puzzle #71 creator relationship. No creator-linked root, chain code, branch, index, or mask has been identified. The Puzzle #71 candidate interval is not narrowed, and no scan was run.
+
+
+## Production-wallet qualification
+
+This indexed ChildKeyDeriv vector is from an experimental historical newwallet branch, not evidence that released legacy Armory wallets used this indexed scheme. Armory's July 2013 production-wallet description and October 2016 developer clarification identify the released legacy wallet's algorithm as sequential previous-key chaining, separate from this indexed branch. See docs/armory-production-chain-provenance-2026-12-05.md. The indexed reconstruction is retained as a precisely verified historical experiment only.
