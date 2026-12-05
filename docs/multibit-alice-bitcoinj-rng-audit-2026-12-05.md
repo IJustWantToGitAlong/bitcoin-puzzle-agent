@@ -19,6 +19,8 @@ This closes the narrow source-inspection gap enough to downgrade the specific th
 3. A full nested copy of the fork exists in `citp/TwoFactorBtcWallet` under `jimburton618-bitcoinj-coinbase-tx/`. Its parent repository commit `909daab94f359d3d038dec7ce2ccffe214ca117c` is dated 8 March 2015:
    https://github.com/citp/TwoFactorBtcWallet/commit/909daab94f359d3d038dec7ce2ccffe214ca117c
 
+   **Timestamp caveat:** inspection of that commit's diff shows it changes only the outer `README.md`; it does not add or modify the nested bitcoinj source files. Therefore 8 March 2015 is the date of the inspected repository snapshot, **not** a proven introduction date for `ECKey.java`. The source file's own first-appearance commit/history has not yet been established. Do not use this outer commit date as evidence that the exact source existed before or after the 15 January 2015 Puzzle transaction.
+
 4. The nested parent POM declares `com.google:bitcoinj-parent:0.11.2-MB-ALICE`, and its child POM declares Bouncy Castle `bcprov-jdk15on:1.51`:
    https://github.com/citp/TwoFactorBtcWallet/blob/909daab94f359d3d038dec7ce2ccffe214ca117c/jimburton618-bitcoinj-coinbase-tx/pom.xml
 
