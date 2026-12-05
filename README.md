@@ -44,6 +44,9 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 
 - `docs/external-research-audit-2026-12-05.md`: review of recent DLP/quantum papers, AI research efforts, historical deterministic-wallet hypotheses, GPU repositories and live pool evidence. It separates address-only search from public-key ECDLP and sets the next research priorities.
 
+- `docs/puzzle71-status-and-claim-signal-audit-2026-12-05.md`: dated Puzzle #71 chain-status and pool-dashboard snapshot, plus triage of an unverified “key found” claim. No key or verifiable proof was found.
+- `docs/btcpuzzle-info-solo-pool-review-2026-12-05.md`: review of btcpuzzle.info's solo range pool, full-reward terms, free-access/entry-fee conditions, local key-encryption options, and hardware gates. No account, token, client, or scan was started.
+
 ## IonQ simulator and research credits
 
 - `scripts/ionq_simulator_validation.py`: fixed-backend IonQ simulator-only validation suite (Bell pair, 3-qubit GHZ, and product-state control), with actual job IDs and counts written to JSON. It has no QPU selection or paid fallback.
