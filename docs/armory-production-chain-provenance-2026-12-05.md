@@ -69,3 +69,8 @@ No seed scan was run. No key was found. No paid compute, cloud job, or QPU job w
 ## Reproducible reference implementation
 
 The repository now includes scripts/armory_legacy_chain_reference.py and tests/test_armory_legacy_chain_reference.py. The implementation follows the source formula: derive the version-1.35a chain code as HMAC-SHA256(HASH256(root_private), ASCII label), then repeatedly compute multiplier = chain_code XOR HASH256(uncompressed_previous_public_key), and multiply the previous private scalar/public point by that multiplier modulo the secp256k1 group order. It includes a fixed root-scalar-1 known-answer sequence and checks private/public-only sequence agreement for three successive children. These are synthetic reference vectors, not original-wallet data or evidence about Puzzle #71.
+
+
+## Range compatibility check
+
+The ordinary Armory chain formula does not itself explain a key intentionally constrained to Puzzle #71's 71-bit interval. If a child scalar were distributed like a random secp256k1 scalar, the chance of landing in the interval [2^70, 2^71-1] is 2^70 / n, approximately 1.02e-56 (about 2^-186) per child. Therefore an Armory-origin hypothesis would still need a separately evidenced range-forcing or masking step. No such creator-linked transform has been identified.
