@@ -244,50 +244,14 @@ class _Dot:
         bit = 0
         while value:
             if value & 1:
-                parity ^= self.masks[bit]
+                # Each measurement outcome is shared across the simulated
+                # lanes, so its mask encodes a scalar outcome bit (0 or 1).
+                # Return scalar parity here; lane-specific data is supplied
+                # by the caller's descriptor when the truth table is expanded.
+                parity ^= int(self.masks[bit] != 0)
             value >>= 1
             bit += 1
         return parity
-
-
-def _lane_aware_deferred_phase_mask(
-    records: list, inputs: list[tuple[int, int, int]]
-) -> int:
-    """Build a lane mask from scalar carry dots and bit-sliced payload dots."""
-    mask = 0
-    for lane, (key, sign, unit) in enumerate(inputs):
-        parity = 0
-        for dot, value_function in records:
-            value = dot(value_function(key, sign, unit))
-            if isinstance(dot, _Dot):
-                parity ^= (value >> lane) & 1
-            else:
-                parity ^= value
-        if parity:
-            mask |= 1 << lane
-    return mask
-
-
-def _lane_aware_deferred_phase_value(
-    records: list, inputs: list[tuple[int, int, int]],
-    key: int, sign: int, unit: int
-) -> int:
-    """Return the descriptor's scalar phase, sampling its repeated lane group."""
-    lane = next(
-        (index for index, item in enumerate(inputs)
-         if item == (key, sign, unit)),
-        None,
-    )
-    if lane is None:
-        return 0
-    parity = 0
-    for dot, value_function in records:
-        value = dot(value_function(key, sign, unit))
-        if isinstance(dot, _Dot):
-            parity ^= (value >> lane) & 1
-        else:
-            parity ^= value
-    return parity
 
 
 def _phase_alignment(mask: int, expected: int, all_lanes: int) -> dict:
@@ -396,7 +360,7 @@ def run_case(
     selection_measurements = circuit.measurements - selection_measurements_start
     freed_nonzero_by_stage["select_mcarry"] = circuit.freed_nonzero
     phase_after_select = circuit.phase_mask
-    expected_after_select = _lane_aware_deferred_phase_mask(records, inputs)
+    expected_after_select = _deferred_phase_mask(records, inputs)
     phase_alignment_by_stage = {
         "after_select_mcarry": _phase_alignment(
             phase_after_select, expected_after_select, circuit.all_lanes
@@ -444,7 +408,7 @@ def run_case(
     db_masks = [circuit.measure_x(wire) for wire in db]
     records.append((_Dot(db_masks), residual_value))
     phase_after_db = circuit.phase_mask
-    expected_after_db = _lane_aware_deferred_phase_mask(records, inputs)
+    expected_after_db = _deferred_phase_mask(records, inputs)
     phase_alignment_by_stage["after_Db_measurement"] = _phase_alignment(
         phase_after_db, expected_after_db, circuit.all_lanes
     )
@@ -596,7 +560,7 @@ def run_case(
     dx_masks = [circuit.measure_x(wire) for wire in dx]
     records.append((_Dot(dx_masks), selected_x_value))
     phase_after_dx = circuit.phase_mask
-    expected_after_dx = _lane_aware_deferred_phase_mask(records, inputs)
+    expected_after_dx = _deferred_phase_mask(records, inputs)
     phase_alignment_by_stage["after_Dx_measurement"] = _phase_alignment(
         phase_after_dx, expected_after_dx, circuit.all_lanes
     )
@@ -606,7 +570,7 @@ def run_case(
 
     phase_before = circuit.phase_mask
     phase_before_global = phase_before in (0, circuit.all_lanes)
-    expected_correction = _lane_aware_deferred_phase_mask(records, inputs)
+    expected_correction = _deferred_phase_mask(records, inputs)
     phase_alignment_by_stage["before_combined_oracle"] = _phase_alignment(
         phase_before, expected_correction, circuit.all_lanes
     )
@@ -615,9 +579,7 @@ def run_case(
         key = representative_index.get(tuple(pair))
         if key is None:
             return 0
-        return _lane_aware_deferred_phase_value(
-            records, inputs, key, sign_value, unit
-        )
+        return _deferred_phase_value(records, key, sign_value, unit)
 
     phase_stats = paper_phase_oracle(
         circuit, xa, xb, sign, j0, j1, width, phase_function
