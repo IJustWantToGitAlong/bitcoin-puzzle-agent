@@ -51,6 +51,16 @@ class ReversibleF17AdditionTests(unittest.TestCase):
                 self.assertEqual(unpack_state(output), (a, (z + 3 * a) % 17, 0))
                 self.assertEqual(circuit.inverse().apply_basis(output), initial)
 
+    def test_all_constant_multipliers_compute_products_exhaustively(self) -> None:
+        # With z=0, multiply-accumulate yields the product c*a mod 17.
+        for multiplier in range(17):
+            circuit = build_f17_constant_multiply_accumulate(multiplier)
+            for a in range(17):
+                initial = pack_state(a, 0)
+                output = circuit.apply_basis(initial)
+                self.assertEqual(unpack_state(output), (a, (multiplier * a) % 17, 0))
+                self.assertEqual(circuit.inverse().apply_basis(output), initial)
+
     def test_multiply_accumulate_multiplier_reduces_modulo_seventeen(self) -> None:
         circuit = build_f17_constant_multiply_accumulate(20)
         for a, z in ((0, 0), (1, 2), (8, 9), (16, 16)):
