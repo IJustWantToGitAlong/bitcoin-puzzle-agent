@@ -25,6 +25,8 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 
 ## External Bitcoin Puzzle #71 research audit
 
+- `docs/puzzle71-chain-rule-crosscheck-2026-12-05.md`: cross-check of the 2017 creator-claim post against the 2015/2017/2023 transaction rules; it corroborates the announced redistribution and tenfold density changes but does not identify the wallet, seed, mask, or creator identity.
+
 - `docs/external-research-audit-2026-12-05.md`: review of recent DLP/quantum papers, AI research efforts, historical deterministic-wallet hypotheses, GPU repositories and live pool evidence. It separates address-only search from public-key ECDLP and sets the next research priorities.
 
 ## IonQ simulator and research credits
