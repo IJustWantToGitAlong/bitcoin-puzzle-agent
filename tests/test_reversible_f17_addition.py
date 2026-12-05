@@ -18,7 +18,7 @@ class ReversibleF17AdditionTests(unittest.TestCase):
 
     def test_exhaustive_valid_addition_and_inverse(self) -> None:
         report = validate_circuit(self.circuit)
-        self.assertEqual(report["exhaustive_input_pairs"], 17 * 17)
+        self.assertEqual(report["exhaustive_addition_input_pairs"], 17 * 17)
         self.assertTrue(report["inverse_restoration_checked"])
         self.assertEqual(report["qubits"], TOTAL_QUBITS)
         self.assertEqual(report["clean_ancillas"], ANCILLA_COUNT)
