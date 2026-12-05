@@ -66,3 +66,20 @@ Before accepting credits, review the current Research Credits terms and access a
 - IonQ Quantum Cloud and simulator access: https://www.ionq.com/quantum-cloud
 - IonQ Research Credits Program: https://ionq.com/programs/research-credits/call-for-proposals
 - IonQ Qiskit integration example: https://github.com/ionq/ionq-core
+
+
+## Current official application and contract review — 5 December 2026
+
+The live IonQ application page currently states that eligibility is limited to verifiable researchers/teachers from a government research or accredited academic institution. It requires an organization name and a link to the applicant's profile at that institution; a faculty directory page or similar is preferred. This does not resolve the applicant's unaffiliated status, despite the 4 December email saying independent researchers may apply under the same criteria. The applicant's clarification email remains unanswered. Do not invent an institutional affiliation or submit an application until IonQ explains the correct route.
+
+The current Research Credits Terms and Conditions state that credits are valid only for educational and non-commercial uses. They also state that use for commercial purposes can void the credit and make the user liable for credits used. Because this research aims at a public Bitcoin puzzle prize, whether IonQ considers that use non-commercial needs written clarification before applying or using credits.
+
+The current Access Agreement says the customer retains ownership of Customer Data, while granting IonQ a non-exclusive, worldwide, royalty-free, fully paid license to use that data in providing the services. It also restricts disclosure of benchmark/evaluation results without prior written consent and requires prior written consent before publishing results of compute services. The application separately requires agreement to a permission allowing IonQ and its cloud partners to use project details in marketing materials. These terms do not expressly settle ownership of any independently won puzzle prize; do not infer that they do. Ask IonQ to confirm in writing that the user's independent methods, code, findings, and any prize remain the user's, and whether public release of relevant results is permitted.
+
+No application has been submitted, no terms have been accepted, no credits have been awarded, and no hardware job has been authorized. Do not create a paid job, use a cloud partner, or rely on a credit balance as a substitute for an explicit no-charge billing path.
+
+Current official pages:
+- Application: https://ionq.com/programs/research-credits/application
+- Call for Proposals: https://www.ionq.com/programs/research-credits/call-for-proposals
+- Terms and Conditions: https://www.ionq.com/programs/research-credits/terms-and-conditions
+- Access Agreement: https://www.ionq.com/programs/research-credits/access-agreement
