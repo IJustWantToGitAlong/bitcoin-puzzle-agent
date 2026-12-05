@@ -268,6 +268,28 @@ def _lane_aware_deferred_phase_mask(
     return mask
 
 
+def _lane_aware_deferred_phase_value(
+    records: list, inputs: list[tuple[int, int, int]],
+    key: int, sign: int, unit: int
+) -> int:
+    """Return the descriptor's scalar phase, sampling its repeated lane group."""
+    lane = next(
+        (index for index, item in enumerate(inputs)
+         if item == (key, sign, unit)),
+        None,
+    )
+    if lane is None:
+        return 0
+    parity = 0
+    for dot, value_function in records:
+        value = dot(value_function(key, sign, unit))
+        if isinstance(dot, _Dot):
+            parity ^= (value >> lane) & 1
+        else:
+            parity ^= value
+    return parity
+
+
 def _phase_alignment(mask: int, expected: int, all_lanes: int) -> dict:
     difference = mask ^ expected
     return {
@@ -593,7 +615,9 @@ def run_case(
         key = representative_index.get(tuple(pair))
         if key is None:
             return 0
-        return _deferred_phase_value(records, key, sign_value, unit)
+        return _lane_aware_deferred_phase_value(
+            records, inputs, key, sign_value, unit
+        )
 
     phase_stats = paper_phase_oracle(
         circuit, xa, xb, sign, j0, j1, width, phase_function
