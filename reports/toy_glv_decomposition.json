@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-01T20:20:01.396351+00:00",
+  "generated_utc": "2026-12-05T17:26:09.341380+00:00",
   "classification": "exhaustive toy-curve GLV identity checks and classical joint-multiplication operation counts; no secp256k1 scalar enumeration, no key search, no QPU",
   "method": {
     "curves": "y^2 = x^3 + b over small prime fields with prime group order q congruent to 1 mod 3",

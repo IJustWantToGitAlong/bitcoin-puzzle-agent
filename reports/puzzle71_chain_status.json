@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-01T20:19:46.408552+00:00",
+  "checked_utc": "2026-12-05T17:25:57.056074+00:00",
   "status": "ok",
   "source": "mempool.space public address API",
   "source_url": "https://mempool.space/api/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
   "address": "1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
   "address_type": "mainnet P2PKH",
   "chain_stats": {
-    "funded_txo_count": 74,
-    "funded_txo_sum": 710197406,
+    "funded_txo_count": 75,
+    "funded_txo_sum": 710198116,
     "spent_txo_count": 0,
     "spent_txo_sum": 0,
-    "tx_count": 74
+    "tx_count": 75
   },
   "mempool_stats": {
     "funded_txo_count": 0,
@@ -20,8 +20,8 @@
     "spent_txo_sum": 0,
     "tx_count": 0
   },
-  "confirmed_balance_sats": 710197406,
-  "confirmed_balance_btc": "7.10197406",
+  "confirmed_balance_sats": 710198116,
+  "confirmed_balance_btc": "7.10198116",
   "mempool_balance_delta_sats": 0,
   "address_spend_reveals_public_key": false,
   "address_spend_reveal_state": "no_spend_seen",
