@@ -1,83 +1,74 @@
-# Armory primary-source archaeology: 2012 CKD vector versus classic chain derivation — 2026-12-05
+# Armory primary-source archaeology: indexed ChildKeyDeriv and classic chaining — 2026-12-05
 
 ## Executive result
 
-The original Armory developer gist is now directly inspected, not merely referenced by a secondary report. It is dated **2012-04-27 21:19 UTC** and publishes an extended-key private/public derivation-tree test with 13 passing private/public equality checks, zero-based child indices, external/internal branches, and large-index cases.
+The 2012 indexed Armory derivation vector has now been independently reconstructed against the original author's published outputs. A standard-library-only implementation reproduces **all 13 private scalars and chain codes** in Alan Reiner's gist, and an independent public-only walk reproduces all 13 corresponding public points.
 
-However, the exact upstream implementation behind the gist's `HDWalletCrypto().ChildKeyDeriv` was **not recovered** from the official Armory repository. This is an important evidence distinction: the gist proves a working API/test and its outputs, but does not show the CKD formula itself. A separate upstream Armory C++ routine called `CryptoECDSA::ComputeChainedPrivateKey/PublicKey` exists in a 2012 source commit. It uses a different, index-free chain-multiplier construction and must not be conflated with the gist's indexed `ChildKeyDeriv`.
+The formula is therefore verified against the primary vector output, even though the historical C++ implementation file itself has not yet been recovered. Alan's March 1, 2013 BitcoinTalk post directly links his C++/Crypto++ ChildKeyDeriv function in the then-existing newwallet branch and describes it as his BIP32 implementation. That historical branch is no longer listed in the upstream repository and the link now returns 404.
 
-No Armory-to-Puzzle #71 linkage was found. No seed or candidate scan was run.
+No Armory-to-Puzzle #71 creator linkage was found. No seed or candidate scan was run.
 
 ## Primary gist: exact observable evidence
 
-- Author account: Alan Reiner (`etotheipi`).
+- Author account: Alan Reiner (etotheipi).
 - Gist: https://gist.github.com/etotheipi/2513316
-- File: `ckd_output.txt`, “Child Key Derivation Test Vector(s)”.
+- File: ckd_output.txt, titled “Child Key Derivation Test Vector(s)”.
 - Gist creation timestamp: **2012-04-27 21:19 UTC**.
-- The gist says the same sequences should be generated in private-key and public-key space and should produce the same addresses.
-- Root test input: private scalar `aa` repeated 32 bytes; 65-byte uncompressed public point beginning `04 6a04ab98...`; chain code `dd` repeated 32 bytes.
-- Tree includes `M/0`, `M/1`, external/internal branches `M/0/0`, `M/0/1`, address children 0, 1, 2, and `M/1/1/4095`, `M/1/1/4294967295`.
-- The output records 13 `___PASSED___` private/public equality checks and publishes child private scalars, compressed public keys, chain codes, and fingerprints.
-- The gist explicitly displays BE32 indices: 5 → `00000005`, 4095 → `00000fff`. Its test calls `HDW_CHAIN_EXTERNAL` and `HDW_CHAIN_INTERNAL`, with external branch 0 and internal branch 1 inferred from the path/output.
+- Root test input: private scalar aa repeated 32 bytes; 65-byte uncompressed public point beginning 04 6a04ab98...; chain code dd repeated 32 bytes.
+- The gist calls HDWalletCrypto().ChildKeyDeriv over 13 paths and publishes private scalars, compressed public keys, chain codes, and 13 private/public equality checks.
+- Paths include M/0, M/1, external/internal branches M/0/0 and M/0/1, six address children, and M/1/1/4095 plus M/1/1/4294967295.
+- The gist explicitly displays BE32 indices: 5 -> 00000005 and 4095 -> 00000fff.
 
-The page and contents are directly inspectable here: https://gist.github.com/etotheipi/2513316
+The original vector output is directly inspectable at https://gist.github.com/etotheipi/2513316.
 
-## Separate upstream Armory source recovered (not the gist CKD implementation)
+## Historical source pointer from Alan Reiner
+
+On March 1, 2013, Alan Reiner posted in the BitcoinTalk discussion “BIP32 (Hierarchical Deterministic Wallets) code available in Java” that his C++ implementation using Crypto++ was linked as the ChildKeyDeriv function. The post identifies it as the core of his BIP32 implementation and points to:
+
+https://github.com/etotheipi/BitcoinArmory/blob/newwallet/cppForSwig/EncryptionUtils.cpp
+
+Discussion: https://bitcointalk.org/index.php?topic=147452.0
+
+The newwallet branch is no longer present in the currently accessible upstream branch list. The historical post is primary provenance for the link and author attribution, but it is not a substitute for reading the deleted C++ source. The exact historical file remains a retrieval target.
+
+## Independently verified indexed formula
+
+For parent point P, parent scalar k, 32-byte chain code c, and uint32 child index i:
+
+1. Serialize the parent point as the 65-byte uncompressed SEC public key: 04 || X32 || Y32.
+2. Compute I = HMAC-SHA512(key=c, message=uncompressed_parent_pubkey || BE32(i)).
+3. Split I into 32-byte halves IL and IR.
+4. Child private scalar: k_child = IL * k mod secp256k1_order.
+5. Child public point: P_child = IL * P.
+6. Child chain code: c_child = IR.
+
+This is not standard BIP32's additive child-scalar rule. The HMAC message also uses the uncompressed 65-byte parent key in these vectors.
+
+The new reference implementation and tests are:
+
+- scripts/armory_ckd_reference.py
+- tests/test_armory_ckd_reference.py
+- docs/armory-indexed-ckd-vector-reconstruction-2026-12-05.md
+
+The tests assert exact private scalar and chain-code equality for all 13 published paths and private/public derivation equality for all 13. The first child M/0 matches private scalar c677f7e86462f30d... and chain code 38f8418a58c4519c....
+
+## Separate older upstream Armory routine — not the indexed gist CKD
 
 Official repository: https://github.com/etotheipi/BitcoinArmory
 
-- Upstream commit: `4ec1fd831613d3757ffb0132564628a0f2993e47`
-- Commit date: **2012-04-04 04:28:50 UTC**
-- File: `cppForSwig/EncryptionUtils.cpp`
-- Blob SHA-1: `d1ac59de10e7ab5bdf766d2b7ace82465e0f9c40`
-- Header: `cppForSwig/EncryptionUtils.h`
-- Header blob SHA-1: `a361eb2c4110943b274ed500656b57e25a94cf4c`
+- Upstream commit: 4ec1fd831613d3757ffb0132564628a0f2993e47
+- Commit date: 2012-04-04 04:28:50 UTC
+- File: cppForSwig/EncryptionUtils.cpp
+- Blob SHA-1: d1ac59de10e7ab5bdf766d2b7ace82465e0f9c40
+- Header blob SHA-1: a361eb2c4110943b274ed500656b57e25a94cf4c
 - Pinned source URL: https://github.com/etotheipi/BitcoinArmory/blob/4ec1fd831613d3757ffb0132564628a0f2993e47/cppForSwig/EncryptionUtils.cpp
 
-That source exposes two distinct routines:
+That source exposes CryptoECDSA::ComputeChainedPrivateKey and ComputeChainedPublicKey. They derive a multiplier from chain code XOR the HASH256 of the parent public key, then multiply the parent scalar or point. These routines take no child index and are not the same API as the gist's HDWalletCrypto().ChildKeyDeriv(extended_key, index).
 
-1. `CryptoECDSA::ComputeChainedPrivateKey(parent_priv, chain_code, parent_pub)`
-   - If no public key is supplied, it computes the parent public key.
-   - It forms a 32-byte multiplier by XORing the supplied chain code with `binPubKey.getHash256()`.
-   - It parses the multiplier and parent scalar as unsigned big-endian integers.
-   - It returns `multiplier × parent_scalar mod secp256k1_order`.
-
-2. `CryptoECDSA::ComputeChainedPublicKey(parent_pub, chain_code)`
-   - It derives the same multiplier from chain code XOR public-key hash.
-   - It multiplies the parent elliptic-curve point by that multiplier and serializes the resulting public key.
-
-This is a public/private-consistent deterministic chain operation. The method takes no child index and is not the same API as the gist's `HDWalletCrypto().ChildKeyDeriv(extended_key, index)`.
-
-## Formula discrepancy / unresolved provenance
-
-The independent vector-lock implementation in https://github.com/lutfiEmre/bitcoin-puzzle-71-research/blob/main/ARMORY_VECTOR_LOCK.md attributes the gist outputs to:
-
-`I = HMAC-SHA512(chain, uncompressed_pubkey || BE32(index))`,
-`k_child = IL × k_parent mod n`.
-
-That formula is plausible and its authors report a byte-for-byte self-test against the gist's private-key output. But the exact original `HDWalletCrypto::ChildKeyDeriv` implementation source has not been located in the official upstream tree inspected here. The separate 2012 `CryptoECDSA::ComputeChained*` methods do not establish that formula.
-
-I also performed a limited formula sanity check using the gist's stated root vector and the 2012 source's chain-XOR-HASH256 multiplier: it does not reproduce the gist's published `M/0` private scalar. This is consistent with the APIs being distinct; it is not evidence that either source is defective.
-
-Therefore:
-- Do not cite the `ComputeChained*` routine as the implementation of the gist's `ChildKeyDeriv`.
-- Do not state that the HMAC-SHA512 formula is proven by primary upstream implementation source yet.
-- Keep the published gist vector as primary output evidence and the HMAC formula as a secondary, independently reproduced interpretation pending exact implementation provenance.
-
-## What remains unknown
-
-1. The exact source file/commit implementing `HDWalletCrypto::ChildKeyDeriv` for the 2012 gist.
-2. Whether it was in an unmerged branch, an external C++/SWIG dependency, a transient build artifact, or another source tree.
-3. Whether any version of either Armory deterministic scheme was used by the Puzzle #71 creator.
-4. The creator's root private key, chain code, branch/index mapping, and masking transformation.
-
-## Next retrieval route
-
-- Inspect forks or historical source archives containing `HDWalletCrypto` or `ChildKeyDeriv`, but require a pinned pre-2015 source commit and exact file hash before claiming formula provenance.
-- Check the Armory repository's historical build scripts/SWIG inputs and release source archives for generated or externally linked crypto modules.
-- Keep the gist vector and the older `ComputeChained*` routine as separate generator hypotheses.
-- Require a creator-linked root key/chain code or contemporaneous derivation artifact before any candidate derivation or scan.
+Do not conflate the two deterministic schemes.
 
 ## Puzzle #71 impact
 
-**No candidate-space reduction.** The target remains address-only and the full interval remains `[2^70, 2^71-1]`. Neither the gist nor the separate Armory source identifies the creator's wallet or mask. No key was found, no scan was run, and no paid compute or QPU job was used.
+This establishes that Armory had a deterministic, indexed, public/private-consistent child-key tree by April 2012, and that its published vector is reproducible. It does **not** establish that the Puzzle #71 creator used Armory, identify a root scalar or chain code for the puzzle, reveal the creator's mask, or narrow the Puzzle #71 interval.
+
+No candidate scan was run. No key was found. No paid compute, cloud job, or QPU job was used.
