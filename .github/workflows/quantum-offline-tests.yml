@@ -125,7 +125,11 @@ on:
       - "tests/test_reversible_f17_addition.py"
       - "scripts/reversible_f17_multiplication.py"
       - "tests/test_reversible_f17_multiplication.py"
+      - "scripts/armory_ckd_reference.py"
+      - "tests/test_armory_ckd_reference.py"
       - "scripts/toy_eisenstein_point_accumulator.py"
+      - "scripts/armory_ckd_reference.py"
+      - "tests/test_armory_ckd_reference.py"
       - "tests/test_toy_eisenstein_point_accumulator.py"
       - "reports/toy_eisenstein_point_accumulator.json"
       - "docs/toy-eisenstein-point-accumulator.md"
@@ -332,6 +336,8 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_multiplication.py' -v
           python scripts/reversible_f17_multiplication.py --output /tmp/reversible_f17_multiplication.json
+      - name: Test Armory indexed CKD reference vectors
+        run: python -m unittest discover -s tests -p 'test_armory_ckd_reference.py' -v
       - name: Test integrated toy Eisenstein QROM and group accumulator
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_point_accumulator.py' -v
