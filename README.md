@@ -17,6 +17,9 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - `docs/reversible-toy-elliptic-curve-oracle.md`: register encoding, verification scope, and limitations for the reversible toy EC oracle.
 - `scripts/toy_elliptic_curve_affine_oracle.py` and `tests/test_toy_elliptic_curve_affine_oracle.py`: reversible lookup oracle whose output is affine (x,y) plus an infinity flag; 384 basis cases and inverse uncomputation are checked. The table is classically precomputed; this is not affine point-addition arithmetic.
 - `docs/reversible-toy-elliptic-curve-affine-oracle.md`: documents the affine output encoding and the distinction between a reversible lookup and a true arithmetic circuit.
+- `scripts/reversible_f17_addition.py` and `tests/test_reversible_f17_addition.py`: gate-level reversible F17 addition, subtraction, constant translations, and constant multiply-accumulate; exhaustive small-field basis checks.
+- `scripts/reversible_f17_multiplication.py` and `tests/test_reversible_f17_multiplication.py`: gate-level variable multiply-accumulate `z <- z + a*b mod 17`, built from binary-weighted controlled adders with X/CCX decomposition; 289 product pairs, clean ancillas, and inverse checks.
+- `docs/reversible-f17-variable-multiplication.md`: register map, gate counts, CI verification, and explicit limits of the F17 multiplication prototype.
 - `scripts/odd_signed_window_recode.py`, `tests/test_odd_signed_window_recode.py`, and `reports/odd_signed_window_recode.json`: exhaustively verify centered signed-half-table and odd-only recoding bijections/fixed-offset identities on all 65,536 16-bit windows using a toy cyclic group; no EC circuit or key search.
 - The scheduled workflow runs the metadata verifier and its unit tests. It does not generate or search private keys or sign transactions.
 
