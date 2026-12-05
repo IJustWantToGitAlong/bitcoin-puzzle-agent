@@ -1,0 +1,48 @@
+import unittest
+
+from scripts.reversible_f17_addition import (
+    ANCILLA_COUNT,
+    TOTAL_QUBITS,
+    build_f17_modular_addition,
+    pack_state,
+    unpack_state,
+    validate_circuit,
+)
+
+
+class ReversibleF17AdditionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.circuit = build_f17_modular_addition()
+
+    def test_exhaustive_valid_addition_and_inverse(self) -> None:
+        report = validate_circuit(self.circuit)
+        self.assertEqual(report["exhaustive_input_pairs"], 17 * 17)
+        self.assertTrue(report["inverse_restoration_checked"])
+        self.assertEqual(report["qubits"], TOTAL_QUBITS)
+        self.assertEqual(report["clean_ancillas"], ANCILLA_COUNT)
+
+    def test_gate_level_network_uses_only_x_and_ccx(self) -> None:
+        self.assertGreater(len(self.circuit.gates), 0)
+        self.assertEqual(
+            {gate[0] for gate in self.circuit.gates},
+            {"X", "CCX"},
+        )
+
+    def test_input_registers_preserved_and_workspace_clean(self) -> None:
+        for x, z in ((0, 0), (16, 16), (1, 16), (8, 9), (3, 14)):
+            output = self.circuit.apply_basis(pack_state(x, z))
+            self.assertEqual(unpack_state(output), (x, (x + z) % 17, 0))
+
+    def test_invalid_z_encodings_are_fixed(self) -> None:
+        # The circuit's explicitly chosen extension leaves z=17..31 fixed.
+        # The valid x register remains unchanged; this is not field arithmetic
+        # on invalid encodings.
+        for x in range(17):
+            for z in range(17, 32):
+                output = self.circuit.apply_basis(pack_state(x, z))
+                self.assertEqual(unpack_state(output), (x, z, 0))
+
+
+if __name__ == "__main__":
+    unittest.main()
