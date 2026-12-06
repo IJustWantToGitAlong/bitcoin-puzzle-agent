@@ -1,7 +1,7 @@
 """Reversible F13 modular inverse XOR oracle built from arithmetic MAC blocks.
 
-For canonical x in F_13, implements |x,z,0^...> -> |x,z+inv(x) mod 13,0^...>,
-with inv(0)=0 as a totalized convention. Powers are computed by reversible
+For canonical x,z in F_13, implements |x,z,0^...> -> |x,z+inv(x) mod 13,0^...>,
+with inv(0)=0 as a totalized convention. The final update is modular addition, Powers are computed by reversible
 multiply-accumulate blocks, copied into the output, then uncomputed. No
 lookup table is used. This is an arithmetic primitive, not yet an affine
 elliptic-curve point adder.
@@ -12,8 +12,9 @@ from collections import Counter
 from dataclasses import dataclass
 
 from scripts.reversible_f13_arithmetic import (
+    ADD_A, ADD_QUBITS, ADD_WORK, ADD_Z,
     MUL_A, MUL_B, MUL_QUBITS, MUL_SCRATCH, MUL_WORK, MUL_Z,
-    build_f13_multiply_accumulate,
+    build_f13_modular_addition, build_f13_multiply_accumulate,
 )
 
 FIELD = 13
@@ -93,8 +94,26 @@ def _mapped_mac_gates(a_base: int, b_base: int, z_base: int) -> tuple[Gate, ...]
     return tuple(mapped)
 
 
+def _mapped_modular_addition_gates(addend_base: int, accumulator_base: int) -> tuple[Gate, ...]:
+    primitive = build_f13_modular_addition()
+    mapping = {
+        **{ADD_A + i: addend_base + i for i in range(WIDTH)},
+        **{ADD_Z + i: accumulator_base + i for i in range(WIDTH)},
+        **{ADD_WORK + i: WORK_BASE + i for i in range(2)},
+    }
+    mapped = []
+    for gate in primitive.gates:
+        if gate[0] == "X":
+            mapped.append(("X", mapping[gate[1]]))
+        elif gate[0] == "CX":
+            mapped.append(("CX", mapping[gate[1]], mapping[gate[2]]))
+        else:
+            mapped.append(("CCX", mapping[gate[1]], mapping[gate[2]], mapping[gate[3]]))
+    return tuple(mapped)
+
+
 def build_f13_modular_inverse() -> ReversibleCircuit:
-    """Build an inverse-translation oracle using x^11 and Fermat's theorem."""
+    """Build |x,z> -> |x,z+inv(x) mod 13> using x^11 and Fermat's theorem."""
     # x^2, x^4, x^8, x^10, x^11. For x=0 the same network returns zero.
     stages = (
         (X_BASE, X_BASE, R2_BASE),
@@ -104,9 +123,9 @@ def build_f13_modular_inverse() -> ReversibleCircuit:
         (R10_BASE, X_BASE, R11_BASE),
     )
     forward = tuple(g for a, b, z in stages for g in _mapped_mac_gates(a, b, z))
-    copy = tuple(("CX", R11_BASE + bit, OUT_BASE + bit) for bit in range(WIDTH))
+    add_inverse_to_output = _mapped_modular_addition_gates(R11_BASE, OUT_BASE)
     inverse = tuple(reversed(forward))
-    return ReversibleCircuit(forward + copy + inverse)
+    return ReversibleCircuit(forward + add_inverse_to_output + inverse)
 
 
 def pack_state(x: int, output: int = 0) -> int:
@@ -152,7 +171,7 @@ def validate_inverse() -> dict[str, object]:
         "all_output_patterns_correct": True,
         "full_inverse_restores_all_inputs": True,
         "lookup_table_used": False,
-        "construction": "five reversible multiply-accumulate stages for x^2,x^4,x^8,x^10,x^11; copy result; reverse all stages",
+        "construction": "five reversible multiply-accumulate stages for x^2,x^4,x^8,x^10,x^11; modularly add result to output; reverse all stages",
         "qubits": circuit.qubit_count,
         "gate_counts": circuit.gate_counts(),
         "total_gates": len(circuit.gates),
