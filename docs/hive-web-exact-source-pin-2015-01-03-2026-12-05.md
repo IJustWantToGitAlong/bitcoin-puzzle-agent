@@ -202,3 +202,17 @@ Therefore:
 - Link from creator account to Hive Web/Wei Lu: **NO EVIDENCE**.
 
 This reinforces the need to keep the Hive lead as a historically plausible implementation candidate, not a creator attribution. Do not use the forum statement to infer the exact wallet or enumerate seeds.
+
+
+## Follow-on recovery attempt: exact bip32-utils 0.0.1 archive
+
+A further provenance check compared the npm version chronology with the package's public source/CI history:
+
+- The package version-history index lists `0.0.1` as published 2014-08-19, confirming the version existed before the puzzle funding cutoff: https://licenses.dev/v/npm/bip32-utils
+- The bitcoinjs/bip32-utils repository's Coveralls project page says the repository was added to Coveralls on 2014-10-05 and exposes historical CI branches/builds beginning at 0.0.13; the visible version branches include 0.0.13, 0.0.14, and 0.0.15, but no 0.0.1 branch: https://coveralls.io/github/bitcoinjs/bip32-utils
+- GitHub code search across the accessible public index did not locate a separately preserved 0.0.1 source copy. The current GitHub repository search result and its accessible source history still lead to later package code, not a verifiable 0.0.1 snapshot.
+- Direct retrieval attempts against the npm registry, unpkg, and jsDelivr endpoints were inaccessible in this research environment; this is an access limitation, not evidence that the tarball is missing or invalid.
+
+This is a bounded negative result. It narrows the public-source trail but does not establish that 0.0.1 behaved differently from 0.0.13, nor that it behaved the same. The 0.0.13 sequential-index implementation remains an adjacent-version clue only. Exact 0.0.1 chain implementation, package integrity hash, and dependency tarball remain **UNVERIFIED**.
+
+The next useful path is an independently archived npm metadata/tarball copy (for example, a dated package cache, Software Heritage snapshot, or a reproducible archived Hive build artifact). Until one is recovered, do not claim exact package internals.
