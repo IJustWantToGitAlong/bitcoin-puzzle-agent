@@ -411,6 +411,8 @@ jobs:
           python scripts/reversible_f17_branch_selectors.py --output /tmp/reversible_f17_branch_selectors.json
       - name: Test reversible F13 arithmetic for W=2 Eisenstein curve
         run: python -m unittest discover -s tests -p 'test_reversible_f13_arithmetic.py' -v
+      - name: Test reversible F13 Fermat modular inverse
+        run: python -m unittest discover -s tests -p 'test_reversible_f13_modular_inverse.py' -v
       - name: Test composed reversible F17 point addition across the complete toy group
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_composed_addition.py' -v
