@@ -71,3 +71,28 @@ References:
 - The client as a source of consecutive deterministic private keys for Puzzle #71: NO EVIDENCE.
 
 The next recovery route remains exact historical archives, original release tarballs, dated mirrors, or authenticated repository snapshots. Do not infer v2 behavior from 3.x/4.x code. If no verifiable 2.0.0 source can be recovered, close this branch as a networking dependency rather than a demonstrated wallet-generator candidate.
+
+## Adjacent historical check: BX v2 random-number policy (dated 2014-12-11)
+
+A dated Bitcoin Explorer wiki revision titled "Random Numbers" (edited 2014-12-11, immediately before the v2.0.0 release) says the old SX pattern of commands internally invoking a pseudo-random generator was deliberately removed because weak RNG use could create cryptographic weakness. It says BX commands requiring randomness instead accept that value as an argument; the `seed` command was the convenience exception and the only command that generated randomness. The page gives a default/minimum seed length of 128 bits and an example `bx seed 256`.
+
+This is a significant negative result for a simple "BX v2 generated a long sequence of wallet keys from an internal weak PRNG" theory: the documented v2 design moved randomness responsibility to the caller for commands that needed it. The `seed` command remains an avenue worth understanding, but a single entropy-generation command is not evidence of an indexed deterministic wallet or a sequence of consecutive private keys. It also does not establish the entropy quality of every historical build or platform.
+
+Primary dated source:
+- https://github.com/libbitcoin/libbitcoin-explorer/wiki/Random-Numbers/1d49c0343805230ce82fd4c834945cd9d40e1887
+
+Current official documentation explains that the former `pseudo_random`/later `maybe_random` helper was not guaranteed to be cryptographically random and was intended for ephemeral values, not wallet seeds; it also notes a historical MinGW `std::random_device` implementation that seeded MT with a fixed value. This is useful context, but the current page's explanation is not by itself proof of the exact implementation in the December 2014 v2.0.0 binary:
+- https://libbitcoin.org/architecture/system/crypto.html
+
+A developer interview also describes the SX-to-BX change as removing implicit computer-sourced randomness from commands and consolidating seed generation into an explicit command. This is corroborative retrospective context, not a substitute for the dated v2 wiki:
+- https://bitcoin-takeover.com/transcripts/eric-voskuil-libbitcoin-bitcoin-culture/
+
+### Revised assessment
+
+- BX v2.0-era policy discouraged implicit PRNG use by key/crypto commands: VERIFIED by dated project wiki.
+- The `bx seed` convenience command generated entropy on request: VERIFIED by same wiki.
+- Exact 2014 implementation and entropy source behind `bx seed`: NOT YET VERIFIED in this report.
+- BX v2 as a deterministic indexed wallet-key generator: NO EVIDENCE.
+- BX v2's internal pseudo-random sequence as a Puzzle #71 source: DOWNGRADED; no evidence that the relevant key-generation commands consumed such a sequence internally.
+
+Do not test candidate seeds or PRNG outputs from this finding. The next bounded check is to recover the exact v2.0.0 source for the `seed` command and its entropy implementation, then close this line if it only generates caller-supplied entropy without a deterministic wallet sequence.
