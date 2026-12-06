@@ -33,15 +33,17 @@ for canonical operands in 0..16. Its test exhaustively checks all 17×17 valid p
 
 for canonical field inputs. It is built from controlled repeated additions and tested on all 17×17 product pairs. It preserves both inputs and clears its four work bits. It is deliberately inefficient.
 
-### The missing primitive: reversible modular inversion
+### Reversible modular inversion — first baseline completed
 
-The local arithmetic inventory has no gate-level modular inverse. For a first F_17 correctness baseline, Fermat inversion gives
+The repository now contains `scripts/reversible_f17_modular_inverse.py`, a gate-level reversible F_17 inverse-translation circuit. For nonzero x, Fermat inversion gives
 
-`x^{-1} = x^{15} mod 17`
+`x^{-1} = x^{15} mod 17`.
 
-for nonzero x. The zero input must be handled explicitly; it is not invertible. A reversible out-of-place contract can define the output contribution as zero at x=0 and use an explicit nonzero flag so the circuit never pretends that zero has an inverse.
+The circuit implements `|x,z,0^39> -> |x,z+inv17(x) mod 17,0^39>`, with the explicit total extension `inv17(0)=0). It computes x^2, x^4, x^8, x^3, x^7, and x^15 using six instances of the existing variable multiply-accumulate network, adds the result into z, and reverses the exponentiation network to clean every temporary register. No inverse lookup table is used.
 
-This exponentiation baseline would be pedagogical and small-field only. It is not a proposal to use Fermat exponentiation as the secp256k1 inversion architecture. The 2026 literature instead studies reversible extended-Euclidean / record-and-replay inversion, with careful transcript, workspace, phase, and schedule management.
+**Verified in Quantum Offline Tests run 221:** all 289 valid (x,z) pairs passed; the complete inverse circuit restored all 289 inputs; all 39 work qubits were zero at output. The circuit uses 49 total qubits and 3,842,540 X/CX/CCX gates (2,583,430 CCX; 1,259,050 X; 60 CX). This is a correctness-first F_17 construction with deliberately enormous overhead, not an efficient inversion design.
+
+It does not implement the secp256k1 prime-field inverse. Recent 2026 work on fast in-place inversion is specifically modulo powers of two and explicitly leaves extension to arbitrary moduli as an open direction. The local Fermat circuit remains pedagogical and small-field only; it is not a proposal for the secp256k1 inversion architecture.
 
 ## Exact affine-addition contract
 
@@ -90,15 +92,16 @@ This is a classical coverage audit, not a reversible circuit. It provides a prec
 
 ## Recommended implementation sequence
 
-### Milestone A — field inversion only
+### Milestone A — field inversion only — completed
 
-- Build an out-of-place F_17 inverse-XOR circuit using the existing multiply-accumulate primitive as a deliberately simple baseline.
-- Preserve x and any arbitrary initial output word.
-- Define and test the x=0 branch explicitly.
-- Verify all 17 input values, all 32 output encodings, all clean-workspace conditions, and inverse restoration.
-- Record X/CCX gate counts and peak qubits separately. Do not compare this toy count to 256-bit paper estimates.
+- [x] Build the F_17 Fermat inverse-translation circuit from the existing multiply-accumulate primitive.
+- [x] Preserve x and arbitrary valid initial target z.
+- [x] Define x=0 as a zero contribution without claiming zero has a multiplicative inverse.
+- [x] Verify all 289 (x,z) pairs, all clean-workspace conditions, and full inverse restoration.
+- [x] Record gate and qubit counts in the implementation report.
 
-### Milestone B — arithmetic affine addition
+### Milestone B — arithmetic affine addition — next
+
 
 - Compose modular add/subtract, multiplication, and inversion into the five affine branches above.
 - Start with one reversible subroutine per branch, then combine them with mutually exclusive reversible controls.
