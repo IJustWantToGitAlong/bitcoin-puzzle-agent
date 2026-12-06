@@ -16,20 +16,37 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from scripts.reversible_f17_addition import (
-    ANCILLA_BASE as ADD_ANCILLA_BASE,
-    X_BASE,
-    Z_BASE,
-    build_f17_modular_addition,
-)
-from scripts.reversible_f17_multiplication import (
-    A_BASE,
-    ADD_ANCILLA_BASE as MULT_ANCILLA_BASE,
-    B_BASE,
-    SCRATCH,
-    Z_BASE as MULT_Z_BASE,
-    build_f17_variable_multiply_accumulate,
-)
+try:
+    from scripts.reversible_f17_addition import (
+        ANCILLA_BASE as ADD_ANCILLA_BASE,
+        X_BASE,
+        Z_BASE,
+        build_f17_modular_addition,
+    )
+    from scripts.reversible_f17_multiplication import (
+        A_BASE,
+        ADD_ANCILLA_BASE as MULT_ANCILLA_BASE,
+        B_BASE,
+        SCRATCH,
+        Z_BASE as MULT_Z_BASE,
+        build_f17_variable_multiply_accumulate,
+    )
+except ModuleNotFoundError:
+    # Direct execution places scripts/, not the repository root, on sys.path.
+    from reversible_f17_addition import (
+        ANCILLA_BASE as ADD_ANCILLA_BASE,
+        X_BASE,
+        Z_BASE,
+        build_f17_modular_addition,
+    )
+    from reversible_f17_multiplication import (
+        A_BASE,
+        ADD_ANCILLA_BASE as MULT_ANCILLA_BASE,
+        B_BASE,
+        SCRATCH,
+        Z_BASE as MULT_Z_BASE,
+        build_f17_variable_multiply_accumulate,
+    )
 
 FIELD = 17
 X_REG = 0
