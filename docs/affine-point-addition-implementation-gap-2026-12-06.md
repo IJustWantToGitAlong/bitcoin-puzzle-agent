@@ -1,0 +1,128 @@
+# Affine point-addition implementation gap and research plan — 2026-12-06
+
+## Executive finding
+
+The repository has meaningful reversible arithmetic building blocks, but it does **not** yet contain a reversible affine elliptic-curve point-addition arithmetic circuit.
+
+The existing artifacts occupy three distinct levels:
+
+| Artifact | What it really implements | What it does not implement |
+|---|---|---|
+| `scripts/reversible_f17_addition.py` | Gate-level in-place modular addition over F_17; valid inputs are exhaustively checked | Multiplication, inversion, or EC point addition |
+| `scripts/reversible_f17_multiplication.py` | Gate-level variable multiply-accumulate over F_17, built from controlled repeated additions | Modular inversion or EC point addition |
+| `scripts/toy_elliptic_curve_affine_oracle.py` | Reversible XOR lookup of precomputed affine outputs for 64 (u,v) pairs | Arithmetic derivation of the output points |
+| `scripts/toy_eisenstein_point_accumulator.py` | Integrated toy Eisenstein conversion/QROM/phase cleanup plus a reversible cyclic-group-index accumulator | Reversible affine-coordinate point addition; affine addition is only a classical cross-check |
+
+The existing tests are valuable and should remain. The distinction is important: a reversible lookup of a precomputed point is a valid reversible oracle, but it does not demonstrate that the circuit computes elliptic-curve addition from field arithmetic.
+
+## Local arithmetic inventory
+
+### F_17 adder
+
+`reversible_f17_addition.py` implements
+
+`|x,z,0^3> -> |x,(z+x) mod 17,0^3>`
+
+for canonical operands in 0..16. Its test exhaustively checks all 17×17 valid pairs, inverse restoration, constant translations, constant multiply-accumulate, and fixed invalid-output behavior. The implementation uses a transposition network and X/CCX gates. It is a correctness baseline, not an efficient arithmetic architecture.
+
+### F_17 multiplier
+
+`reversible_f17_multiplication.py` implements
+
+`|a,b,z,0000> -> |a,b,(z+a*b) mod 17,0000>`
+
+for canonical field inputs. It is built from controlled repeated additions and tested on all 17×17 product pairs. It preserves both inputs and clears its four work bits. It is deliberately inefficient.
+
+### The missing primitive: reversible modular inversion
+
+The local arithmetic inventory has no gate-level modular inverse. For a first F_17 correctness baseline, Fermat inversion gives
+
+`x^{-1} = x^{15} mod 17`
+
+for nonzero x. The zero input must be handled explicitly; it is not invertible. A reversible out-of-place contract can define the output contribution as zero at x=0 and use an explicit nonzero flag so the circuit never pretends that zero has an inverse.
+
+This exponentiation baseline would be pedagogical and small-field only. It is not a proposal to use Fermat exponentiation as the secp256k1 inversion architecture. The 2026 literature instead studies reversible extended-Euclidean / record-and-replay inversion, with careful transcript, workspace, phase, and schedule management.
+
+## Exact affine-addition contract
+
+Use the existing F_17 curve
+
+`E: y^2 = x^3 + x + 4 (mod 17)`
+
+with all 14 group elements, including infinity and the order-two point (3,0). The existing classical exhaustive tests already check all 14×14 ordered point pairs and all 14×14×14 associativity triples.
+
+The first arithmetic-circuit interface should be an out-of-place XOR oracle:
+
+`|P>|Q>|Z=0>|work=0> -> |P>|Q>|Z XOR encode(P+Q)>|work=0>`
+
+The point encoding must use canonical five-bit x and y fields plus an explicit infinity flag. Inputs P and Q remain unchanged. The output target may begin in any bit pattern, so the circuit must XOR the encoded result rather than overwrite it. All work registers must return to zero. The exact inverse must restore every tested basis state.
+
+For finite points, the arithmetic branches are:
+
+1. **Distinct x coordinates:** `lambda=(y2-y1)/(x2-x1)`.
+2. **Doubling:** when P=Q and y1 is nonzero, `lambda=(3*x1^2+1)/(2*y1)`.
+3. **Inverse pair:** when x1=x2 and y1+y2=0, the result is infinity.
+4. **Order-two doubling:** y1=0 and P=Q, so the result is infinity.
+5. **Identity:** if either input is infinity, return the other input.
+
+For the ordinary finite branch:
+
+`x3=lambda^2-x1-x2 mod 17`
+
+`y3=lambda*(x1-x3)-y1 mod 17`
+
+The implementation must not attempt to invert a zero denominator. Branch flags, denominator-zero detection, and exceptional-point handling must themselves be reversible and uncomputed.
+
+## Recommended implementation sequence
+
+### Milestone A — field inversion only
+
+- Build an out-of-place F_17 inverse-XOR circuit using the existing multiply-accumulate primitive as a deliberately simple baseline.
+- Preserve x and any arbitrary initial output word.
+- Define and test the x=0 branch explicitly.
+- Verify all 17 input values, all 32 output encodings, all clean-workspace conditions, and inverse restoration.
+- Record X/CCX/CCX counts and peak qubits separately. Do not compare this toy count to 256-bit paper estimates.
+
+### Milestone B — arithmetic affine addition
+
+- Compose modular add/subtract, multiplication, and inversion into the five affine branches above.
+- Start with one reversible subroutine per branch, then combine them with mutually exclusive reversible controls.
+- Test all 14×14 ordered point pairs and multiple arbitrary output-register patterns.
+- Include the 14 identity cases, all inverse pairs, every doubling, and the order-two doubling.
+- Assert exact output encoding, unchanged input registers, clean ancillas, and inverse restoration. A correct classical point result alone is insufficient.
+
+### Milestone C — integrate with Eisenstein selection
+
+- Only after Milestone B is exact, replace the cyclic group-index accumulator in the integrated experiment with the affine-coordinate circuit.
+- Keep the existing scalar-index accumulator as an independent cross-check.
+- Do not measure/uncompute x/y payloads until the new affine arithmetic has a proven cleanup and phase-correction contract.
+- Expand width only after W=2 and W=3 exhaustive tests pass under forced and seeded measurement branches.
+
+## External circuit research: what is safe to borrow
+
+### Luo et al., arXiv:2607.13816v3
+
+The versioned arXiv record (v3, revised 5 September 2026) reports 835 logical qubits for secp256k1, an overall ECDLP Toffoli complexity of `1056 n^3/log2(n) + O(n^2)`, and modular inversion using `229 n^2 + O(n log n)` Toffolis with `2n + 6 floor(log2 n) + O(1)` logical qubits. The v3 version identifier matters: older v2 summaries contain different coefficients (1008 and 217), while cached HTML for the unversioned page can show older text. Use the explicit v3 abstract as the versioned citation. These are paper resource estimates, not physical-QPU execution or a Puzzle #71 oracle.
+
+### Long et al., arXiv:2609.28882 and evidence release v1.4.0
+
+The technical companion studies record-and-replay EEA point-addition circuits and a windowed interface. Its separate targeted repair reports 1,419 qubits and 1,356,324.32985 mean executed Toffolis, with zero observed failures in 100,000 fresh cases. However, the same release explicitly says this is not all-input correctness: six supported schedule-counterexample points fail all 48 tested output lanes; exact denominator walks require 1,135 and 1,239 rounds, beyond the 768-round schedule; denominator 1 also violates the stated intermediate width margin.
+
+Therefore:
+- Measurement-based QROM cleanup and explicit phase accounting are relevant techniques to study.
+- The reported approximate 768-round schedule is **not** a correctness template to copy.
+- Zero failures in a random sample do not override retained supported-input counterexamples.
+- Their resource points are single-call point-addition components, not a complete Shor computation and not a direct estimate for the address-only Puzzle #71 target.
+
+## Why this is still not a Puzzle #71 attack
+
+Puzzle #71 publishes a P2PKH HASH160 target, not a secp256k1 public point. A Shor ECDLP point-addition circuit expects a public curve point. This toy work is about learning how to construct and verify arithmetic primitives; it does not derive the missing public point, reduce the 2^70 address-only search interval, or produce a candidate key.
+
+No candidate scan, paid compute, QPU job, cloud job, or pool participation is part of this plan.
+
+## Primary references
+
+- Luo et al., [arXiv:2607.13816v3](https://arxiv.org/abs/2607.13816v3), especially its versioned abstract and resource table.
+- Long et al., [arXiv:2609.28882](https://arxiv.org/abs/2609.28882), especially Sections 6.4–6.6 and Appendix 0.D.
+- ECDSA.Fail evidence [release v1.4.0](https://github.com/jieyilong/ecdsafail-circuit-evidence/releases/tag/v1.4.0), including experiments 10, 12, and 14.
+- Local baseline: `scripts/reversible_f17_addition.py`, `scripts/reversible_f17_multiplication.py`, `scripts/toy_elliptic_curve.py`, `tests/test_toy_elliptic_curve_exhaustive.py`, and `scripts/toy_elliptic_curve_affine_oracle.py`.
