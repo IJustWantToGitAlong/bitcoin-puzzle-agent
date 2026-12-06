@@ -585,10 +585,26 @@ def run_case(
         circuit, xa, xb, sign, j0, j1, width, phase_function
     )
     actual_correction = circuit.phase_mask ^ phase_before
-    phase_oracle_matches = (
-        (actual_correction ^ expected_correction) in (0, circuit.all_lanes)
-    )
+    phase_oracle_difference = actual_correction ^ expected_correction
+    phase_oracle_matches = phase_oracle_difference in (0, circuit.all_lanes)
     phase_after_oracle_global = circuit.phase_mask in (0, circuit.all_lanes)
+    phase_oracle_mismatch_lanes = [
+        lane for lane in range(lanes)
+        if (phase_oracle_difference >> lane) & 1
+    ]
+    phase_oracle_mismatch_examples = [
+        {
+            "lane": lane,
+            "raw_pair": list(lane_data[lane][0]),
+            "accumulator_in": lane_data[lane][1],
+            "canonical_representative": list(representatives[inputs[lane][0]]),
+            "sign": inputs[lane][1],
+            "unit": inputs[lane][2],
+            "expected_phase": (expected_correction >> lane) & 1,
+            "actual_phase": (actual_correction >> lane) & 1,
+        }
+        for lane in phase_oracle_mismatch_lanes[:20]
+    ]
     freed_nonzero_by_stage["combined_phase_oracle"] = circuit.freed_nonzero
 
     conversion_inverse_start = circuit.toffoli
@@ -610,6 +626,10 @@ def run_case(
         "expected_persistent_live_qubits": input_live,
         "freed_nonzero_by_stage": freed_nonzero_by_stage,
         "phase_alignment_by_stage": phase_alignment_by_stage,
+        "phase_oracle_alignment": _phase_alignment(
+            actual_correction, expected_correction, circuit.all_lanes
+        ),
+        "phase_oracle_mismatch_examples": phase_oracle_mismatch_examples,
         "residual_raw_mismatch_count": sum(
             1 for lane, (key, sign_value, unit) in enumerate(inputs)
             if selected_residual_x[lane] != residual_value(key, sign_value, unit)
