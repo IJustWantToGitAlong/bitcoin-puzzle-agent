@@ -112,3 +112,4 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 ## Safety and interpretation
 
 The quantum experiments characterize small-device quantum correlations; they do not solve the Bitcoin puzzle. The Bitcoin research workflow validates public challenge metadata only. No private keys are stored, and no transactions are constructed or signed.
+- `docs/reversible-f17-to-eisenstein-integration-boundary-2026-12-06.md`: audits why the completed F17 point-addition oracle cannot be directly inserted into the Eisenstein accumulator (different fields, curves, group orders, state encodings, and phase models) and defines the correct W=2 F_13/q=19 reversible affine-adder and phase-integration milestones.
