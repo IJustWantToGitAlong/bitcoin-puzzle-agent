@@ -43,3 +43,17 @@ The only defensible next historical action is to locate and hash a dated pre-201
 - No Puzzle #71 scan was run.
 - No paid service or cloud compute was used.
 - No private key or seed material was collected.
+
+## Additional external-claim check: Electrum is not uniquely implied by the date
+
+A newly surfaced third-party Puzzle #71 analysis asserts that the creator's wording and funding date make Electrum 1.9.x "the only widely used sequential-key wallet" available on 2015-01-15. That exclusivity claim is too strong and is not supported by the historical record reviewed here.
+
+- Hive Web was officially launched on 2014-06-24. Contemporary CoinDesk coverage says it supported BIP32 and BIP39; a June 27 review describes it as an HD/BIP32 wallet. Sources: https://www.coindesk.com/markets/2014/06/24/hive-adds-litecoin-support-with-new-web-wallet and https://www.coindesk.com/markets/2014/06/27/how-hives-new-web-wallet-attacks-bitcoin-adoption-roadblocks.
+- Hive's own 2014 FAQ says its 12-word mnemonic is the recovery mechanism and explicitly describes BIP39 plus BIP32 sequential child-key derivation. Source: https://github-wiki-see.page/m/hivewallet/hive-js/wiki/Hive-Web-FAQ.
+- Hive's January 3, 2015 application source (12 days before puzzle funding) independently pins the BIP39 seed flow and account paths `m/0'/0` and `m/0'/1`. The exact dependency/API mismatch and absent deployment bundle are documented in `docs/hive-web-exact-source-pin-2015-01-03-2026-12-05.md`; this makes a working production deployment uncertain, but does not make the BIP32 wallet family historically unavailable.
+- Bitcoin Explorer v2.0.0 (released 2014-12-14) also shipped BIP32 master and indexed child derivation, verified from its exact source and tests in `docs/libbitcoin-explorer-v2-hd-wallet-source-audit-2026-12-05.md`.
+- Armory's indexed experimental CKD source and its separate released sequential chain, plus other HD wallet projects, are separately audited in this repository. Their relevance is historical capability, not proof of use by the puzzle creator.
+
+**Correction to the external exclusivity claim:** Electrum 1.9.x remains a viable historical candidate, and its legacy sequence implementation is pinned in this repository. But the date and phrase "consecutive keys from a deterministic wallet" do not uniquely identify Electrum. At least Hive Web's public product and libbitcoin Explorer's BIP32 implementation existed before the cutoff; whether any particular candidate was actually used by the creator remains unknown. The creator's statement does not name Electrum, a wallet family, a version, a seed, or a path.
+
+This is a candidate-universe correction only. It does not produce a new key relation, narrow the unknown mask transform, or justify mnemonic guessing or a Puzzle #71 scan.
