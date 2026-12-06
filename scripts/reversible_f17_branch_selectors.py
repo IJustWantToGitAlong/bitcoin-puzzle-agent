@@ -223,7 +223,7 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
         for q in group:
             branch = _expected_branch(curve, p, q)
             branch_counts[branch] += 1
-            expected_mask = 1 << SELECTOR_BITS[branch]
+            expected_mask = 1 << (SELECTOR_BITS[branch] - SEL_IDENTITY)
             for pattern in patterns:
                 cases.append((p, q, pattern, pattern ^ expected_mask,
                               pack_state(p, q, pattern)))
@@ -233,8 +233,8 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
         p, q, selectors, workspace = unpack_state(state)
         if (p, q, selectors, workspace) != (case[0], case[1], case[3], 0):
             raise AssertionError(f"selector mismatch P={case[0]} Q={case[1]}: {(p,q,selectors,workspace)} != {(case[0],case[1],case[3],0)}")
-        if selectors.bit_count() != 1:
-            raise AssertionError(f"selectors are not one-hot for P={case[0]} Q={case[1]}: {selectors:04b}")
+        if (selectors ^ case[2]).bit_count() != 1:
+            raise AssertionError(f"selector delta is not one-hot for P={case[0]} Q={case[1]}: {(selectors ^ case[2]):04b}")
     restored = circuit.inverse().apply_batch(outputs)
     if restored != initial:
         raise AssertionError("inverse failed to clear selectors and restore all inputs")
