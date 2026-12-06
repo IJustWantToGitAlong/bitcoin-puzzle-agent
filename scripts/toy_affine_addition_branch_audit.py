@@ -176,7 +176,15 @@ def main() -> None:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
-    if not all(report["verification"].values()):
+    checks = report["verification"]
+    boolean_checks_pass = all(
+        value for value in checks.values() if type(value) is bool
+    )
+    counters_match = (
+        checks["regular_inverse_attempts"] == 156
+        and checks["zero_denominator_inverse_attempts"] == 0
+    )
+    if not boolean_checks_pass or not counters_match:
         raise SystemExit("F17 affine branch audit failed")
 
 
