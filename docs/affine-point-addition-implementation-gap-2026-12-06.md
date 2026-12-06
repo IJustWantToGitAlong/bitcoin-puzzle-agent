@@ -108,9 +108,9 @@ This is a classical coverage audit, not a reversible circuit. It provides a prec
 - [x] Verify all 144 ordered finite point pairs with distinct x, each under three arbitrary output-register patterns (432 basis cases); all 88 work qubits clean and all 432 full-inverse restorations passed in CI run 222.
 - [x] Implement ordinary finite-point doubling with denominator 2*y, numerator 3*x^2+1, and the F17 Fermat inverse.
 - [x] Verify all 12 finite points with y != 0 under three arbitrary output patterns (36 cases); all 98 work qubits clean and all 36 full-inverse restorations passed in CI run 223.
-- [ ] Implement the y=0 order-two point (3,0) doubling-to-infinity branch and verify all other affine points are unaffected.
-- [ ] Implement inverse-pair addition to infinity for distinct points with equal x.
-- [ ] Implement identity-input handling.
+- [x] Implement the y=0 order-two point (3,0) doubling-to-infinity branch; all 13 affine points × 3 output patterns (39 cases) and inverse restoration passed run 227.
+- [x] Implement the equal-x inverse-pair predicate x1=x2 and y1+y2=0 mod 17; all 169 ordered finite point pairs × 3 output patterns (507 cases), including all 13 exceptional ordered pairs, and inverse restoration passed run 227.
+- [ ] Implement identity-input handling for O+P, P+O, and O+O under canonical infinity encoding.
 - [ ] Combine all branches under mutually exclusive reversible controls and test all 14×14 ordered group pairs.
 - [ ] Assert exact output encoding, unchanged input registers, clean ancillas, and inverse restoration. A correct classical point result alone is insufficient.
 
