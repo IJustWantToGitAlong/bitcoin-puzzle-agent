@@ -66,8 +66,10 @@ def _map_gate(gate: Gate, mapping: Sequence[int]) -> Gate:
 
 def _apply_gates(wires: list[int], gates: Sequence[Gate],
                  mapping: Sequence[int], lane_mask: int,
-                 reverse: bool = False) -> None:
-    indices: Iterable[int] = range(len(gates) - 1, -1, -1) if reverse else range(len(gates))
+                 reverse: bool = False, start: int = 0,
+                 stop: int | None = None) -> None:
+    end = len(gates) if stop is None else stop
+    indices: Iterable[int] = range(end - 1, start - 1, -1) if reverse else range(start, end)
     for index in indices:
         gate = gates[index]
         if gate[0] == "X":
@@ -123,14 +125,15 @@ class ReversibleCircuit:
     def gate_counts(self) -> dict[str, int]:
         # Counts are obtained from the constituent builders without retaining
         # their very large gate arrays simultaneously.
-        selector = build_branch_selector_circuit()
-        identity = build_identity_addition_branch()
-        distinct = build_distinct_x_affine_addition()
-        doubling = build_finite_y_doubling()
-        equal = build_equal_x_inverse_branch()
         counts = Counter()
-        for component in (selector, identity, distinct, doubling, equal):
+        for builder in (build_branch_selector_circuit,
+                        build_identity_addition_branch,
+                        build_distinct_x_affine_addition,
+                        build_finite_y_doubling,
+                        build_equal_x_inverse_branch):
+            component = builder()
             counts.update(g[0] for g in component.gates)
+            del component
         # Candidate output copies become CCX rather than CX; count the 20
         # additional CCX and remove the original 20 CX.
         counts["CX"] -= 20
