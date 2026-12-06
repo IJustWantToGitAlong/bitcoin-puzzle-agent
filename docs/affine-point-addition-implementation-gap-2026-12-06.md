@@ -105,10 +105,11 @@ This is a classical coverage audit, not a reversible circuit. It provides a prec
 ### Milestone B — arithmetic affine addition — in progress
 
 - [x] Implement the finite distinct-x branch from field arithmetic: dx, dy, inverse, slope, x3, and y3.
-- [x] Verify all 144 ordered finite point pairs with distinct x, each under three arbitrary output-register patterns (432 basis cases).
-- [x] Verify unchanged inputs, exact XOR-output semantics, all 88 work qubits clean, and full inverse restoration.
-- [ ] Implement ordinary doubling with denominator 2*y and the y=0 exceptional case.
-- [ ] Implement inverse-pair and order-two doubling to infinity without attempting zero inversion.
+- [x] Verify all 144 ordered finite point pairs with distinct x, each under three arbitrary output-register patterns (432 basis cases); all 88 work qubits clean and all 432 full-inverse restorations passed in CI run 222.
+- [x] Implement ordinary finite-point doubling with denominator 2*y, numerator 3*x^2+1, and the F17 Fermat inverse.
+- [x] Verify all 12 finite points with y != 0 under three arbitrary output patterns (36 cases); all 98 work qubits clean and all 36 full-inverse restorations passed in CI run 223.
+- [ ] Implement the y=0 order-two point (3,0) doubling-to-infinity branch and verify all other affine points are unaffected.
+- [ ] Implement inverse-pair addition to infinity for distinct points with equal x.
 - [ ] Implement identity-input handling.
 - [ ] Combine all branches under mutually exclusive reversible controls and test all 14×14 ordered group pairs.
 - [ ] Assert exact output encoding, unchanged input registers, clean ancillas, and inverse restoration. A correct classical point result alone is insufficient.
