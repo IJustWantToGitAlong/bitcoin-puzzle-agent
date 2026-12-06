@@ -86,6 +86,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 
 ## Research reports and provider access
 - `docs/phase-oracle-debug-trace-and-compute-reality-2026-12-06.md`: detailed CI phase-oracle failure boundary, lane-to-leaf debugging invariant, corrected live BOINC/Intel GPU snapshot, and user's CPU-only full-range time illustration. No fix or BOINC work was started.
+- `docs/phase-oracle-regression-retest-2026-12-06.md`: records the successful December 6 integrated phase-oracle retest, the new lane-level failure diagnostics, and why the earlier failure is still not considered explained.
 - `docs/ci-failure-and-boinc-option-triage-2026-12-05.md`: triages the December 5 integrated toy phase-oracle CI failure, records the newly public BOINC project's current GPU/prize terms, and documents email status and approval boundaries. No client or scan was started.
 
 - `reports/ibm-quantum-hardware-usage-review.md`: CHSH backend comparison, logged QPU shots, and free-quota caution.
