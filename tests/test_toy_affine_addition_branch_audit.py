@@ -24,7 +24,10 @@ class ToyAffineAdditionBranchAuditTests(unittest.TestCase):
         )
         self.assertEqual(sum(report["branch_counts"].values()), 196)
         for key, value in report["verification"].items():
-            self.assertTrue(value, key)
+            if type(value) is bool:
+                self.assertTrue(value, key)
+        self.assertEqual(report["verification"]["regular_inverse_attempts"], 156)
+        self.assertEqual(report["verification"]["zero_denominator_inverse_attempts"], 0)
         self.assertEqual(set(report["branch_counts"]), set(BRANCHES))
 
     def test_order_two_doubling_is_separate_from_regular_doubling(self):
