@@ -21,7 +21,7 @@ For each arithmetic branch, the ten ordinary CX output copies become ten CCX gat
 
 ## Critical precondition to verify
 
-This optimization is valid only if each candidate arithmetic circuit is a total reversible transformation on every valid canonical input, including off-branch inputs where its denominator is zero. The current modular inverse is based on Fermat exponentiation over F17, for which zero maps to zero; the candidate is ignored when its selector is off. The integrated test must prove that the compute/uncompute sequence restores every scratch bit for all 196 group pairs.
+This optimization is valid only if each candidate arithmetic circuit is a total reversible transformation on every valid canonical input, including off-branch inputs where its denominator is zero. The current modular inverse is based on Fermat exponentiation over F17, for which zero maps to zero; the candidate is ignored when its selector is off. Separately, the equal-x inverse branch must be guarded by its finite-finite selector because the standalone predicate does not inspect infinity flags. The integrated test must prove that the compute/uncompute sequence restores every scratch bit for all 196 group pairs.
 
 This is a design-level argument, not yet a passing integrated-circuit result. The implementation must also prove that the branch selectors are mutually exclusive and exhaustive, output XOR patterns are correct, input points are preserved, all scratch is zero, and the full inverse restores all input basis states.
 
@@ -35,7 +35,7 @@ This is a design-level argument, not yet a passing integrated-circuit result. Th
 - Identity workspace: bits 67–68.
 - Distinct-x, doubling, and equal-x arithmetic each receive disjoint scratch regions.
 
-The distinct-x and doubling candidates share the same ten-bit coordinate-output convention. Their scratch regions must not alias one another or the selector workspace.
+The distinct-x and doubling candidates share the same ten-bit coordinate-output convention. Their scratch regions must not alias one another or the selector workspace. The equal-x inverse predicate needs one clean temporary bit if its final infinity toggle is selector-controlled.
 
 ## Acceptance gate
 
