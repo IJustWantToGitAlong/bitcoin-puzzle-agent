@@ -108,3 +108,12 @@ The source finding justifies upgrading Hive Web as a historically plausible wall
 ## Safety boundary
 
 No mnemonic candidates, entropy candidates, private keys, puzzle scalars, or Puzzle #71 ranges were generated or tested. No pool account, token, pool connection, paid compute, AWS, or paid IBM service was used.
+
+
+## Dependency date clarification
+
+The npm version-history record identifies `bip32-utils@0.0.1` as published on 2014-08-19, before the puzzle funding cutoff. This confirms the exact version named by cb-wallet v0.7.1 was historically available in time. The GitHub source repository's visible history begins with later 0.0.13/0.1.0-era source and does not currently expose a matching 0.0.1 tag/ref through the inspected connector. Therefore, availability/date is corroborated, but the exact 0.0.1 tarball source remains **not pinned**. Do not silently substitute the later 0.11.x code when describing the 0.0.1 implementation.
+
+Source: https://www.npmjs.com/package/bip32-utils (version history; corroborated by https://licenses.dev/v/npm/bip32-utils).
+
+Likewise, the `bitcoinjs-lib ^1.2.0` range is declared in the January 3 cb-wallet v0.7.1 manifest. The precise package version resolved by Hive's build is not fixed in a lockfile at the inspected source commit. The explicit HD path is directly established by Hive's source; the transitive implementation detail remains a reproducibility gap.
