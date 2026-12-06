@@ -96,7 +96,7 @@ This is a classical coverage audit, not a reversible circuit. It provides a prec
 - Preserve x and any arbitrary initial output word.
 - Define and test the x=0 branch explicitly.
 - Verify all 17 input values, all 32 output encodings, all clean-workspace conditions, and inverse restoration.
-- Record X/CCX/CCX counts and peak qubits separately. Do not compare this toy count to 256-bit paper estimates.
+- Record X/CCX gate counts and peak qubits separately. Do not compare this toy count to 256-bit paper estimates.
 
 ### Milestone B — arithmetic affine addition
 
