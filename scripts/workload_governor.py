@@ -71,7 +71,8 @@ def on_battery() -> bool | None:
                 ]
             status = SYSTEM_POWER_STATUS()
             if ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(status)):
-                return status.ACLineStatus == 0
+                if status.ACLineStatus in (0, 1):
+                    return status.ACLineStatus == 0
         except (AttributeError, OSError):
             return None
         return None
@@ -84,8 +85,8 @@ def on_battery() -> bool | None:
                     with open(os.path.join(path, "type"), encoding="ascii") as f:
                         kind = f.read().strip()
                     if kind == "Battery":
-                        with open(os.path.join(path, "status"), encoding="ascii") as f:
-                            return f.read().strip().lower() != "charging" and _linux_ac_online()
+                        ac_online = _linux_ac_online()
+                        return not ac_online
                 except OSError:
                     continue
             return False if _linux_ac_online() else None
