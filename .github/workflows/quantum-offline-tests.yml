@@ -143,6 +143,8 @@ on:
       - "tests/test_reversible_f17_branch_partition.py"
       - "scripts/reversible_controlled_gate_lifting.py"
       - "tests/test_reversible_controlled_gate_lifting.py"
+      - "scripts/reversible_f17_branch_selectors.py"
+      - "tests/test_reversible_f17_branch_selectors.py"
       - "scripts/armory_ckd_reference.py"
       - "tests/test_armory_ckd_reference.py"
       - "scripts/armory_legacy_chain_reference.py"
@@ -392,6 +394,10 @@ jobs:
           python scripts/reversible_f17_branch_partition.py --output /tmp/reversible_f17_branch_partition.json
       - name: Test exact reversible controlled X/CX/CCX lifting
         run: python -m unittest discover -s tests -p 'test_reversible_controlled_gate_lifting.py' -v
+      - name: Test reversible arithmetic F17 branch selectors
+        run: |
+          python -m unittest discover -s tests -p 'test_reversible_f17_branch_selectors.py' -v
+          python scripts/reversible_f17_branch_selectors.py --output /tmp/reversible_f17_branch_selectors.json
       - name: Test Armory indexed CKD reference vectors
         run: python -m unittest discover -s tests -p 'test_armory_ckd_reference.py' -v
       - name: Test legacy Armory sequential chain reference
