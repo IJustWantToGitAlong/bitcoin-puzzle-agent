@@ -181,82 +181,6 @@ def build_f13_multiply_accumulate() -> ReversibleCircuit:
 
 
 
-INV_X = 0
-INV_Z = 4
-INV_P2 = 8
-INV_P4 = 12
-INV_P8 = 16
-INV_P11 = 20
-INV_WORK = 24
-INV_QUBITS = 27
-
-
-def _remap_gate(gate: Gate, mapping: dict[int, int]) -> Gate:
-    if gate[0] == "X":
-        return ("X", mapping[gate[1]])
-    if gate[0] == "CX":
-        return ("CX", mapping[gate[1]], mapping[gate[2]])
-    return ("CCX", mapping[gate[1]], mapping[gate[2]], mapping[gate[3]])
-
-
-def _mapped_mac(a_base: int, b_base: int, z_base: int,
-                reverse: bool = False) -> list[Gate]:
-    mac = build_f13_multiply_accumulate()
-    mapping = {
-        **{MUL_A + i: a_base + i for i in range(WIDTH)},
-        **{MUL_B + i: b_base + i for i in range(WIDTH)},
-        **{MUL_Z + i: z_base + i for i in range(WIDTH)},
-        **{MUL_WORK + i: INV_WORK + i for i in range(2)},
-        MUL_SCRATCH: INV_WORK + 2,
-    }
-    source = reversed(mac.gates) if reverse else mac.gates
-    return [_remap_gate(gate, mapping) for gate in source]
-
-
-def _mapped_add(a_base: int, z_base: int) -> list[Gate]:
-    adder = build_f13_modular_addition()
-    mapping = {
-        **{ADD_A + i: a_base + i for i in range(WIDTH)},
-        **{ADD_Z + i: z_base + i for i in range(WIDTH)},
-        ADD_WORK: INV_WORK,
-        ADD_WORK + 1: INV_WORK + 1,
-    }
-    return [_remap_gate(gate, mapping) for gate in adder.gates]
-
-
-def _copy_register(source: int, target: int) -> list[Gate]:
-    return [("CX", source + bit, target + bit) for bit in range(WIDTH)]
-
-
-def build_f13_inverse_translation() -> ReversibleCircuit:
-    """|x,z,0^23> -> |x,z+inv(x) mod 13,0^23>, inv(0)=0."""
-    gates: list[Gate] = []
-    for source, target in ((INV_X, INV_P2), (INV_P2, INV_P4), (INV_P4, INV_P8)):
-        gates.extend(_copy_register(source, MUL_A))
-        gates.extend(_copy_register(source, MUL_B))
-        gates.extend(_mapped_mac(MUL_A, MUL_B, target))
-        gates.extend(_copy_register(source, MUL_B))
-        gates.extend(_copy_register(source, MUL_A))
-
-    # x^11 = x^8 * x^2 * x. Fermat inversion is defined as zero at x=0.
-    gates.extend(_mapped_mac(INV_P8, INV_P2, INV_P11))
-    gates.append(("X", MUL_B))
-    gates.extend(_mapped_mac(INV_X, MUL_B, INV_P11))
-    gates.append(("X", MUL_B))
-    gates.extend(_mapped_add(INV_P11, INV_Z))
-
-    gates.extend(_mapped_mac(INV_X, MUL_B, INV_P11, reverse=True))
-    gates.append(("X", MUL_B))
-    gates.extend(_mapped_mac(INV_P8, INV_P2, INV_P11, reverse=True))
-    for source, target in ((INV_P4, INV_P8), (INV_P2, INV_P4), (INV_X, INV_P2)):
-        gates.extend(_copy_register(source, MUL_A))
-        gates.extend(_copy_register(source, MUL_B))
-        gates.extend(_mapped_mac(MUL_A, MUL_B, target, reverse=True))
-        gates.extend(_copy_register(source, MUL_B))
-        gates.extend(_copy_register(source, MUL_A))
-    return ReversibleCircuit(tuple(gates), INV_QUBITS)
-
-
 def validate_arithmetic() -> dict[str, object]:
     add = build_f13_modular_addition()
     add_inputs = [a | (z << ADD_Z) for a in range(FIELD) for z in range(FIELD)]
@@ -298,21 +222,6 @@ def validate_arithmetic() -> dict[str, object]:
         forward = mul.apply_batch([state])[0]
         if inverse.apply_batch([forward])[0] != state:
             raise AssertionError("F13 multiply-accumulate inverse restoration failed")
-    inverse_circuit = build_f13_inverse_translation()
-    inverse_inputs = [x | (z << INV_Z) for x in range(FIELD) for z in range(FIELD)]
-    inverse_outputs = inverse_circuit.apply_batch(inverse_inputs)
-    for x in range(FIELD):
-        expected_inverse = 0 if x == 0 else pow(x, FIELD - 2, FIELD)
-        for z in range(FIELD):
-            index = x * FIELD + z
-            out = inverse_outputs[index]
-            if (out & 15, (out >> INV_Z) & 15, (out >> INV_WORK) & 7) != (
-                x, (z + expected_inverse) % FIELD, 0
-            ):
-                raise AssertionError(f"F13 inverse translation mismatch x={x}, z={z}")
-            if inverse_circuit.inverse().apply_batch([out])[0] != inverse_inputs[index]:
-                raise AssertionError(f"F13 inverse translation restoration failed x={x}, z={z}")
-
     return {
         "classification": "reversible F13 modular arithmetic foundation",
         "field": "F_13",
@@ -333,15 +242,6 @@ def validate_arithmetic() -> dict[str, object]:
             "inverse_restoration_cases": len(inverse_inputs),
             "gate_counts": mul.gate_counts(),
             "total_gates": len(mul.gates),
-        },
-        "inverse_translation": {
-            "operation": "|x,z,0^23> -> |x,z+inv(x) mod 13,0^23>",
-            "qubits": inverse_circuit.qubit_count,
-            "basis_pairs_checked": FIELD * FIELD,
-            "inverse_restoration_checked": True,
-            "gate_counts": inverse_circuit.gate_counts(),
-            "total_gates": len(inverse_circuit.gates),
-            "exponent": 11,
         },
         "lookup_table_used": False,
         "scope_limit": "arithmetic primitives only; not yet an affine point-addition circuit",
