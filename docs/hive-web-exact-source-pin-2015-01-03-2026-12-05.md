@@ -117,3 +117,37 @@ The npm version-history record identifies `bip32-utils@0.0.1` as published on 20
 Source: https://www.npmjs.com/package/bip32-utils (version history; corroborated by https://licenses.dev/v/npm/bip32-utils).
 
 Likewise, the `bitcoinjs-lib ^1.2.0` range is declared in the January 3 cb-wallet v0.7.1 manifest. The precise package version resolved by Hive's build is not fixed in a lockfile at the inspected source commit. The explicit HD path is directly established by Hive's source; the transitive implementation detail remains a reproducibility gap.
+
+## Follow-on source audit: BIP32 implementation and compressed serialization
+
+The first-party BitcoinJS dependency source was inspected at its exact 1.2.0 release commit:
+- Repository: https://github.com/bitcoinjs/bitcoinjs-lib
+- Commit: `cfcfe59520f1c24d6b1174dbf769d778a5484fce`, dated 2014-10-15.
+- `src/hdnode.js` blob: `9f0828e2ca3ea6faf61bd0bd4964364091d8fea2`
+- `src/ecpubkey.js` blob: `e2b25bc03726ca2c9a328ddff86056f854c69d01`
+- `src/eckey.js` blob: `501384dcd290bae3530fe56bf1b3016ecb69f4f4`
+
+Source:
+- https://github.com/bitcoinjs/bitcoinjs-lib/blob/cfcfe59520f1c24d6b1174dbf769d778a5484fce/src/hdnode.js
+- https://github.com/bitcoinjs/bitcoinjs-lib/blob/cfcfe59520f1c24d6b1174dbf769d778a5484fce/src/ecpubkey.js
+
+The inspected source requires BIP32 seeds of 16–64 bytes, computes the master node with HMAC-SHA512 keyed by `Bitcoin seed`, and implements BIP32 CKD. Normal-child derivation serializes the parent public key plus big-endian child index; hardened derivation uses 0x00 + private scalar + index. Private child derivation is additive modulo curve order; public derivation is point addition. The HDNode constructor sets compressed=true for both private and public nodes, and ECPubKey.getAddress() computes HASH160 of that compressed serialization.
+
+This verifies that BitcoinJS 1.2.0 produces compressed secp256k1 public-key P2PKH addresses, matching the puzzle's compressed-key address format at the implementation level. However, cb-wallet declares `bitcoinjs-lib ^1.2.0`, not an exact pin, and no lockfile or deployed bundle was recovered. The 1.2.0 source is a verified pre-cutoff implementation satisfying the declared range, not proof of the exact deployed version.
+
+## Bounded historical source gap: bip32-utils 0.0.1
+
+Package version-history evidence reports `bip32-utils@0.0.1` published 2014-08-19. cb-wallet v0.7.1 declares the exact string `0.0.1` (no semver range). The accessible GitHub source history begins at 0.0.13 (2014-10-23), so the exact 0.0.1 tarball/source is still not recovered.
+
+The dated 0.0.13 source snapshot, commit `e3c73e18dcf618763e84120f3853b47669157efe`, contains `discovery(hdNode, gapLimit, queryCb, done)`, deriving `hdNode.derive(k)) from k=0 upward, plus an AddressIterator that likewise begins at index 0 and increments sequentially. This demonstrates the package's documented role in that period, but 0.0.13 must not be substituted as if it were the exact 0.0.1 source installed by cb-wallet.
+
+Version chronology: https://licenses.dev/v/npm/bip32-utils
+
+## Revised confidence
+- Hive Web Jan 3 2015 BIP39 seed-to-account flow and paths: **VERIFIED**.
+- cb-wallet v0.7.1 sequential child derivation: **VERIFIED** in its source.
+- BitcoinJS 1.2.0 BIP32 CKD and compressed-key HASH160: **VERIFIED** in pre-cutoff source.
+- Exact bip32-utils 0.0.1 tarball: **NOT YET VERIFIED**.
+- Exact deployed BitcoinJS resolution and Hive bundle: **NOT YET VERIFIED**.
+- Puzzle creator used Hive Web: **NO EVIDENCE**.
+- Puzzle-specific 71-bit range transform: **UNKNOWN**.
