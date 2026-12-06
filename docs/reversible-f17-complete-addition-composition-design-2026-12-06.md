@@ -39,6 +39,8 @@ A branch circuit currently uses X, CX, and CCX. Given a clean external selector 
 
 The last identity computes `a AND b` into t, applies the target flip only when c is set, then clears t. The scratch bit must be distinct from all branch wires and returned to zero after every lifted gate. This is a correctness-first generic construction, not an optimized implementation.
 
+The reusable implementation is `scripts/reversible_controlled_gate_lifting.py`. Its truth-table, no-op, ancilla-cleanup, inverse, and wire-aliasing tests passed in [Quantum Offline Tests run 230](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47605190657). This validates the gate-lifting primitive only; the branch selectors and complete controlled composition are still unimplemented.
+
 Naively controlling every Toffoli is expensive: the distinct-x branch alone has 6,478,700 CCX gates and ordinary doubling has 7,346,260. A literal three-CCX lift would expand those portions to 19,436,100 and 22,038,780 CCX gates respectively, before selector logic. The next implementation should therefore fuse branch conditions into arithmetic controls where possible rather than blindly controlling every gate.
 
 ## Required integration tests
