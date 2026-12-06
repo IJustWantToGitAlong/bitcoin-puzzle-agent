@@ -186,3 +186,19 @@ The root package also declares `bitcoinjs-lib ^1.2.0`, `browserify ^6.3.2`, and 
 The pinned repository tree does not contain the generated application bundle or an npm lock/shrinkwrap file. Therefore, this source snapshot establishes the build recipe and declared dependency ranges, but not the exact byte-for-byte deployed bundle or resolved dependency graph. The app root and cb-wallet both declare BitcoinJS `^1.2.0`; that still does not pin the resolved package release.
 
 The next Hive repository commit after the wallet source snapshot on Jan 3 only bumps the app version from 0.3.2 to 0.3.3. The inspected commit-search window from Jan 3 through Jan 15 found no subsequent Hive Web wallet/seed/path change. This is a bounded repository-history check, not proof of what was deployed on every date.
+
+## Creator statement provenance and identity boundary
+
+The original BitcoinTalk thread was re-opened for source-level context:
+https://bitcointalk.org/index.php?topic=1306983.msg18765941
+
+On 2017-04-27, the forum account `saatoshi_rising` posted that it was the creator and described the keys as consecutive deterministic-wallet keys with a leading `000...0001` mask to set difficulty. The same account said it would move funds from the unused 161–256 portion into the remaining puzzle range. A later thread post on 2017-07-11 reports that the 161–256 funds were moved as promised.
+
+This later fund movement is corroborating circumstantial evidence that the account had access to the relevant puzzle funding, but the forum post is not a cryptographic signature over a message, and the transaction does not identify the wallet software. The public account handle is not a verified real-world identity. No evidence was found linking `saatoshi_rising` to Wei Lu, Hive Web, or the Hive/cb-wallet developers.
+
+Therefore:
+- Creator's stated high-level construction (consecutive deterministic-wallet keys plus a leading-bit difficulty mask): **ATTRIBUTED TO THE SELF-CLAIMED CREATOR ACCOUNT; CIRCUMSTANTIALLY CORROBORATED BY LATER FUND MOVEMENT**.
+- Exact deterministic wallet, seed, account path, starting index, byte order, and exact mask operation: **UNKNOWN**.
+- Link from creator account to Hive Web/Wei Lu: **NO EVIDENCE**.
+
+This reinforces the need to keep the Hive lead as a historically plausible implementation candidate, not a creator attribution. Do not use the forum statement to infer the exact wallet or enumerate seeds.
