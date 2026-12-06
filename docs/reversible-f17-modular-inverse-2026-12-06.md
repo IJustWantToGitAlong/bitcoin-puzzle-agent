@@ -37,7 +37,7 @@ No inverse-value lookup table or hard-coded list of inverses is used. The only n
 
 The test suite checks all 289 valid \((x,z)\) pairs, including x=0, all nonzero inverses, preservation of x, exact modular translation of z, and zero workspace at output. It also applies the full inverse circuit to the complete output batch and requires exact restoration of every input basis state.
 
-CI execution is the acceptance gate. A committed source file or a workflow trigger alone is not evidence that the circuit passed. Record the exact run and gate counts here only after the workflow completes successfully.
+**CI verified:** [Quantum Offline Tests run 221](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47603123138) completed successfully on 6 December 2026. All four inverse-circuit unit tests passed, the direct script/report execution passed, all 289 valid (x,z) inputs matched the reference, and the full inverse restored all 289 inputs. The generated report records 49 total qubits, 39 clean work qubits, 3,842,540 total gates (2,583,430 CCX, 1,259,050 X, 60 CX), and no precomputed inverse table.
 
 ## Scope and limitations
 
