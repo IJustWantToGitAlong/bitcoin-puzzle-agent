@@ -131,7 +131,7 @@ This is a classical coverage audit, not a reversible circuit. It provides a prec
 - [x] Implement the y=0 order-two point (3,0) doubling-to-infinity branch; all 13 affine points × 3 output patterns (39 cases) and inverse restoration passed run 227.
 - [x] Implement the equal-x inverse-pair predicate x1=x2 and y1+y2=0 mod 17; all 169 ordered finite point pairs × 3 output patterns (507 cases), including all 13 exceptional ordered pairs, and inverse restoration passed run 227.
 - [x] Implement identity-input handling for O+P, P+O, and O+O under canonical infinity encoding; all 196 ordered group pairs × 3 output patterns (588 cases), with both work qubits clean and full inverse restoration, passed run 228.
-- [ ] Combine the distinct-x, ordinary-doubling, equal-x inverse, order-two, and identity branches under mutually exclusive reversible controls and test all 14×14 ordered group pairs.
+- [ ] Combine the distinct-x, ordinary-doubling, equal-x inverse (including the order-two point), and identity branches under mutually exclusive reversible controls and test all 14×14 ordered group pairs. Do not apply the standalone order-two toggle on top of the equal-x branch.
 - [ ] Assert exact output encoding, unchanged input registers, clean ancillas, and inverse restoration. A correct classical point result alone is insufficient.
 
 ### Milestone C — integrate with Eisenstein selection
