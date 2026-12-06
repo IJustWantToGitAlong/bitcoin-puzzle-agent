@@ -77,11 +77,13 @@ def _apply_gates(wires: list[int], gates: Sequence[Gate],
         elif gate[0] == "CX":
             control, target = mapping[gate[1]], mapping[gate[2]]
             wires[target] ^= wires[control]
-        else:
+        elif gate[0] == "CCX":
             control_a = mapping[gate[1]]
             control_b = mapping[gate[2]]
             target = mapping[gate[3]]
             wires[target] ^= wires[control_a] & wires[control_b]
+        else:
+            raise ValueError(f"unsupported gate type in composed F17 oracle: {gate[0]}")
 
 
 def _selector_mapping() -> list[int]:
@@ -132,6 +134,9 @@ class ReversibleCircuit:
                         build_finite_y_doubling,
                         build_equal_x_inverse_branch):
             component = builder()
+            unknown = {g[0] for g in component.gates} - {"X", "CX", "CCX"}
+            if unknown:
+                raise AssertionError(f"non-permutation gate types found: {sorted(unknown)}")
             counts.update(g[0] for g in component.gates)
             del component
         # Candidate output copies become CCX rather than CX; count the 20
@@ -313,6 +318,9 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
         "arithmetic_control_strategy": "unconditional candidate compute/uncompute; selector controls only output fanout",
         "qubits": circuit.qubit_count,
         "gate_counts": circuit.gate_counts(),
+        "gate_alphabet": ["X", "CX", "CCX"],
+        "phase_gates": 0,
+        "coherent_permutation_unitary": True,
         "total_gates": sum(circuit.gate_counts().values()),
         "scope_limit": "toy F17 only; not secp256k1 and no Bitcoin puzzle search",
     }
