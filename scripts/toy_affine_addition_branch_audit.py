@@ -62,9 +62,11 @@ def classify_pair(left, right) -> dict:
         raise AssertionError("classical point addition returned an invalid point")
 
     slope_result = None
+    inverse_attempted = False
     if branch in ("distinct_x", "doubling"):
         if denominator is None or denominator == 0:
             raise AssertionError("regular affine branch has a zero denominator")
+        inverse_attempted = True
         slope_result = numerator * pow(denominator, -1, P) % P
         x1, y1 = left
         x2, _ = right
@@ -78,6 +80,7 @@ def classify_pair(left, right) -> dict:
         "denominator": denominator,
         "numerator": numerator,
         "slope": slope_result,
+        "inverse_attempted": inverse_attempted,
         "result": None if result is None else list(result),
     }
 
@@ -94,6 +97,8 @@ def build_report() -> dict:
     regular_denominators_nonzero = True
     regular_formulas_exact = True
     results_on_curve = True
+    regular_inverse_attempts = 0
+    zero_denominator_inverse_attempts = 0
     cases = 0
 
     for left in points:
@@ -107,6 +112,10 @@ def build_report() -> dict:
                 "right": None if right is None else list(right),
                 **detail,
             })
+            if detail["inverse_attempted"]:
+                regular_inverse_attempts += 1
+                if detail["denominator"] == 0:
+                    zero_denominator_inverse_attempts += 1
             if branch in ("distinct_x", "doubling"):
                 regular_denominators_nonzero &= detail["denominator"] not in (None, 0)
                 expected = CURVE.add(left, right)
@@ -145,7 +154,9 @@ def build_report() -> dict:
             "all_regular_affine_denominators_nonzero": regular_denominators_nonzero,
             "all_regular_slope_formulas_match_group_law": regular_formulas_exact,
             "all_results_on_curve_or_infinity": results_on_curve,
-            "zero_denominator_cases_never_inverted": True,
+            "regular_inverse_attempts": regular_inverse_attempts,
+            "zero_denominator_inverse_attempts": zero_denominator_inverse_attempts,
+            "zero_denominator_cases_never_inverted": zero_denominator_inverse_attempts == 0,
         },
         "limitations": [
             "This audits classical branch coverage and formula boundaries only.",
