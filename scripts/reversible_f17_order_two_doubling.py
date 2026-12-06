@@ -19,10 +19,10 @@ from scripts.toy_elliptic_curve import ToyCurve
 FIELD = 17
 X_REG = 0
 Y_REG = 5
-OUT_X = 20
-OUT_Y = 25
-OUT_INFINITY = 30
-ANCILLA_BASE = 31
+OUT_X = 10
+OUT_Y = 15
+OUT_INFINITY = 20
+ANCILLA_BASE = 21
 ANCILLA_COUNT = 8
 TOTAL_QUBITS = ANCILLA_BASE + ANCILLA_COUNT
 CONTROLS = tuple(range(X_REG, X_REG + 5)) + tuple(range(Y_REG, Y_REG + 5))
