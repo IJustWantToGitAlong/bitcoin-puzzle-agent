@@ -73,6 +73,21 @@ For the ordinary finite branch:
 
 The implementation must not attempt to invert a zero denominator. Branch flags, denominator-zero detection, and exceptional-point handling must themselves be reversible and uncomputed.
 
+## New exhaustive branch audit
+
+A new classical audit script, `scripts/toy_affine_addition_branch_audit.py`, partitions every ordered pair from the 14-element F_17 group. It checks that regular affine slope formulas agree with the independent `ToyCurve.add` reference and that no regular branch attempts to invert zero.
+
+| Branch | Ordered input pairs |
+|---|---:|
+| Identity input | 27 |
+| Distinct x coordinates | 144 |
+| Ordinary doubling | 12 |
+| Inverse pair | 12 |
+| Order-two point doubled to infinity | 1 |
+| **Total** | **196** |
+
+This is a classical coverage audit, not a reversible circuit. It provides a precise checklist for the arithmetic implementation and a regression guard for exceptional-case classification. The corresponding test is `tests/test_toy_affine_addition_branch_audit.py`; the offline workflow now runs it on pushes and pull requests that touch the relevant paths.
+
 ## Recommended implementation sequence
 
 ### Milestone A — field inversion only
