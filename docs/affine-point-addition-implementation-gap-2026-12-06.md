@@ -21,6 +21,22 @@ The existing artifacts occupy three distinct levels:
 
 The existing tests are valuable and should remain. The distinction is important: a reversible lookup of a precomputed point is a valid reversible oracle, but it does not demonstrate that the circuit computes elliptic-curve addition from field arithmetic.
 
+## Exact branch partition and composition hazard
+
+The classical exhaustive audit covers all 196 ordered pairs in the 14-element group. Grouping the audited cases into mutually exclusive reversible branches gives:
+
+| Branch | Ordered pairs | Predicate |
+|---|---:|---|
+| At least one identity | 27 | P=O or Q=O |
+| Distinct-x arithmetic | 144 | P,Q finite and x1 != x2 |
+| Ordinary doubling | 12 | P=Q finite and y != 0 |
+| Equal-x inverse / infinity | 13 | P,Q finite, x1=x2, and y1+y2=0 mod 17 |
+| **Total** | **196** | Exhaustive and disjoint |
+
+The original classical audit splits the final 13 into 12 inverse pairs and one order-two doubling. The reversible equal-x circuit already covers all 13, including (3,0)+(3,0)=O. Therefore, **do not compose the standalone order-two flag-toggle circuit on top of the equal-x circuit**: it would toggle the same output flag twice for (3,0). The standalone 29-qubit circuit remains a separately verified minimal exceptional-case experiment, while the equal-x branch is the one to use in a mutually exclusive complete-addition composition.
+
+The remaining hard step is not more formula coverage; it is coherent control. Each arithmetic branch must run only under its predicate, with its branch selector and all comparator scratch uncomputed. The current modules are individually reversible and exhaustively tested on their domains, but their separate success does not prove that their composition is correct or phase-clean.
+
 ## Local arithmetic inventory
 
 ### F_17 adder
