@@ -10,6 +10,8 @@ The existing artifacts occupy three distinct levels:
 |---|---|---|
 | `scripts/reversible_f17_addition.py` | Gate-level in-place modular addition over F_17; valid inputs are exhaustively checked | Multiplication, inversion, or EC point addition |
 | `scripts/reversible_f17_multiplication.py` | Gate-level variable multiply-accumulate over F_17, built from controlled repeated additions | Modular inversion or EC point addition |
+| `scripts/reversible_f17_modular_inverse.py` | Gate-level Fermat inverse translation over F_17; all 289 inputs and full inverse checked in CI | Efficient inversion or secp256k1 field inversion |
+| `scripts/reversible_f17_distinct_x_addition.py` | Arithmetic affine-addition circuit for finite points with distinct x; 432 basis cases, arbitrary XOR output patterns, and clean inverse checked in CI | Identity, inverse-pair, doubling, and order-two branches; full EC addition |
 | `scripts/toy_elliptic_curve_affine_oracle.py` | Reversible XOR lookup of precomputed affine outputs for 64 (u,v) pairs | Arithmetic derivation of the output points |
 | `scripts/toy_eisenstein_point_accumulator.py` | Integrated toy Eisenstein conversion/QROM/phase cleanup plus a reversible cyclic-group-index accumulator | Reversible affine-coordinate point addition; affine addition is only a classical cross-check |
 
@@ -100,14 +102,16 @@ This is a classical coverage audit, not a reversible circuit. It provides a prec
 - [x] Verify all 289 (x,z) pairs, all clean-workspace conditions, and full inverse restoration.
 - [x] Record gate and qubit counts in the implementation report.
 
-### Milestone B — arithmetic affine addition — next
+### Milestone B — arithmetic affine addition — in progress
 
-
-- Compose modular add/subtract, multiplication, and inversion into the five affine branches above.
-- Start with one reversible subroutine per branch, then combine them with mutually exclusive reversible controls.
-- Test all 14×14 ordered point pairs and multiple arbitrary output-register patterns.
-- Include the 14 identity cases, all inverse pairs, every doubling, and the order-two doubling.
-- Assert exact output encoding, unchanged input registers, clean ancillas, and inverse restoration. A correct classical point result alone is insufficient.
+- [x] Implement the finite distinct-x branch from field arithmetic: dx, dy, inverse, slope, x3, and y3.
+- [x] Verify all 144 ordered finite point pairs with distinct x, each under three arbitrary output-register patterns (432 basis cases).
+- [x] Verify unchanged inputs, exact XOR-output semantics, all 88 work qubits clean, and full inverse restoration.
+- [ ] Implement ordinary doubling with denominator 2*y and the y=0 exceptional case.
+- [ ] Implement inverse-pair and order-two doubling to infinity without attempting zero inversion.
+- [ ] Implement identity-input handling.
+- [ ] Combine all branches under mutually exclusive reversible controls and test all 14×14 ordered group pairs.
+- [ ] Assert exact output encoding, unchanged input registers, clean ancillas, and inverse restoration. A correct classical point result alone is insufficient.
 
 ### Milestone C — integrate with Eisenstein selection
 
