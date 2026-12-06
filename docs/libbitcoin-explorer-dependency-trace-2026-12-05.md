@@ -34,3 +34,20 @@ Locate the archived libbitcoin-client 2.0.0 source release (not current `master`
 ## Safety boundary
 
 No mnemonic candidates, seed guesses, passphrases, private keys, scalars, or Puzzle #71 ranges were tested. No pool connection, token, range request, scan, or paid compute was used.
+## Critical build-script finding: dependency branches were mutable
+
+Inspection of the exact v2.0.0 release's `install.sh` materially narrows the dependency trail. Its `build_from_github` helper runs `git clone --branch $BRANCH --single-branch` and `build_all()` invokes it for:
+
+- `libbitcoin/libbitcoin` branch `version2`
+- `libbitcoin/libbitcoin-client` branch `version2`
+- `libbitcoin/libbitcoin-explorer` branch `version2` (the local release tree in Travis)
+
+The script does **not** pin a commit SHA for either dependency. It therefore documents the intended branch names and build order, but cannot by itself identify the exact source commit used to build any released binary. A branch name is mutable; treating it as a reproducible historical source pin would be incorrect.
+
+Primary source: https://github.com/libbitcoin/libbitcoin-explorer/blob/v2.0.0/install.sh
+
+GitHub's current repository lookup for `libbitcoin/libbitcoin-client` returns 404, and the historical `version2` branch source could not be independently retrieved in this pass. Raw-source requests for the old `libbitcoin` branch also did not resolve through the available GitHub interface. This is a retrieval limitation, not proof that the historical code never existed.
+
+## Updated conclusion
+
+The evidence now establishes more than the codec-only report: the official Explorer v2.0.0 build script intended to build the 2014-era libbitcoin and libbitcoin-client `version2` branches as dependencies. But because the script clones mutable branches without commit pins and the client repository source is currently unavailable through the inspected endpoints, the exact 2014 client implementation and its wallet derivation behavior remain unverified. No deterministic key-sequence or Puzzle #71 linkage is established.
