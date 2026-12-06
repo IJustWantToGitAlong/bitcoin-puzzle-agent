@@ -147,6 +147,8 @@ on:
       - "tests/test_reversible_f17_branch_selectors.py"
       - "scripts/reversible_f17_composed_addition.py"
       - "tests/test_reversible_f17_composed_addition.py"
+      - "scripts/reversible_f13_arithmetic.py"
+      - "tests/test_reversible_f13_arithmetic.py"
       - "scripts/armory_ckd_reference.py"
       - "tests/test_armory_ckd_reference.py"
       - "scripts/armory_legacy_chain_reference.py"
@@ -251,6 +253,8 @@ on:
       - "tests/test_toy_elliptic_curve_affine_oracle.py"
       - "scripts/toy_eisenstein_point_accumulator.py"
       - "tests/test_toy_eisenstein_point_accumulator.py"
+      - "scripts/reversible_f13_arithmetic.py"
+      - "tests/test_reversible_f13_arithmetic.py"
       - "reports/toy_eisenstein_point_accumulator.json"
       - "docs/toy-eisenstein-point-accumulator.md"
   workflow_dispatch:
@@ -402,6 +406,8 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_branch_selectors.py' -v
           python scripts/reversible_f17_branch_selectors.py --output /tmp/reversible_f17_branch_selectors.json
+      - name: Test reversible F13 arithmetic for W=2 Eisenstein curve
+        run: python -m unittest discover -s tests -p 'test_reversible_f13_arithmetic.py' -v
       - name: Test composed reversible F17 point addition across the complete toy group
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_composed_addition.py' -v
