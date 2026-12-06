@@ -2,7 +2,7 @@
 
 ## Status
 
-The repository has individually verified reversible circuits for the four mutually exclusive branches of point addition on
+The repository now has a coherently composed reversible XOR-output point-addition oracle, built from four mutually exclusive branches, on
 
 `y^2 = x^3 + x + 4 (mod 17)`:
 
@@ -13,7 +13,7 @@ The repository has individually verified reversible circuits for the four mutual
 
 The classical branch partition audit covers all 196 ordered group pairs and verifies that the four predicates are disjoint and exhaustive: 27 identity, 144 distinct-x, 12 ordinary-doubling, and 13 equal-x inverse pairs.
 
-**Important:** the branch circuits are not yet coherently composed. Individually passing restricted-domain tests do not prove that a combined point-addition oracle is correct.
+**Composition status: verified on the complete toy group.** Quantum Offline Tests run 234 passed 588 basis cases (all 196 ordered point pairs × 3 arbitrary output patterns), exact comparison with the independent classical group law, input preservation, zero workspace, and full inverse restoration. The 158-qubit composed circuit contains 20,599,458 X/CX/CCX gates (13,832,090 CCX, 484 CX, 6,766,884 X). See `docs/reversible-f17-composed-addition-2026-12-06.md` and `reports/reversible_f17_composed_addition.json`.
 
 ## Canonical common interface
 
@@ -41,19 +41,18 @@ The last identity computes `a AND b` into t, applies the target flip only when c
 
 The reusable implementation is `scripts/reversible_controlled_gate_lifting.py`. Its truth-table, no-op, ancilla-cleanup, inverse, and wire-aliasing tests passed in [Quantum Offline Tests run 230](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47605190657).
 
-The branch-selector half is now implemented in `scripts/reversible_f17_branch_selectors.py`. [Quantum Offline Tests run 231](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47605387665) verified 588 basis cases (196 ordered group pairs × 3 arbitrary selector patterns), one-hot selector deltas, 30 clean work qubits, and full inverse restoration. It uses the F17 modular adder and reversible equality/zero predicates, not a lookup table. It still only computes selectors; it does not execute the point-addition arithmetic branches.
+The branch-selector oracle is implemented in `scripts/reversible_f17_branch_selectors.py`. [Run 231](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47605387665) verified 588 basis cases, one-hot selector deltas, 30 clean work qubits, and full inverse restoration. The composed implementation in `scripts/reversible_f17_composed_addition.py` uses those selectors to execute all four branches.
 
-Naively controlling every Toffoli is expensive: the distinct-x branch alone has 6,478,700 CCX gates and ordinary doubling has 7,346,260. A literal three-CCX lift would expand those portions to 19,436,100 and 22,038,780 CCX gates respectively, before selector logic. The next implementation should therefore fuse branch conditions into arithmetic controls where possible rather than blindly controlling every gate.
+Naively controlling every Toffoli remains expensive: the distinct-x branch alone has 6,478,700 CCX gates and ordinary doubling has 7,346,260. The verified composition avoids that expansion. It computes each candidate unconditionally, selector-controls only the ten coordinate output copies, then reverses the candidate arithmetic. The equal-x inverse predicate is computed into a clean temporary flag and its output-infinity toggle is guarded by the finite-finite equal-x selector; this guard prevents canonical infinity coordinates `(0,0)` from being mistaken for a finite inverse pair.
 
-## Required integration tests
+## Completed integration tests
 
-1. Test selector computation on all 196 valid ordered group pairs and prove exactly one selector is set.
-2. Test selector uncomputation, preserving both input points and leaving all selector scratch zero.
-3. Lift each branch under an explicit selector bit; test selector=0 as a no-op and selector=1 on every valid branch-domain input.
-4. Compose the four branches in a common register layout.
-5. Test all 196 ordered group pairs under several arbitrary initial output patterns, including nonzero coordinates and a pre-set infinity bit.
-6. Verify exact classical output, unchanged inputs, zero workspace, and full inverse restoration.
-7. Only after basis correctness, add relative-phase checks and then integrate with the Eisenstein measurement/phase-correction experiment.
+1. Selector computation and uncomputation: all 196 valid ordered group pairs, one-hot branch deltas, preserved inputs, and clean selector workspace — passed run 231.
+2. Exact controlled X/CX/CCX lifting primitive and cleanup — passed run 230.
+3. Common-register composition of identity, distinct-x, doubling, and equal-x inverse branches — implemented.
+4. All 196 ordered group pairs under three arbitrary output patterns, including nonzero coordinates and a pre-set infinity bit — 588 cases passed run 234.
+5. Exact classical output, unchanged inputs, zero workspace, and full inverse restoration — passed run 234.
+6. Remaining research step: add phase-sensitive/superposition validation and assess how this toy arithmetic architecture relates to the separate Eisenstein measurement/phase-correction experiment.
 
 ## Double-toggle hazard
 
