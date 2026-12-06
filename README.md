@@ -124,3 +124,6 @@ The quantum experiments characterize small-device quantum correlations; they do 
 Run `python -m scripts.hardware_check` on Windows or Linux to produce a read-only JSON inventory of CPU, RAM, and NVIDIA GPUs visible to `nvidia-smi`. It recommends a conservative initial CPU worker limit and flags hot or memory-constrained NVIDIA GPUs. It does not start compute or search Puzzle #71.
 
 See `docs/fleet-hardware-governor.md` for the planned fleet design and safety requirements. The production workload governor, CUDA search kernel, coordinator, and friend onboarding installer are not implemented yet.
+
+
+Live safety monitor (read-only; no worker is launched): `python -m scripts.workload_governor`. Use `--once` for a single report; Ctrl+C exits continuous monitoring. The governor code currently reports permission decisions only and does not yet control a search process.
