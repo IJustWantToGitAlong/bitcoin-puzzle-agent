@@ -33,3 +33,8 @@ A controller still needs trusted telemetry adapters, periodic sampling, a user-v
 The current repository does not yet contain a production CUDA Puzzle #71 search kernel or an operational distributed coordinator. The inventory script is not a miner, and the policy module does not itself control hardware. GPU address-generation benchmarks from other projects are not interchangeable with this project's candidate-check rate. Do not advertise a completion-time estimate until the exact worker has been benchmarked and independently verified.
 
 The Puzzle #71 search interval is 2^70 candidates. Adding computers increases throughput but does not make a solution likely or guarantee a result. Any future reward-sharing arrangement is a separate agreement among participants and is not enforced by this software.
+
+## Read-only live monitor (new)
+Run `python -m scripts.workload_governor` to print live CPU, RAM, battery, and NVIDIA telemetry with policy decisions every five seconds. Use `--once` for a single report. Ctrl+C exits. The monitor is intentionally observational: it does not start, pause, or terminate another process. It requires two CPU samples before CPU utilization is available; missing power/battery data fails closed under the default policy.
+
+The stateful governor adds hysteresis: after CPU load reaches the ceiling, it requires load at or below 65% for the configured cool period before reopening CPU permission. A GPU that reaches 80 C remains latched until temperature is at or below 72 C for the cool period; missing temperature or invalid/low VRAM latches that GPU. Defaults use a 60-second cool period. These decisions are advisory until a separately reviewed worker controller enforces them around bounded batches.
