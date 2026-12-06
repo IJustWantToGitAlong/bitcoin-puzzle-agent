@@ -115,8 +115,10 @@ on:
       - "reports/toy_eisenstein_paper_phase_oracle.json"
       - "docs/paper-eisenstein-phase-oracle.md"
       - "scripts/toy_elliptic_curve.py"
+      - "scripts/toy_affine_addition_branch_audit.py"
       - "tests/test_toy_elliptic_curve.py"
       - "tests/test_toy_elliptic_curve_exhaustive.py"
+      - "tests/test_toy_affine_addition_branch_audit.py"
       - "scripts/toy_elliptic_curve_oracle.py"
       - "tests/test_toy_elliptic_curve_oracle.py"
       - "scripts/toy_elliptic_curve_affine_oracle.py"
@@ -217,8 +219,10 @@ on:
       - "reports/toy_eisenstein_paper_phase_oracle.json"
       - "docs/paper-eisenstein-phase-oracle.md"
       - "scripts/toy_elliptic_curve.py"
+      - "scripts/toy_affine_addition_branch_audit.py"
       - "tests/test_toy_elliptic_curve.py"
       - "tests/test_toy_elliptic_curve_exhaustive.py"
+      - "tests/test_toy_affine_addition_branch_audit.py"
       - "scripts/toy_elliptic_curve_oracle.py"
       - "tests/test_toy_elliptic_curve_oracle.py"
       - "scripts/toy_elliptic_curve_affine_oracle.py"
@@ -322,6 +326,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_toy_elliptic_curve.py' -v
       - name: Exhaustively test F17 elliptic-curve group law and exceptional cases
         run: python -m unittest discover -s tests -p 'test_toy_elliptic_curve_exhaustive.py' -v
+      - name: Audit all F17 affine-addition exceptional branches
+        run: |
+          python -m unittest discover -s tests -p 'test_toy_affine_addition_branch_audit.py' -v
+          python scripts/toy_affine_addition_branch_audit.py --output /tmp/toy_affine_addition_branch_audit.json
       - name: Test reversible toy elliptic-curve subgroup lookup oracle
         run: |
           python -m unittest discover -s tests -p 'test_toy_elliptic_curve_oracle.py' -v
