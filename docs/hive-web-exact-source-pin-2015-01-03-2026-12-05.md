@@ -151,3 +151,20 @@ Version chronology: https://licenses.dev/v/npm/bip32-utils
 - Exact deployed BitcoinJS resolution and Hive bundle: **NOT YET VERIFIED**.
 - Puzzle creator used Hive Web: **NO EVIDENCE**.
 - Puzzle-specific 71-bit range transform: **UNKNOWN**.
+
+## BIP39 library source pin
+
+Hive's January 3, 2015 nested wallet manifest declares `bip39 ^2.0.0`. Upstream BIP39 v2.0.0 source was recovered:
+- Repository: https://github.com/bitcoinjs/bip39
+- Commit: `dea9bf2b0b316696262f8254add1de82d0a88dc4`, dated 2014-09-24.
+- `package.json` blob: `7c8256ce6fcdf3057f27880cda025095b60c77bb`
+- `index.js` blob: `9368b6c47d21abc6373f53b77d7131151607dfca`
+- Source: https://github.com/bitcoinjs/bip39/blob/dea9bf2b0b316696262f8254add1de82d0a88dc4/index.js
+
+The exact v2.0.0 source implements `mnemonicToSeed(mnemonic, password)` with PBKDF2-SHA512, 2,048 iterations, and a 64-byte output. Its salt is `mnemonic` plus the supplied password; an omitted password is treated as empty. `mnemonicToSeedHex` hex-encodes that seed. Entropy conversion/checksum validation are included, and default mnemonic generation strength is 128 bits using Node `crypto.randomBytes` unless a custom RNG is supplied.
+
+Hive's worker calls `mnemonicToSeedHex(mnemonic)` with no second argument. Hive's own creation code explicitly requests 16 bytes of entropy and passes it to `entropyToMnemonic`, giving a 12-word phrase. Thus the source-level default passphrase is empty. BIP39 2.0.0 was published 2014-08-17, before the Hive source snapshot and puzzle cutoff; Hive's caret range `^2.0.0` means the exact deployed 2.x tarball is still not pinned.
+
+Chronology: https://javascripts.com/packages/bip39/
+
+Assessment: BIP39 v2.0.0 seed parameters and default empty passphrase are **VERIFIED** in pre-cutoff source; Hive's call site and 128-bit entropy are **VERIFIED**; exact BIP39 tarball resolved by Hive's build is **NOT YET VERIFIED**.
