@@ -1,0 +1,37 @@
+{
+  "classification": "composed reversible F17 affine point-addition XOR oracle",
+  "curve": "y^2 = x^3 + x + 4 mod 17",
+  "group_order": 14,
+  "ordered_group_pairs_checked": 196,
+  "output_patterns_per_pair": 3,
+  "basis_cases_checked": 588,
+  "full_inverse_cases": 588,
+  "branch_counts": {
+    "identity": 27,
+    "distinct_x": 144,
+    "doubling": 12,
+    "equal_x_inverse": 13
+  },
+  "all_inputs_preserved": true,
+  "all_workspace_zero": true,
+  "all_output_patterns_correct": true,
+  "full_inverse_restores_all_inputs": true,
+  "lookup_table_used": false,
+  "controlled_candidate_output_copies": 20,
+  "arithmetic_control_strategy": "unconditional candidate compute/uncompute; selector controls only output fanout",
+  "qubits": 158,
+  "gate_counts": {
+    "CCX": 13832090,
+    "CX": 484,
+    "X": 6766884
+  },
+  "total_gates": 20599458,
+  "ci": {
+    "workflow": "Quantum Offline Tests",
+    "run_number": 234,
+    "run_id": 47607197472,
+    "conclusion": "success",
+    "url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47607197472"
+  },
+  "scope_limit": "toy F17 only; not secp256k1, not Shor, and no Bitcoin puzzle search"
+}
