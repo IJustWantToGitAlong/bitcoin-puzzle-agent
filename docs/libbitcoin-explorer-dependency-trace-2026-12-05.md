@@ -96,3 +96,31 @@ A developer interview also describes the SX-to-BX change as removing implicit co
 - BX v2's internal pseudo-random sequence as a Puzzle #71 source: DOWNGRADED; no evidence that the relevant key-generation commands consumed such a sequence internally.
 
 Do not test candidate seeds or PRNG outputs from this finding. The next bounded check is to recover the exact v2.0.0 source for the `seed` command and its entropy implementation, then close this line if it only generates caller-supplied entropy without a deterministic wallet sequence.
+
+
+## Correction and consolidation: exact v2.0.0 source recovered
+
+A separate source audit in `docs/libbitcoin-explorer-v2-hd-wallet-source-audit-2026-12-05.md` has now recovered and pinned the exact Explorer v2.0.0 command sources and tests. This supersedes the earlier statements in this report that the wallet-derivation implementation remained unverified or that the client dependency was the only plausible key-derivation lead. Those statements reflected an incomplete source pass and should not be read as the current project conclusion.
+
+Directly inspected tagged source confirms:
+
+- `hd-new.cpp` takes caller-provided seed bytes, enforces the minimum seed size, and constructs an `hd_private_key` master key.
+- `hd-private.cpp` computes the child position (adding the hardened offset when requested) and calls `secret.generate_private_key(position)`.
+- The companion `hd-public.cpp` supports public/private child derivation subject to the hardened-child restriction.
+- The v2.0.0 tests include BIP32 master and child derivation vectors.
+- `seed.cpp` calls `new_seed(bit_length)`; tagged `utility.cpp` shows `new_seed` delegates to `random_fill`, which seeds `std::default_random_engine` from `std::random_device` and fills bytes with `engine() % 255`.
+
+This resolves the bounded source question: Explorer v2.0.0 did include a BIP32 deterministic indexed wallet derivation implementation before the Puzzle #71 funding date. The `seed` command is a separate root-entropy convenience path; it is not the deterministic child-key sequence itself. The seed helper's historical entropy quality is platform-dependent and not established as cryptographically strong by the source alone.
+
+### Current disposition
+
+- Explorer v2.0.0 BIP32 master-key construction and indexed private/public child derivation: **VERIFIED**.
+- Pre-release SX predecessor HD seed and indexed child derivation: **VERIFIED** in the companion source audit.
+- Libbitcoin/SX/BX as a historically plausible wallet family for the creator's wording: **UPGRADED**.
+- Creator used this software, seed, path, branch, or index sequence: **NO EVIDENCE**.
+- Exact scalar range transform and compressed-key serialization match: **UNKNOWN**.
+
+BIP32's existence is not a solution shortcut. Its child private keys are full-width scalars; the puzzle interval still requires a separate, unverified transform. The public creator statement does not identify Libbitcoin or BIP32 uniquely. No seed guessing, mnemonic enumeration, private-key derivation for a puzzle candidate, or Puzzle #71 scan is justified by this historical capability finding.
+
+Primary pinned source references and blob SHAs are catalogued in the companion audit:
+https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/blob/main/docs/libbitcoin-explorer-v2-hd-wallet-source-audit-2026-12-05.md
