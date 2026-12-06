@@ -15,27 +15,51 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from scripts.reversible_f17_addition import (
-    ANCILLA_BASE as ADD_ANCILLA_BASE,
-    X_BASE,
-    Z_BASE,
-    build_f17_modular_subtraction,
-)
-from scripts.reversible_f17_multiplication import (
-    A_BASE,
-    ADD_ANCILLA_BASE as MULT_ANCILLA_BASE,
-    B_BASE,
-    SCRATCH,
-    Z_BASE as MULT_Z_BASE,
-    build_f17_variable_multiply_accumulate,
-)
-from scripts.reversible_f17_modular_inverse import (
-    TARGET_REG as INV_TARGET_REG,
-    X_REG as INV_X_REG,
-    TOTAL_QUBITS as INV_TOTAL_QUBITS,
-    build_f17_modular_inverse_translation,
-)
-from scripts.toy_elliptic_curve import ToyCurve
+try:
+    from scripts.reversible_f17_addition import (
+        ANCILLA_BASE as ADD_ANCILLA_BASE,
+        X_BASE,
+        Z_BASE,
+        build_f17_modular_subtraction,
+    )
+    from scripts.reversible_f17_multiplication import (
+        A_BASE,
+        ADD_ANCILLA_BASE as MULT_ANCILLA_BASE,
+        B_BASE,
+        SCRATCH,
+        Z_BASE as MULT_Z_BASE,
+        build_f17_variable_multiply_accumulate,
+    )
+    from scripts.reversible_f17_modular_inverse import (
+        TARGET_REG as INV_TARGET_REG,
+        X_REG as INV_X_REG,
+        TOTAL_QUBITS as INV_TOTAL_QUBITS,
+        build_f17_modular_inverse_translation,
+    )
+    from scripts.toy_elliptic_curve import ToyCurve
+except ModuleNotFoundError:
+    # Direct execution places scripts/, not the repository root, on sys.path.
+    from reversible_f17_addition import (
+        ANCILLA_BASE as ADD_ANCILLA_BASE,
+        X_BASE,
+        Z_BASE,
+        build_f17_modular_subtraction,
+    )
+    from reversible_f17_multiplication import (
+        A_BASE,
+        ADD_ANCILLA_BASE as MULT_ANCILLA_BASE,
+        B_BASE,
+        SCRATCH,
+        Z_BASE as MULT_Z_BASE,
+        build_f17_variable_multiply_accumulate,
+    )
+    from reversible_f17_modular_inverse import (
+        TARGET_REG as INV_TARGET_REG,
+        X_REG as INV_X_REG,
+        TOTAL_QUBITS as INV_TOTAL_QUBITS,
+        build_f17_modular_inverse_translation,
+    )
+    from toy_elliptic_curve import ToyCurve
 
 FIELD = 17
 X1 = 0
