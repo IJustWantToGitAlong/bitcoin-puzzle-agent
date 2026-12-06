@@ -168,3 +168,21 @@ Hive's worker calls `mnemonicToSeedHex(mnemonic)` with no second argument. Hive'
 Chronology: https://javascripts.com/packages/bip39/
 
 Assessment: BIP39 v2.0.0 seed parameters and default empty passphrase are **VERIFIED** in pre-cutoff source; Hive's call site and 128-bit entropy are **VERIFIED**; exact BIP39 tarball resolved by Hive's build is **NOT YET VERIFIED**.
+
+## Hive Web application package and build boundary
+
+The same pinned Hive Web commit has a root package manifest and build script:
+- Root `package.json` blob: `c5c3ca52482660a11da09f67f2deada40941ac38`
+- `build.js` blob: `4e621c4aa1621c7e6d4ab49cc59ec61871dc984d`
+- `tasks/scripts.js` blob: `4c8f86db6ff59049476d8f0f5e53585ab02ca771`
+- `tasks/util.js` blob: `f966163cf27d9add5fa68e6366eaaf1631c1f295`
+
+Source:
+- https://github.com/hivewallet/hive-js/blob/84438bd985fd9a6d3565c54d51da6267d80f937e/package.json
+- https://github.com/hivewallet/hive-js/blob/84438bd985fd9a6d3565c54d51da6267d80f937e/tasks/util.js
+
+The root package also declares `bitcoinjs-lib ^1.2.0`, `browserify ^6.3.2`, and `secure-random ^1.1.1`. The build task Browserifies `app/application.js` into `build/assets/js/application-<language>.js`, applying the `ractify` transform and `uglifyify` only when `NODE_ENV=production`. This shows how the wallet source would be bundled into the web application.
+
+The pinned repository tree does not contain the generated application bundle or an npm lock/shrinkwrap file. Therefore, this source snapshot establishes the build recipe and declared dependency ranges, but not the exact byte-for-byte deployed bundle or resolved dependency graph. The app root and cb-wallet both declare BitcoinJS `^1.2.0`; that still does not pin the resolved package release.
+
+The next Hive repository commit after the wallet source snapshot on Jan 3 only bumps the app version from 0.3.2 to 0.3.3. The inspected commit-search window from Jan 3 through Jan 15 found no subsequent Hive Web wallet/seed/path change. This is a bounded repository-history check, not proof of what was deployed on every date.
