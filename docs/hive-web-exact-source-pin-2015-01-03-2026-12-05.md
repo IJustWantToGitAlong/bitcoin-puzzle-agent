@@ -216,3 +216,39 @@ A further provenance check compared the npm version chronology with the package'
 This is a bounded negative result. It narrows the public-source trail but does not establish that 0.0.1 behaved differently from 0.0.13, nor that it behaved the same. The 0.0.13 sequential-index implementation remains an adjacent-version clue only. Exact 0.0.1 chain implementation, package integrity hash, and dependency tarball remain **UNVERIFIED**.
 
 The next useful path is an independently archived npm metadata/tarball copy (for example, a dated package cache, Software Heritage snapshot, or a reproducible archived Hive build artifact). Until one is recovered, do not claim exact package internals.
+
+
+## Critical dependency/API compatibility correction — exact 0.0.1 source recovered
+
+The exact `bip32-utils@0.0.1` source commit was recovered from the upstream repository history, resolving the earlier archive gap at the Git-source level:
+
+- Upstream repository: https://github.com/bitcoinjs/bip32-utils
+- Commit: `cd428afda841507f8e57b877635696abe141d71e`
+- Commit date: 2014-08-19T03:53:21Z
+- Commit message: `package: renamed to bip32-utils`
+- `package.json` blob: `4a0e390af6c64bc0771a7e5e5f2d7a2ea4298a4c`
+- `index.js` blob: `6a5d464b537603ea66d0305944c8b074e9293e40`
+
+The package manifest at that commit says `name: bip32-utils`, `version: 0.0.1`, and `main: ./index.js`. The exact entry point is a direct function export (`module.exports = function(hdNode, blockchain, gapLimit, done) { ... }`). It derives children starting at `k = 0`, sequentially calls `hdNode.derive(k)`, queries the supplied blockchain object, and applies a gap counter. It does **not** export an object with a `.discovery` property.
+
+This creates a concrete API mismatch with the pinned cb-wallet v0.7.1 source:
+- cb-wallet v0.7.1 manifest blob `25a5057791b348cf198f4ff8ce32eb046a9a325a` declares the exact dependency string `"bip32-utils": "0.0.1"`.
+- cb-wallet `network.js` blob `73bf093415f2e235547fc3d0d463da37108b0a77` does `var discover = require('bip32-utils').discovery` and calls `discover(account, 5, queryCb, done)`.
+- With the recovered 0.0.1 entry point, `.discovery` is undefined. Its direct-export function also has a different callback/API signature. Taken literally, the pinned cb-wallet manifest and source do not form a compatible dependency pair.
+
+The upstream bip32-utils history helps date the API transition:
+- At commit `5515e4da4a66dfc1a1a048aaf6de44f846a3b2c7`, the package manifest says version `0.0.8` and `main: ./src/index.js`. That entry point exports an object with `Account`, `AddressIterator`, and `discovery`; the discovery function has the named API cb-wallet expects.
+- Commit `751744e25cb265e732b96055e2cad4a2b6433b30` (2014-10-05) is an API-era source change and is after the 0.0.1 source snapshot.
+- On 2015-07-12, Wei Lu's cb-wallet commit `6ad7cf62c9908aa3ef95c71918fdabde4792b478` explicitly says `upgrade bip32-utils to latest`. Its diff changes the dependency from exact `0.0.1` to `^0.4.2`, changes the import to `var bip32utils = require('bip32-utils')`, creates `new bip32utils.AddressIterator(account)`, and calls `bip32utils.discovery(iterator, 5, ...)`. This is direct evidence that the later cb-wallet integration was updated to the newer API.
+
+**Interpretation:** the exact 0.0.1 source is now pinned in Git, but the exact npm tarball bytes and integrity digest have not been independently recovered. More importantly, Hive's Jan 3 2015 source snapshot has an unresolved dependency/API inconsistency: the declared exact version 0.0.1 does not expose the API its cb-wallet code invokes. Possible explanations include a stale/incorrect manifest, a different dependency artifact in the deployed build, or a source state that was not runnable as pinned. The current evidence does not decide among these.
+
+Therefore revise the earlier confidence statement:
+- Hive Web's BIP39 flow and declared BIP32 account paths in application source: **VERIFIED**.
+- cb-wallet's intended sequential child-index behavior in its own source: **VERIFIED**.
+- Compatibility of cb-wallet v0.7.1 with its declared `bip32-utils@0.0.1` dependency: **CONTRADICTED BY THE RECOVERED UPSTREAM API SOURCE**.
+- Exact deployed Hive dependency graph/bundle and whether a different compatible package was deployed: **UNKNOWN**.
+- A working pre-cutoff Hive Web wallet using this exact dependency pair: **NOT ESTABLISHED**.
+- Puzzle creator used Hive Web: **NO EVIDENCE**.
+
+This correction lowers Hive Web from a verified working implementation candidate to a documented wallet design/source candidate with a material dependency inconsistency. It does not erase the documented BIP32/BIP39 design or establish that Hive could not have run with another dependency graph. No seed/key search is justified.
