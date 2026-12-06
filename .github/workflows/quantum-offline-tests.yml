@@ -127,6 +127,8 @@ on:
       - "tests/test_reversible_f17_addition.py"
       - "scripts/reversible_f17_multiplication.py"
       - "tests/test_reversible_f17_multiplication.py"
+      - "scripts/reversible_f17_modular_inverse.py"
+      - "tests/test_reversible_f17_modular_inverse.py"
       - "scripts/armory_ckd_reference.py"
       - "tests/test_armory_ckd_reference.py"
       - "scripts/armory_legacy_chain_reference.py"
@@ -346,6 +348,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_multiplication.py' -v
           python scripts/reversible_f17_multiplication.py --output /tmp/reversible_f17_multiplication.json
+      - name: Test gate-level reversible F17 Fermat modular inversion
+        run: |
+          python -m unittest discover -s tests -p 'test_reversible_f17_modular_inverse.py' -v
+          python scripts/reversible_f17_modular_inverse.py --output /tmp/reversible_f17_modular_inverse.json
       - name: Test Armory indexed CKD reference vectors
         run: python -m unittest discover -s tests -p 'test_armory_ckd_reference.py' -v
       - name: Test legacy Armory sequential chain reference
