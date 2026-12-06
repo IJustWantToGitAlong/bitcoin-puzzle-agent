@@ -135,6 +135,8 @@ on:
       - "tests/test_reversible_f17_finite_y_doubling.py"
       - "scripts/reversible_f17_order_two_doubling.py"
       - "tests/test_reversible_f17_order_two_doubling.py"
+      - "scripts/reversible_f17_equal_x_inverse_branch.py"
+      - "tests/test_reversible_f17_equal_x_inverse_branch.py"
       - "scripts/armory_ckd_reference.py"
       - "tests/test_armory_ckd_reference.py"
       - "scripts/armory_legacy_chain_reference.py"
@@ -370,6 +372,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_order_two_doubling.py' -v
           python scripts/reversible_f17_order_two_doubling.py --output /tmp/reversible_f17_order_two_doubling.json
+      - name: Test reversible F17 equal-x inverse-pair exceptional branch
+        run: |
+          python -m unittest discover -s tests -p 'test_reversible_f17_equal_x_inverse_branch.py' -v
+          python scripts/reversible_f17_equal_x_inverse_branch.py --output /tmp/reversible_f17_equal_x_inverse_branch.json
       - name: Test Armory indexed CKD reference vectors
         run: python -m unittest discover -s tests -p 'test_armory_ckd_reference.py' -v
       - name: Test legacy Armory sequential chain reference
