@@ -22,6 +22,9 @@ class ReversibleF17ComposedAdditionTests(unittest.TestCase):
         self.assertTrue(report["all_output_patterns_correct"])
         self.assertTrue(report["full_inverse_restores_all_inputs"])
         self.assertEqual(report["controlled_candidate_output_copies"], 20)
+        self.assertEqual(report["gate_alphabet"], ["X", "CX", "CCX"])
+        self.assertEqual(report["phase_gates"], 0)
+        self.assertTrue(report["coherent_permutation_unitary"])
 
 
 if __name__ == "__main__":
