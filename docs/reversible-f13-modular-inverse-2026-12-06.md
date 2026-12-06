@@ -2,7 +2,7 @@
 
 ## Result
 
-Added a reversible modular-inverse XOR translation for the W=2 Eisenstein toy field F_13. The circuit is synthesized from the existing F13 multiply-accumulate primitive; it does not use a precomputed inverse table.
+Added a reversible modular-inverse additive translation for the W=2 Eisenstein toy field F_13. The circuit is synthesized from the existing F13 multiply-accumulate primitive; it does not use a precomputed inverse table.
 
 For canonical x and z in F_13, the operation is
 
@@ -22,7 +22,7 @@ Fermat's theorem gives x^{-1}=x^{11} for nonzero x in F_13. Five reversible mult
 - r10 <- r10 + r8*r2,
 - r11 <- r11 + r10*x,
 
-with each destination initially zero. The r11 word is XOR-copied into the caller's output register, then all five stages are run in reverse. The x=0 path naturally leaves r11=0.
+with each destination initially zero. The r11 word is added modulo 13 into the caller's output register, then all five stages are run in reverse. The x=0 path naturally leaves r11=0.
 
 The gate alphabet is X, CX, CCX only. The full construction is a basis permutation and introduces no phase gates. This is not a general statevector simulation.
 
