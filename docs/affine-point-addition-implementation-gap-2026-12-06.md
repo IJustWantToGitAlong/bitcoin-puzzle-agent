@@ -17,6 +17,7 @@ The existing artifacts occupy three distinct levels:
 | `scripts/reversible_f17_equal_x_inverse_branch.py` | Arithmetic equal-x and y1+y2=0 predicate; all 169 ordered finite pairs × 3 output patterns and inverse checked in CI | Distinct-x arithmetic, identity handling, and full branch composition |
 | `scripts/reversible_f17_identity_addition.py` | Canonical infinity-flag handling for O+Q, P+O, O+O; all 196 group pairs × 3 output patterns and inverse checked in CI | Finite-finite addition; controlled composition with arithmetic branches |
 | `scripts/reversible_controlled_gate_lifting.py` | Exact selector-controlled X/CX/CCX lifting with one reusable clean ancilla; truth tables, no-op, inverse, and cleanup verified in CI run 230 | Computing branch selectors or composing the complete point-addition circuit |
+| `scripts/reversible_f17_branch_selectors.py` | Reversible arithmetic one-hot selector oracle; all 196 group pairs × 3 arbitrary selector patterns and full inverse checked in CI run 231 | Executing the selected point-addition arithmetic branches |
 | `scripts/toy_elliptic_curve_affine_oracle.py` | Reversible XOR lookup of precomputed affine outputs for 64 (u,v) pairs | Arithmetic derivation of the output points |
 | `scripts/toy_eisenstein_point_accumulator.py` | Integrated toy Eisenstein conversion/QROM/phase cleanup plus a reversible cyclic-group-index accumulator | Reversible affine-coordinate point addition; affine addition is only a classical cross-check |
 
@@ -133,7 +134,8 @@ This is a classical coverage audit, not a reversible circuit. It provides a prec
 - [x] Implement the equal-x inverse-pair predicate x1=x2 and y1+y2=0 mod 17; all 169 ordered finite point pairs × 3 output patterns (507 cases), including all 13 exceptional ordered pairs, and inverse restoration passed run 227.
 - [x] Implement identity-input handling for O+P, P+O, and O+O under canonical infinity encoding; all 196 ordered group pairs × 3 output patterns (588 cases), with both work qubits clean and full inverse restoration, passed run 228.
 - [x] Implement and verify exact controlled lifting for X, CX, and CCX gates, including selector-off no-op, clean reusable ancilla, and inverse restoration (CI run 230).
-- [ ] Compute the four branch selectors coherently, uncompute their scratch, then combine the distinct-x, ordinary-doubling, equal-x inverse (including the order-two point), and identity branches under mutually exclusive reversible controls and test all 14×14 ordered group pairs. Do not apply the standalone order-two toggle on top of the equal-x branch.
+- [x] Compute the four branch selectors coherently from input coordinates and infinity flags; all 196 ordered group pairs × 3 arbitrary selector patterns, one-hot selector deltas, 30 clean work qubits, and full inverse restoration passed CI run 231.
+- [ ] Use the verified selector bits to control the distinct-x, ordinary-doubling, equal-x inverse (including the order-two point), and identity arithmetic branches; uncompute selectors and test all 14×14 ordered group pairs. Do not apply the standalone order-two toggle on top of the equal-x branch.
 - [ ] Assert exact output encoding, unchanged input registers, clean ancillas, and inverse restoration. A correct classical point result alone is insufficient.
 
 ### Milestone C — integrate with Eisenstein selection
