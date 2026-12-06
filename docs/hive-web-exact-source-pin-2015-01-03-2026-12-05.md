@@ -1,0 +1,110 @@
+# Hive Web exact pre-cutoff source pin and HD child-key path — 5 December 2026
+
+## Executive finding
+
+The Hive Web lead has advanced from dated product documentation to a **pinned pre-funding source implementation**. The Hive Web repository commit `84438bd985fd9a6d3565c54d51da6267d80f937e`, dated 2015-01-03, is 12 days before the Puzzle #71 funding cutoff of 2015-01-15. At that exact commit, the wallet code contains the BIP39 mnemonic-to-seed flow and derives BIP32 receive/change account nodes at `m/0'/0` and `m/0'/1`.
+
+The same commit's nested wallet package manifest declares `bip39 ^2.0.0` and `cb-wallet ^0.7.1`. The cb-wallet repository contains a matching version bump commit dated 2015-01-03, SHA `4660953898129e845de22f3c4f8f1d089128381d`. That exact cb-wallet v0.7.1 source manifest pins `bip32-utils 0.0.1` and declares `bitcoinjs-lib ^1.2.0`.
+
+This establishes that Hive Web's documented HD wallet architecture was not merely a plan: a pre-cutoff source snapshot implements the seed and account derivation flow. It still does **not** establish that the Puzzle #71 creator used Hive Web.
+
+## Primary source pins
+
+### Hive Web application
+
+Repository: https://github.com/hivewallet/hive-js
+
+Commit: `84438bd985fd9a6d3565c54d51da6267d80f937e`
+Date: 2015-01-03T04:56:34Z
+Commit message: "upgrade cb-wallet (fix the balance bug)"
+
+Pinned files:
+- `app/lib/wallet/index.js`, blob `af26529d6953f7c8bda853d7567fc8c722edd9be`
+- `app/lib/wallet/worker.js`, blob `1d7a93785fbc202d07f6beb8b72136cf59c6d2a3`
+- `app/lib/wallet/package.json`, blob `64015f954219eaf16074e68e2912a4675d5f1496`
+
+Source links:
+- https://github.com/hivewallet/hive-js/blob/84438bd985fd9a6d3565c54d51da6267d80f937e/app/lib/wallet/index.js
+- https://github.com/hivewallet/hive-js/blob/84438bd985fd9a6d3565c54d51da6267d80f937e/app/lib/wallet/worker.js
+- https://github.com/hivewallet/hive-js/blob/84438bd985fd9a6d3565c54d51da6267d80f937e/app/lib/wallet/package.json
+
+### Seed and mnemonic flow
+
+At the pinned source:
+- When creating a new wallet without an imported phrase, `secure-random.randomBuffer(128 / 8)` produces 16 bytes of initial entropy.
+- The worker converts that entropy with `BIP39.entropyToMnemonic`.
+- It validates the mnemonic and calls `BIP39.mnemonicToSeedHex(mnemonic)`.
+- The documented BIP39 passphrase is the empty string.
+- The resulting seed is passed to the wallet initialization logic.
+
+This is consistent with the project's first-party technical specification edited 2014-07-16, which documents 12 words, empty BIP39 passphrase, and 128-bit initial entropy:
+https://github.com/hivewallet/hive-js/wiki/Technical-Specs
+
+### Exact BIP32 account path
+
+In the pinned `app/lib/wallet/index.js`, `getAccountsFromSeed` does:
+
+1. `bitcoin.HDNode.fromSeedHex(seed, network)`
+2. `.deriveHardened(0)` — master child `m/0'`
+3. `.derive(0)` — external/receive account `m/0'/0`
+4. `.derive(1)` — internal/change account `m/0'/1`
+
+This matches the first-party 2014 specification exactly.
+
+### Child-key/address indexing
+
+The application delegates the external and internal account nodes to `cb-wallet`.
+
+Pinned cb-wallet v0.7.1:
+- Repository: https://github.com/weilu/cb-wallet
+- Version commit: `4660953898129e845de22f3c4f8f1d089128381d`
+- Date: 2015-01-03T04:51:15Z
+- Manifest blob: `25a5057791b348cf198f4ff8ce32eb046a9a325a`
+- `index.js` blob: `1c00e93510918c4329d7ca75a1a56ca8fedb909c`
+- `network.js` blob: `73bf093415f2e235547fc3d0d463da37108b0a77`
+
+Source links:
+- https://github.com/weilu/cb-wallet/blob/4660953898129e845de22f3c4f8f1d089128381d/package.json
+- https://github.com/weilu/cb-wallet/blob/4660953898129e845de22f3c4f8f1d089128381d/index.js
+- https://github.com/weilu/cb-wallet/blob/4660953898129e845de22f3c4f8f1d089128381d/network.js
+
+The v0.7.1 manifest declares:
+- `bip32-utils: 0.0.1`
+- `bitcoinjs-lib: ^1.2.0`
+- `bitcoin-tx-graph: ^4.0.3`
+
+The cb-wallet source uses BIP32 chain discovery for each account. Its address methods derive the child at the current address count, and its private-key lookup derives the matching child index. The first fresh receive/change child is therefore index 0; subsequent children are indexed sequentially. The source's account nodes are non-hardened children, allowing sequential child derivation under each account node.
+
+**Dependency caveat:** the Hive and cb-wallet manifests do not pin all transitive dependency versions with a lockfile. The exact npm tarball contents for `bip32-utils@0.0.1` and the resolved `bitcoinjs-lib` 1.x version used by the production deployment have not yet been independently pinned. The application's path and the cb-wallet 0.7.1 dependency declaration are pinned; do not overstate this as a fully reproducible binary build.
+
+## What this changes in the Puzzle #71 investigation
+
+- Hive Web existed and publicly launched in June 2014: **VERIFIED**.
+- First-party technical spec documenting BIP32/BIP39 and paths dated 2014-07-16: **VERIFIED**.
+- Exact Hive Web application source implementing BIP39 seed derivation and `m/0'/0`, `m/0'/1` dated 2015-01-03: **VERIFIED**.
+- Exact cb-wallet v0.7.1 source and package manifest dated 2015-01-03: **VERIFIED**.
+- Sequential child-index derivation under external/internal account nodes: **VERIFIED** in the pinned cb-wallet source.
+- Exact dependency tarballs/fully locked build of Hive's deployed app: **NOT YET VERIFIED**.
+- Puzzle #71 creator used Hive Web: **NO EVIDENCE**.
+- Creator's mnemonic/entropy, account branch, start index, or whether any child sequence was truncated/masked into the 71-bit puzzle interval: **UNKNOWN**.
+- Puzzle #71 key or shortcut found: **NO**.
+
+## Why this is not yet a practical key search
+
+Hive Web's BIP39 root is based on 128 bits of initial entropy. Its BIP32 child private keys are ordinary full-width secp256k1 scalars. Nothing in the inspected Hive code constrains child private keys to the Puzzle #71 interval `[2^70, 2^71-1]`.
+
+A separate range-forcing transformation would still be required to reconcile the full-width BIP32 children with the puzzle's 71-bit interval. The hypothesized operation of retaining low bits and setting the top interval bit remains unproven. There is no creator-to-Hive linkage, no known root seed, and no known starting index.
+
+The source finding justifies upgrading Hive Web as a historically plausible wallet family. It does **not** justify mnemonic guessing, seed enumeration, private-key candidate generation, or a Puzzle #71 scan. Such work would have no evidence-backed search space and would be computationally futile.
+
+## Next bounded research gates
+
+1. Recover and hash the exact `bip32-utils@0.0.1` package tarball and source, then verify the chain's first-child/index behavior directly.
+2. Pin the exact `bitcoinjs-lib` version selected by the January 2015 dependency graph and verify its public-key serialization/address construction.
+3. Recover Hive Web's dated release/deployment artifact or lock/build manifest, if one exists.
+4. Search only for primary evidence connecting the puzzle creator to Hive Web, its developers, or its mnemonic/path conventions.
+5. Keep the unknown 71-bit range transform as a separate hypothesis requiring creator-linked evidence or independent solved-puzzle validation.
+
+## Safety boundary
+
+No mnemonic candidates, entropy candidates, private keys, puzzle scalars, or Puzzle #71 ranges were generated or tested. No pool account, token, pool connection, paid compute, AWS, or paid IBM service was used.
