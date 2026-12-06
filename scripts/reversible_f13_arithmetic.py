@@ -148,9 +148,7 @@ def _controlled_gate(gate: Gate, control: int, scratch: int) -> tuple[Gate, ...]
         return (("X", scratch), ("CCX", control, scratch, target), ("X", scratch))
     if gate[0] == "CX":
         _, inner, target = gate
-        return (("CCX", control, inner, scratch),
-                ("CCX", scratch, 0, target),
-                ("CCX", control, inner, scratch))
+        return (("CCX", control, inner, target),)
     _, ca, cb, target = gate
     return (("CCX", control, ca, scratch),
             ("CCX", scratch, cb, target),
@@ -214,6 +212,15 @@ def validate_arithmetic() -> dict[str, object]:
                 work = (out >> MUL_WORK) & 7
                 if (got_a, got_b, got_z, work) != (a, b, (z + a * b) % FIELD, 0):
                     raise AssertionError(f"F13 multiply-accumulate mismatch a={a}, b={b}, z={z}")
+    inverse_inputs = [
+        a | (z << MUL_Z) | (b << MUL_B)
+        for a, b, z in ((0, 0, 0), (1, 12, 7), (5, 9, 3), (12, 12, 12))
+    ]
+    inverse = mul.inverse()
+    for state in inverse_inputs:
+        forward = mul.apply_batch([state])[0]
+        if inverse.apply_batch([forward])[0] != state:
+            raise AssertionError("F13 multiply-accumulate inverse restoration failed")
     return {
         "classification": "reversible F13 modular arithmetic foundation",
         "field": "F_13",
@@ -231,6 +238,7 @@ def validate_arithmetic() -> dict[str, object]:
             "qubits": mul.qubit_count,
             "basis_triples_checked": FIELD ** 3,
             "all_work_zero": True,
+            "inverse_restoration_cases": len(inverse_inputs),
             "gate_counts": mul.gate_counts(),
             "total_gates": len(mul.gates),
         },
