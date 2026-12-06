@@ -33,6 +33,7 @@ class ToyAffineAdditionBranchAuditTests(unittest.TestCase):
         self.assertIsNone(result["result"])
         self.assertEqual(result["denominator"], 0)
         self.assertIsNone(result["slope"])
+        self.assertFalse(result["inverse_attempted"])
 
     def test_inverse_pair_never_requests_a_modular_inverse(self):
         result = classify_pair((0, 2), (0, 15))
@@ -40,6 +41,7 @@ class ToyAffineAdditionBranchAuditTests(unittest.TestCase):
         self.assertIsNone(result["result"])
         self.assertEqual(result["denominator"], 0)
         self.assertIsNone(result["slope"])
+        self.assertFalse(result["inverse_attempted"])
 
     def test_regular_branches_have_nonzero_denominators(self):
         for left, right in (((0, 2), (4, 2)), ((4, 2), (4, 2))):
