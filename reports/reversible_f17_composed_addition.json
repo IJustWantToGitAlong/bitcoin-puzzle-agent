@@ -33,5 +33,12 @@
     "conclusion": "success",
     "url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47607197472"
   },
-  "scope_limit": "toy F17 only; not secp256k1, not Shor, and no Bitcoin puzzle search"
+  "scope_limit": "toy F17 only; not secp256k1, not Shor, and no Bitcoin puzzle search",
+  "gate_alphabet": [
+    "X",
+    "CX",
+    "CCX"
+  ],
+  "phase_gates": 0,
+  "coherent_permutation_unitary": true
 }
