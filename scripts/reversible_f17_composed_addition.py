@@ -165,27 +165,29 @@ class ReversibleCircuit:
         # only its ten output fanout gates are selector-controlled.
         distinct = build_distinct_x_affine_addition()
         split = (len(distinct.gates) - 10) // 2
-        if split < 1 or tuple(reversed(distinct.gates[:split])) != distinct.gates[split + 10:]:
+        if split < 1 or any(distinct.gates[split + 10 + i] != distinct.gates[split - 1 - i]
+                            for i in range(split)):
             raise AssertionError("distinct-x circuit is not compute/copy/uncompute")
         branch_map = _branch_mapping(distinct.qubit_count)
-        _apply_gates(wires, distinct.gates[:split], branch_map, lane_mask)
+        _apply_gates(wires, distinct.gates, branch_map, lane_mask, start=0, stop=split)
         for bit in range(5):
             wires[OUT_X + bit] ^= wires[SELECTOR_BASE + 1] & wires[branch_map[X3_TMP + bit]]
             wires[OUT_Y + bit] ^= wires[SELECTOR_BASE + 1] & wires[branch_map[Y3_TMP + bit]]
-        _apply_gates(wires, distinct.gates[split + 10:], branch_map, lane_mask)
+        _apply_gates(wires, distinct.gates, branch_map, lane_mask, start=split + 10)
         del distinct
 
         # Ordinary doubling uses the same clean scratch region sequentially.
         doubling = build_finite_y_doubling()
         split = (len(doubling.gates) - 10) // 2
-        if split < 1 or tuple(reversed(doubling.gates[:split])) != doubling.gates[split + 10:]:
+        if split < 1 or any(doubling.gates[split + 10 + i] != doubling.gates[split - 1 - i]
+                            for i in range(split)):
             raise AssertionError("doubling circuit is not compute/copy/uncompute")
         branch_map = _branch_mapping(doubling.qubit_count)
-        _apply_gates(wires, doubling.gates[:split], branch_map, lane_mask)
+        _apply_gates(wires, doubling.gates, branch_map, lane_mask, start=0, stop=split)
         for bit in range(5):
             wires[OUT_X + bit] ^= wires[SELECTOR_BASE + 2] & wires[branch_map[X3_TMP + bit]]
             wires[OUT_Y + bit] ^= wires[SELECTOR_BASE + 2] & wires[branch_map[Y3_TMP + bit]]
-        _apply_gates(wires, doubling.gates[split + 10:], branch_map, lane_mask)
+        _apply_gates(wires, doubling.gates, branch_map, lane_mask, start=split + 10)
         del doubling
 
         # Compute raw equal-x predicate into a private flag, then gate the
