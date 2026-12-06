@@ -46,3 +46,9 @@ CI execution is the acceptance gate. A committed source file or a workflow trigg
 - The operation is a field inverse translation, not elliptic-curve affine point addition.
 - No physical QPU, noise model, Bitcoin private-key computation, candidate scan, or Puzzle #71 search is involved.
 - A successful test establishes correctness only for this explicitly defined finite-field operation. It does not demonstrate a cryptographic shortcut or progress toward recovering the Puzzle #71 scalar.
+
+## Literature boundary
+
+Halpenny, Sireesh, and Wallden's 19 November 2026 preprint, [*Fast, in-place, and ancilla-free quantum algorithms for integer multiplication and inversion*](https://arxiv.org/abs/2611.26605), reports subquadratic in-place arithmetic and inversion **modulo powers of two**. Its inversion construction uses a parameterized number of modular multiplications (for a 256-bit register, the paper gives 43, 27, 15, or 3 multiplication calls for 0, 8, 32, or 128 clean ancillas), but the authors explicitly leave extension to arbitrary moduli as an open direction.
+
+That is useful research context, not a drop-in inversion for either F17 or secp256k1's prime field. The paper's stated modulus is 2^m; secp256k1 uses the odd prime 2^256 - 2^32 - 977, and this toy circuit uses the odd prime 17. The local Fermat circuit is therefore an independently testable small-prime-field baseline, not an implementation of that paper's power-of-two construction. The authors also work in an abstract gate model with exact arbitrary rotations, and note that finite-gate synthesis and practical constants remain separate resource questions.
