@@ -14,7 +14,11 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from scripts.toy_elliptic_curve import ToyCurve
+try:
+    from scripts.toy_elliptic_curve import ToyCurve
+except ModuleNotFoundError:
+    # Direct execution places scripts/, not the repository root, on sys.path.
+    from toy_elliptic_curve import ToyCurve
 
 FIELD = 17
 PX = 0
