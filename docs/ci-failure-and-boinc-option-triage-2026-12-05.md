@@ -66,6 +66,14 @@ The rules also state that only work returned to this BOINC project before a key 
 
 The project is therefore **not equivalent to a solo pool or an arrangement that gives the user the full 7.1 BTC**. Participation would mean accepting a shared-reward structure and project-specific rules. The site describes a CPU client and GPU applications, including Intel graphics; that is a separate client/backend from the previously tested btcpuzzle 2.0.1 executable. The previous Intel Iris Xe self-test failure does not establish whether this separate project's Intel GPU application is correct or suitable.
 
+
+
+### Intel Iris Xe-specific follow-up
+
+The official About page explicitly lists Intel Iris Xe as supported on Windows and Linux (alongside UHD 730+ and Arc), while excluding older HD Graphics/UHD 600–630 devices as too slow. The Applications page lists a Windows `opencl_intel_gpu` application, version 1.21, created 12 Nov 2026, with a displayed average of 342 GFLOPS; its Linux counterpart displays 384 GFLOPS. These are project-reported application averages, not a benchmark of this user's particular Iris Xe device. This is a materially different implementation from the previously tested btcpuzzle 2.0.1 OpenCL backend, which failed correctness self-tests. It is still not a reason to assume correctness or begin work without approval.
+
+The About page also states that the search application is proprietary/not open source. The live server-status page reported the scheduler, download/upload servers, and key-range validator running; 1,992 tasks ready to send, 2,353 in progress, 174 users with credit, and 818 computers with credit. The main page showed 0.00046% of the range checked by project volunteers in the preceding 24 hours. If that one-day rate were held constant, it would correspond to roughly 595 years for a full range pass; this is only an illustrative extrapolation from a volatile 24-hour snapshot, not a forecast or claim about all external searchers.
+
 ### Decision
 
 This is a potentially useful no-rental-cost way to contribute local compute, but it does not improve the historical-wallet research hypothesis and it does not guarantee a meaningful payout. No account, team, client installation, BOINC attachment, GPU execution, or work-unit request was initiated. The user's existing constraints remain in force: no scans or client execution without explicit approval, and no paid cloud or hardware.
