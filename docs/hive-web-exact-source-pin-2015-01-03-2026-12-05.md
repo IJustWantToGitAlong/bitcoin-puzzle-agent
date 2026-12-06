@@ -252,3 +252,18 @@ Therefore revise the earlier confidence statement:
 - Puzzle creator used Hive Web: **NO EVIDENCE**.
 
 This correction lowers Hive Web from a verified working implementation candidate to a documented wallet design/source candidate with a material dependency inconsistency. It does not erase the documented BIP32/BIP39 design or establish that Hive could not have run with another dependency graph. No seed/key search is justified.
+
+
+## Follow-on: Hive app package boundary and later integration repair
+
+The parent `hive-js` repository snapshot at `84438bd985fd9a6d3565c54d51da6267d80f937e` (2015-01-03) contains `app/lib/wallet/package.json` as a first-party local package. Its manifest (blob `64015f954219eaf16074e68e2912a4675d5f1496`) declares `bip39: ^2.0.0`, `cb-wallet: ^0.7.1`, and `webworkify: ^1.0.0`.
+
+The app's `app/lib/wallet/index.js` (blob `af26529d6953f7c8bda853d7567fc8c722edd9be`) imports `Wallet = require('cb-wallet')`, derives the account node as `m/0'/0` and `m/0'/1`, and passes these account nodes to the cb-wallet constructor. Its worker (blob `1d7a93785fbc202d07f6beb8b72136cf59c6d2a3`) uses `bip39.entropyToMnemonic`, validates the mnemonic, and calls `mnemonicToSeedHex(mnemonic)` with no passphrase argument.
+
+This confirms cb-wallet was not an unrelated package: the Hive Web app's own nested wallet package explicitly depended on it. The exact cb-wallet 0.7.1 source snapshot at `weilu/cb-wallet` commit `4660953898129e845de22f3c4f8f1d089128381d` declares `bip32-utils: 0.0.1` and its `network.js` calls `.discovery`; the exact 0.0.1 upstream package entry point is a direct function export, not an object with `.discovery`. Thus the incompatibility is present across the pinned source manifests/call sites.
+
+The source build recipe is explicit: root `hive-js` `package.json` runs `aperture link && node ./build.js build`; `tasks/scripts.js` Browserifies `app/application.js` into `build/assets/js/application-<language>.js`; `tasks/util.js` applies `ractify`, and applies `uglifyify` only when `NODE_ENV=production`. The Jan 3 recursive Git tree contains source and build scripts but no generated `build/assets/js/application-*.js`, no package lock/shrinkwrap, and no recorded release artifact. The Procfile runs `aperture link && npm start`; README describes a Heroku deployment flow, but no deployment artifact or exact Heroku build log was recovered.
+
+A later first-party Hive app change gives a useful date boundary: commit `640601d3945ee3928a99266f43993f834c495300` (2015-08-16) is titled `upgrade cb-wallet` and changes the nested wallet dependency from `cb-wallet ^0.10.2` to `^0.10.4`. The cb-wallet repository's July 12, 2015 update explicitly migrated its `bip32-utils` dependency from exact `0.0.1` to `^0.4.2` and changed to the new `AddressIterator`/named `discovery` API. These later updates demonstrate that the integration evolved, but do not prove what dependency tarball or bundle was deployed in January.
+
+**Updated confidence:** Hive Web's app-level BIP39 seed flow and declared BIP32 paths are directly verified in first-party source. The Jan 2015 declared source dependency chain is API-inconsistent if npm resolves the exact public `bip32-utils@0.0.1` implementation. The deployed app's resolved dependency graph and generated bundle remain unavailable, so we cannot conclude the public production service was broken solely from the repository snapshot. The safest description is **source-level dependency mismatch; production resolution unresolved**. This further weakens Hive Web as a concrete working implementation candidate and still supplies no link to Puzzle #71's creator.
