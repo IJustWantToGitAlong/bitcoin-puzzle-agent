@@ -85,6 +85,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - `docs/quantum-result-schema.md`: provider-neutral experiment record and adapter.
 
 ## Research reports and provider access
+- `docs/ci-failure-and-boinc-option-triage-2026-12-05.md`: triages the December 5 integrated toy phase-oracle CI failure, records the newly public BOINC project's current GPU/prize terms, and documents email status and approval boundaries. No client or scan was started.
 
 - `reports/ibm-quantum-hardware-usage-review.md`: CHSH backend comparison, logged QPU shots, and free-quota caution.
 - `reports/ibm-quantum-bell-tomography-summary.md`: three physical tomography acquisitions and joint-bootstrap results.
