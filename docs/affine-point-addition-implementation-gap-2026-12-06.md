@@ -12,6 +12,10 @@ The existing artifacts occupy three distinct levels:
 | `scripts/reversible_f17_multiplication.py` | Gate-level variable multiply-accumulate over F_17, built from controlled repeated additions | Modular inversion or EC point addition |
 | `scripts/reversible_f17_modular_inverse.py` | Gate-level Fermat inverse translation over F_17; all 289 inputs and full inverse checked in CI | Efficient inversion or secp256k1 field inversion |
 | `scripts/reversible_f17_distinct_x_addition.py` | Arithmetic affine-addition circuit for finite points with distinct x; 432 basis cases, arbitrary XOR output patterns, and clean inverse checked in CI | Identity, inverse-pair, doubling, and order-two branches; full EC addition |
+| `scripts/reversible_f17_finite_y_doubling.py` | Arithmetic ordinary-doubling branch for all 12 finite points with y != 0; 36 arbitrary-output cases and full inverse checked in CI | Identity and y=0 order-two branch; full EC addition |
+| `scripts/reversible_f17_order_two_doubling.py` | Exact comparator branch for (3,0) -> infinity; 39 cases and inverse checked in CI | General equal-x inverse pairs or complete addition |
+| `scripts/reversible_f17_equal_x_inverse_branch.py` | Arithmetic equal-x and y1+y2=0 predicate; all 169 ordered finite pairs × 3 output patterns and inverse checked in CI | Distinct-x arithmetic, identity handling, and full branch composition |
+| `scripts/reversible_f17_identity_addition.py` | Canonical infinity-flag handling for O+Q, P+O, O+O; all 196 group pairs × 3 output patterns and inverse checked in CI | Finite-finite addition; controlled composition with arithmetic branches |
 | `scripts/toy_elliptic_curve_affine_oracle.py` | Reversible XOR lookup of precomputed affine outputs for 64 (u,v) pairs | Arithmetic derivation of the output points |
 | `scripts/toy_eisenstein_point_accumulator.py` | Integrated toy Eisenstein conversion/QROM/phase cleanup plus a reversible cyclic-group-index accumulator | Reversible affine-coordinate point addition; affine addition is only a classical cross-check |
 
