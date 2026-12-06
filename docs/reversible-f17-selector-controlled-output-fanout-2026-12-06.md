@@ -14,7 +14,8 @@ The candidate computation does not need to be selector-controlled. The selector 
 - Use the distinct-x selector to control the ten candidate-to-output copies.
 - Reverse the candidate computation, restoring its scratch registers.
 - Repeat for the doubling candidate with a separate scratch region and selector.
-- Run the self-predicating identity and equal-x inverse output toggles.
+- Run the identity branch, whose own infinity-flag predicates guard its output toggles.
+- Guard the equal-x inverse output toggle with the finite-finite equal-x selector. The standalone equal-x circuit assumes finite inputs; canonical infinity uses zero coordinates, so an unguarded equality predicate would falsely fire on O+O. Route the equal-x predicate into a clean temporary bit, use the selector to control the output-infinity toggle, then uncompute the temporary bit.
 - Uncompute the selector oracle.
 
 For each arithmetic branch, the ten ordinary CX output copies become ten CCX gates controlled by its selector. This is **10 controlled output copies per branch**, not a three-CCX lift of every arithmetic CCX. The expensive arithmetic still runs, but it is not tripled merely to add a selector.
@@ -35,7 +36,7 @@ This is a design-level argument, not yet a passing integrated-circuit result. Th
 - Identity workspace: bits 67–68.
 - Distinct-x, doubling, and equal-x arithmetic each receive disjoint scratch regions.
 
-The distinct-x and doubling candidates share the same ten-bit coordinate-output convention. Their scratch regions must not alias one another or the selector workspace. The equal-x inverse predicate needs one clean temporary bit if its final infinity toggle is selector-controlled.
+The distinct-x and doubling candidates share the same ten-bit coordinate-output convention. Their scratch regions must not alias one another or the selector workspace. The selector-guarded equal-x inverse output needs one clean temporary bit. The equal-x inverse predicate needs one clean temporary bit if its final infinity toggle is selector-controlled.
 
 ## Acceptance gate
 
