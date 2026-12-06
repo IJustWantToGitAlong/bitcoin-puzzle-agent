@@ -34,7 +34,7 @@ class ReversibleF17BranchSelectorsTests(unittest.TestCase):
         result = self.circuit.apply_batch([state])[0]
         p, q, selectors, workspace = unpack_state(result)
         self.assertEqual((p, q), ((4, 2), (4, 15)))
-        self.assertEqual(selectors, 5 ^ (1 << 25 - 22))  # inverse selector is bit 3
+        self.assertEqual(selectors, 5 ^ (1 << (25 - 22)))  # inverse selector is bit 3
         self.assertEqual(workspace, 0)
 
 
