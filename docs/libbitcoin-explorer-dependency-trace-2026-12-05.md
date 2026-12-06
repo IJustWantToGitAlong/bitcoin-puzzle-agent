@@ -51,3 +51,23 @@ GitHub's current repository lookup for `libbitcoin/libbitcoin-client` returns 40
 ## Updated conclusion
 
 The evidence now establishes more than the codec-only report: the official Explorer v2.0.0 build script intended to build the 2014-era libbitcoin and libbitcoin-client `version2` branches as dependencies. But because the script clones mutable branches without commit pins and the client repository source is currently unavailable through the inspected endpoints, the exact 2014 client implementation and its wallet derivation behavior remain unverified. No deterministic key-sequence or Puzzle #71 linkage is established.
+
+## Additional source-recovery triage: what libbitcoin-client was for
+
+A current Bitcoin Wiki history page describes the independent v2 client as a 2014 redesign of the Obelisk client-server API, and lists its v2 dependencies as Boost, secp256k1, sodium, ZeroMQ, CZMQ, CZMQ++, and libbitcoin. Its v2 example constructs a socket stream and Obelisk codec, then requests blockchain height. This is consistent with the official Explorer install script's dependency role: the client is a network/protocol library, not evidence of an HD wallet or deterministic key-sequence engine.
+
+This is secondary documentation and is used only to characterize the library's stated purpose; it does not replace the missing v2 source. The official chronology still confirms the v2.0.0 release group on 2014-12-13. A current GitHub organization listing shows the present public repositories but does not expose the old `libbitcoin-client` repository; the direct repository API lookup returns 404. Search-engine results also surfaced archived source mirrors for later libbitcoin-client 3.6.0, not the required 2.0.0 source. Those later sources are not substituted for the 2014 branch.
+
+References:
+- https://en.bitcoin.it/wiki/Libbitcoin_Client
+- https://libbitcoin.org/versions/index.html
+- https://github.com/libbitcoin
+
+### Triage result
+
+- The 2014 client release is historically real: VERIFIED.
+- Its documented v2 role is Obelisk client-server communication: SECONDARY-SOURCE SUPPORTED.
+- A wallet seed-to-master or child-key derivation implementation in that client: NOT ESTABLISHED.
+- The client as a source of consecutive deterministic private keys for Puzzle #71: NO EVIDENCE.
+
+The next recovery route remains exact historical archives, original release tarballs, dated mirrors, or authenticated repository snapshots. Do not infer v2 behavior from 3.x/4.x code. If no verifiable 2.0.0 source can be recovered, close this branch as a networking dependency rather than a demonstrated wallet-generator candidate.
