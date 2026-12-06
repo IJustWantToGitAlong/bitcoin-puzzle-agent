@@ -117,3 +117,10 @@ The quantum experiments characterize small-device quantum correlations; they do 
 - `scripts/reversible_f13_branch_audit.py` and `tests/test_reversible_f13_branch_audit.py`: exhaustive classical partition of all 361 ordered pairs on y^2=x^3+2 over F13: identity 37, distinct-x 288, doubling 18, inverse-pair 18; verifies no order-two points and no zero denominator in ordinary branches. This is branch-domain analysis, not a reversible point adder. See `docs/reversible-f13-branch-audit-2026-12-06.md`.
 - `scripts/reversible_f13_modular_inverse.py` and `tests/test_reversible_f13_modular_inverse.py`: reversible F13 modular-inverse additive translation synthesized from five multiply-accumulate stages for x^2, x^4, x^8, x^10, x^11; all 169 input/output basis cases, workspace cleanup, and full inverse restoration are exhaustively tested. This is an arithmetic primitive, not yet an affine point adder. See `docs/reversible-f13-modular-inverse-2026-12-06.md`.
 - `scripts/reversible_f13_arithmetic.py` and `tests/test_reversible_f13_arithmetic.py`: gate-level F13 modular addition and multiply-accumulate foundations for the W=2 Eisenstein curve; exhaustive basis tests are wired into offline CI, but the full affine point adder is still pending. See `docs/reversible-f13-arithmetic-foundation-2026-12-06.md`.
+
+
+## Multi-computer hardware check (early foundation)
+
+Run `python -m scripts.hardware_check` on Windows or Linux to produce a read-only JSON inventory of CPU, RAM, and NVIDIA GPUs visible to `nvidia-smi`. It recommends a conservative initial CPU worker limit and flags hot or memory-constrained NVIDIA GPUs. It does not start compute or search Puzzle #71.
+
+See `docs/fleet-hardware-governor.md` for the planned fleet design and safety requirements. The production workload governor, CUDA search kernel, coordinator, and friend onboarding installer are not implemented yet.
