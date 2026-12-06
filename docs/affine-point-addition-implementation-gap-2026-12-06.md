@@ -117,7 +117,7 @@ This is a classical coverage audit, not a reversible circuit. It provides a prec
 
 ### Luo et al., arXiv:2607.13816v3
 
-The versioned arXiv record (v3, revised 5 September 2026) reports 835 logical qubits for secp256k1, an overall ECDLP Toffoli complexity of `1056 n^3/log2(n) + O(n^2)`, and modular inversion using `229 n^2 + O(n log n)` Toffolis with `2n + 6 floor(log2 n) + O(1)` logical qubits. The v3 version identifier matters: older v2 summaries contain different coefficients (1008 and 217), while cached HTML for the unversioned page can show older text. Use the explicit v3 abstract as the versioned citation. These are paper resource estimates, not physical-QPU execution or a Puzzle #71 oracle.
+The versioned arXiv record (v3, revised 5 September 2026) reports 835 logical qubits for secp256k1, an overall ECDLP Toffoli complexity of `1056 n^3/log2(n) + O(n^2)`, an affine point-addition upper bound of `1051 n^2 + O(n log n)` Toffolis, and modular inversion using `229 n^2 + O(n log n)` Toffolis with `2n + 6 floor(log2 n) + O(1)` logical qubits. Its concrete secp256k1 estimate is `2^30.88`, approximately 1.98 billion Toffolis. The v3 version identifier matters: older v2 summaries contain different coefficients (1008 and 217) and a different concrete count, while cached HTML for the unversioned page can show older text. Use the explicit v3 PDF as the versioned citation. These are paper resource estimates, not physical-QPU execution or a Puzzle #71 oracle.
 
 ### Long et al., arXiv:2609.28882 and evidence release v1.4.0
 
