@@ -49,6 +49,6 @@ Branch counts expected by the independent reference are 27 identity, 144 distinc
 
 ## Status and limits
 
-The implementation and CI workflow integration are committed. The exhaustive integrated CI result is pending at the time of this document's creation; no successful composition claim should be made until that run completes.
+The implementation and CI workflow integration are committed. Quantum Offline Tests run 234 passed. The integrated oracle was checked on all 196 ordered group pairs × 3 arbitrary output patterns (588 basis cases); all output comparisons, input-preservation checks, zero-workspace checks, and 588 full-inverse restorations passed. The circuit uses 158 qubits and 20,599,458 X/CX/CCX gates: 13,832,090 CCX, 484 CX, and 6,766,884 X. The 20 candidate output copies are selector-controlled. The machine-readable result is in `reports/reversible_f17_composed_addition.json`.
 
 This is a toy finite-field circuit experiment. It is not a secp256k1 point adder, does not implement Shor's algorithm, and does not provide a shortcut or practical search method for Bitcoin Puzzle #71.
