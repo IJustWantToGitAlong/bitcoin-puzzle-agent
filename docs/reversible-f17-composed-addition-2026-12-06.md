@@ -1,0 +1,54 @@
+# Composed reversible F17 point addition — 2026-12-06
+
+## Implementation
+
+Implemented in `scripts/reversible_f17_composed_addition.py`.
+
+The common reversible contract is
+
+`|P,Q,Z,0^w> -> |P,Q,Z XOR encode(P+Q),0^w>`
+
+for the 14-element group on `y^2 = x^3 + x + 4 (mod 17)`, with canonical infinity encoding `(0,0,1)`.
+
+The composition performs:
+
+1. Compute the four mutually exclusive branch selectors.
+2. Run the self-guarded identity-input output oracle.
+3. Compute the distinct-x arithmetic candidate, selector-control only its ten coordinate output copies, and reverse its arithmetic.
+4. Compute the ordinary-doubling candidate, selector-control only its ten coordinate output copies, and reverse its arithmetic.
+5. Compute the raw equal-x inverse predicate into a private flag, use the finite-finite equal-x selector to control the output-infinity toggle, and reverse the predicate circuit.
+6. Reverse the selector oracle to erase every selector and selector-work bit.
+
+The distinct-x and doubling arithmetic are deliberately not controlled gate-by-gate. Their candidate arithmetic is an unconditional reversible permutation; their output fanout alone is controlled. This avoids tripling millions of CCX gates simply to introduce a branch control.
+
+## Register allocation
+
+- Input P and Q coordinates: wires 0–19.
+- Infinity flags: wires 20–21.
+- XOR output: wires 22–32.
+- Four selectors: wires 33–36.
+- Selector-oracle workspace: wires 37–66.
+- Identity-branch workspace: wires 67–68.
+- Shared arithmetic workspace: wires 69 through the end of the underlying branch register.
+- Equal-x predicate temporary: one additional wire after the shared arithmetic workspace.
+
+The expensive branches run sequentially and uncompute before the next branch. They therefore reuse one scratch region instead of allocating separate multi-million-gate circuit workspaces. The simulator streams gate ranges and maps them into the common register rather than materializing a second flattened copy of the entire circuit.
+
+## Required validation
+
+The CI test in `tests/test_reversible_f17_composed_addition.py` checks:
+
+- all 196 ordered pairs in the 14-element group;
+- three arbitrary initial output patterns for every pair (588 basis cases);
+- the independent classical group-law output;
+- unchanged input points;
+- zero workspace after the operation;
+- full inverse restoration of all 588 basis inputs.
+
+Branch counts expected by the independent reference are 27 identity, 144 distinct-x, 12 ordinary doubling, and 13 equal-x inverse pairs. The order-two point is included in the equal-x inverse branch.
+
+## Status and limits
+
+The implementation and CI workflow integration are committed. The exhaustive integrated CI result is pending at the time of this document's creation; no successful composition claim should be made until that run completes.
+
+This is a toy finite-field circuit experiment. It is not a secp256k1 point adder, does not implement Shor's algorithm, and does not provide a shortcut or practical search method for Bitcoin Puzzle #71.
