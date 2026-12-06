@@ -44,6 +44,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - `docs/hive-web-exact-source-pin-2015-01-03-2026-12-05.md`: pins Hive Web source commit `84438bd...` (2015-01-03) and cb-wallet v0.7.1 commit `4660953...` (2015-01-03); confirms BIP39 entropy-to-seed flow and BIP32 paths `m/0'/0` and `m/0'/1`, with sequential child-index derivation. Transitive package tarballs/production build remain unpinned; creator linkage and 71-bit transform remain unknown.
 - Follow-on audit in `docs/hive-web-exact-source-pin-2015-01-03-2026-12-05.md` verifies BitcoinJS 1.2.0's pre-cutoff BIP32 CKD and compressed-key HASH160 serialization; exact deployed `bitcoinjs-lib` version and `bip32-utils@0.0.1` tarball remain unpinned.
 - Further follow-on pins BIP39 v2.0.0 source (2014-09-24): PBKDF2-SHA512, 2,048 rounds, 64-byte seed, omitted password = empty passphrase; Hive's call site and 128-bit entropy flow match. Exact deployed 2.x tarball remains unpinned.
+- Build-boundary audit also pins Hive root `package.json`, Browserify build recipe, and version-bump chronology; no generated bundle or lock/shrinkwrap exists in the pinned tree, so deployed resolved dependencies remain unproven.
 
 - `docs/puzzle71-chain-rule-crosscheck-2026-12-05.md`: cross-check of the 2017 creator-claim post against the 2015/2017/2023 transaction rules; it corroborates the announced redistribution and tenfold density changes but does not identify the wallet, seed, mask, or creator identity.
 
