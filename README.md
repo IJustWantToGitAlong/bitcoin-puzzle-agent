@@ -44,6 +44,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 
 - `docs/external-research-audit-2026-12-05.md`: review of recent DLP/quantum papers, AI research efforts, historical deterministic-wallet hypotheses, GPU repositories and live pool evidence. It separates address-only search from public-key ECDLP and sets the next research priorities.
 - `docs/independent-historical-research-crosscheck-2026-12-05.md`: cross-check of a separate Puzzle #71 historical dossier and bounded libbitcoin/Electrum-v1 source triage; confirms no new primary linkage and leaves pre-2015 libbitcoin provenance unresolved.
+- `docs/libbitcoin-explorer-v2-electrum-codec-provenance-2026-12-05.md`: verifies Bitcoin Explorer v2.0.0 (2014-12-14) shipped Electrum-style mnemonic encode/decode; explicitly does not establish wallet child-key derivation or a Puzzle #71 link.
 
 - `docs/puzzle71-status-and-claim-signal-audit-2026-12-05.md`: dated Puzzle #71 chain-status and pool-dashboard snapshot, plus triage of an unverified “key found” claim. No key or verifiable proof was found.
 - `docs/btcpuzzle-info-solo-pool-review-2026-12-05.md`: review of btcpuzzle.info's solo range pool, full-reward terms, free-access/entry-fee conditions, local key-encryption options, and hardware gates. No account, token, client, or scan was started.
