@@ -1,8 +1,8 @@
-"""Reversible F13 modular inverse XOR oracle built from arithmetic MAC blocks.
+"""Reversible F13 modular-inverse additive translation built from arithmetic MAC blocks.
 
 For canonical x,z in F_13, implements |x,z,0^...> -> |x,z+inv(x) mod 13,0^...>,
-with inv(0)=0 as a totalized convention. The final update is modular addition, Powers are computed by reversible
-multiply-accumulate blocks, copied into the output, then uncomputed. No
+with inv(0)=0 as a totalized convention. Powers are computed by reversible
+multiply-accumulate blocks, added into the output modulo 13, then uncomputed. No
 lookup table is used. This is an arithmetic primitive, not yet an affine
 elliptic-curve point adder.
 """
