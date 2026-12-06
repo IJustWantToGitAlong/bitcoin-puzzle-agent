@@ -1,7 +1,7 @@
 """Gate-level reversible arithmetic for the ordinary F17 point-doubling branch.
 
 Restricted domain: finite P=(x,y) on y^2=x^3+x+4 mod 17 with y != 0.
-Implements |P,Z,0^108> -> |P,Z XOR encode(2P),0^108> using only
+Implements |P,Z,0^98> -> |P,Z XOR encode(2P),0^98> using only
 the existing reversible F17 add, multiply-accumulate, and Fermat-inverse
 circuits. No point-output lookup table is used. The y=0 order-two point,
 identity, and other exceptional branches are intentionally excluded.
@@ -130,7 +130,7 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
     return {
         "classification": "gate-level reversible F17 affine point-doubling arithmetic; finite y != 0 branch only",
         "curve": "y^2 = x^3 + x + 4 mod 17",
-        "operation": "|P,Z,0^108> -> |P,Z XOR encode(2P),0^108>",
+        "operation": "|P,Z,0^98> -> |P,Z XOR encode(2P),0^98>",
         "branch_precondition": "P finite and y != 0",
         "arithmetic": "slope=(3*x^2+1)/(2*y); x3=slope^2-2*x; y3=slope*(x-x3)-y",
         "lookup_table_used": False,
@@ -139,7 +139,7 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
         "basis_cases_checked": len(cases),
         "full_inverse_cases": len(restored),
         "qubits": TOTAL_QUBITS,
-        "clean_work_qubits": TOTAL_QUBITS - 11,
+        "clean_work_qubits": TOTAL_QUBITS - 21,
         "gate_counts": circuit.gate_counts(),
         "total_gates": len(circuit.gates),
         "all_work_qubits_zero": True,
