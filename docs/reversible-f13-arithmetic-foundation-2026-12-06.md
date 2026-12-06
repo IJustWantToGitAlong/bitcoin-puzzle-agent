@@ -31,7 +31,7 @@ File: `tests/test_reversible_f13_arithmetic.py`
 - Full addition inverse checks and representative multiply-accumulate inverse checks.
 - Report scope guard to prevent classifying the arithmetic primitives as a completed point adder.
 
-CI coverage was added to `.github/workflows/quantum-offline-tests.yml` for push and pull-request path filters. The workflow run has not yet been observed for these commits; do not treat the code as CI-passing until a run completes successfully.
+CI coverage was added to `.github/workflows/quantum-offline-tests.yml` for push and pull-request path filters. The dedicated F13 test step completed successfully in Quantum Offline Tests run #240 (run ID 47610373847). The full workflow was still running when this note was updated; this confirms the F13 test step, not the entire workflow.
 
 ## Next required work
 
