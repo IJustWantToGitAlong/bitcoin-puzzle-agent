@@ -3,19 +3,22 @@
 ## Goal
 Support friends' Windows and Linux computers with a common read-only hardware check first, then a worker that adapts to each machine without monopolizing it.
 
-## Current first milestone
-`python -m scripts.hardware_check` inventories the host CPU/RAM and NVIDIA GPUs visible through `nvidia-smi`. It emits JSON and conservative initial CPU-worker guidance. It does not launch work, access wallets, request a range, or scan Puzzle #71.
+## Implemented foundation
+- `python -m scripts.hardware_check` inventories CPU/RAM and NVIDIA GPUs visible through `nvidia-smi`. It emits JSON and conservative initial CPU-worker guidance.
+- `scripts/workload_policy.py` evaluates a telemetry snapshot and returns CPU/GPU allow-or-pause decisions. It is side-effect-free: it does not launch, kill, or control processes.
+- `tests/test_workload_policy.py` exercises fail-closed behavior, battery pause, RAM reserve, CPU ceiling, independent per-GPU limits, and missing GPU temperature.
 
-## Required worker policy before real compute is enabled
-- Default to **Paused / benchmark-only** until the user explicitly opts in.
-- CPU: begin at no more than half the estimated physical cores; expose a lower slider and a one-click pause.
-- Memory: reserve at least 2 GiB or 35% of installed RAM, whichever is larger; cap per-worker allocations to the remaining headroom.
-- NVIDIA GPU: read temperature, utilization, power, and free VRAM; pause GPU work at 80 C, resume only below 72 C after a cooldown, and stop new batches if free VRAM falls below 10%.
-- Respect OS power-saver/battery state where detectable; default to pause on battery for laptops.
-- Yield when the user is active or system load exceeds configured limits; never change clocks, voltage, fan curves, or power limits.
-- Watchdog: heartbeat, bounded work batches, graceful checkpoint, restart backoff, and no duplicate work leases.
-- Multi-GPU: independently budget each adapter. Never assume VRAM is pooled across cards.
-- All limits must be configurable downward by the owner. No automatic overclocking or thermal-limit override.
+## Policy defaults
+- Missing or stale host telemetry pauses all compute.
+- Pause on battery by default.
+- Pause CPU work at or above 80% total CPU utilization.
+- Reserve at least 2 GiB or 35% of installed RAM, whichever is larger.
+- Pause an individual GPU at 80 C or when free VRAM is below 10%; unavailable GPU temperature or memory telemetry pauses that GPU only.
+- The documented 72 C resume target requires a stateful controller with cooldown/hysteresis; it is not yet implemented by this stateless policy function.
+- Users must always have a manual pause/stop control. Limits can be reduced; software must not change clocks, voltage, fan curves, or power limits.
+
+## Next runtime milestone
+A controller still needs trusted telemetry adapters, periodic sampling, a user-visible pause/resume control, bounded work batches, checkpointing, graceful child-process control, and watchdog/backoff. Do not connect this policy to an arbitrary command runner. The next worker should initially run a synthetic benchmark only, never a private-key search.
 
 ## Fleet architecture
 - A coordinator issues short-lived, unique work leases to authenticated workers.
@@ -27,6 +30,6 @@ Support friends' Windows and Linux computers with a common read-only hardware ch
 - Dashboard shows each host's status, temperature, utilization, pause reason, completed work, and last heartbeat.
 
 ## Safety and honesty
-The current repository does not yet contain a production CUDA Puzzle #71 search kernel or an operational distributed coordinator. This inventory script is not a miner. GPU address-generation benchmarks from other projects are not interchangeable with this project's candidate-check rate. Do not advertise a completion-time estimate until the exact worker has been benchmarked and independently verified.
+The current repository does not yet contain a production CUDA Puzzle #71 search kernel or an operational distributed coordinator. The inventory script is not a miner, and the policy module does not itself control hardware. GPU address-generation benchmarks from other projects are not interchangeable with this project's candidate-check rate. Do not advertise a completion-time estimate until the exact worker has been benchmarked and independently verified.
 
-The Puzzle #71 search interval is (2^{70}) candidates. Adding computers increases throughput but does not make a solution likely or guarantee a result. Any future reward-sharing arrangement is a separate agreement among participants and is not enforced by this software.
+The Puzzle #71 search interval is 2^70 candidates. Adding computers increases throughput but does not make a solution likely or guarantee a result. Any future reward-sharing arrangement is a separate agreement among participants and is not enforced by this software.
