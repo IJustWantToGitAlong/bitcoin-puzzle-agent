@@ -1,0 +1,40 @@
+name: Hardware Governor Checks
+
+on:
+  push:
+    branches:
+      - feature/fleet-hardware-governor
+    paths:
+      - "scripts/hardware_check.py"
+      - "scripts/workload_policy.py"
+      - "scripts/workload_governor.py"
+      - "tests/test_hardware_check.py"
+      - "tests/test_workload_*.py"
+      - ".github/workflows/hardware-governor-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hardware-governor:
+    name: Read-only inventory and safety tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run hardware inventory (hosted runner only)
+        run: python -m scripts.hardware_check
+      - name: Run read-only governor snapshot
+        run: python -m scripts.workload_governor --once
+      - name: Run hardware and workload policy tests
+        run: |
+          python -m unittest discover -s tests -p "test_hardware_check.py" -v
+          python -m unittest discover -s tests -p "test_workload_*.py" -v
