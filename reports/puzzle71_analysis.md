@@ -1,6 +1,6 @@
 # Bitcoin Puzzle #71: reproducible feasibility note
 
-Generated (UTC): 2026-12-06T19:43:31.247615+00:00
+Generated (UTC): 2026-12-07T05:27:16.669388+00:00
 - Address: `1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU` (Base58Check valid mainnet P2PKH)
 - HASH160: `f6f5431d25bbf7b12e8add9af5e3475c44a0a5b8`
 - Inclusive interval: `0x400000000000000000` to `0x7fffffffffffffffff`
