@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-08T01:01:08.446340+00:00",
+  "generated_utc": "2026-12-08T14:27:15.099251+00:00",
   "classification": "reproducible arithmetic over published cat-qubit resource tables; not a physical QPU execution or an independently compiled ECDLP circuit",
   "source": {
     "title": "Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days",
