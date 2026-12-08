@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "snapshot_utc": "2026-12-07T05:28:05.160224+00:00",
+  "snapshot_utc": "2026-12-08T01:01:22.561725+00:00",
   "repository": "IJustWantToGitAlong/bitcoin-puzzle-agent",
   "runs_requested": 12,
   "runs_returned": 12,
   "runs": [
     {
-      "run_id": 47756378784,
-      "run_number": 233,
+      "run_id": 47958788188,
+      "run_number": 234,
       "run_attempt": 1,
       "workflow_id": 402120284,
       "workflow_name": "Bitcoin Puzzle Research",
@@ -15,22 +15,22 @@
       "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
-      "created_at": "2026-12-07T05:27:09Z",
-      "updated_at": "2026-12-07T05:27:13Z",
-      "run_started_at": "2026-12-07T05:27:09Z",
+      "created_at": "2026-12-08T01:00:21Z",
+      "updated_at": "2026-12-08T01:00:25Z",
+      "run_started_at": "2026-12-08T01:00:21Z",
       "head_branch": "main",
-      "head_sha": "4aee7b04604c31861f18b5e0b3ac5091bbbf1660",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47756378784",
+      "head_sha": "c68a1359c5402d991207a0f9f84a6625f4275ee4",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47958788188",
       "jobs": [
         {
-          "job_id": 146420582186,
+          "job_id": 147115467952,
           "name": "research",
           "status": "in_progress",
           "conclusion": null,
-          "started_at": "2026-12-07T05:27:12Z",
+          "started_at": "2026-12-08T01:00:25Z",
           "completed_at": null,
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47756378784/job/146420582186",
-          "runner_name": "GitHub Actions 1000000550",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47958788188/job/147115467952",
+          "runner_name": "GitHub Actions 1000000553",
           "steps": [
             {
               "name": "Set up job",
@@ -216,6 +216,411 @@
               "name": "Post Check out latest main (queued runs use current code)",
               "status": "pending",
               "conclusion": null
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "run_id": 47943656758,
+      "run_number": 2,
+      "run_attempt": 1,
+      "workflow_id": 444810594,
+      "workflow_name": "Hardware Governor Checks",
+      "display_title": "Expand hardware governor CI to full offline research validation",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T23:22:05Z",
+      "updated_at": "2026-12-07T23:23:41Z",
+      "run_started_at": "2026-12-07T23:22:05Z",
+      "head_branch": "feature/fleet-hardware-governor",
+      "head_sha": "e75fca59dfe6c76089e99a119f1d07034f00cfb9",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47943656758",
+      "jobs": [
+        {
+          "job_id": 147063374889,
+          "name": "Read-only inventory, full offline tests, and benchmark",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-07T23:22:08Z",
+          "completed_at": "2026-12-07T23:23:40Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47943656758/job/147063374889",
+          "runner_name": "GitHub Actions 1000000552",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check out research branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install offline test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate workflow configuration",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run read-only hardware inventory",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run read-only workload governor snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run all repository unit tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run fixed-vector Puzzle 71 CPU benchmark",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload benchmark report",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Check out research branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 16116231070,
+          "name": "puzzle71-fixed-vector-benchmark",
+          "size_in_bytes": 1069,
+          "expired": false,
+          "created_at": "2026-12-07T23:23:38Z",
+          "expires_at": "2026-12-21T23:23:38Z"
+        }
+      ]
+    },
+    {
+      "run_id": 47943372705,
+      "run_number": 1,
+      "run_attempt": 1,
+      "workflow_id": 444810594,
+      "workflow_name": "Hardware Governor Checks",
+      "display_title": "Add read-only hardware governor CI checks",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T23:20:23Z",
+      "updated_at": "2026-12-07T23:20:38Z",
+      "run_started_at": "2026-12-07T23:20:23Z",
+      "head_branch": "feature/fleet-hardware-governor",
+      "head_sha": "744428dc24a33ad73078a040e8e7b55bdda83783",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47943372705",
+      "jobs": [
+        {
+          "job_id": 147062382723,
+          "name": "Read-only inventory and safety tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-07T23:20:26Z",
+          "completed_at": "2026-12-07T23:20:37Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47943372705/job/147062382723",
+          "runner_name": "GitHub Actions 1000000551",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check out research branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run hardware inventory (hosted runner only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run read-only governor snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run hardware and workload policy tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Check out research branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "run_id": 47756378784,
+      "run_number": 233,
+      "run_attempt": 1,
+      "workflow_id": 402120284,
+      "workflow_name": "Bitcoin Puzzle Research",
+      "display_title": "Bitcoin Puzzle Research",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T05:27:09Z",
+      "updated_at": "2026-12-07T05:28:09Z",
+      "run_started_at": "2026-12-07T05:27:09Z",
+      "head_branch": "main",
+      "head_sha": "4aee7b04604c31861f18b5e0b3ac5091bbbf1660",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47756378784",
+      "jobs": [
+        {
+          "job_id": 146420582186,
+          "name": "research",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-07T05:27:12Z",
+          "completed_at": "2026-12-07T05:28:08Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47756378784/job/146420582186",
+          "runner_name": "GitHub Actions 1000000550",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check out latest main (queued runs use current code)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run research check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CPython MT19937 seed and getrandbits compatibility",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fail-closed IBM QPU budget and test-environment isolation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Bitcoin Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Monitor Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install benchmark dependency",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and benchmark fixed public test vector",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Calculate GPU feasibility scenarios",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate Grover oracle component sensitivity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate ideal Grover query counts (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate ideal toy Grover amplitude amplification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate exact toy Shor discrete-log Fourier sampling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Synthesize and exhaustively verify reversible toy Shor modular-exponentiation oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and simulate odd signed-window recoding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify six-unit window orbit structure and secp256k1 automorphisms",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify GLV decomposition on toy j=0 curves (no secp256k1 scalar enumeration)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify reversible toy GLV QROM",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify six-unit orbit QROM on toy j=0 curve",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify pre-expanded toy Eisenstein-ring unit-orbit QROM",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify pair-based Eisenstein unit selection and measurement-assisted uncompute",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce structured in-place Eisenstein conversion with phase-aware measurement feed-forward",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify reversible pair-based Eisenstein selection and controlled y-negation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Integrate paper-specific canonical-residue phase oracle with in-place conversion",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Integrate sequential x/y QROM reads and toy group accumulator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build portable Bell QASM circuit bundle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify external full-Shor ECDLP benchmark snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce multi-run Shor resource frontier (paper data only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce cat-qubit secp256k1 ECDLP resource and bit-flip accounting",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save progress and benchmark report",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Check out latest main (queued runs use current code)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
             }
           ]
         }
@@ -2747,1030 +3152,19 @@
         }
       ],
       "artifacts": []
-    },
-    {
-      "run_id": 47610739978,
-      "run_number": 241,
-      "run_attempt": 1,
-      "workflow_id": 424200410,
-      "workflow_name": "Quantum Offline Tests",
-      "display_title": "Run CI for reversible F13 modular inverse",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-06T04:58:03Z",
-      "updated_at": "2026-12-06T05:00:01Z",
-      "run_started_at": "2026-12-06T04:58:03Z",
-      "head_branch": "main",
-      "head_sha": "16066140fe0f48eb316d0d8fe9c29e05b1645d94",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47610739978",
-      "jobs": [
-        {
-          "job_id": 145959609791,
-          "name": "offline",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-06T04:58:06Z",
-          "completed_at": "2026-12-06T05:00:01Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47610739978/job/145959609791",
-          "runner_name": "GitHub Actions 1000000541",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install offline test dependencies",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Validate workflow YAML and shared QPU budget gates",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fail-closed IBM QPU budget ledger",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test multi-run Shor resource arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test cat-qubit ECDLP resource and bit-flip accounting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test read-only GitHub Actions run and artifact audit",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test classical ECDLP crossover arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fixed-vector CPU benchmark math",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal Grover query estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Grover simulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Shor DLP Fourier sampling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy Shor modular-exponentiation oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test six-unit window orbit structure and curve automorphisms",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test toy GLV decomposition and joint multiplication",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy GLV QROM and row ordering",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible six-unit orbit QROM on toy j=0 curve",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test pre-expanded toy Eisenstein-ring unit-orbit QROM",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test pair-based Eisenstein unit selection and measurement-assisted uncompute",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test structured in-place Eisenstein conversion and measurement phase feed-forward",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible pair-based Eisenstein selection and controlled y-negation",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test paper-specific canonical-residue phase oracle integration",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral Bell QASM bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Open Quantum result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test physical MLE estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test bootstrap entanglement metrics",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test confidence intervals",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test toy elliptic-curve arithmetic and F17 DLP reference",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Exhaustively test F17 elliptic-curve group law and exceptional cases",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit all F17 affine-addition exceptional branches",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy elliptic-curve subgroup lookup oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy affine-point output lookup oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 modular addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 variable multiplication",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 Fermat modular inversion",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 distinct-x affine addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 finite-y point doubling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 order-two point doubling to infinity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 equal-x inverse-pair exceptional branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 identity-input addition branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit exhaustive reversible F17 addition branch partition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test exact reversible controlled X/CX/CCX lifting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible arithmetic F17 branch selectors",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F13 arithmetic for W=2 Eisenstein curve",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test composed reversible F17 point addition across the complete toy group",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Armory indexed CKD reference vectors",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test legacy Armory sequential chain reference",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test integrated toy Eisenstein QROM and group accumulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 47610373847,
-      "run_number": 240,
-      "run_attempt": 1,
-      "workflow_id": 424200410,
-      "workflow_name": "Quantum Offline Tests",
-      "display_title": "Keep F13 milestone limited to verified arithmetic primitives",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-06T04:53:14Z",
-      "updated_at": "2026-12-06T04:55:36Z",
-      "run_started_at": "2026-12-06T04:53:14Z",
-      "head_branch": "main",
-      "head_sha": "c54a7b2d3773689bb8e25887f3bf767149d77e89",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47610373847",
-      "jobs": [
-        {
-          "job_id": 145958431813,
-          "name": "offline",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-06T04:53:17Z",
-          "completed_at": "2026-12-06T04:55:35Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47610373847/job/145958431813",
-          "runner_name": "GitHub Actions 1000000540",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install offline test dependencies",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Validate workflow YAML and shared QPU budget gates",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fail-closed IBM QPU budget ledger",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test multi-run Shor resource arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test cat-qubit ECDLP resource and bit-flip accounting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test read-only GitHub Actions run and artifact audit",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test classical ECDLP crossover arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fixed-vector CPU benchmark math",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal Grover query estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Grover simulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Shor DLP Fourier sampling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy Shor modular-exponentiation oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test six-unit window orbit structure and curve automorphisms",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test toy GLV decomposition and joint multiplication",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy GLV QROM and row ordering",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible six-unit orbit QROM on toy j=0 curve",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test pre-expanded toy Eisenstein-ring unit-orbit QROM",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test pair-based Eisenstein unit selection and measurement-assisted uncompute",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test structured in-place Eisenstein conversion and measurement phase feed-forward",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible pair-based Eisenstein selection and controlled y-negation",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test paper-specific canonical-residue phase oracle integration",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral Bell QASM bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Open Quantum result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test physical MLE estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test bootstrap entanglement metrics",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test confidence intervals",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test toy elliptic-curve arithmetic and F17 DLP reference",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Exhaustively test F17 elliptic-curve group law and exceptional cases",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit all F17 affine-addition exceptional branches",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy elliptic-curve subgroup lookup oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy affine-point output lookup oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 modular addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 variable multiplication",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 Fermat modular inversion",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 distinct-x affine addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 finite-y point doubling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 order-two point doubling to infinity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 equal-x inverse-pair exceptional branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 identity-input addition branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit exhaustive reversible F17 addition branch partition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test exact reversible controlled X/CX/CCX lifting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible arithmetic F17 branch selectors",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F13 arithmetic for W=2 Eisenstein curve",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test composed reversible F17 point addition across the complete toy group",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Armory indexed CKD reference vectors",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test legacy Armory sequential chain reference",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test integrated toy Eisenstein QROM and group accumulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 47610322607,
-      "run_number": 239,
-      "run_attempt": 1,
-      "workflow_id": 424200410,
-      "workflow_name": "Quantum Offline Tests",
-      "display_title": "Add reversible F13 Fermat inversion primitive",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "failure",
-      "created_at": "2026-12-06T04:52:32Z",
-      "updated_at": "2026-12-06T04:53:40Z",
-      "run_started_at": "2026-12-06T04:52:32Z",
-      "head_branch": "main",
-      "head_sha": "d591f75b390683f06c4bce73c806a37f84ca94f7",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47610322607",
-      "jobs": [
-        {
-          "job_id": 145958262562,
-          "name": "offline",
-          "status": "completed",
-          "conclusion": "failure",
-          "started_at": "2026-12-06T04:52:36Z",
-          "completed_at": "2026-12-06T04:53:39Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47610322607/job/145958262562",
-          "runner_name": "GitHub Actions 1000000539",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install offline test dependencies",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Validate workflow YAML and shared QPU budget gates",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fail-closed IBM QPU budget ledger",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test multi-run Shor resource arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test cat-qubit ECDLP resource and bit-flip accounting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test read-only GitHub Actions run and artifact audit",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test classical ECDLP crossover arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fixed-vector CPU benchmark math",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal Grover query estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Grover simulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Shor DLP Fourier sampling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy Shor modular-exponentiation oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test six-unit window orbit structure and curve automorphisms",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test toy GLV decomposition and joint multiplication",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy GLV QROM and row ordering",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible six-unit orbit QROM on toy j=0 curve",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test pre-expanded toy Eisenstein-ring unit-orbit QROM",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test pair-based Eisenstein unit selection and measurement-assisted uncompute",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test structured in-place Eisenstein conversion and measurement phase feed-forward",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible pair-based Eisenstein selection and controlled y-negation",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test paper-specific canonical-residue phase oracle integration",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral Bell QASM bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Open Quantum result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test physical MLE estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test bootstrap entanglement metrics",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test confidence intervals",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test toy elliptic-curve arithmetic and F17 DLP reference",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Exhaustively test F17 elliptic-curve group law and exceptional cases",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit all F17 affine-addition exceptional branches",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy elliptic-curve subgroup lookup oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy affine-point output lookup oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 modular addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 variable multiplication",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 Fermat modular inversion",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 distinct-x affine addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 finite-y point doubling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 order-two point doubling to infinity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 equal-x inverse-pair exceptional branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 identity-input addition branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit exhaustive reversible F17 addition branch partition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test exact reversible controlled X/CX/CCX lifting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible arithmetic F17 branch selectors",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F13 arithmetic for W=2 Eisenstein curve",
-              "status": "completed",
-              "conclusion": "failure"
-            },
-            {
-              "name": "Test composed reversible F17 point addition across the complete toy group",
-              "status": "completed",
-              "conclusion": "skipped"
-            },
-            {
-              "name": "Test Armory indexed CKD reference vectors",
-              "status": "completed",
-              "conclusion": "skipped"
-            },
-            {
-              "name": "Test legacy Armory sequential chain reference",
-              "status": "completed",
-              "conclusion": "skipped"
-            },
-            {
-              "name": "Test integrated toy Eisenstein QROM and group accumulator",
-              "status": "completed",
-              "conclusion": "skipped"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "skipped"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
     }
   ],
   "active_jobs": [
     {
-      "run_id": 47756378784,
-      "job_id": 146420582186,
+      "run_id": 47958788188,
+      "job_id": 147115467952,
       "name": "research",
       "status": "in_progress",
       "conclusion": null,
-      "started_at": "2026-12-07T05:27:12Z",
+      "started_at": "2026-12-08T01:00:25Z",
       "completed_at": null,
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47756378784/job/146420582186",
-      "runner_name": "GitHub Actions 1000000550",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47958788188/job/147115467952",
+      "runner_name": "GitHub Actions 1000000553",
       "steps": [
         {
           "name": "Set up job",
@@ -4611,327 +4005,19 @@
           "conclusion": "success"
         }
       ]
-    },
-    {
-      "run_id": 47610322607,
-      "job_id": 145958262562,
-      "name": "offline",
-      "status": "completed",
-      "conclusion": "failure",
-      "started_at": "2026-12-06T04:52:36Z",
-      "completed_at": "2026-12-06T04:53:39Z",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/47610322607/job/145958262562",
-      "runner_name": "GitHub Actions 1000000539",
-      "steps": [
-        {
-          "name": "Set up job",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run actions/checkout@v4",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run actions/setup-python@v5",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Install offline test dependencies",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Validate workflow YAML and shared QPU budget gates",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test fail-closed IBM QPU budget ledger",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Verify external full-Shor ECDLP benchmark snapshot",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test multi-run Shor resource arithmetic",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test cat-qubit ECDLP resource and bit-flip accounting",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test read-only GitHub Actions run and artifact audit",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test classical ECDLP crossover arithmetic",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test Puzzle",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test Puzzle",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test fixed-vector CPU benchmark math",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test GPU feasibility scenarios",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test Grover oracle component sensitivity",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test ideal Grover query estimator",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test ideal toy Grover simulator",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test ideal toy Shor DLP Fourier sampling",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible toy Shor modular-exponentiation oracle",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test odd signed-window recoding",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test six-unit window orbit structure and curve automorphisms",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test toy GLV decomposition and joint multiplication",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible toy GLV QROM and row ordering",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible six-unit orbit QROM on toy j=0 curve",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test pre-expanded toy Eisenstein-ring unit-orbit QROM",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test pair-based Eisenstein unit selection and measurement-assisted uncompute",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test structured in-place Eisenstein conversion and measurement phase feed-forward",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible pair-based Eisenstein selection and controlled y-negation",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test paper-specific canonical-residue phase oracle integration",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test provider-neutral Bell QASM bundle",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test Open Quantum result adapter",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test physical MLE estimator",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test bootstrap entanglement metrics",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test confidence intervals",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test provider-neutral result adapter",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test toy elliptic-curve arithmetic and F17 DLP reference",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Exhaustively test F17 elliptic-curve group law and exceptional cases",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Audit all F17 affine-addition exceptional branches",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible toy elliptic-curve subgroup lookup oracle",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible toy affine-point output lookup oracle",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test gate-level reversible F17 modular addition",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test gate-level reversible F17 variable multiplication",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test gate-level reversible F17 Fermat modular inversion",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test gate-level reversible F17 distinct-x affine addition",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test gate-level reversible F17 finite-y point doubling",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible F17 order-two point doubling to infinity",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible F17 equal-x inverse-pair exceptional branch",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible F17 identity-input addition branch",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Audit exhaustive reversible F17 addition branch partition",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test exact reversible controlled X/CX/CCX lifting",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible arithmetic F17 branch selectors",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Test reversible F13 arithmetic for W=2 Eisenstein curve",
-          "status": "completed",
-          "conclusion": "failure"
-        },
-        {
-          "name": "Test composed reversible F17 point addition across the complete toy group",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "name": "Test Armory indexed CKD reference vectors",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "name": "Test legacy Armory sequential chain reference",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "name": "Test integrated toy Eisenstein QROM and group accumulator",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "name": "Post Run actions/setup-python@v5",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "name": "Post Run actions/checkout@v4",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Complete job",
-          "status": "completed",
-          "conclusion": "success"
-        }
-      ]
     }
   ],
-  "artifacts": [],
+  "artifacts": [
+    {
+      "run_id": 47943656758,
+      "artifact_id": 16116231070,
+      "name": "puzzle71-fixed-vector-benchmark",
+      "size_in_bytes": 1069,
+      "expired": false,
+      "created_at": "2026-12-07T23:23:38Z",
+      "expires_at": "2026-12-21T23:23:38Z"
+    }
+  ],
   "api_errors": [],
   "limitations": [
     "This is a read-only snapshot taken while the current workflow may still be in progress.",
