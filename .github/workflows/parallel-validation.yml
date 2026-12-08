@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p validation-logs
-          mapfile -t tests < <(find tests -maxdepth 1 -type f -name 'test_*.py' -printf '%f\\n' | sort)
+          mapfile -t tests < <(find tests -maxdepth 1 -type f -name 'test_*.py' -printf '%f\n' | sort)
           if [ "${#tests[@]}" -eq 0 ]; then
             echo "No unit-test files found." | tee validation-logs/shard-${{ matrix.shard }}.log
             exit 1
