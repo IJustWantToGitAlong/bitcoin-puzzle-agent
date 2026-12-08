@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install shared validation dependencies
-        run: python -m pip install --disable-pip-version-check "coincurve==21.0.0" jsonschema "numpy>=1.26,<3.0"
+        run: python -m pip install --disable-pip-version-check "coincurve==21.0.0" jsonschema "numpy>=1.26,<3.0" "scipy>=1.11,<2.0"
 
       - name: Run assigned unit-test shard
         shell: bash
