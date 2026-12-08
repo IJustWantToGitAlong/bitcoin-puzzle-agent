@@ -60,11 +60,15 @@ The full resource frontier and query-model report are in [`docs/quantum-resource
 
 These estimates do not change the address-only distinction: Shor applies when the public curve point is known; the published #71 record currently supplies only HASH160. No candidate-scalar search has been run or is planned.
 
-## CPU reference baseline (27 November 2026)
+## CPU reference and chain-status checkpoint (8 December 2026)
 
-The latest GitHub-hosted two-vCPU benchmark measured 23,356.482 fixed-vector checks/s with one worker and 26,996.375 checks/s with two workers (1.156× speedup). It repeats the public secp256k1 scalar-1 known-answer vector and verifies the expected compressed public key and HASH160; it does **not** enumerate or search Puzzle #71 candidates.
+The scheduled GitHub-hosted four-vCPU benchmark measured 19,069.842 fixed-vector checks/s with one worker and 42,388.713 checks/s with four workers (2.223× speedup). The benchmark repeats the public secp256k1 scalar-1 known-answer vector and verifies its compressed public key and HASH160; it does **not** enumerate or search Puzzle #71 candidates.
 
-At the best measured rate, the report's arithmetic projection is about 1.386 billion years for the full \(2^{70}\) interval and 692.9 million years to the expected hit under a uniform-key assumption. This is only a short-run CPU reference projection, sensitive to runner contention and sustained-rate assumptions; it is not a feasibility proof and not a search result. See [reports/puzzle71_benchmark.json](../reports/puzzle71_benchmark.json).
+At the best measured rate, the report's arithmetic projection is about 882.6 million years for the full \(2^{70}\) interval and 441.3 million years to the expected hit under a uniform-key assumption. This is only a short-run CPU reference projection, sensitive to runner contention and sustained-rate assumptions; it is not a feasibility proof and not a search result. The exact measurements and limitations are in [reports/puzzle71_benchmark.json](../reports/puzzle71_benchmark.json).
+
+The same scheduled check, timestamped 2026-12-08 01:00:29 UTC, reported the public catalog still marks Puzzle #71 unsolved and the catalog dataset unchanged (160 records: 83 marked solved and 77 unsolved). A separate [mempool.space address snapshot](https://mempool.space/api/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU) reported 75 funded transactions, zero spent transactions, a confirmed balance of 710,198,116 satoshis (7.10198116 BTC), and no pending mempool activity. No spend from this P2PKH address was seen at that timestamp, so the public point has not been revealed by a spend from this address. This is a timestamped third-party explorer observation, not proof that the key is unknown through every possible external source. See [reports/latest.md](../reports/latest.md) and [reports/puzzle71_chain_status.json](../reports/puzzle71_chain_status.json).
+
+No candidate private keys were generated or searched, no transaction was constructed or signed, and no physical QPU execution occurred in this checkpoint.
 
 ## GPU feasibility checkpoint (external claims, not our measurements)
 
