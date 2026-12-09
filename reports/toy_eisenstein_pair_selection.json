@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-09T18:46:17.143087+00:00",
+  "generated_utc": "2026-12-09T21:50:58.090700+00:00",
   "classification": "exact small-field reversible modular arithmetic, pair-based six-unit selection and controlled y-negation; phase-aware toy checks; no physical QPU execution",
   "paper_reference": {
     "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
