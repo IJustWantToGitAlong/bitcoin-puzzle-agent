@@ -1,0 +1,93 @@
+name: Distributed secp256k1 Fixed-Vector Benchmark
+
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+concurrency:
+  group: secp256k1-fixed-vector-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -p "test_secp256k1_fixed_vector_benchmark.py" -v
+
+  shard:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Benchmark disjoint public test-vector batch
+        run: |
+          python scripts/secp256k1_fixed_vector_benchmark.py shard \
+            --index ${{ matrix.index }} --shards 8 --per-shard 1000 \
+            --output results/secp-shard-${{ matrix.index }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: secp-fixed-vector-shard-${{ matrix.index }}
+          path: results/secp-shard-${{ matrix.index }}.json
+          if-no-files-found: error
+          retention-days: 7
+
+  aggregate:
+    needs: shard
+    if: always() && needs.shard.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: secp-fixed-vector-shard-*
+          path: results
+          merge-multiple: true
+      - name: Verify all batches and publish aggregate
+        run: |
+          python scripts/secp256k1_fixed_vector_benchmark.py verify \
+            --shards 8 --per-shard 1000 --input-dir results \
+            --output secp256k1-fixed-vector-aggregate.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d = json.loads(Path("secp256k1-fixed-vector-aggregate.json").read_text())
+          summary = [
+            "# secp256k1 fixed-vector benchmark",
+            "",
+            f"- Verification: {'PASS' if d['verification_passed'] else 'FAIL'}",
+            f"- Runners: {d['shards_verified']}/8",
+            f"- Public fixed vectors checked: {d['vectors_checked']:,}",
+            f"- Aggregate throughput (slowest shard compute time): {d['aggregate_vectors_per_second']:,} vectors/sec",
+            "",
+            "**Scope:** fixed small public scalar-multiplication vectors only. Not a private-key search and not a Puzzle #71 search."
+          ]
+          Path("summary.md").write_text("\n".join(summary) + "\n")
+          print("\n".join(summary))
+          PY
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: secp256k1-fixed-vector-aggregate
+          path: |
+            secp256k1-fixed-vector-aggregate.json
+            summary.md
+          retention-days: 14
