@@ -2,13 +2,6 @@ name: Distributed Synthetic Benchmark
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/distributed_shard_benchmark.py"
-      - "tests/test_distributed_shard_benchmark.py"
-      - ".github/workflows/distributed-benchmark.yml"
-
 permissions:
   contents: read
 
