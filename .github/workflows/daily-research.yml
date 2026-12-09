@@ -20,6 +20,8 @@ on:
       - "docs/bitcoin-puzzle-71-research.md"
       - "docs/quantum-resource-frontier.md"
       - "scripts/puzzle71_benchmark.py"
+      - "scripts/distributed_shard_benchmark.py"
+      - "tests/test_distributed_shard_benchmark.py"
       - "scripts/puzzle71_gpu_feasibility.py"
       - "scripts/puzzle71_grover_oracle_component_sensitivity.py"
       - "scripts/grover_query_estimator.py"
@@ -303,3 +305,109 @@ jobs:
 
           echo "::error::Could not push reports after 3 attempts."
           exit 1
+
+  distributed-shard-benchmark:
+    name: Distributed synthetic benchmark
+    needs: research
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test shard partitioning and independent verification
+        run: python -m unittest discover -s tests -p "test_distributed_shard_benchmark.py" -v
+      - name: Run one-shard baseline
+        run: |
+          python scripts/distributed_shard_benchmark.py shard \
+            --shard-index 0 --shards 1 --candidates-per-shard 100000 \
+            --output baseline/shard-0.json
+      - name: Upload baseline
+        uses: actions/upload-artifact@v4
+        with:
+          name: distributed-baseline
+          path: baseline/shard-0.json
+          retention-days: 7
+
+  distributed-shards:
+    name: Distributed worker ${{ matrix.shard }}/8
+    needs: distributed-shard-benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run disjoint deterministic shard
+        run: |
+          python scripts/distributed_shard_benchmark.py shard \
+            --shard-index ${{ matrix.shard }} --shards 8 \
+            --candidates-per-shard 100000 \
+            --output shard-output/shard-${{ matrix.shard }}.json
+      - name: Upload shard result
+        uses: actions/upload-artifact@v4
+        with:
+          name: distributed-shard-${{ matrix.shard }}
+          path: shard-output/shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 7
+
+  distributed-aggregate:
+    name: Verify distributed benchmark results
+    needs: [distributed-shard-benchmark, distributed-shards]
+    if: always() && needs.distributed-shards.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download all eight shard results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: distributed-shard-*
+          path: shard-results
+          merge-multiple: true
+      - name: Independently verify coverage and target
+        run: |
+          python scripts/distributed_shard_benchmark.py verify \
+            --shards 8 --candidates-per-shard 100000 \
+            --input-dir shard-results \
+            --output distributed-benchmark-aggregate.json
+      - name: Publish verified result
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d = json.loads(Path("distributed-benchmark-aggregate.json").read_text())
+          summary = [
+              "## Distributed synthetic benchmark",
+              "",
+              f"- Verification: {'PASS' if d['verification_passed'] else 'FAIL'}",
+              f"- Runners/shards verified: {d['shards_verified']}/{d['shards_requested']}",
+              f"- Synthetic candidates checked: {d['total_candidates_checked']:,}",
+              f"- Unique independently verified hit: {d['unique_verified_hits']}",
+              f"- Aggregate rate (slowest shard compute time): {d['aggregate_rate_using_slowest_shard_seconds']:,} hashes/sec",
+              "",
+              "Synthetic SHA-256 only; not secp256k1, HASH160, private-key search, or Puzzle #71 search."
+          ]
+          print("\n".join(summary))
+          Path("distributed-summary.md").write_text("\n".join(summary) + "\n")
+          PY
+          cat distributed-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload aggregate report
+        uses: actions/upload-artifact@v4
+        with:
+          name: distributed-benchmark-aggregate
+          path: |
+            distributed-benchmark-aggregate.json
+            distributed-summary.md
+          retention-days: 14
