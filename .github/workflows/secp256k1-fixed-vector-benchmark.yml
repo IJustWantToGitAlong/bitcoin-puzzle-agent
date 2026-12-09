@@ -2,6 +2,9 @@ name: Distributed secp256k1 Fixed-Vector Benchmark
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/secp256k1-fixed-vector-benchmark.yml'
 permissions:
   contents: read
 
