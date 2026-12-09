@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - '.github/workflows/secp256k1-fixed-vector-benchmark.yml'
+      - 'scripts/secp256k1_fixed_vector_benchmark.py'
+      - 'tests/test_secp256k1_fixed_vector_benchmark.py'
 permissions:
   contents: read
 
