@@ -1,0 +1,116 @@
+name: Distributed Synthetic Benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/distributed_shard_benchmark.py"
+      - "tests/test_distributed_shard_benchmark.py"
+      - ".github/workflows/distributed-benchmark.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: distributed-synthetic-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  unit-tests:
+    name: Verify shard partitioning and aggregation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run distributed benchmark tests
+        run: python -m unittest discover -s tests -p "test_distributed_shard_benchmark.py" -v
+
+  shard:
+    name: Synthetic search shard ${{ matrix.shard }}/8
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Execute disjoint deterministic shard
+        run: |
+          python scripts/distributed_shard_benchmark.py shard \
+            --shard-index ${{ matrix.shard }} \
+            --shards 8 \
+            --candidates-per-shard 100000 \
+            --output shard-output/shard-${{ matrix.shard }}.json
+      - name: Upload shard result
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-shard-${{ matrix.shard }}
+          path: shard-output/shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 7
+
+  aggregate:
+    name: Independently verify and combine all shards
+    needs: shard
+    if: always() && needs.shard.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download all eight shard results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: synthetic-shard-*
+          path: shard-results
+          merge-multiple: true
+      - name: Verify complete coverage, no overlaps, and exact synthetic hit
+        run: |
+          python scripts/distributed_shard_benchmark.py verify \
+            --shards 8 \
+            --candidates-per-shard 100000 \
+            --input-dir shard-results \
+            --output distributed-benchmark-aggregate.json
+      - name: Publish benchmark summary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d = json.loads(Path("distributed-benchmark-aggregate.json").read_text())
+          lines = [
+              "# Distributed synthetic benchmark",
+              "",
+              f"- Verification: {'PASS' if d['verification_passed'] else 'FAIL'}",
+              f"- GitHub-hosted shards: {d['shards_verified']}/{d['shards_requested']}",
+              f"- Candidates independently checked: {d['total_candidates_checked']:,}",
+              f"- Unique verified synthetic hit: {d['unique_verified_hits']}",
+              f"- Aggregate rate (slowest shard compute time): {d['aggregate_rate_using_slowest_shard_seconds']:,} hashes/sec",
+              "",
+              "**Scope:** deterministic synthetic SHA-256 workload only; not secp256k1, not HASH160, and not a Bitcoin private-key or Puzzle #71 search.",
+          ]
+          Path("summary.md").write_text("\n".join(lines) + "\n")
+          with open(Path.home() / "summary-placeholder", "w") as f:
+              pass
+          print("\n".join(lines))
+          PY
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload verified aggregate
+        uses: actions/upload-artifact@v4
+        with:
+          name: distributed-synthetic-benchmark-aggregate
+          path: |
+            distributed-benchmark-aggregate.json
+            summary.md
+          retention-days: 14
