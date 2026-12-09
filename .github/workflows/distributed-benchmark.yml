@@ -101,8 +101,6 @@ jobs:
               "**Scope:** deterministic synthetic SHA-256 workload only; not secp256k1, not HASH160, and not a Bitcoin private-key or Puzzle #71 search.",
           ]
           Path("summary.md").write_text("\n".join(lines) + "\n")
-          with open(Path.home() / "summary-placeholder", "w") as f:
-              pass
           print("\n".join(lines))
           PY
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
