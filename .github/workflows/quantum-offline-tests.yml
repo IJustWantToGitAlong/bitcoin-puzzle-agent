@@ -151,6 +151,14 @@ on:
       - "tests/test_reversible_f13_arithmetic.py"
       - "scripts/reversible_f13_modular_inverse.py"
       - "tests/test_reversible_f13_modular_inverse.py"
+      - "scripts/reversible_f13_branch_audit.py"
+      - "tests/test_reversible_f13_branch_audit.py"
+      - "scripts/reversible_f13_distinct_x_addition.py"
+      - "tests/test_reversible_f13_distinct_x_addition.py"
+      - "scripts/reversible_f13_point_doubling.py"
+      - "tests/test_reversible_f13_point_doubling.py"
+      - "scripts/reversible_f13_modular_inverse.py"
+      - "tests/test_reversible_f13_modular_inverse.py"
       - "docs/reversible-f13-modular-inverse-2026-12-06.md"
       - "scripts/reversible_f13_branch_audit.py"
       - "tests/test_reversible_f13_branch_audit.py"
@@ -158,6 +166,8 @@ on:
       - "scripts/reversible_f13_distinct_x_addition.py"
       - "tests/test_reversible_f13_distinct_x_addition.py"
       - "docs/reversible-f13-distinct-x-addition-2026-12-06.md"
+      - "scripts/reversible_f13_point_doubling.py"
+      - "tests/test_reversible_f13_point_doubling.py"
       - "scripts/armory_ckd_reference.py"
       - "tests/test_armory_ckd_reference.py"
       - "scripts/armory_legacy_chain_reference.py"
@@ -423,6 +433,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_reversible_f13_branch_audit.py' -v
       - name: Test reversible F13 distinct-x affine addition
         run: python -m unittest discover -s tests -p 'test_reversible_f13_distinct_x_addition.py' -v
+      - name: Test reversible F13 finite-point doubling
+        run: |
+          python -m unittest discover -s tests -p 'test_reversible_f13_point_doubling.py' -v
+          python scripts/reversible_f13_point_doubling.py --output /tmp/reversible_f13_point_doubling.json
       - name: Test composed reversible F17 point addition across the complete toy group
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_composed_addition.py' -v
