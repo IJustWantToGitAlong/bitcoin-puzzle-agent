@@ -275,6 +275,10 @@ permissions:
 
 jobs:
   offline:
+    # Direct script execution sets sys.path to scripts/, so make the repo root
+    # explicit for scripts that import sibling modules as scripts.*.
+    env:
+      PYTHONPATH: ${{ github.workspace }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
