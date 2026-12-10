@@ -1,0 +1,37 @@
+name: F13 Reversible Doubling Tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/reversible_f13_arithmetic.py"
+      - "scripts/reversible_f13_modular_inverse.py"
+      - "scripts/toy_eisenstein_ring_qrom.py"
+      - "scripts/reversible_f13_point_doubling.py"
+      - "tests/test_reversible_f13_point_doubling.py"
+      - ".github/workflows/f13-doubling-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/reversible_f13_arithmetic.py"
+      - "scripts/reversible_f13_modular_inverse.py"
+      - "scripts/toy_eisenstein_ring_qrom.py"
+      - "scripts/reversible_f13_point_doubling.py"
+      - "tests/test_reversible_f13_point_doubling.py"
+      - ".github/workflows/f13-doubling-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  f13-doubling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Exhaustively test reversible F13 point doubling
+        run: python -m unittest discover -s tests -p 'test_reversible_f13_point_doubling.py' -v
+      - name: Emit F13 point-doubling resource report
+        run: python scripts/reversible_f13_point_doubling.py
