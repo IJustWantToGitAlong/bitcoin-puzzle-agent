@@ -55,13 +55,13 @@ py scripts/ionq_f17_oracle_benchmark.py
 
 This builds the circuit, runs a local Qiskit BasicSimulator check (expected `100` on all 512 shots), and writes a resource report without submitting any cloud job. GitHub Actions repeats this check and preserves the JSON report as a workflow artifact.
 
-Only after choosing to submit the simulator test, set `IONQ_API_KEY` in the current PowerShell session and run:
+Only after choosing to submit the simulator test, set \`IONQ_API_KEY\` securely in the current PowerShell session. Then run the one-command wrapper from the repository:
 
-```powershell
-py scripts/ionq_f17_oracle_benchmark.py --submit-ionq-simulator --shots 512
-```
+\`\`\`powershell
+.\scripts\run_ionq_f17_simulator.ps1
+\`\`\`
 
-The submission flag is explicit and the backend name is fixed to `ionq_simulator`; there is no QPU target or paid fallback. The report captures the actual job ID, status, counts, and backend-transpiled operation counts. Never place the API key in source code, a report, or GitHub.
+The wrapper checks for the key without printing it, installs the Qiskit/IonQ packages if needed, and runs the benchmark with 512 shots. It calls the same script with the explicit submission flag; the backend name is fixed to \`ionq_simulator\`, with no QPU target or paid fallback. The report captures the actual job ID, status, counts, and backend-transpiled operation counts. Never place the API key in source code, a report, chat, or GitHub.
 
 ## What a physical QPU comparison could show
 
