@@ -97,6 +97,13 @@ def main() -> int:
                 g[0] == "ccx" for g in build_oracle()
             ),
         },
+        "local_simulation": {
+            "backend": "qiskit_basic_simulator",
+            "shots": args.shots,
+            "counts": local_counts,
+            "expected_counts": {"100": args.shots},
+            "passed": local_counts == {"100": args.shots},
+        },
         "execution": {
             "submitted": False,
             "backend": None,
@@ -114,6 +121,9 @@ def main() -> int:
             "A physical QPU comparison would measure hardware noise and output error for this toy oracle only; it would not demonstrate cryptanalytic capability.",
         ],
     }
+
+    if not report["local_simulation"]["passed"]:
+        raise SystemExit(f"offline simulator produced unexpected output: {local_counts!r}")
 
     if args.submit_ionq_simulator:
         if not os.environ.get("IONQ_API_KEY"):
