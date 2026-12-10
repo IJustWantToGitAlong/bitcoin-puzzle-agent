@@ -40,7 +40,14 @@ jobs:
           assert report["oracle_gate_list"]["ccx"] == 729
           assert report["oracle_gate_list"]["total"] == 1215
           assert report["oracle_gate_list"]["standard_ccx_decomposition_cx_equivalent"] == 4374
-          assert report["execution"]["submitted"] is False
+          assert report["local_simulation"]["backend"] == "qiskit_basic_simulator"\n          assert report["local_simulation"]["counts"] == {"100": 512}\n          assert report["local_simulation"]["passed"] is True\n          assert report["execution"]["submitted"] is False
           assert report["execution"]["physical"] is False
           print("PASS: 13-qubit F17 circuit builds; resource inventory matches; no cloud job submitted.")
           PY
+
+      - name: Upload offline resource report
+        uses: actions/upload-artifact@v4
+        with:
+          name: f17-oracle-resource-report
+          path: reports/ionq_f17_oracle_benchmark.json
+          if-no-files-found: error
