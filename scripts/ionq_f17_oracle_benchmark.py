@@ -70,6 +70,7 @@ def main() -> int:
     if not 1 <= args.shots <= 10000:
         parser.error("--shots must be between 1 and 10000")
 
+    oracle_gates = build_oracle()
     circuit = build_test_circuit()
     report = {
         "schema_version": "1.0.0",
@@ -84,10 +85,10 @@ def main() -> int:
         "shots": args.shots,
         "logical_circuit": operation_counts(circuit),
         "oracle_gate_list": {
-            "x": sum(g[0] == "x" for g in build_oracle()),
-            "cx": sum(g[0] == "cx" for g in build_oracle()),
-            "ccx": sum(g[0] == "ccx" for g in build_oracle()),
-            "total": len(build_oracle()),
+            "x": sum(g[0] == "x" for g in oracle_gates),
+            "cx": sum(g[0] == "cx" for g in oracle_gates),
+            "ccx": sum(g[0] == "ccx" for g in oracle_gates),
+            "total": len(oracle_gates),
             "standard_ccx_decomposition_cx_equivalent": 6 * sum(
                 g[0] == "ccx" for g in build_oracle()
             ),
