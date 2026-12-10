@@ -61,7 +61,7 @@ Only after choosing to submit the simulator test, set \`IONQ_API_KEY\` securely 
 .\scripts\run_ionq_f17_simulator.ps1
 \`\`\`
 
-The wrapper checks for the key without printing it, installs the Qiskit/IonQ packages if needed, and runs the benchmark with 512 shots. It calls the same script with the explicit submission flag; the backend name is fixed to \`ionq_simulator\`, with no QPU target or paid fallback. The report captures the actual job ID, status, counts, and backend-transpiled operation counts. Never place the API key in source code, a report, chat, or GitHub.
+The wrapper prompts only if no process-level key is already set, installs the Qiskit/IonQ packages if needed, runs the benchmark with 512 shots, and clears any key it temporarily placed in the process environment when it exits. It calls the same script with the explicit submission flag; the backend name is fixed to \`ionq_simulator\`, with no QPU target or paid fallback. The report captures the actual job ID, status, counts, and backend-transpiled operation counts. Never place the API key in source code, a report, chat, or GitHub.
 
 ## What a physical QPU comparison could show
 
