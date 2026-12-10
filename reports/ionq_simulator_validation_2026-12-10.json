@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "IonQ",
+  "backend": "ionq_simulator",
+  "execution_type": "simulator",
+  "physical": false,
+  "started_at": "2026-12-10T05:00:36.716702+00:00",
+  "completed_at": "2026-12-10T05:00:57.266021+00:00",
+  "shots_per_circuit": 512,
+  "environment": {
+    "python": "3.15.2",
+    "qiskit": "2.6.3",
+    "qiskit_ionq": "1.1.1"
+  },
+  "jobs": [
+    {
+      "circuit_id": "bell_pair",
+      "job_id": "01a25e53-2740-742c-a394-b00eaac1ae34",
+      "shots": 512,
+      "counts": {"00": 254, "11": 258},
+      "status": "JobStatus.DONE"
+    },
+    {
+      "circuit_id": "ghz_3",
+      "job_id": "01a25e53-42a2-7053-9b78-070d92f37a4c",
+      "shots": 512,
+      "counts": {"000": 253, "111": 259},
+      "status": "JobStatus.DONE"
+    },
+    {
+      "circuit_id": "product_state_control",
+      "job_id": "01a25e53-5bb5-7105-a8dd-a90fd37a10ad",
+      "shots": 512,
+      "counts": {"01": 512},
+      "status": "JobStatus.DONE"
+    }
+  ],
+  "limitations": [
+    "Simulator validation only; no physical QPU was used.",
+    "These small circuits do not solve or search Bitcoin Puzzle #71.",
+    "Counts validate the submitted circuits and measurement pipeline, not quantum advantage or cryptanalytic capability."
+  ]
+}
