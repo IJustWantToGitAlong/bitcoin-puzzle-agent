@@ -433,6 +433,14 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f13_point_doubling.py' -v
           python scripts/reversible_f13_point_doubling.py --output /tmp/reversible_f13_point_doubling.json
+      - name: Upload F13 finite-point doubling resource report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reversible-f13-point-doubling
+          path: /tmp/reversible_f13_point_doubling.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Test composed reversible F17 point addition across the complete toy group
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_composed_addition.py' -v
