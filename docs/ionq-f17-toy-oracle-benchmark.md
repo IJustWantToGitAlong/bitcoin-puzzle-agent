@@ -1,6 +1,6 @@
 # IonQ F17 toy elliptic-curve oracle benchmark
 
-Status: circuit specification added; no IonQ job has yet been submitted for this circuit. The script is opt-in and hard-pinned to the free `ionq_simulator` backend.
+Status: circuit builds and passes a 512-shot Qiskit BasicSimulator check in GitHub Actions; no IonQ job has yet been submitted for this circuit. IonQ submission is opt-in and hard-pinned to `ionq_simulator`.
 
 ## Why this benchmark
 
@@ -53,7 +53,7 @@ From the repository root in PowerShell:
 py scripts/ionq_f17_oracle_benchmark.py
 ```
 
-This builds the circuit and writes a local resource report without submitting any job.
+This builds the circuit, runs a local Qiskit BasicSimulator check (expected `100` on all 512 shots), and writes a resource report without submitting any cloud job. GitHub Actions repeats this check and preserves the JSON report as a workflow artifact.
 
 Only after choosing to submit the simulator test, set `IONQ_API_KEY` in the current PowerShell session and run:
 
@@ -81,3 +81,10 @@ This would characterize noise and execution behavior for a small reversible toy 
 ## Current submission status
 
 No simulator job ID exists yet for this specific circuit. The earlier Bell/GHZ/control job IDs are not substitutes. The application should not claim that this benchmark has been run until the new script records a completed IonQ simulator job.
+
+
+## Offline CI validation — 10 December 2026
+
+The GitHub Actions workflow completed successfully on the benchmark branch (run 6). It built the circuit, ran the Qiskit BasicSimulator check at 512 shots, verified the exact `100: 512` output and logical resource inventory, and uploaded the JSON resource report as the `f17-oracle-resource-report` artifact. This validates the circuit's ideal basis-state behavior locally in simulation. It is not an IonQ cloud submission and does not create an IonQ job ID.
+
+Workflow run: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/48479095705
