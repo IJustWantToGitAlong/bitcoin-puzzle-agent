@@ -83,3 +83,22 @@ Current official pages:
 - Call for Proposals: https://www.ionq.com/programs/research-credits/call-for-proposals
 - Terms and Conditions: https://www.ionq.com/programs/research-credits/terms-and-conditions
 - Access Agreement: https://www.ionq.com/programs/research-credits/access-agreement
+
+
+## Additional simulator validation run — 9 December 2026 (local time)
+
+A second three-circuit validation run was completed from Windows using Python 3.15.2, Qiskit 2.6.3, and qiskit-ionq 1.1.1. The job timestamps are recorded in UTC (2026-12-10 05:00:36 through 05:00:57), corresponding to the evening of 9 December 2026 in Pacific time. The backend was `ionq_simulator`; the report records `physical: false`.
+
+| Circuit | Qubits | Main gates | Shots | Actual job ID | Returned counts | Status |
+|---|---:|---|---:|---|---|---|
+| Bell pair | 2 | H, CNOT | 512 | `01a25e53-2740-742c-a394-b00eaac1ae34` | `00: 254, 11: 258` | DONE |
+| GHZ state | 3 | H, CNOT, CNOT | 512 | `01a25e53-42a2-7053-9b78-070d92f37a4c` | `000: 253, 111: 259` | DONE |
+| Product-state control | 2 | X on qubit 0 | 512 | `01a25e53-5bb5-7105-a8dd-a90fd37a10ad` | `01: 512` | DONE |
+
+Total: 1,536 simulator shots. All three jobs returned `JobStatus.DONE`. The Bell and GHZ results show the expected correlated outcome families; the control produced the expected deterministic bitstring under Qiskit's displayed classical-bit ordering. These results demonstrate successful SDK submission, retrieval, and basic circuit behavior on the simulator only. They do not measure physical-device noise, establish quantum advantage, or provide a cryptanalytic capability.
+
+The raw report is preserved at `reports/ionq_simulator_validation_2026-12-10.json`. This run is separate from the earlier 5 December simulator run documented above. Do not conflate the two sets of job IDs.
+
+The execution emitted an `IonQTranspileLevelWarning` noting that the installed integration's default optimization level is 2 and that IonQ recommends level 0–1 for QIS circuits. The jobs nevertheless completed. A future controlled comparison should explicitly transpile at optimization level 1 and record the transpiled circuit/gate counts before comparing results; this follow-up has not yet been run.
+
+No physical QPU jobs were submitted, no hardware credits were used, and no claim is made here about account-specific billing. The application remains unsubmitted pending IonQ's written clarification of independent-researcher eligibility and the applicable non-commercial/publication terms.
