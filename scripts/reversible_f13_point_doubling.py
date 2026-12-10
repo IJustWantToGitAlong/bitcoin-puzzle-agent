@@ -7,8 +7,11 @@ selection belong to the complete point-adder composition.
 """
 from __future__ import annotations
 
+import argparse
+import json
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
 
 from scripts.reversible_f13_arithmetic import (
     ADD_A, ADD_Z, ADD_WORK, MUL_A, MUL_B, MUL_Z, MUL_WORK, MUL_SCRATCH,
@@ -256,7 +259,17 @@ def validate_circuit(circuit: ReversibleCircuit) -> dict[str, object]:
     }
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="write the machine-readable resource report")
+    args = parser.parse_args(argv)
+    report = validate_circuit(build_f13_point_doubling())
+    rendered = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+
+
 if __name__ == "__main__":
-    import json
-    print(json.dumps(validate_circuit(build_f13_point_doubling()),
-                     indent=2, sort_keys=True))
+    main()
