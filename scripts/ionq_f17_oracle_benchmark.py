@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from qiskit import QuantumCircuit, transpile
-from scripts.toy_elliptic_curve_oracle import (
+from toy_elliptic_curve_oracle import (
     ANCILLA_WIRES,
     OUTPUT_WIRES,
     TOTAL_QUBITS,
