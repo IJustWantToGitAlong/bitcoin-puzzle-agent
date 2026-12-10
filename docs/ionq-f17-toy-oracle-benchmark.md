@@ -1,6 +1,6 @@
 # IonQ F17 toy elliptic-curve oracle benchmark
 
-Status: circuit builds and passes a 512-shot Qiskit BasicSimulator check in GitHub Actions; no IonQ job has yet been submitted for this circuit. IonQ submission is opt-in and hard-pinned to `ionq_simulator`.
+Status: offline CI passed, and an IonQ cloud simulator submission completed successfully at 512 shots. Submission remains opt-in and hard-pinned to `ionq_simulator`; no physical QPU job has been run.
 
 ## Why this benchmark
 
@@ -88,3 +88,4 @@ No simulator job ID exists yet for this specific circuit. The earlier Bell/GHZ/c
 The GitHub Actions workflow completed successfully on the benchmark branch (run 6). It built the circuit, ran the Qiskit BasicSimulator check at 512 shots, verified the exact `100: 512` output and logical resource inventory, and uploaded the JSON resource report as the `f17-oracle-resource-report` artifact. This validates the circuit's ideal basis-state behavior locally in simulation. It is not an IonQ cloud submission and does not create an IonQ job ID.
 
 Workflow run: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/48479095705
+\n\n## CI follow-up\n\nA fresh GitHub Actions run is required after the temporary-settings change. The next IonQ simulator submission should verify that no `IonQTranspileLevelWarning` is emitted and that the result remains `100` for all requested shots. The exposed credential used for the earlier submission must be rotated before any further cloud submission.\n
