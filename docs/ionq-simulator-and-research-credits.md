@@ -149,3 +149,10 @@ The repository's separate composed F17 arithmetic point-addition prototype is mu
 ### Billing and authorization gate
 
 No Research Credits application has been submitted, no credits have been awarded, no Access Agreement or marketing permission has been accepted, and no QPU job is authorized. Even if credits are awarded, do not submit a hardware job until the target, quota, expiry, and zero out-of-pocket billing path are confirmed and the user explicitly authorizes the run.
+
+
+## F17 offline validation update — 10 December 2026
+
+The new F17 benchmark script now performs an ideal local Qiskit BasicSimulator run before any optional IonQ submission. GitHub Actions run 6 completed successfully: the circuit built, the offline simulator returned the expected `100` bitstring for all 512 shots, the 13-qubit and logical gate inventory assertions passed, and the JSON report was uploaded as the `f17-oracle-resource-report` workflow artifact. This is local simulator validation only. No IonQ job ID exists yet for the F17 circuit, no QPU job was run, and no Research Credits application was submitted.
+
+Workflow run: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/48479095705
