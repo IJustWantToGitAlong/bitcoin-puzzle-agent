@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from qiskit import QuantumCircuit, transpile
+from qiskit.providers.basic_provider import BasicSimulator
 from toy_elliptic_curve_oracle import (
     ANCILLA_WIRES,
     OUTPUT_WIRES,
@@ -72,6 +73,9 @@ def main() -> int:
 
     oracle_gates = build_oracle()
     circuit = build_test_circuit()
+    local_simulator = BasicSimulator()
+    local_result = local_simulator.run(circuit, shots=args.shots).result()
+    local_counts = local_result.get_counts()
     report = {
         "schema_version": "1.0.0",
         "experiment": "F17 toy elliptic-curve subgroup lookup-oracle basis test",
