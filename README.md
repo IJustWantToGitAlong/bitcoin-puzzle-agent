@@ -72,8 +72,9 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 ## IonQ simulator and research credits
 
 - `scripts/ionq_simulator_validation.py`: fixed-backend IonQ simulator-only validation suite (Bell pair, 3-qubit GHZ, and product-state control), with actual job IDs and counts written to JSON. It has no QPU selection or paid fallback.
-- `docs/ionq-simulator-and-research-credits.md`: records IonQ's independent-researcher application guidance, the completed simulator experiments and actual job IDs/counts, the proposed hardware comparison, and billing/publication safeguards.
-- IonQ Developer Relations confirmed on 4 December 2026 that independent researchers may apply and will be considered under the same criteria as other applicants. Three simulator jobs completed on 5 December 2026; their IDs and counts were sent to IonQ. The application has not yet been submitted, and no IonQ hardware credits have been awarded.
+- `docs/ionq-simulator-and-research-credits.md`: records IonQ's independent-researcher application guidance, both completed simulator validation runs and their actual job IDs/counts, the proposed hardware comparison, and billing/publication safeguards.
+- `reports/ionq_simulator_validation_2026-12-10.json`: raw, timestamped report for the second completed IonQ simulator-only run (three jobs, 1,536 shots; no QPU).
+- IonQ Developer Relations confirmed on 4 December 2026 that independent researchers may apply and will be considered under the same criteria as other applicants. Three simulator jobs completed on 5 December 2026 and a second set of three completed on 9 December 2026 Pacific time (10 December UTC). The later run is preserved in `reports/ionq_simulator_validation_2026-12-10.json`. The application has not yet been submitted, and no IonQ hardware credits have been awarded.
 - Simulator validation is exploratory circuit engineering only. It does not solve Bitcoin Puzzle #71 or demonstrate a practical cryptographic attack.
 
 ## IBM Quantum experiments
