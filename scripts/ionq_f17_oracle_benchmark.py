@@ -8,16 +8,16 @@ attack. Submission is opt-in and hard-pinned to IonQ's simulator.
 from __future__ import annotations
 
 import argparse
+import atexit
+import configparser
 import json
 import os
+import tempfile
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from qiskit import QuantumCircuit, transpile
-from qiskit.providers.basic_provider import BasicSimulator
 from toy_elliptic_curve_oracle import (
-    ANCILLA_WIRES,
     OUTPUT_WIRES,
     TOTAL_QUBITS,
     U_WIRES,
@@ -26,8 +26,47 @@ from toy_elliptic_curve_oracle import (
 )
 
 
-def build_test_circuit() -> QuantumCircuit:
+def configure_temporary_ionq_transpiler_default() -> None:
+    """Set Qiskit's default to level 1 for this process without editing user files.
+
+    qiskit-ionq checks the Qiskit *default* during backend construction, before
+    our explicit transpile(..., optimization_level=1) call. Use a temporary
+    QISKIT_SETTINGS file so that warning accurately reflects this run and the
+    user's normal settings remain untouched.
+    """
+    previous_settings = os.environ.get("QISKIT_SETTINGS")
+    source = Path(previous_settings).expanduser() if previous_settings else (
+        Path.home() / ".qiskit" / "settings.conf"
+    )
+    config = configparser.ConfigParser()
+    if source.is_file():
+        config.read(source, encoding="utf-8")
+    if not config.has_section("default"):
+        config.add_section("default")
+    config.set("default", "transpile_optimization_level", "1")
+
+    fd, temp_name = tempfile.mkstemp(prefix="qiskit-ionq-", suffix=".conf")
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        config.write(handle)
+    os.environ["QISKIT_SETTINGS"] = temp_name
+
+    def cleanup() -> None:
+        try:
+            os.unlink(temp_name)
+        except FileNotFoundError:
+            pass
+        if previous_settings is None:
+            os.environ.pop("QISKIT_SETTINGS", None)
+        else:
+            os.environ["QISKIT_SETTINGS"] = previous_settings
+
+    atexit.register(cleanup)
+
+
+def build_test_circuit():
     """Evaluate f(1,1)=(1+3*1)P=4P into a clean 3-bit XOR output."""
+    from qiskit import QuantumCircuit
+
     qc = QuantumCircuit(TOTAL_QUBITS, 3, name="f17_ec_subgroup_oracle_u1_v1")
     qc.x(U_WIRES[0])  # u = 001
     qc.x(V_WIRES[0])  # v = 001
@@ -45,7 +84,7 @@ def build_test_circuit() -> QuantumCircuit:
     return qc
 
 
-def operation_counts(circuit: QuantumCircuit) -> dict:
+def operation_counts(circuit) -> dict:
     counts = Counter(item.operation.name for item in circuit.data)
     two_qubit = sum(
         1 for item in circuit.data if item.operation.num_qubits == 2
@@ -71,6 +110,15 @@ def main() -> int:
     if not 1 <= args.shots <= 10000:
         parser.error("--shots must be between 1 and 10000")
 
+    if args.submit_ionq_simulator:
+        if not os.environ.get("IONQ_API_KEY"):
+            parser.error("IONQ_API_KEY is required for simulator submission; never place it in source or reports")
+        # Must happen before importing Qiskit/qiskit-ionq: the provider checks
+        # this setting as the backend is constructed.
+        configure_temporary_ionq_transpiler_default()
+
+    from qiskit.providers.basic_provider import BasicSimulator
+
     oracle_gates = build_oracle()
     circuit = build_test_circuit()
     local_simulator = BasicSimulator()
@@ -94,7 +142,7 @@ def main() -> int:
             "ccx": sum(g[0] == "ccx" for g in oracle_gates),
             "total": len(oracle_gates),
             "standard_ccx_decomposition_cx_equivalent": 6 * sum(
-                g[0] == "ccx" for g in build_oracle()
+                g[0] == "ccx" for g in oracle_gates
             ),
         },
         "local_simulation": {
@@ -113,21 +161,13 @@ def main() -> int:
             "counts": None,
             "transpiled_circuit": None,
         },
-        "limitations": [
-            "The F17 function is a classically precomputed reversible lookup; it is not arithmetic point addition or scalar multiplication.",
-            "The known relation Q=3P is built into the lookup; this circuit does not discover a discrete logarithm.",
-            "This is a single basis-state oracle test, not a complete Shor algorithm: no superposition preparation, QFT, or classical post-processing.",
-            "F17 and subgroup order 7 are pedagogical only and do not estimate secp256k1 resources.",
-            "A physical QPU comparison would measure hardware noise and output error for this toy oracle only; it would not demonstrate cryptanalytic capability.",
-        ],
     }
 
     if not report["local_simulation"]["passed"]:
         raise SystemExit(f"offline simulator produced unexpected output: {local_counts!r}")
 
     if args.submit_ionq_simulator:
-        if not os.environ.get("IONQ_API_KEY"):
-            parser.error("IONQ_API_KEY is required for simulator submission; never place it in source or reports")
+        from qiskit import transpile
         from qiskit_ionq import IonQProvider
 
         provider = IonQProvider()
@@ -136,6 +176,11 @@ def main() -> int:
         job = backend.run(compiled, shots=args.shots)
         result = job.result()
         counts = result.get_counts()
+        report["transpiler_configuration"] = {
+            "qiskit_default_optimization_level": 1,
+            "explicit_transpile_optimization_level": 1,
+            "configuration_scope": "temporary process-local file; user settings are not modified",
+        }
         report["execution"] = {
             "submitted": True,
             "backend": "ionq_simulator",
