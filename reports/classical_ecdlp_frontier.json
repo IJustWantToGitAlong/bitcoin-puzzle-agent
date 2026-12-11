@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-10T02:00:49.595109+00:00",
+  "generated_utc": "2026-12-11T05:03:18.195251+00:00",
   "classification": "literature-based asymptotic crossover arithmetic; not an ECDLP execution",
   "source": {
     "repository": "https://github.com/kaarelkaarelson/fast-ecdlp",
