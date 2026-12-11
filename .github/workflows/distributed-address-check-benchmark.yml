@@ -1,0 +1,112 @@
+name: Distributed secp256k1 + HASH160 Capacity Benchmark
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/distributed-address-check-benchmark.yml"
+      - "scripts/aggregate_address_check_benchmarks.py"
+      - "tests/test_aggregate_address_check_benchmarks.py"
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Seconds to benchmark per runner
+        required: true
+        default: "5"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test result aggregation
+        run: python -m unittest discover -s tests -p 'test_aggregate_address_check_benchmarks.py' -v
+
+  benchmark:
+    if: github.event_name == 'workflow_dispatch'
+    name: Runner ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install benchmark dependency
+        run: python -m pip install coincurve
+      - name: Verify and benchmark fixed public vector
+        run: >-
+          python scripts/puzzle71_benchmark.py
+          --seconds "${{ inputs.seconds }}"
+          --max-workers 1
+          --output "benchmark-shard-${{ matrix.shard }}.json"
+      - name: Upload runner result
+        uses: actions/upload-artifact@v4
+        with:
+          name: address-check-shard-${{ matrix.shard }}
+          path: benchmark-shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 14
+
+  aggregate:
+    if: github.event_name == 'workflow_dispatch'
+    name: Verify and aggregate eight runner results
+    needs: benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download all eight benchmark results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: address-check-shard-*
+          path: benchmark-shards
+          merge-multiple: true
+      - name: Test result aggregation
+        run: python -m unittest discover -s tests -p 'test_aggregate_address_check_benchmarks.py' -v
+      - name: Independently validate and aggregate results
+        run: >-
+          python scripts/aggregate_address_check_benchmarks.py
+          --input-dir benchmark-shards
+          --shards 8
+          --output distributed-address-check-benchmark.json
+      - name: Publish benchmark summary
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path('distributed-address-check-benchmark.json').read_text())
+          lines = [
+            '## Distributed secp256k1 + HASH160 capacity benchmark',
+            '',
+            f"- Verification: {'PASS' if r['verification_passed'] else 'FAIL'}",
+            f"- Independent runners verified: {r['shards_verified']}/{r['shards_requested']}",
+            f"- Fixed-vector checks: {r['total_fixed_vector_checks']:,}",
+            f"- Sum of measured runner rates: {r['sum_of_independent_runner_rates_checks_per_second']:,.1f} checks/sec",
+            '',
+            '**Scope:** repeats public scalar=1 through compressed secp256k1 public-key derivation and HASH160. Capacity benchmark only; not a Puzzle #71 candidate search.',
+          ]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+            f.write('\n'.join(lines) + '\n')
+          PY
+      - name: Upload aggregate report
+        uses: actions/upload-artifact@v4
+        with:
+          name: distributed-address-check-benchmark
+          path: distributed-address-check-benchmark.json
+          retention-days: 30
