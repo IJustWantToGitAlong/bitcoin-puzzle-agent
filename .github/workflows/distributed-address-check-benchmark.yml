@@ -1,6 +1,11 @@
 name: Distributed secp256k1 + HASH160 Capacity Benchmark
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/distributed-address-check-benchmark.yml"
+      - "scripts/aggregate_address_check_benchmarks.py"
+      - "tests/test_aggregate_address_check_benchmarks.py"
   workflow_dispatch:
     inputs:
       seconds:
@@ -13,7 +18,20 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test result aggregation
+        run: python -m unittest discover -s tests -p 'test_aggregate_address_check_benchmarks.py' -v
+
   benchmark:
+    if: github.event_name == 'workflow_dispatch'
     name: Runner ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -43,6 +61,7 @@ jobs:
           retention-days: 14
 
   aggregate:
+    if: github.event_name == 'workflow_dispatch'
     name: Verify and aggregate eight runner results
     needs: benchmark
     runs-on: ubuntu-latest
