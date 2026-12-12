@@ -62,6 +62,9 @@ def main():
     )
     source = SHA256_KERNEL + "\n" + CONVERT_KERNEL + "\n" + RIPEMD160_KERNEL
     program = cl.Program(ctx, source).build()
+    sha_kernel = cl.Kernel(program, "sha256_blocks")
+    convert_kernel = cl.Kernel(program, "sha_words_to_digest")
+    ripemd_kernel = cl.Kernel(program, "ripemd160_32")
     ib = cl.Buffer(ctx, cl.mem_flags.READ_ONLY | cl.mem_flags.COPY_HOST_PTR,
                    hostbuf=blocks)
     sb = cl.Buffer(ctx, cl.mem_flags.READ_WRITE, sha_words.nbytes)
@@ -69,13 +72,9 @@ def main():
     rb = cl.Buffer(ctx, cl.mem_flags.WRITE_ONLY, ripemd_words.nbytes)
 
     def enqueue_pipeline():
-        e_sha = program.sha256_blocks(queue, (args.batch_size,), None, ib, sb)
-        e_convert = program.sha_words_to_digest(
-            queue, (args.batch_size,), None, sb, db
-        )
-        e_ripemd = program.ripemd160_32(
-            queue, (args.batch_size,), None, db, rb
-        )
+        e_sha = sha_kernel(queue, (args.batch_size,), None, ib, sb)
+        e_convert = convert_kernel(queue, (args.batch_size,), None, sb, db)
+        e_ripemd = ripemd_kernel(queue, (args.batch_size,), None, db, rb)
         return e_sha, e_convert, e_ripemd
 
     for _ in range(args.warmup):
