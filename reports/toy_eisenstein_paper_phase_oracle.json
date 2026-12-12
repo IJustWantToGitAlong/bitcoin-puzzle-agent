@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-12T04:54:00.634258+00:00",
+  "generated_utc": "2026-12-12T05:23:54.466065+00:00",
   "classification": "exact small-width integration of the published canonical-residue phase-oracle tree, in-place Eisenstein conversion, and measured-carry unit selection; no physical QPU execution",
   "paper_reference": {
     "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
