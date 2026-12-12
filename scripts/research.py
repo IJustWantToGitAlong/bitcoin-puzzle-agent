@@ -1,5 +1,6 @@
  
 import csv
+from collections import Counter
 import hashlib
 import io
 import json
@@ -61,9 +62,10 @@ def main():
             )
 
         ids = [row.get("id", "").strip() for row in rows]
-        duplicate_ids = sorted({
-            item for item in ids if item and ids.count(item) > 1
-        })
+        id_counts = Counter(item for item in ids if item)
+        duplicate_ids = sorted(
+            item for item, count in id_counts.items() if count > 1
+        )
 
         solved = [
             row for row in rows
@@ -74,11 +76,12 @@ def main():
             if row.get("status", "").strip().lower() == "unsolved"
         ]
 
-        target = next(
-            (row for row in rows
-             if row.get("id", "").strip() == TARGET_ID),
-            None
-        )
+        target_matches = [
+            row for row in rows
+            if row.get("id", "").strip() == TARGET_ID
+        ]
+        # Never silently select one record if the source duplicates the target.
+        target = target_matches[0] if len(target_matches) == 1 else None
 
         changed = digest != state.get("last_sha256")
         previous_success = state.get("last_success_utc", "None recorded")
@@ -91,8 +94,9 @@ def main():
             f"Dataset SHA-256: `{digest}`",
             f"Dataset changed since previous successful check: {changed}",
             f"Total records: {len(rows)}",
-            f"Unique non-empty IDs: {len(set(x for x in ids if x))}",
+            f"Unique non-empty IDs: {len(id_counts)}",
             f"Duplicate IDs detected: {len(duplicate_ids)}",
+            f"Puzzle #71 records found: {len(target_matches)}",
             f"Marked solved in source: {len(solved)}",
             f"Marked unsolved in source: {len(unsolved)}",
             f"Previous successful check (UTC): {previous_success}",
@@ -101,7 +105,9 @@ def main():
             "",
         ]
 
-        if target:
+        if len(target_matches) > 1:
+            lines.append("Puzzle #71 source record is ambiguous: duplicate target IDs detected; no record was selected.")
+        elif target:
             address = target.get("address", "").strip()
             lines += [
                 f"Catalog status: {target.get('status', 'unknown')}",
