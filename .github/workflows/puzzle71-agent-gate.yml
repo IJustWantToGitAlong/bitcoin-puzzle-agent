@@ -1,0 +1,76 @@
+name: Puzzle 71 agent verification and publish
+
+on:
+  pull_request:
+    branches:
+      - puzzle71-opencl-validation-2026-12-12
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  verify:
+    name: Independent CPU reference and syntax checks
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile secp256k1 and OpenCL validation scripts
+        run: |
+          python -m py_compile \
+            scripts/secp256k1_fixed_vector_benchmark.py \
+            scripts/verify_secp256k1_hash160_reference.py \
+            scripts/verify_opencl_sha256_vectors.py \
+            scripts/verify_opencl_ripemd160.py \
+            scripts/verify_opencl_hash160.py \
+            scripts/benchmark_opencl_hash160.py
+      - name: Run independent CPU secp256k1 and HASH160 known-answer vectors
+        run: python scripts/verify_secp256k1_hash160_reference.py
+      - name: State verification limits
+        run: |
+          echo "PASS: CPU reference vectors and Python syntax checks completed."
+          echo "NOT TESTED: OpenCL kernels were not executed; this runner does not establish Intel GPU correctness."
+          echo "NOT A SEARCH: no Puzzle #71 private-key candidates were generated or tested."
+
+  publish:
+    name: Publish verified Copilot change to the dedicated work branch
+    needs: verify
+    if: >-
+      needs.verify.result == 'success' &&
+      github.event.pull_request.base.ref == 'puzzle71-opencl-validation-2026-12-12' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'copilot/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge verified Copilot PR into the dedicated work branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_BASE: puzzle71-opencl-validation-2026-12-12
+        run: |
+          set -euo pipefail
+          pr="$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")"
+          base="$(jq -r '.base.ref' <<< "$pr")"
+          head="$(jq -r '.head.ref' <<< "$pr")"
+          head_repo="$(jq -r '.head.repo.full_name // empty' <<< "$pr")"
+          state="$(jq -r '.state' <<< "$pr")"
+          test "$state" = "open"
+          test "$base" = "$EXPECTED_BASE"
+          test "$head_repo" = "$GH_REPO"
+          [[ "$head" == copilot/* ]]
+          gh api --method PUT "repos/$GH_REPO/pulls/$PR_NUMBER/merge" \
+            -f merge_method=squash
+          echo "Published PR #$PR_NUMBER to $EXPECTED_BASE after successful verification."
