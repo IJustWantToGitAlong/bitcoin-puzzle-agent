@@ -79,11 +79,11 @@ __kernel void ripemd160_32(__global const uchar *input,
         aa=ee;ee=dd;dd=ROL(cc,10);cc=bb;bb=t;
     }}
     uint t=h1+c+dd;
-    output[0]=h1+c+dd;
-    output[1]=h2+d+ee;
-    output[2]=h3+e+aa;
-    output[3]=h4+a+bb;
-    output[4]=h0+b+cc;
+    output[gid*5+0]=h1+c+dd;
+    output[gid*5+1]=h2+d+ee;
+    output[gid*5+2]=h3+e+aa;
+    output[gid*5+3]=h4+a+bb;
+    output[gid*5+4]=h0+b+cc;
 }}
 """.format(RL=",".join(map(str,RL)),RR=",".join(map(str,RR)),
            SL=",".join(map(str,SL)),SR=",".join(map(str,SR)))
