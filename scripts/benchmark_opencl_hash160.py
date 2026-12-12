@@ -44,7 +44,7 @@ def main():
 
     ctx = cl.Context([device])
     queue = cl.CommandQueue(ctx, properties=cl.command_queue_properties.PROFILING_ENABLE)
-    program = cl.Program(ctx, SHA256_KERNEL + "\\n" + RIPEMD160_KERNEL).build()
+    program = cl.Program(ctx, SHA256_KERNEL + "\n" + RIPEMD160_KERNEL).build()
     ib = cl.Buffer(ctx, cl.mem_flags.READ_ONLY | cl.mem_flags.COPY_HOST_PTR,
                    hostbuf=blocks)
     sb = cl.Buffer(ctx, cl.mem_flags.READ_WRITE, sha_words.nbytes)
