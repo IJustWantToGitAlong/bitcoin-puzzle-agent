@@ -48,7 +48,7 @@ def main():
     ib = cl.Buffer(ctx, cl.mem_flags.READ_ONLY | cl.mem_flags.COPY_HOST_PTR,
                    hostbuf=blocks)
     sb = cl.Buffer(ctx, cl.mem_flags.READ_WRITE, sha_words.nbytes)
-    rb = cl.Buffer(ctx, cl.mem_flags.WRITE_ONLY, ripemd_words.nbytes)
+    rb = cl.Buffer(ctx, cl.mem_flags.READ_WRITE, args.batch_size * 32)
 
     def enqueue_pipeline():
         e1 = program.sha256_blocks(queue, (args.batch_size,), None, ib, sb)
@@ -67,7 +67,7 @@ def main():
     wall_elapsed = time.perf_counter() - wall_start
 
     gpu_kernel_seconds = sum(
-        (e2.profile.end - e1.profile.start) / 1e9 for e1, e2 in events
+        (e2.profile.end - e1.profile.start) / 1e9 for e1, ec, e2 in events
     )
     sha_seconds = sum((e1.profile.end - e1.profile.start) / 1e9
                       for e1, e2 in events)
