@@ -47,9 +47,12 @@ jobs:
       - name: Install benchmark dependency
         run: python -m pip install coincurve
       - name: Verify and benchmark fixed public vector
+        env:
+          # Keep workflow_dispatch input out of the generated shell script.
+          BENCHMARK_SECONDS: ${{ inputs.seconds }}
         run: >-
           python scripts/puzzle71_benchmark.py
-          --seconds "${{ inputs.seconds }}"
+          --seconds "$BENCHMARK_SECONDS"
           --max-workers 1
           --output "benchmark-shard-${{ matrix.shard }}.json"
       - name: Upload runner result
