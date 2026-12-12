@@ -35,10 +35,10 @@ def arr(name, values):
     return f"__constant uint {name}[80] = {{{','.join(str(x) for x in values)}}};"
 
 KERNEL = r"""
-__constant uint RL[80] = {RL};
-__constant uint RR[80] = {RR};
-__constant uint SL[80] = {SL};
-__constant uint SR[80] = {SR};
+__constant uint RL[80] = {{{RL}}};
+__constant uint RR[80] = {{{RR}}};
+__constant uint SL[80] = {{{SL}}};
+__constant uint SR[80] = {{{SR}}};
 #define ROL(x,n) rotate((x),(uint)(n))
 uint fleft(uint j,uint x,uint y,uint z) {{
     if(j<16) return x^y^z;
