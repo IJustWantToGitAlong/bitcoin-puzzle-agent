@@ -84,15 +84,20 @@ def main():
         print(f"  compressed pubkey: {actual_pub}")
         print(f"  HASH160: {actual_hash}")
 
-    for invalid in (0, N):
+    # Scalar zero is the group identity (point at infinity), not an invalid
+    # group scalar. It cannot be serialized as a compressed SEC1 public key.
+    if scalar_mult(0, G) is not None:
+        raise SystemExit("FAIL: scalar zero did not produce point at infinity")
+
+    for invalid in (-1, N):
         try:
             scalar_mult(invalid, G)
         except ValueError:
             continue
-        raise SystemExit(f"FAIL: invalid scalar {invalid} was accepted")
+        raise SystemExit(f"FAIL: out-of-range scalar {invalid} was accepted")
 
     print(f"PASS: {len(VECTORS)} secp256k1 -> compressed-pubkey -> HASH160 vectors")
-    print("PASS: scalar range rejection (0 and curve order)")
+    print("PASS: scalar-zero identity and out-of-range scalar rejection")
     print("Scope: CPU reference only; no GPU scalar multiplication or puzzle search.")
 
 
