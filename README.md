@@ -4,6 +4,8 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 
 ## Bitcoin Puzzle #71
 
+- `scripts/verify_secp256k1_hash160_reference.py`: CPU known-answer reference covering scalar multiplication, compressed SEC1 serialization, and HASH160 for eight fixed public scalars, plus invalid-scalar rejection. Intended as the correctness oracle for future GPU scalar-multiplication work; not a puzzle search.
+
 - `scripts/research.py`: monitors the public puzzle catalog.
 - `scripts/cpython_mt19937_reference.py` and `tests/test_cpython_mt19937_reference.py`: independent pure-Python MT19937 reference for CPython integer seeding and `getrandbits(k)` word order, checked against fixed known-answer vectors and the standard-library `random.Random` implementation. Audit/reference only; not a seed scanner or puzzle solver.
 - `scripts/classical_ecdlp_frontier.py` and `reports/classical_ecdlp_frontier.json`: reproduce the exact Lean-checked asymptotic ECDLP crossover arithmetic from the 2026 fast-ecdlp research artifact; this is not practical for 256-bit secp256k1 and does not attack HASH160.
