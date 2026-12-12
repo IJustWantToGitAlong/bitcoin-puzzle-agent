@@ -3,7 +3,14 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-from bitgo_100btc_address import ADDRESS, build_report, decode_segwit_address
+from bitgo_100btc_address import (
+    ADDRESS,
+    CHARSET,
+    _hrp_expand,
+    _polymod,
+    build_report,
+    decode_segwit_address,
+)
 
 
 class BitGo100BtcAddressTests(unittest.TestCase):
@@ -31,9 +38,15 @@ class BitGo100BtcAddressTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Mixed-case"):
             decode_segwit_address(mixed)
 
-    def test_changing_network_prefix_without_recomputing_checksum_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "checksum"):
-            decode_segwit_address("tb" + ADDRESS[2:])
+    def test_valid_testnet_checksum_is_rejected_for_wrong_network(self):
+        separator = ADDRESS.rfind("1")
+        payload = [CHARSET.index(char) for char in ADDRESS[separator + 1:-6]]
+        polymod = _polymod(_hrp_expand("tb") + payload + [0] * 6) ^ 1
+        checksum = [(polymod >> (5 * (5 - index))) & 31 for index in range(6)]
+        testnet_address = "tb1" + "".join(CHARSET[value] for value in payload + checksum)
+
+        with self.assertRaisesRegex(ValueError, "mainnet HRP"):
+            decode_segwit_address(testnet_address)
 
 
 if __name__ == "__main__":
