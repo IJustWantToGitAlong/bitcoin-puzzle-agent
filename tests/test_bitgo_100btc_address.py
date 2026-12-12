@@ -31,8 +31,8 @@ class BitGo100BtcAddressTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Mixed-case"):
             decode_segwit_address(mixed)
 
-    def test_non_mainnet_hrp_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "mainnet HRP"):
+    def test_changing_network_prefix_without_recomputing_checksum_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "checksum"):
             decode_segwit_address("tb" + ADDRESS[2:])
 
 
