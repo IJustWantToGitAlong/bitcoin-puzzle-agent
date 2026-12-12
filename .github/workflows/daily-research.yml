@@ -32,6 +32,9 @@ on:
       - "scripts/portable_bell_qasm.py"
       - "scripts/openquantum_result_adapter.py"
       - "tests/test_puzzle71_analysis.py"
+      - "scripts/bitgo_100btc_address.py"
+      - "tests/test_bitgo_100btc_address.py"
+      - "docs/bitgo-100btc-public-address-analysis.md"
       - "tests/test_puzzle71_benchmark.py"
       - "tests/test_puzzle71_gpu_feasibility.py"
       - "tests/test_puzzle71_grover_oracle_component_sensitivity.py"
@@ -131,6 +134,11 @@ jobs:
  
       - name: Test fail-closed IBM QPU budget and test-environment isolation
         run: python -m unittest discover -s tests -p 'test_ibm_quantum_budget.py' -v
+
+      - name: Validate public BitGo 100 BTC discussion address
+        run: |
+          python -m unittest discover -s tests -p 'test_bitgo_100btc_address.py' -v
+          python scripts/bitgo_100btc_address.py --output reports/bitgo_100btc_address.json
 
       - name: Verify Bitcoin Puzzle #71 metadata
         run: |
