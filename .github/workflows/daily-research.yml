@@ -23,6 +23,8 @@ on:
       - "scripts/distributed_shard_benchmark.py"
       - "tests/test_distributed_shard_benchmark.py"
       - "scripts/puzzle71_gpu_feasibility.py"
+      - "scripts/puzzle71_opencl_probe.py"
+      - "tests/test_puzzle71_opencl_probe.py"
       - "scripts/puzzle71_grover_oracle_component_sensitivity.py"
       - "scripts/grover_query_estimator.py"
       - "scripts/grover_toy_simulator.py"
@@ -162,6 +164,9 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_puzzle71_gpu_feasibility.py' -v
           python scripts/puzzle71_gpu_feasibility.py
+
+      - name: Verify local OpenCL hardware probe behavior
+        run: python -m unittest discover -s tests -p 'test_puzzle71_opencl_probe.py' -v
 
       - name: Estimate Grover oracle component sensitivity
         run: |
