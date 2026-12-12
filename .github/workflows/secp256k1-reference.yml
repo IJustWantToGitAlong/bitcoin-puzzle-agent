@@ -1,0 +1,28 @@
+name: secp256k1 HASH160 reference
+
+on:
+  push:
+    branches:
+      - puzzle71-opencl-validation-2026-12-12
+    paths:
+      - "scripts/secp256k1_fixed_vector_benchmark.py"
+      - "scripts/verify_secp256k1_hash160_reference.py"
+      - ".github/workflows/secp256k1-reference.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixed-vector-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify secp256k1 public-key and HASH160 vectors
+        run: python scripts/verify_secp256k1_hash160_reference.py
