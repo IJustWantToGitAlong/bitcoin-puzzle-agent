@@ -22,6 +22,34 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def parse_catalog(raw):
+    """Decode and validate the public puzzle CSV before trusting its rows."""
+    text = raw.decode("utf-8-sig")
+    reader = csv.DictReader(io.StringIO(text))
+
+    if not reader.fieldnames:
+        raise ValueError("Dataset has no CSV header.")
+    if len(reader.fieldnames) != len(set(reader.fieldnames)):
+        raise ValueError("Dataset contains duplicate CSV column names.")
+
+    required = {"id", "status", "address"}
+    if not required.issubset(set(reader.fieldnames)):
+        raise ValueError(
+            "Unexpected CSV columns: " + ", ".join(reader.fieldnames)
+        )
+
+    rows = list(reader)
+    if not rows:
+        raise ValueError("Dataset contains no records.")
+
+    for row_number, row in enumerate(rows, start=1):
+        if None in row or any(row.get(column) is None for column in required):
+            raise ValueError(
+                f"Malformed CSV record at data row {row_number}: column count mismatch."
+            )
+    return rows
+
+
 def read_state():
     try:
         return json.loads(STATE_FILE.read_text(encoding="utf-8"))
@@ -44,22 +72,8 @@ def main():
             raw = response.read()
 
         digest = hashlib.sha256(raw).hexdigest()
-        text = raw.decode("utf-8-sig")
-        reader = csv.DictReader(io.StringIO(text))
-
-        if not reader.fieldnames:
-            raise ValueError("Dataset has no CSV header.")
-
-        rows = list(reader)
-        if not rows:
-            raise ValueError("Dataset contains no records.")
-
-        # Stop if the public data format changes unexpectedly.
-        required = {"id", "status", "address"}
-        if not required.issubset(set(reader.fieldnames)):
-            raise ValueError(
-                "Unexpected CSV columns: " + ", ".join(reader.fieldnames)
-            )
+        # Validate the complete CSV structure before deriving report data.
+        rows = parse_catalog(raw)
 
         ids = [row.get("id", "").strip() for row in rows]
         id_counts = Counter(item for item in ids if item)
