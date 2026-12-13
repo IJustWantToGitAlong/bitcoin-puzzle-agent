@@ -9,11 +9,14 @@ from distributed_shard_benchmark import digest_nonce, run_shard, shard_bounds, v
 
 
 class DistributedShardBenchmarkTests(unittest.TestCase):
-    def test_shards_are_disjoint_and_cover_full_interval(self):
-        shards, per_shard = 12, 100
+    def test_twenty_shards_are_disjoint_and_cover_full_interval(self):
+        shards, per_shard = 20, 100
         ranges = [shard_bounds(i, shards, per_shard) for i in range(shards)]
         self.assertEqual(ranges[0][0], 0)
         self.assertEqual(ranges[-1][1], shards * per_shard)
+        for index, (start, end) in enumerate(ranges):
+            self.assertEqual(start, index * per_shard)
+            self.assertEqual(end, (index + 1) * per_shard)
         for left, right in zip(ranges, ranges[1:]):
             self.assertEqual(left[1], right[0])
 
@@ -47,9 +50,9 @@ class DistributedShardBenchmarkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify_results(folder, shards, per_shard)
 
-    def test_invalid_shard_index_rejected(self):
+    def test_invalid_twenty_first_shard_index_rejected(self):
         with self.assertRaises(ValueError):
-            shard_bounds(12, 12, 100)
+            shard_bounds(20, 20, 100)
 
 
 if __name__ == "__main__":
