@@ -89,13 +89,6 @@ def main() -> int:
     compiled = transpile(circuit, backend=backend, optimization_level=1)
 
     op_counts = Counter({str(k): int(v) for k, v in compiled.count_ops().items()})
-    entangling_count = sum(
-        int(count)
-        for operation, count in compiled.count_ops().items()
-        if compiled.find_bit(compiled.data[0].qubits[0]).index >= 0
-        and compiled.data[0].operation.num_qubits >= 1
-        for _ in ()
-    )
     # Count compiled multi-qubit operations directly, independent of gate names.
     multi_qubit_ops = Counter()
     two_qubit_ops = Counter()
