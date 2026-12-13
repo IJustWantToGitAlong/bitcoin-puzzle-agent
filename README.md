@@ -77,7 +77,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - IonQ Developer Relations confirmed on 4 December 2026 that independent researchers may apply and will be considered under the same criteria as other applicants. Three simulator jobs completed on 5 December 2026 and a second set of three completed on 9 December 2026 Pacific time (10 December UTC). The later run is preserved in `reports/ionq_simulator_validation_2026-12-10.json`. The application has not yet been submitted, and no IonQ hardware credits have been awarded.
 - Simulator validation is exploratory circuit engineering only. It does not solve Bitcoin Puzzle #71 or demonstrate a practical cryptographic attack.
 
-## IBM Quantum experiments
+- `scripts/ionq_f17_order_two_benchmark.py` and `docs/ionq-f17-order-two-benchmark.md`: bounded 29-qubit coherent reversible predicate benchmark on the F17 toy curve; fixed to `ionq_simulator`, records the actual compiled two-qubit/multi-qubit operation counts and job evidence, and has no QPU or paid fallback. Simulator run is still pending; this is not secp256k1 or a Bitcoin attack.\n\n## IBM Quantum experiments
 
 - Every physical QPU workflow uses the shared fail-closed gate in `scripts/ibm_quantum_budget.py` and the committed ledger `reports/ibm_quantum_budget.json`. A workflow must reserve budget and push that reservation to `main` before its hardware script can initialize Qiskit.
 - The ledger starts **disabled** until an owner verifies the IBM dashboard and records a fresh remaining-runtime reading. Hardware stays blocked until `enabled`, `verified_at_utc`, and `verified_remaining_runtime_seconds` are updated in a reviewed commit; verification expires after 24 hours.
