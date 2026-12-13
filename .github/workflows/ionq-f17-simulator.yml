@@ -2,6 +2,11 @@ name: IonQ F17 Simulator Run
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ionq-f17-simulator.yml"
+      - "scripts/ionq_f17_order_two_benchmark.py"
 
 permissions:
   contents: read
