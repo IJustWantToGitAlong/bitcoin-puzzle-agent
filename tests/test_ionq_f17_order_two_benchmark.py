@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from scripts.ionq_f17_order_two_benchmark import build_benchmark_circuit
+from scripts.ionq_f17_order_two_benchmark import build_benchmark_circuit, compact_active_qubits
 
 
 def sparse_basis_simulation(circuit):
@@ -53,6 +53,21 @@ def sparse_basis_simulation(circuit):
 
 
 class IonQF17BenchmarkTests(unittest.TestCase):
+    def test_compaction_removes_idle_logical_wires_and_preserves_ideal_outputs(self):
+        original = build_benchmark_circuit()
+        compact, mapping = compact_active_qubits(original)
+
+        self.assertEqual(original.num_qubits, 29)
+        self.assertEqual(compact.num_qubits, 20)
+        self.assertEqual(len(mapping), 20)
+        self.assertEqual(set(mapping.values()), set(range(20)))
+
+        probabilities, amplitudes = sparse_basis_simulation(compact)
+        self.assertEqual(set(probabilities), {0b00, 0b11})
+        self.assertAlmostEqual(probabilities[0b00], 0.5, places=10)
+        self.assertAlmostEqual(probabilities[0b11], 0.5, places=10)
+        self.assertEqual(len(amplitudes), 2)
+
     def test_ideal_outputs_are_only_correlated_00_and_11(self):
         circuit = build_benchmark_circuit()
         self.assertEqual(circuit.num_qubits, 29)
