@@ -52,6 +52,29 @@ def build_benchmark_circuit() -> QuantumCircuit:
     return qc
 
 
+def compact_active_qubits(circuit: QuantumCircuit) -> tuple[QuantumCircuit, dict[int, int]]:
+    """Remove idle wires so the simulator does not allocate needless state space."""
+    active = sorted({
+        circuit.find_bit(qubit).index
+        for instruction in circuit.data
+        for qubit in instruction.qubits
+    })
+    mapping = {old_index: new_index for new_index, old_index in enumerate(active)}
+    compact = QuantumCircuit(len(active), circuit.num_clbits, name=circuit.name)
+    compact.global_phase = circuit.global_phase
+    for instruction in circuit.data:
+        qargs = [
+            compact.qubits[mapping[circuit.find_bit(qubit).index]]
+            for qubit in instruction.qubits
+        ]
+        cargs = [
+            compact.clbits[circuit.find_bit(clbit).index]
+            for clbit in instruction.clbits
+        ]
+        compact.append(instruction.operation, qargs, cargs)
+    return compact, mapping
+
+
 def write_report(path: Path, report: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     report["updated_at"] = datetime.now(timezone.utc).isoformat()
@@ -123,7 +146,8 @@ def main() -> int:
 
         logical = build_order_two_doubling()
         circuit = build_benchmark_circuit()
-        compiled = transpile(circuit, backend=backend, optimization_level=1)
+        active_circuit, active_wire_map = compact_active_qubits(circuit)
+        compiled = transpile(active_circuit, backend=backend, optimization_level=1)
         op_counts = Counter({str(k): int(v) for k, v in compiled.count_ops().items()})
         two_qubit_ops = Counter()
         multi_qubit_ops = Counter()
@@ -140,6 +164,10 @@ def main() -> int:
             "order_two_point": [3, 0],
             "operation": "coherent reversible predicate; output flag toggles iff input is (3,0)",
             "logical_qubits": circuit.num_qubits,
+            "active_qubits_before_compaction": active_circuit.num_qubits,
+            "idle_qubits_removed": circuit.num_qubits - active_circuit.num_qubits,
+            "submitted_qubits": compiled.num_qubits,
+            "active_wire_map_original_to_compact": {str(k): v for k, v in active_wire_map.items()},
             "logical_gate_counts": dict(Counter(gate[0] for gate in logical.gates)),
             "compiled_operation_counts": dict(op_counts),
             "compiled_two_qubit_operation_counts": dict(two_qubit_ops),
