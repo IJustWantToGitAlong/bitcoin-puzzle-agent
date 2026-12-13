@@ -147,7 +147,12 @@ def main() -> int:
         logical = build_order_two_doubling()
         circuit = build_benchmark_circuit()
         active_circuit, active_wire_map = compact_active_qubits(circuit)
-        compiled = transpile(active_circuit, backend=backend, optimization_level=1)
+        compiled = transpile(
+            active_circuit,
+            backend=backend,
+            initial_layout=list(range(active_circuit.num_qubits)),
+            optimization_level=1,
+        )
         op_counts = Counter({str(k): int(v) for k, v in compiled.count_ops().items()})
         two_qubit_ops = Counter()
         multi_qubit_ops = Counter()
