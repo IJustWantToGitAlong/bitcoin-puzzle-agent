@@ -17,7 +17,7 @@ Reproducible Characterization of Small Quantum Circuits Across IonQ Simulation a
 
 ## Project summary
 
-This proposed, bounded study will characterize reproducible quantum circuits across IonQ's simulator and, only if credits are approved, one IonQ QPU. It includes three small baseline circuits (Bell, GHZ, and product-state control) and a more substantive 29-qubit logical F17 elliptic-curve exceptional-case predicate. The baseline circuits have completed 512-shot simulator runs. The F17 predicate has completed two 2,048-shot simulator runs with actual job IDs, raw counts, SDK versions, and compiled gate counts recorded in the repository.
+This proposed, bounded study will characterize reproducible quantum circuits across IonQ's simulator and, only if credits are approved, one IonQ QPU. It includes three small baseline circuits (Bell, GHZ, and product-state control) and a more substantive 29-qubit logical F17 elliptic-curve exceptional-case predicate. The baseline circuits have completed 512-shot simulator runs. The F17 predicate has completed three 2,048-shot simulator runs with actual job IDs, raw counts, SDK versions, and compiled gate counts recorded in the repository.
 
 The hardware phase would repeat the same circuit definitions and shot budget on one named IonQ QPU, then compare raw outcome distributions, correlation measures, uncertainty, and repeatability. The goal is educational quantum-systems characterization and reproducible reporting—not a claim of quantum advantage or a cryptographic attack.
 
@@ -43,8 +43,9 @@ A separate, reproducible reversible predicate benchmark was run twice on `ionq_s
 |---|---|---:|---|---:|
 | First | `01a27157-9b32-7106-a30f-a0f808d8cb20` | 2,048 | `00: 1,032; 11: 1,016` | 1.000 |
 | Repeat | `01a27173-6b4b-7667-a055-989aaa78c454` | 2,048 | `00: 1,061; 11: 987` | 1.000 |
+| Third | `01a27178-9acc-70c0-a016-1340e4336025` | 2,048 | `00: 1,003; 11: 1,045` | 1.000 |
 
-The circuit has 29 logical wires; 20 were active before compaction, but IonQ-target transpilation still produced a 29-qubit submitted circuit. The compiled circuit contained 91 two-qubit operations (51 `csx`, 40 `cx`), plus 34 `z`, 17 `x`, 17 `sdg`, one `h`, and two measurements. The two runs returned only the expected `00` and `11` outcomes. These are ideal simulator results, not physical QPU results.
+The circuit has 29 original logical wires. Compaction leaves 20 active logical wires and removes 9 idle wires before backend transpilation. The IonQ-target transpiler produces a 29-qubit submitted circuit with 20 active and 9 idle wires. The compiled circuit contains 91 two-qubit operations (51 `csx`, 40 `cx`), plus 34 `z`, 17 `x`, 17 `sdg`, one `h`, and two measurements. Across all three runs, 6,144/6,144 shots returned only the expected `00` and `11` outcomes (aggregate counts: `00 = 3,096`, `11 = 3,048`). These are ideal simulator results, not physical QPU results.
 
 ## Proposed credit request and bounded work
 
@@ -52,7 +53,7 @@ The circuit has 29 logical wires; 20 were active before compaction, but IonQ-tar
 
 **Planned work, conditional on written approval:**
 1. Freeze and publish circuit definitions and the simulator baseline.
-2. Record SDK/compiler versions, transpilation settings, native gate counts, and circuit depth. IonQ's SDK emitted a warning that optimization level 0–1 is recommended for QIS circuits; a follow-up baseline with optimization level 1 should be completed and documented before hardware comparison.
+2. Freeze the current optimization-level-1 compilation settings and record SDK/compiler versions, circuit depth, native gate counts, and any device-specific compilation metadata before hardware comparison.
 3. Run the same circuits on one named QPU only after confirming the approved credit allocation and zero out-of-pocket billing path.
 4. Preserve job IDs, raw counts, timestamps, device/calibration metadata, and all relevant settings.
 5. Compare distributions and correlations with uncertainty estimates; report limitations and any failed or incomplete runs.
@@ -76,32 +77,28 @@ The application must disclose that the repository contains both tracks. It shoul
 
 I propose a small, reproducible study of quantum-circuit behavior across IonQ simulation and, if an appropriate Research Credits allocation is approved, a physical trapped-ion QPU. The benchmark includes a two-qubit Bell pair, a three-qubit GHZ state, a product-state control, and a 29-qubit logical reversible predicate on a toy elliptic curve over F17. The baseline circuits have completed 512-shot simulator runs, and the F17 predicate has completed two 2,048-shot simulator runs with actual job IDs, raw counts, and compiled operation counts preserved in the public repository. The proposed hardware work will compare the same circuits' outcome distributions, correlations, repeatability, and device/calibration context. This is exploratory, non-commercial research in quantum systems characterization and small elliptic-curve circuit resource estimation. It makes no claim of quantum advantage or practical cryptographic capability and will not use IonQ credits to pursue the Bitcoin Puzzle #71 prize. No hardware work will begin until the allocation, covered device, terms, and zero out-of-pocket billing path are confirmed in writing.
 
-## Draft email to IonQ Developer Relations
+## Draft email to IonQ Developer Relations — not sent
 
-Subject: Independent researcher eligibility and scope clarification — simulator validation completed
+Subject: F17 simulator benchmark completed — request for application guidance
 
 Hello Vadim,
 
-Thank you for explaining the Research Credits opportunity for independent researchers. I have now completed a second set of three IonQ simulator validations (Bell, three-qubit GHZ, and product-state control), each at 512 shots. All three jobs completed successfully. I have recorded the job IDs, raw counts, SDK versions, and report in the public project repository.
+Thanks again for your earlier guidance. I followed your instructions for the independent-researcher application and have kept the proposed work separate from any effort to pursue the Bitcoin Puzzle #71 prize.
 
-Before submitting an application, I would appreciate written clarification on a few points:
+I have now completed three successful 2,048-shot runs of the F17 reversible elliptic-curve predicate on `ionq_simulator`. All three runs produced only the expected correlated outcomes, with 6,144 of 6,144 shots in `00` or `11`. The latest job ID is `01a27178-9acc-70c0-a016-1340e4336025`; the earlier job IDs and full reports are in the public repository. The logical circuit uses 29 wires, with 20 active logical wires; IonQ-target transpilation submits 29 wires with 20 active and 9 idle. The compiled circuit has 91 two-qubit operations.
 
-- I am not affiliated with a university or government research institution. What should I enter for the required organization and institutional-profile fields?
-- The public repository contains a separate Bitcoin Puzzle #71 research track. As discussed, I will not use IonQ Research Credits for pursuing that prize. The proposed credit-funded work is limited to a standalone, non-commercial comparison of small circuit results across simulation and, if approved, one QPU. Is this separation acceptable, or would you prefer a separate repository/workspace?
-- Could you confirm the exact credit coverage, eligible QPU, expiration, shot/job limits, and whether the proposed work can be completed with no out-of-pocket charges?
-- Could you clarify the publication and benchmark-result provisions, including whether I may independently publish the circuit definitions, methods, raw counts, analysis, and results?
-- Is the marketing/publicity permission mandatory, or may an applicant decline it?
+Would you consider this a sufficiently specific benchmark for the Research Credits application? I would also appreciate your advice on whether the application should link to this benchmark documentation directly, and whether you recommend a separate repository/workspace for the funded research given that the public repository also documents the unrelated Puzzle #71 track.
 
-I will not submit hardware jobs or accept program terms until these points are clear. I want to ensure the project is properly scoped and compliant.
+I will not submit hardware jobs until any credit allocation, covered QPU, program terms, and zero out-of-pocket billing path are clear. I understand the credits cannot be used for the Puzzle #71 prize effort.
 
-Thank you for your guidance,
+Thank you for your time,
 
-[Applicant name]
+Spencer Brown
 
 ---
 
 **Internal checklist — not an application submission**
-- [ ] IonQ confirms independent-researcher application path.
+- [x] IonQ confirms independent-researcher application path and supplied form-field instructions.
 - [ ] IonQ confirms the mixed-repository/separate-project arrangement is eligible.
 - [ ] IonQ clarifies publication and marketing provisions in writing.
 - [ ] Written credit allocation, target, expiry, and usage limits received.
