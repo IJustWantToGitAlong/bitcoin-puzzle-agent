@@ -74,6 +74,26 @@ The explicit initial layout did not reduce the final transpiled/submitted width:
 
 This repeat reproduces the same ideal two-outcome behavior. It is still simulator-only evidence; it does not measure physical-device noise or demonstrate quantum advantage.
 
+## Third simulator run and active-wire accounting — 13 December 2026
+
+A third 2,048-shot run completed successfully after adding explicit report fields for the active wires in the transpiled circuit.
+
+- Job ID: `01a27178-9acc-70c0-a016-1340e4336025`
+- GitHub Actions run: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49171060916
+- Result: `JobStatus.DONE`; 2,048 returned shots; no reported error.
+- Counts: `00 = 1,003`, `11 = 1,045`; no other outcomes.
+- Correlated fraction: `1.000` (2,048 / 2,048).
+
+Across all three 2,048-shot runs, the aggregate was `00 = 3,096`, `11 = 3,048`, for 6,144/6,144 expected correlated outcomes. This confirms repeatable ideal-simulator behavior for this circuit.
+
+The corrected report distinguishes:
+- 29 original logical wires;
+- 20 active logical wires after compaction (9 idle logical wires removed);
+- 29 qubits in the transpiled/submitted circuit;
+- 20 active submitted wires and 9 idle submitted wires.
+
+Therefore, compaction reduces the logical circuit before transpilation, but the IonQ backend transpiler pads the submitted circuit back to 29 wires. The actual submitted width remains 29. The compiled operation inventory is unchanged: 91 two-qubit operations (51 `csx`, 40 `cx`), 34 `z`, 17 `x`, 17 `sdg`, one `h`, and two measurements.
+
 ## What the hardware experiment would add
 
 After the simulator job completes, a Research Credits application can request the same compiled circuit on one named IonQ QPU, subject to written approval and a verified zero-out-of-pocket credit allocation. The physical run would measure how well the hardware preserves the intended two-outcome correlation after the reversible predicate and uncomputation, and would expose noise, calibration dependence, and any compilation-induced behavior that ideal simulation cannot measure.
