@@ -6,11 +6,13 @@ on:
     paths:
       - "scripts/ionq_f17_order_two_benchmark.py"
       - "scripts/reversible_f17_order_two_doubling.py"
+      - "tests/test_ionq_f17_order_two_benchmark.py"
       - ".github/workflows/ionq-f17-benchmark-validation.yml"
   pull_request:
     paths:
       - "scripts/ionq_f17_order_two_benchmark.py"
       - "scripts/reversible_f17_order_two_doubling.py"
+      - "tests/test_ionq_f17_order_two_benchmark.py"
       - ".github/workflows/ionq-f17-benchmark-validation.yml"
 
 permissions:
@@ -29,7 +31,7 @@ jobs:
           python-version: "3.12"
       - name: Install IonQ SDK dependencies
         run: python -m pip install --upgrade pip qiskit qiskit-ionq
-      - name: Build and validate benchmark circuit (no API call)
+      - name: Check circuit dimensions and measurements
         run: |
           python - <<'PY'
           from scripts.ionq_f17_order_two_benchmark import build_benchmark_circuit
@@ -42,3 +44,7 @@ jobs:
           print(f"Classical bits: {circuit.num_clbits}")
           print(f"Operations: {dict(circuit.count_ops())}")
           PY
+      - name: Verify exact ideal output distribution
+        run: python -m unittest discover -s tests -p "test_ionq_f17_order_two_benchmark.py" -v
+      - name: Re-run exhaustive reversible oracle tests
+        run: python -m unittest discover -s tests -p "test_reversible_f17_order_two_doubling.py" -v
