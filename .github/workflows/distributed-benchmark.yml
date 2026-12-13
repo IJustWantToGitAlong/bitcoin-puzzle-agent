@@ -23,15 +23,15 @@ jobs:
         run: python -m unittest discover -s tests -p "test_distributed_shard_benchmark.py" -v
 
   shard:
-    name: Synthetic search shard ${{ matrix.shard }}/8
+    name: Synthetic search shard ${{ matrix.shard }}/12
     needs: unit-tests
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 12
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,7 +41,7 @@ jobs:
         run: |
           python scripts/distributed_shard_benchmark.py shard \
             --shard-index ${{ matrix.shard }} \
-            --shards 8 \
+            --shards 12 \
             --candidates-per-shard 100000 \
             --output shard-output/shard-${{ matrix.shard }}.json
       - name: Upload shard result
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download all eight shard results
+      - name: Download all twelve shard results
         uses: actions/download-artifact@v4
         with:
           pattern: synthetic-shard-*
