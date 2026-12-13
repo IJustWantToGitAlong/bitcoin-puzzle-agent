@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import platform
+import traceback
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,27 +28,14 @@ except ModuleNotFoundError:
 
 
 def build_benchmark_circuit() -> QuantumCircuit:
-    """Prepare a superposition of two valid F17 points and evaluate the predicate.
-
-    The two inputs are P=(0,2) and T=(3,0), both on E. T is the unique
-    order-two point. The predicate toggles an output flag iff the input is T.
-    Input coordinates are uncomputed after the oracle, leaving the control
-    qubit entangled with the predicate output.
-    """
+    """Prepare a superposition of P=(0,2) and T=(3,0), then evaluate predicate."""
     logical = build_order_two_doubling()
     qc = QuantumCircuit(logical.qubit_count, 2, name="f17_order_two_predicate")
-
-    # Base point P=(0,2): x=0; y=2 (binary 00010), so y-register bit 1 is wire 6.
     qc.x(6)
-
-    # Use output-x bit 0 (wire 10) as a temporary coherent control.
     control = 10
     qc.h(control)
-    # Toggle coordinate bits so control=1 selects T=(3,0), control=0 stays P=(0,2).
     for wire in (0, 1, 6):
         qc.cx(control, wire)
-
-    # Exact reversible predicate: toggle output infinity iff coordinates are (3,0).
     for gate in logical.gates:
         if gate[0] == "X":
             qc.x(gate[1])
@@ -57,98 +45,51 @@ def build_benchmark_circuit() -> QuantumCircuit:
             qc.ccx(gate[1], gate[2], gate[3])
         else:
             raise ValueError(f"Unsupported logical gate: {gate[0]}")
-
-    # Restore the coordinate register. The control/output correlation remains.
     for wire in (0, 1, 6):
         qc.cx(control, wire)
-
-    # Classical display order is c1c0: expected outcomes are only 00 and 11.
     qc.measure(control, 0)
     qc.measure(20, 1)
     return qc
 
 
+def write_report(path: Path, report: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    report["updated_at"] = datetime.now(timezone.utc).isoformat()
+    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2), flush=True)
+    print(f"Saved report: {path}", flush=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shots", type=int, default=2048)
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("reports/ionq_f17_order_two_benchmark.json"),
-    )
+    parser.add_argument("--output", type=Path, default=Path("reports/ionq_f17_order_two_benchmark.json"))
     args = parser.parse_args()
     if not 1 <= args.shots <= 10000:
         parser.error("--shots must be between 1 and 10000")
     if not os.environ.get("IONQ_API_KEY"):
-        parser.error("Set IONQ_API_KEY in this PowerShell session; never commit it")
-
-    # Fail closed: this benchmark cannot select a QPU or paid hardware target.
-    provider = IonQProvider()
-    backend = provider.get_backend("ionq_simulator")
-    circuit = build_benchmark_circuit()
-    compiled = transpile(circuit, backend=backend, optimization_level=1)
-
-    op_counts = Counter({str(k): int(v) for k, v in compiled.count_ops().items()})
-    # Count compiled multi-qubit operations directly, independent of gate names.
-    multi_qubit_ops = Counter()
-    two_qubit_ops = Counter()
-    for item in compiled.data:
-        n = item.operation.num_qubits
-        if n > 1:
-            multi_qubit_ops[item.operation.name] += 1
-        if n == 2:
-            two_qubit_ops[item.operation.name] += 1
+        parser.error("Set IONQ_API_KEY in the GitHub Actions secret; never commit it")
 
     started = datetime.now(timezone.utc).isoformat()
-    job = backend.run(compiled, shots=args.shots)
-    job_id = job.job_id()
-    result = job.result()
-    counts = {str(k): int(v) for k, v in result.get_counts().items()}
-    status = str(job.status())
-    total = sum(counts.values())
-    correlated = counts.get("00", 0) + counts.get("11", 0)
-
     report = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "provider": "IonQ",
         "backend": "ionq_simulator",
         "execution_type": "simulator",
         "physical": False,
         "started_at": started,
-        "completed_at": datetime.now(timezone.utc).isoformat(),
-        "job_id": job_id,
-        "status": status,
+        "completed_at": None,
+        "status": "INITIALIZING",
+        "job_id": None,
         "shots": args.shots,
         "environment": {
             "python": platform.python_version(),
             "qiskit": qiskit.__version__,
             "qiskit_ionq": getattr(qiskit_ionq, "__version__", "unknown"),
         },
-        "experiment": {
-            "curve": "y^2 = x^3 + x + 4 (mod 17)",
-            "valid_superposition_inputs": [[0, 2], [3, 0]],
-            "order_two_point": [3, 0],
-            "operation": "coherent reversible predicate; output flag toggles iff input is (3,0)",
-            "logical_qubits": circuit.num_qubits,
-            "logical_gate_counts": {
-                str(k): int(v) for k, v in Counter(
-                    gate[0] for gate in build_order_two_doubling().gates
-                ).items()
-            },
-            "compiled_operation_counts": dict(op_counts),
-            "compiled_two_qubit_operation_counts": dict(two_qubit_ops),
-            "compiled_multi_qubit_operation_counts": dict(multi_qubit_ops),
-            "compiled_two_qubit_operation_total": sum(two_qubit_ops.values()),
-            "compiled_multi_qubit_operation_total": sum(multi_qubit_ops.values()),
-            "optimization_level": 1,
-        },
-        "measurement": {
-            "counts": counts,
-            "expected_outcomes": ["00", "11"],
-            "correlated_shots": correlated,
-            "total_shots": total,
-            "correlation_fraction": correlated / total if total else None,
-        },
+        "diagnostic": {"status": "NOT_RUN"},
+        "measurement": {"counts": {}, "expected_outcomes": ["00", "11"], "total_shots": 0},
+        "error": None,
         "limitations": [
             "Simulator only; no physical QPU was used.",
             "Toy F17 curve only; not secp256k1 or Bitcoin Puzzle #71.",
@@ -156,12 +97,91 @@ def main() -> int:
             "No quantum advantage or cryptanalytic capability is claimed.",
         ],
     }
+    write_report(args.output, report)
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(report, indent=2))
-    print(f"Saved report: {args.output}")
-    return 0 if status.endswith("DONE") and total == args.shots else 1
+    try:
+        provider = IonQProvider()
+        backend = provider.get_backend("ionq_simulator")
+
+        # First test service/API health with a tiny Bell-state circuit.
+        diagnostic = QuantumCircuit(2, 2, name="ionq_simulator_smoke_test")
+        diagnostic.h(0)
+        diagnostic.cx(0, 1)
+        diagnostic.measure([0, 1], [0, 1])
+        diagnostic_job = backend.run(transpile(diagnostic, backend=backend), shots=128)
+        report["diagnostic"]["job_id"] = diagnostic_job.job_id()
+        diagnostic_result = diagnostic_job.result()
+        diagnostic_counts = {str(k): int(v) for k, v in diagnostic_result.get_counts().items()}
+        report["diagnostic"].update({
+            "status": str(diagnostic_job.status()),
+            "shots": 128,
+            "counts": diagnostic_counts,
+        })
+        if not diagnostic_counts or sum(diagnostic_counts.values()) != 128:
+            raise RuntimeError(f"Simulator smoke test returned invalid counts: {diagnostic_counts}")
+        write_report(args.output, report)
+
+        logical = build_order_two_doubling()
+        circuit = build_benchmark_circuit()
+        compiled = transpile(circuit, backend=backend, optimization_level=1)
+        op_counts = Counter({str(k): int(v) for k, v in compiled.count_ops().items()})
+        two_qubit_ops = Counter()
+        multi_qubit_ops = Counter()
+        for item in compiled.data:
+            n = item.operation.num_qubits
+            if n == 2:
+                two_qubit_ops[item.operation.name] += 1
+            if n > 1:
+                multi_qubit_ops[item.operation.name] += 1
+
+        report["experiment"] = {
+            "curve": "y^2 = x^3 + x + 4 (mod 17)",
+            "valid_superposition_inputs": [[0, 2], [3, 0]],
+            "order_two_point": [3, 0],
+            "operation": "coherent reversible predicate; output flag toggles iff input is (3,0)",
+            "logical_qubits": circuit.num_qubits,
+            "logical_gate_counts": dict(Counter(gate[0] for gate in logical.gates)),
+            "compiled_operation_counts": dict(op_counts),
+            "compiled_two_qubit_operation_counts": dict(two_qubit_ops),
+            "compiled_multi_qubit_operation_counts": dict(multi_qubit_ops),
+            "compiled_two_qubit_operation_total": sum(two_qubit_ops.values()),
+            "compiled_multi_qubit_operation_total": sum(multi_qubit_ops.values()),
+            "optimization_level": 1,
+        }
+        report["status"] = "COMPILED"
+        write_report(args.output, report)
+
+        job = backend.run(compiled, shots=args.shots)
+        report["job_id"] = job.job_id()
+        report["status"] = "SUBMITTED"
+        write_report(args.output, report)
+
+        result = job.result()
+        counts = {str(k): int(v) for k, v in result.get_counts().items()}
+        total = sum(counts.values())
+        correlated = counts.get("00", 0) + counts.get("11", 0)
+        report["measurement"] = {
+            "counts": counts,
+            "expected_outcomes": ["00", "11"],
+            "correlated_shots": correlated,
+            "total_shots": total,
+            "correlation_fraction": correlated / total if total else None,
+        }
+        report["status"] = str(job.status())
+        report["completed_at"] = datetime.now(timezone.utc).isoformat()
+        write_report(args.output, report)
+        return 0 if report["status"].endswith("DONE") and total == args.shots else 1
+
+    except Exception as exc:
+        report["status"] = "FAILED"
+        report["completed_at"] = datetime.now(timezone.utc).isoformat()
+        report["error"] = {
+            "type": type(exc).__name__,
+            "message": str(exc),
+            "traceback": traceback.format_exc()[-12000:],
+        }
+        write_report(args.output, report)
+        return 1
 
 
 if __name__ == "__main__":
