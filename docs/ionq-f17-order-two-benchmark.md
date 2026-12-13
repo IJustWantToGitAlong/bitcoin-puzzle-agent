@@ -39,6 +39,26 @@ py scripts/ionq_f17_order_two_benchmark.py --shots 2048 --output reports/ionq_f1
 
 The key is read only from the current shell environment. Never commit it or put it in a report. The script is deliberately hard-coded to `ionq_simulator`; it has no QPU selector, paid fallback, or hardware dispatch option.
 
+## Successful IonQ simulator run — 13 December 2026
+
+A 2,048-shot run completed successfully on the fixed `ionq_simulator` backend.
+
+- Job ID: `01a27157-9b32-7106-a30f-a0f808d8cb20`
+- GitHub Actions run: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49167241903
+- Result: `JobStatus.DONE`; 2,048 returned shots; no reported error.
+- Counts: `00 = 1,032`, `11 = 1,016`; no other outcomes.
+- Correlated fraction: `1.000` (2,048 / 2,048).
+- Diagnostic Bell smoke test: 128 shots; `00 = 54`, `11 = 74`.
+
+The logical circuit has 29 wires, of which 20 were active before compaction. Nine idle wires were removed from the pre-transpilation circuit. However, the IonQ-target transpilation output still contained 29 qubits, so the submitted width must be reported as 29—not 20. The active-wire compaction did not yet reduce the submitted width.
+
+Actual compiled operation counts were:
+- 51 `csx` operations and 40 `cx` operations (91 compiled two-qubit operations total).
+- 34 `z`, 17 `x`, 17 `sdg`, one `h`, and two measurements.
+- Logical oracle: 16 `X` and 17 `CCX` gates.
+
+This is successful simulator evidence only. No physical QPU was used, and the result does not demonstrate hardware noise behavior, quantum advantage, Shor's algorithm, a complete secp256k1 point adder, or any ability to solve Bitcoin Puzzle #71.
+
 ## What the hardware experiment would add
 
 After the simulator job completes, a Research Credits application can request the same compiled circuit on one named IonQ QPU, subject to written approval and a verified zero-out-of-pocket credit allocation. The physical run would measure how well the hardware preserves the intended two-outcome correlation after the reversible predicate and uncomputation, and would expose noise, calibration dependence, and any compilation-induced behavior that ideal simulation cannot measure.
