@@ -344,15 +344,15 @@ jobs:
           retention-days: 7
 
   distributed-shards:
-    name: Distributed worker ${{ matrix.shard }}/8
+    name: Distributed worker ${{ matrix.shard }}/20
     needs: distributed-shard-benchmark
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 20
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -361,7 +361,7 @@ jobs:
       - name: Run disjoint deterministic shard
         run: |
           python scripts/distributed_shard_benchmark.py shard \
-            --shard-index ${{ matrix.shard }} --shards 8 \
+            --shard-index ${{ matrix.shard }} --shards 20 \
             --candidates-per-shard 100000 \
             --output shard-output/shard-${{ matrix.shard }}.json
       - name: Upload shard result
@@ -392,7 +392,7 @@ jobs:
       - name: Independently verify coverage and target
         run: |
           python scripts/distributed_shard_benchmark.py verify \
-            --shards 8 --candidates-per-shard 100000 \
+            --shards 20 --candidates-per-shard 100000 \
             --input-dir shard-results \
             --output distributed-benchmark-aggregate.json
       - name: Publish verified result
