@@ -97,3 +97,10 @@ Only fixed public test scalars and synthetic fixtures are in scope. OpenCL devic
 - Verifier profile: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/blob/puzzle71-opencl-validation-2026-12-12/.github/agents/puzzle71-verifier.agent.md
 - Agent gate: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/blob/puzzle71-opencl-validation-2026-12-12/.github/workflows/puzzle71-agent-gate.yml
 - PR #10: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/pull/10
+
+## Newly inspected failed CI evidence
+
+- Agent-gate run [49027364184](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49027364184), commit `aef952eaaf690936db29beb161c6e414e5a13b08`, failed after all eight fixed-vector cases printed PASS because the then-current verifier incorrectly included scalar zero in its invalid-input list. The publish job was skipped.
+- Earlier reference run [49026456124](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49026456124), commit `c469ef23160aa1eaf357abcbf129537a611281a0`, failed for the same scalar-zero expectation.
+- Current dedicated-branch source has since corrected this: scalar zero is checked as the group identity (point at infinity), while -1 and N are rejected. This matches the elliptic-curve group law. No successful push-triggered run for the corrected revision was found, so the correction remains unverified by CI.
+- The documentation-only commit for this evidence file did not produce a push-triggered Actions run. No rerun was dispatched.
