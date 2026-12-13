@@ -53,7 +53,7 @@ def build_benchmark_circuit() -> QuantumCircuit:
 
 
 def compact_active_qubits(circuit: QuantumCircuit) -> tuple[QuantumCircuit, dict[int, int]]:
-    """Remove idle wires so the simulator does not allocate needless state space."""
+    """Compact idle logical wires before transpilation; the backend may pad to its target width."""
     active = sorted({
         circuit.find_bit(qubit).index
         for instruction in circuit.data
@@ -154,6 +154,11 @@ def main() -> int:
             optimization_level=1,
         )
         op_counts = Counter({str(k): int(v) for k, v in compiled.count_ops().items()})
+        submitted_active_wires = {
+            compiled.find_bit(qubit).index
+            for instruction in compiled.data
+            for qubit in instruction.qubits
+        }
         two_qubit_ops = Counter()
         multi_qubit_ops = Counter()
         for item in compiled.data:
@@ -169,9 +174,11 @@ def main() -> int:
             "order_two_point": [3, 0],
             "operation": "coherent reversible predicate; output flag toggles iff input is (3,0)",
             "logical_qubits": circuit.num_qubits,
-            "active_qubits_before_compaction": active_circuit.num_qubits,
+            "active_qubits_after_compaction": active_circuit.num_qubits,
             "idle_qubits_removed": circuit.num_qubits - active_circuit.num_qubits,
             "submitted_qubits": compiled.num_qubits,
+            "submitted_active_qubits": len(submitted_active_wires),
+            "submitted_idle_qubits": compiled.num_qubits - len(submitted_active_wires),
             "active_wire_map_original_to_compact": {str(k): v for k, v in active_wire_map.items()},
             "logical_gate_counts": dict(Counter(gate[0] for gate in logical.gates)),
             "compiled_operation_counts": dict(op_counts),
