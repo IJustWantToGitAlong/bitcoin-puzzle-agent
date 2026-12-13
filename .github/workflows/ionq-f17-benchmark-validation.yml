@@ -1,0 +1,44 @@
+name: IonQ F17 Benchmark Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ionq_f17_order_two_benchmark.py"
+      - "scripts/reversible_f17_order_two_doubling.py"
+      - ".github/workflows/ionq-f17-benchmark-validation.yml"
+  pull_request:
+    paths:
+      - "scripts/ionq_f17_order_two_benchmark.py"
+      - "scripts/reversible_f17_order_two_doubling.py"
+      - ".github/workflows/ionq-f17-benchmark-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-circuit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install IonQ SDK dependencies
+        run: python -m pip install --upgrade pip qiskit qiskit-ionq
+      - name: Build and validate benchmark circuit (no API call)
+        run: |
+          python - <<'PY'
+          from scripts.ionq_f17_order_two_benchmark import build_benchmark_circuit
+          circuit = build_benchmark_circuit()
+          assert circuit.num_qubits == 29, f"Expected 29 qubits, got {circuit.num_qubits}"
+          assert circuit.num_clbits == 2, f"Expected 2 classical bits, got {circuit.num_clbits}"
+          assert circuit.count_ops().get("measure", 0) == 2, "Expected two measurements"
+          print("PASS: benchmark circuit constructed")
+          print(f"Qubits: {circuit.num_qubits}")
+          print(f"Classical bits: {circuit.num_clbits}")
+          print(f"Operations: {dict(circuit.count_ops())}")
+          PY
