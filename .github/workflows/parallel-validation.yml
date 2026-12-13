@@ -12,14 +12,14 @@ concurrency:
 
 jobs:
   validate:
-    name: Validation shard ${{ matrix.shard }}/4
+    name: Validation shard ${{ matrix.shard }}/8
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -45,7 +45,7 @@ jobs:
           : > validation-logs/shard-${{ matrix.shard }}.log
           count=0
           for index in "${!tests[@]}"; do
-            if (( index % 4 == ${{ matrix.shard }} - 1 )); then
+            if (( index % 8 == ${{ matrix.shard }} - 1 )); then
               test_file="${tests[$index]}"
               echo "===== ${test_file} =====" | tee -a validation-logs/shard-${{ matrix.shard }}.log
               python -m unittest discover -s tests -p "${test_file}" -v 2>&1 | tee -a validation-logs/shard-${{ matrix.shard }}.log
@@ -86,7 +86,7 @@ jobs:
             echo
             echo "- Commit: ${GITHUB_SHA}"
             echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-            echo "- Four independent Ubuntu runners were requested; GitHub scheduling and account limits apply."
+            echo "- Eight independent Ubuntu runners were requested; GitHub scheduling and account limits apply."
             echo "- This workflow runs unit tests only. It does not scan Puzzle #71, generate candidate private keys, or submit quantum hardware jobs."
             echo
             echo "## Shard logs"
