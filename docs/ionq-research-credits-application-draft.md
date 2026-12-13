@@ -9,14 +9,15 @@ Reproducible Characterization of Small Quantum Circuits Across IonQ Simulation a
 ## Applicant profile
 
 - Applicant type: Independent researcher (subject to IonQ confirming the correct application route).
-- Organization / institution: Do not enter a fabricated affiliation. Ask IonQ how an unaffiliated applicant should complete this required field.
-- Institutional profile URL: Not applicable unless IonQ provides an alternative for independent researchers.
+- Organization: `Independent researcher` (per Vadim Karpusenko's written instructions on 6 December 2026).
+- Job title: `Independent researcher` (per the same instructions).
+- Profile URL: the applicant's GitHub profile, as Vadim instructed. Do not invent an institutional affiliation.
 - Public project repository: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent
 - Contact email: Use the authenticated applicant's IonQ account email in the application; do not publish it in this repository.
 
 ## Project summary
 
-This proposed, bounded study will characterize how a small set of reproducible quantum circuits behave across IonQ's ideal simulator, available noisy simulation, and (only if credits are approved) one IonQ QPU. The initial circuit set consists of a two-qubit Bell pair, a three-qubit GHZ state, and a two-qubit product-state measurement control. Each circuit has already been run on the IonQ simulator at 512 shots, with actual job IDs and raw measurement counts recorded in the repository.
+This proposed, bounded study will characterize reproducible quantum circuits across IonQ's simulator and, only if credits are approved, one IonQ QPU. It includes three small baseline circuits (Bell, GHZ, and product-state control) and a more substantive 29-qubit logical F17 elliptic-curve exceptional-case predicate. The baseline circuits have completed 512-shot simulator runs. The F17 predicate has completed two 2,048-shot simulator runs with actual job IDs, raw counts, SDK versions, and compiled gate counts recorded in the repository.
 
 The hardware phase would repeat the same circuit definitions and shot budget on one named IonQ QPU, then compare raw outcome distributions, correlation measures, uncertainty, and repeatability. The goal is educational quantum-systems characterization and reproducible reporting—not a claim of quantum advantage or a cryptographic attack.
 
@@ -34,9 +35,20 @@ Software environment: Python 3.15.2, Qiskit 2.6.3, qiskit-ionq 1.1.1. Raw report
 
 These are simulator results only. No physical QPU was used. The results show expected ideal correlations and deterministic control behavior; they do not establish hardware performance or quantum advantage.
 
+## Additional simulator evidence: F17 elliptic-curve predicate
+
+A separate, reproducible reversible predicate benchmark was run twice on `ionq_simulator`, at 2,048 shots per run. It uses the toy curve `y^2 = x^3 + x + 4 (mod 17)` and coherently toggles an output flag when the input point equals the order-two point `(3,0)`. It is not secp256k1, not a full point adder, not Shor's algorithm, and not a Bitcoin Puzzle #71 attack.
+
+| Run | Job ID | Shots | Counts | Correlated fraction |
+|---|---|---:|---|---:|
+| First | `01a27157-9b32-7106-a30f-a0f808d8cb20` | 2,048 | `00: 1,032; 11: 1,016` | 1.000 |
+| Repeat | `01a27173-6b4b-7667-a055-989aaa78c454` | 2,048 | `00: 1,061; 11: 987` | 1.000 |
+
+The circuit has 29 logical wires; 20 were active before compaction, but IonQ-target transpilation still produced a 29-qubit submitted circuit. The compiled circuit contained 91 two-qubit operations (51 `csx`, 40 `cx`), plus 34 `z`, 17 `x`, 17 `sdg`, one `h`, and two measurements. The two runs returned only the expected `00` and `11` outcomes. These are ideal simulator results, not physical QPU results.
+
 ## Proposed credit request and bounded work
 
-**Requested allocation:** Ask IonQ to recommend the smallest available credit allocation sufficient for one controlled run of the three circuits on one named QPU, at up to 512 shots per circuit, plus any minimal repeat required by IonQ for a meaningful comparison. Do not enter an invented dollar amount or approve any charge. Ask IonQ to state the covered QPU, credit amount, expiration, shot/job limits, and whether compilation or queue-related costs are covered.
+**Requested allocation:** Ask IonQ to recommend the smallest available credit allocation sufficient to repeat the three baseline circuits on one named QPU (up to 512 shots each) and evaluate the F17 predicate on that same QPU (up to 2,048 shots), with only the minimum repeat IonQ considers necessary. Do not enter an invented dollar amount or approve any charge. Ask IonQ to state the covered QPU, credit amount, expiration, shot/job limits, and whether compilation or queue-related costs are covered.
 
 **Planned work, conditional on written approval:**
 1. Freeze and publish circuit definitions and the simulator baseline.
@@ -45,15 +57,15 @@ These are simulator results only. No physical QPU was used. The results show exp
 4. Preserve job IDs, raw counts, timestamps, device/calibration metadata, and all relevant settings.
 5. Compare distributions and correlations with uncertainty estimates; report limitations and any failed or incomplete runs.
 
-## Scope separation and eligibility disclosure — requires IonQ confirmation
+## Scope separation and eligibility disclosure
 
-The public repository also contains a separate Bitcoin Puzzle #71 research track. The applicant has previously agreed with IonQ Developer Relations to keep any Research-Credits-funded work separate from pursuing the Puzzle #71 prize. This proposed quantum-circuit characterization study would not use credits to search for private keys, attack the puzzle, develop a prize-winning strategy, or conduct work directed at claiming the prize.
+The public repository also contains a separate Bitcoin Puzzle #71 research track. In his 6 December 2026 reply, Vadim confirmed that resource estimates and small demonstrations of quantum algorithms for elliptic-curve cryptography fit the non-commercial research scope, but using IonQ time to pursue the Bitcoin Puzzle #71 prize does not. The applicant has acknowledged this boundary and will not use Research Credits to search for private keys, attack the puzzle, develop a prize-winning strategy, or conduct work directed at claiming the prize.
 
-Because the repository contains both tracks, ask IonQ to confirm in writing whether the proposed standalone circuit-characterization project is eligible when hosted in this mixed-purpose public repository, and whether IonQ requires a separate repository/project workspace or any additional separation. Do not conceal the repository's contents or imply that the entire repository is exclusively devoted to this study.
+The application must disclose that the repository contains both tracks. It should describe the funded work narrowly as a standalone, non-commercial circuit-characterization and resource-estimation study. Do not conceal the repository's contents or imply that the entire repository is exclusively devoted to this study. If the application reviewer requires a separate repository or workspace, ask for that direction before proceeding.
 
 ## Questions that must be answered before submission or acceptance
 
-1. Can an unaffiliated independent researcher apply, and what should be entered for the required organization/institution and institutional-profile fields?
+1. The applicant will follow Vadim's written instructions: enter `Independent researcher` for both organization and job title, and use the applicant's GitHub profile as the profile link. If the live form has changed, ask IonQ before submitting.
 2. Is this narrowly scoped, non-commercial circuit-characterization study eligible when its public repository also contains a separately maintained Bitcoin Puzzle #71 research track, which will not use IonQ credits?
 3. What are the exact credit amount, covered QPU, expiration, job/shot limits, and billing protections? Is there any possibility of out-of-pocket charges?
 4. Do the current terms restrict publication of benchmark/evaluation results or require prior written consent? Can the applicant publish methods, code, raw counts, analysis, and negative results independently?
@@ -62,7 +74,7 @@ Because the repository contains both tracks, ask IonQ to confirm in writing whet
 
 ## Draft application abstract
 
-I propose a small, reproducible study of quantum-circuit behavior across ideal simulation, noisy simulation where available, and a physical trapped-ion QPU if an appropriate Research Credits allocation is approved. The initial benchmark comprises a two-qubit Bell pair, a three-qubit GHZ state, and a two-qubit product-state control. The simulator baseline has been completed with 512 shots per circuit and actual job IDs and raw counts preserved in a public repository. The proposed hardware work will use identical circuit definitions and a bounded shot budget to compare observed outcome distributions, correlation measures, repeatability, and device/calibration context. The project is exploratory educational research in quantum systems characterization; it makes no claim of quantum advantage or cryptographic capability. No hardware work will begin until eligibility, publication terms, credit coverage, and a zero out-of-pocket billing path are confirmed in writing.
+I propose a small, reproducible study of quantum-circuit behavior across IonQ simulation and, if an appropriate Research Credits allocation is approved, a physical trapped-ion QPU. The benchmark includes a two-qubit Bell pair, a three-qubit GHZ state, a product-state control, and a 29-qubit logical reversible predicate on a toy elliptic curve over F17. The baseline circuits have completed 512-shot simulator runs, and the F17 predicate has completed two 2,048-shot simulator runs with actual job IDs, raw counts, and compiled operation counts preserved in the public repository. The proposed hardware work will compare the same circuits' outcome distributions, correlations, repeatability, and device/calibration context. This is exploratory, non-commercial research in quantum systems characterization and small elliptic-curve circuit resource estimation. It makes no claim of quantum advantage or practical cryptographic capability and will not use IonQ credits to pursue the Bitcoin Puzzle #71 prize. No hardware work will begin until the allocation, covered device, terms, and zero out-of-pocket billing path are confirmed in writing.
 
 ## Draft email to IonQ Developer Relations
 
