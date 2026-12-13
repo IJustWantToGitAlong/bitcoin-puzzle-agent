@@ -10,7 +10,7 @@ from distributed_shard_benchmark import digest_nonce, run_shard, shard_bounds, v
 
 class DistributedShardBenchmarkTests(unittest.TestCase):
     def test_shards_are_disjoint_and_cover_full_interval(self):
-        shards, per_shard = 8, 100
+        shards, per_shard = 12, 100
         ranges = [shard_bounds(i, shards, per_shard) for i in range(shards)]
         self.assertEqual(ranges[0][0], 0)
         self.assertEqual(ranges[-1][1], shards * per_shard)
@@ -49,7 +49,7 @@ class DistributedShardBenchmarkTests(unittest.TestCase):
 
     def test_invalid_shard_index_rejected(self):
         with self.assertRaises(ValueError):
-            shard_bounds(8, 8, 100)
+            shard_bounds(12, 12, 100)
 
 
 if __name__ == "__main__":
