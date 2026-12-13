@@ -59,6 +59,21 @@ Actual compiled operation counts were:
 
 This is successful simulator evidence only. No physical QPU was used, and the result does not demonstrate hardware noise behavior, quantum advantage, Shor's algorithm, a complete secp256k1 point adder, or any ability to solve Bitcoin Puzzle #71.
 
+## Repeat simulator run with explicit initial layout — 13 December 2026
+
+A second 2,048-shot run completed successfully after specifying an explicit initial layout for the 20 active wires.
+
+- Job ID: `01a27173-6b4b-7667-a055-989aaa78c454`
+- GitHub Actions run: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49170404323
+- Result: `JobStatus.DONE`; 2,048 returned shots; no reported error.
+- Counts: `00 = 1,061`, `11 = 987`; no other outcomes.
+- Correlated fraction: `1.000` (2,048 / 2,048).
+- Diagnostic Bell smoke test: 128 shots; `00 = 64`, `11 = 64`.
+
+The explicit initial layout did not reduce the final transpiled/submitted width: the report still records 29 submitted qubits, even though the pre-transpilation circuit was compacted to 20 active wires. Do not describe this as a 20-qubit IonQ run. The compiled operation counts remained 91 two-qubit operations (51 `csx` and 40 `cx`), with 34 `z`, 17 `x`, 17 `sdg`, one `h`, and two measurements.
+
+This repeat reproduces the same ideal two-outcome behavior. It is still simulator-only evidence; it does not measure physical-device noise or demonstrate quantum advantage.
+
 ## What the hardware experiment would add
 
 After the simulator job completes, a Research Credits application can request the same compiled circuit on one named IonQ QPU, subject to written approval and a verified zero-out-of-pocket credit allocation. The physical run would measure how well the hardware preserves the intended two-outcome correlation after the reversible predicate and uncomputation, and would expose noise, calibration dependence, and any compilation-induced behavior that ideal simulation cannot measure.
