@@ -72,7 +72,7 @@ jobs:
       - name: Verify complete coverage, no overlaps, and exact synthetic hit
         run: |
           python scripts/distributed_shard_benchmark.py verify \
-            --shards 8 \
+            --shards 20 \
             --candidates-per-shard 100000 \
             --input-dir shard-results \
             --output distributed-benchmark-aggregate.json
