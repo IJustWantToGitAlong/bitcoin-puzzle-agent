@@ -15,10 +15,10 @@ The prior independently recorded Bech32 decoding of the supplied address gives:
 - Witness version: 0
 - Witness program length: 32 bytes
 - Witness program: `45658273796404bec4703e8ac2c869d0c451474f8302f8ca1fa1b03225be3019`
-- ScriptPubKey: `00204565827396404bec4703e8ac2c869d0c451474f8302f8ca1fa1b03225be3019`
+- ScriptPubKey: `002045658273796404bec4703e8ac2c869d0c451474f8302f8ca1fa1b03225be3019`
 
-Correction note: the scriptPubKey must preserve the exact 32-byte witness program. The canonical string recorded in issue #12 is:
-`00204565827396404bec4703e8ac2c869d0c451474f8302f8ca1fa1b03225be3019`
+The scriptPubKey is the 0x00 witness-version opcode, 0x20 push length, followed by the exact 32-byte witness program:
+`002045658273796404bec4703e8ac2c869d0c451474f8302f8ca1fa1b03225be3019`
 If independently regenerating this value, compare byte-for-byte against the witness program above before publication.
 
 BIP141 classifies a version-0 32-byte witness program as P2WSH. It commits to SHA256(witnessScript); the witnessScript is revealed in the spending witness when spent. The address therefore establishes the output type and commitment, not the hidden script contents, an m-of-n threshold, or address-specific custody policy.
