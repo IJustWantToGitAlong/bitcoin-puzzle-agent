@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "0 */12 * * *"
   push:
-    branches: [main]
+    branches: [agents/continuous-development]
     paths:
       - "scripts/research.py"
       - "scripts/cpython_mt19937_reference.py"
@@ -114,14 +114,15 @@ concurrency:
 
 jobs:
   research:
+    if: github.ref == 'refs/heads/agents/continuous-development'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
     steps:
-      - name: Check out latest main (queued runs use current code)
+      - name: Check out the triggering development branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -303,13 +304,13 @@ jobs:
           git commit -m "Update Puzzle 71 benchmark and research reports"
 
           for attempt in 1 2 3; do
-            git fetch origin main
-            if ! git rebase origin/main; then
+            git fetch origin "$GITHUB_REF_NAME"
+            if ! git rebase "origin/$GITHUB_REF_NAME"; then
               echo "::error::Rebase conflict; no force-push attempted."
               git rebase --abort || true
               exit 1
             fi
-            if git push origin HEAD:main; then
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
               echo "Research and benchmark reports saved."
               exit 0
             fi
@@ -326,6 +327,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
