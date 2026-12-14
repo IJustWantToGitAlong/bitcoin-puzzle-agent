@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-13T23:43:51.950882+00:00",
+  "generated_utc": "2026-12-14T02:59:37.270240+00:00",
   "classification": "exact finite-ring orbit enumeration and algebraic automorphism checks; no cryptographic key search, no QPU execution",
   "source": "https://arxiv.org/abs/2611.31585",
   "eisenstein_unit_orbits": [
