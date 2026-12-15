@@ -2,16 +2,17 @@
 
 # Latest verified Puzzle #71 checkpoint — 15 December 2026
 
-The research workflow passed on `agents/continuous-development` at 2026-12-15 02:26 UTC ([run #49446577496](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49446577496)). It independently revalidated the published address/HASH160 and exact inclusive 2^70 interval. The public catalog still marks Puzzle #71 unsolved (160 unique records; 83 solved and 77 unsolved).
+The public catalog still marks Puzzle #71 unsolved (160 unique records; 83 solved and 77 unsolved). This checkpoint includes the first verified bounded real-candidate search on the project worker fleet.
 
-- **On-chain snapshot (02:25 UTC):** mempool.space reported 7.10198116 BTC confirmed, 75 funded outputs, 0 spent outputs, and no mempool activity. No spend from this P2PKH address was seen at that timestamp; this does not rule out public-key disclosure elsewhere.
-- **CPU reference:** the fixed-public-vector benchmark measured 36,747.93 checks/s with one worker and 85,611.59 checks/s with four workers (2.33× measured speedup). At the best short-run rate, the arithmetic projection is about 437.0 million 365.25-day years for the full interval and 218.5 million years to the expected hit under the uniform-key assumption.
-- **Exact expected work:** 590,295,810,358,705,651,712.5 candidate checks under the uniform-key assumption.
-- **GitHub capacity smoke test:** 20/20 parallel Actions shards independently verified 2,000,000 disjoint synthetic SHA-256 nonce checks at a slowest-shard aggregate rate of 24,640,859.473 hashes/s. This validates job fan-out and shard verification only; it is not secp256k1, HASH160, or Puzzle #71 candidate throughput.
-- **Scope:** the CPU benchmark repeats scalar=1 as a public known-answer vector. It does not enumerate Puzzle #71 candidates. The synthetic GitHub benchmark does not search Bitcoin keys. These figures are not search results or proof of feasibility.
-- **No solution found:** no candidate private keys were generated or searched, no transaction was constructed or signed, and no physical QPU/GPU throughput was measured.
+- **Real candidate search, GitHub Actions run #5:** [run 49576172378](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49576172378), commit `8398ef0cc5a28cd8756cc2544d0970a64906f5a7`, completed successfully with **20/20 worker shards**.
+- **Verified search work:** all 20 uploaded shard reports were downloaded and independently checked. Each shard checked 25,000,000 consecutive secp256k1 scalar candidates; total **500,000,000 distinct candidates**. The intervals were contiguous, with no gaps or overlaps.
+- **Target check:** every candidate was converted to a secp256k1 public key and checked against the target HASH160 using both compressed and uncompressed public-key serialization. **No match was found** in this bounded interval.
+- **Searched interval:** `0x40000000000c0a94a0` through `0x400000000029d7f99f`, inclusive. No candidate scalar was exported or retained in the reports.
+- **Measured worker rates:** approximately 17,445–32,441 candidates/second per worker in this run. The workers completed in approximately 12.8–23.9 minutes. These are actual candidate checks, not the earlier fixed-vector benchmark or synthetic SHA-256 capacity test.
+- **Scope and limits:** this is a tiny fraction of the 2^70-wide Puzzle #71 interval. It is not evidence that a solution is near, and it does not establish practical full-range feasibility. No solution was found, no transaction was constructed or signed, and no physical QPU/GPU search was performed.
+- **Earlier research checkpoint:** the 02:26 UTC metadata, chain, and CPU-reference results below remain historical evidence; their fixed-vector CPU rates are not candidate-search rates.
 
-The raw evidence is in `reports/latest.md`, `reports/puzzle71_analysis.json`, `reports/puzzle71_chain_status.json`, and `reports/puzzle71_benchmark.json`. This checkpoint supersedes the older CPU/chain snapshot below for current status; earlier dated research sections remain historical records.
+The raw run evidence is preserved in the 20 GitHub Actions artifacts attached to run #49576172378. Earlier dated research sections remain historical records.
 ---
 
 
@@ -128,7 +129,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 
 ## Safety and interpretation
 
-The quantum experiments characterize small-device quantum correlations; they do not solve the Bitcoin puzzle. The Bitcoin research workflow validates public challenge metadata only. No private keys are stored, and no transactions are constructed or signed.
+The quantum experiments characterize small-device quantum correlations; they do not solve the Bitcoin puzzle. The Bitcoin research workflow now includes explicitly bounded candidate-search runs in addition to public challenge metadata validation. Candidate scalars are evaluated in memory and are not written to artifacts; no solution was found in the documented run, and no transaction was constructed or signed.
 - `docs/reversible-f17-to-eisenstein-integration-boundary-2026-12-06.md`: audits why the completed F17 point-addition oracle cannot be directly inserted into the Eisenstein accumulator (different fields, curves, group orders, state encodings, and phase models) and defines the correct W=2 F_13/q=19 reversible affine-adder and phase-integration milestones.
 - `scripts/reversible_f13_distinct_x_addition.py` and `tests/test_reversible_f13_distinct_x_addition.py`: F13 affine distinct-x branch built from reversible subtraction, Fermat inversion, and multiply-accumulate arithmetic; exhaustive 864 basis cases across 288 ordered distinct-x pairs and three arbitrary output patterns. Exceptional branches and selector composition are not included. See `docs/reversible-f13-distinct-x-addition-2026-12-06.md`.
 - `scripts/reversible_f13_branch_audit.py` and `tests/test_reversible_f13_branch_audit.py`: exhaustive classical partition of all 361 ordered pairs on y^2=x^3+2 over F13: identity 37, distinct-x 288, doubling 18, inverse-pair 18; verifies no order-two points and no zero denominator in ordinary branches. This is branch-domain analysis, not a reversible point adder. See `docs/reversible-f13-branch-audit-2026-12-06.md`.
