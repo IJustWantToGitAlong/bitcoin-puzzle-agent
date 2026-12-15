@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: puzzle71-candidate-search-${{ github.ref }}
@@ -41,6 +42,7 @@ jobs:
         env:
           RUN_NUMBER: ${{ github.run_number }}
           SHARD_INDEX: ${{ matrix.shard }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -48,17 +50,36 @@ jobs:
           from pathlib import Path
 
           puzzle_start = 1 << 70
-          shard_count = 10000000
+          import json
+          import urllib.request
+
+          shard_count = 25000000
           shard_total = 20
           run_number = int(os.environ["RUN_NUMBER"])
           shard_index = int(os.environ["SHARD_INDEX"])
 
-          # Runs 1-3 are already recorded: run 2 covered the first 20,000
-          # candidates, and run 3 covered the next 2,000,000. Run 4 onward
-          # advances in fixed, disjoint batches of 200,000,000 candidates.
-          if run_number < 4:
+          # Runs 1-3 covered 2,020,000 candidates; run 4 is the active
+          # 200,000,000-candidate batch. Runs 5+ use 25M per worker.
+          if run_number < 5:
               raise SystemExit(f"Unexpected run number {run_number}; refusing a possibly overlapping scan")
-          batch_offset = 2020000 + (run_number - 4) * shard_total * shard_count
+
+          # Do not advance the search range unless the immediately preceding
+          # workflow run completed all 20 shards successfully.
+          headers = {"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+          api = "https://api.github.com/repos/${{ github.repository }}"
+          req = urllib.request.Request(f"{api}/actions/runs?per_page=100", headers=headers)
+          with urllib.request.urlopen(req, timeout=30) as response:
+              runs = json.load(response)["workflow_runs"]
+          previous = next((r for r in runs if r["run_number"] == run_number - 1 and r["head_branch"] == os.environ.get("GITHUB_REF_NAME", "agents/continuous-development")), None)
+          if previous is None or previous["status"] != "completed" or previous["conclusion"] != "success":
+              raise SystemExit("Previous search batch is not fully successful; refusing to advance the candidate range")
+          req = urllib.request.Request(f"{api}/actions/runs/{previous['id']}/jobs?per_page=100", headers=headers)
+          with urllib.request.urlopen(req, timeout=30) as response:
+              jobs = json.load(response)["jobs"]
+          if len(jobs) != shard_total or any(j["status"] != "completed" or j["conclusion"] != "success" for j in jobs):
+              raise SystemExit("Previous batch does not have 20 successful shards; refusing to advance")
+
+          batch_offset = 202020000 + (run_number - 5) * shard_total * shard_count
           shard_start = puzzle_start + batch_offset + shard_index * shard_count
           if shard_start + shard_count - 1 > (1 << 71) - 1:
               raise SystemExit("Puzzle #71 interval exhausted; refusing to scan outside the target range")
