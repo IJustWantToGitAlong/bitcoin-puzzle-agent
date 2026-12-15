@@ -1,5 +1,19 @@
 # bitcoin-puzzle-agent
 
+# Latest verified Puzzle #71 checkpoint — 14 December 2026
+
+The scheduled research workflow passed on `agents/continuous-development` at 2026-12-14 19:34 UTC. It independently revalidated the published address/HASH160 and exact inclusive 2^70 interval. The public catalog still marks Puzzle #71 unsolved (160 unique records; 83 solved and 77 unsolved).
+
+- **On-chain snapshot:** mempool.space reported 7.10198116 BTC confirmed, 75 funded outputs, 0 spent outputs, and no mempool activity. No spend from this P2PKH address was seen at that timestamp; this does not rule out public-key disclosure elsewhere.
+- **CPU reference:** the fixed-public-vector benchmark measured 23,604.83 checks/s with one worker and 53,878.293 checks/s with four workers (2.283× measured speedup). At the best short-run rate, the arithmetic projection is about 694.4 million years for the full interval and 347.2 million years to the expected hit under the uniform-key assumption.
+- **Scope:** this benchmark repeats scalar=1 as a public known-answer vector. It does not enumerate Puzzle #71 candidates. The runtime figures are projections, not a search result or proof of feasibility.
+- **No solution found:** no candidate private keys were generated or searched, no transaction was constructed or signed, and no physical QPU/GPU throughput was measured.
+
+The raw evidence is in `reports/latest.md`, `reports/puzzle71_analysis.json`, `reports/puzzle71_chain_status.json`, and `reports/puzzle71_benchmark.json`. This checkpoint supersedes the older CPU/chain snapshot below for current status; earlier dated research sections remain historical records.
+
+---
+
+
 Automated Bitcoin puzzle research and progress reports, plus a separate quantum experiment track across multiple providers.
 
 ## Bitcoin Puzzle #71
