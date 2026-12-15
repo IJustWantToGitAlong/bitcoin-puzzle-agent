@@ -120,7 +120,7 @@ def main():
         return {
             "seconds": seconds,
             "days": seconds / 86400,
-            "years_365d": seconds / (365.25 * 86400),
+            "years_365_25d": seconds / (365.25 * 86400),
         }
 
     result = {
