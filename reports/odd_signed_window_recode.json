@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-15T01:39:48.743125+00:00",
+  "generated_utc": "2026-12-15T02:25:29.422068+00:00",
   "classification": "generic window-recoding algebra and toy-group simulation; not an elliptic-curve circuit or key search",
   "window_width": 16,
   "windows_tested": 65536,
