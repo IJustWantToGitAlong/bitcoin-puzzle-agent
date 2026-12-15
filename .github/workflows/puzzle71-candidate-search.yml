@@ -48,17 +48,17 @@ jobs:
           from pathlib import Path
 
           puzzle_start = 1 << 70
-          shard_count = 100000
+          shard_count = 10000000
           shard_total = 20
           run_number = int(os.environ["RUN_NUMBER"])
           shard_index = int(os.environ["SHARD_INDEX"])
 
-          # Run 1 and run 2 are already recorded in the Actions history.
-          # Run 2 searched the first 20,000 candidates. Future runs advance
-          # in fixed, disjoint batches of 2,000,000 candidates.
-          if run_number < 3:
+          # Runs 1-3 are already recorded: run 2 covered the first 20,000
+          # candidates, and run 3 covered the next 2,000,000. Run 4 onward
+          # advances in fixed, disjoint batches of 200,000,000 candidates.
+          if run_number < 4:
               raise SystemExit(f"Unexpected run number {run_number}; refusing a possibly overlapping scan")
-          batch_offset = 20000 + (run_number - 3) * shard_total * shard_count
+          batch_offset = 2020000 + (run_number - 4) * shard_total * shard_count
           shard_start = puzzle_start + batch_offset + shard_index * shard_count
           if shard_start + shard_count - 1 > (1 << 71) - 1:
               raise SystemExit("Puzzle #71 interval exhausted; refusing to scan outside the target range")
