@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-14T02:59:50.739990+00:00",
+  "generated_utc": "2026-12-15T09:14:01.250238+00:00",
   "classification": "exact small-field integration of canonical Eisenstein conversion, separate x/y/group QROM reads, measured-carry unit selection, X-basis measurement of x/y payloads, one combined deferred phase oracle, controlled y-negation and a reversible toy group-index accumulator; affine point addition is an independent classical cross-check; no physical QPU execution",
   "paper_reference": {
     "arxiv": "https://arxiv.org/abs/2611.31585",
