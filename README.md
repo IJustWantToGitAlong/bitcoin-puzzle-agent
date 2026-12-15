@@ -2,7 +2,7 @@
 
 # Latest verified Puzzle #71 checkpoint — 15 December 2026
 
-The scheduled research workflow passed on `agents/continuous-development` at 2026-12-15 01:41 UTC. It independently revalidated the published address/HASH160 and exact inclusive 2^70 interval. The public catalog still marks Puzzle #71 unsolved (160 unique records; 83 solved and 77 unsolved).
+The scheduled research workflow passed on `agents/continuous-development` at 2026-12-15 01:41 UTC ([run #49440035790](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49440035790)). It independently revalidated the published address/HASH160 and exact inclusive 2^70 interval. The public catalog still marks Puzzle #71 unsolved (160 unique records; 83 solved and 77 unsolved).
 
 - **On-chain snapshot (01:39 UTC):** mempool.space reported 7.10198116 BTC confirmed, 75 funded outputs, 0 spent outputs, and no mempool activity. No spend from this P2PKH address was seen at that timestamp; this does not rule out public-key disclosure elsewhere.
 - **CPU reference:** the fixed-public-vector benchmark measured 36,789.276 checks/s with one worker and 85,024.249 checks/s with four workers (2.311× measured speedup). At the best short-run rate, the arithmetic projection is about 440.0 million 365.25-day years for the full interval and 220.0 million 365.25-day years to the expected hit under the uniform-key assumption.
