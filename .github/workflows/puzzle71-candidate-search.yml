@@ -1,13 +1,10 @@
-name: Bounded Puzzle #71 HASH160 Candidate Search
+name: Continuous Puzzle #71 HASH160 Candidate Search
 
 on:
+  schedule:
+    # GitHub schedules can be delayed; each scheduled run gets a distinct bounded range.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
-    inputs:
-      candidates_per_runner:
-        description: "Number of real secp256k1 candidates per runner (bounded)"
-        required: true
-        default: "1000"
-        type: string
   push:
     paths:
       - "scripts/puzzle71_candidate_search.py"
@@ -24,7 +21,7 @@ concurrency:
 jobs:
   candidate-search:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -40,21 +37,33 @@ jobs:
       - name: Run scanner unit tests
         if: matrix.shard == 0
         run: python -m unittest discover -s tests -p "test_puzzle71_candidate_search.py" -v
-      - name: Search disjoint Puzzle #71 interval shard
+      - name: Calculate unique bounded shard
         env:
-          PER_SHARD: ${{ github.event.inputs.candidates_per_runner || '1000' }}
+          RUN_NUMBER: ${{ github.run_number }}
+          SHARD_INDEX: ${{ matrix.shard }}
         run: |
           set -euo pipefail
           python - <<'PY'
           import os
           from pathlib import Path
-          start = 1 << 70
-          index = int("${{ matrix.shard }}")
-          count = int(os.environ["PER_SHARD"])
-          if count < 1 or count > 100000:
-              raise SystemExit("candidates_per_runner must be between 1 and 100000")
-          shard_start = start + index * count
-          Path("shard-args.txt").write_text(f"{shard_start} {count}\n")
+
+          puzzle_start = 1 << 70
+          shard_count = 100000
+          shard_total = 20
+          run_number = int(os.environ["RUN_NUMBER"])
+          shard_index = int(os.environ["SHARD_INDEX"])
+
+          # Run 1 and run 2 are already recorded in the Actions history.
+          # Run 2 searched the first 20,000 candidates. Future runs advance
+          # in fixed, disjoint batches of 2,000,000 candidates.
+          if run_number < 3:
+              raise SystemExit(f"Unexpected run number {run_number}; refusing a possibly overlapping scan")
+          batch_offset = 20000 + (run_number - 3) * shard_total * shard_count
+          shard_start = puzzle_start + batch_offset + shard_index * shard_count
+          if shard_start + shard_count - 1 > (1 << 71) - 1:
+              raise SystemExit("Puzzle #71 interval exhausted; refusing to scan outside the target range")
+          Path("shard-args.txt").write_text(f"{shard_start} {shard_count}\n")
+          print(f"run={run_number} shard={shard_index} start={shard_start} count={shard_count}")
           PY
           read -r SHARD_START SHARD_COUNT < shard-args.txt
           python scripts/puzzle71_candidate_search.py \
@@ -62,7 +71,7 @@ jobs:
             --output "puzzle71-shard-${{ matrix.shard }}.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: puzzle71-candidate-shard-${{ matrix.shard }}
+          name: puzzle71-candidate-run-${{ github.run_number }}-shard-${{ matrix.shard }}
           path: puzzle71-shard-${{ matrix.shard }}.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
