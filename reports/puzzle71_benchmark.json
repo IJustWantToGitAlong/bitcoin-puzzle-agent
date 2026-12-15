@@ -29,14 +29,14 @@
   "projection_using_best_measured_rate": {
     "rate_checks_per_second": 53878.293,
     "full_interval": {
-      "seconds": 2.1912194224813532e+16,
+      "seconds": 21912194224813532,
       "days": 253613359083.48996,
-      "years_365d": 694355534.7939492
+      "years_365_25d": 694355534.7939492
     },
     "expected_hit": {
-      "seconds": 1.0956097112406766e+16,
+      "seconds": 10956097112406766,
       "days": 126806679541.74498,
-      "years_365d": 347177767.3969746
+      "years_365_25d": 347177767.3969746
     }
   },
   "limitations": [
