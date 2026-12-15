@@ -14,6 +14,8 @@ on:
       - "tests/test_ibm_quantum_budget.py"
       - "reports/ibm_quantum_budget.json"
       - "scripts/puzzle71_analysis.py"
+      - "scripts/verify_puzzle71_reports.py"
+      - "tests/test_puzzle71_report_consistency.py"
       - "scripts/puzzle71_chain_status.py"
       - "tests/test_puzzle71_chain_status.py"
       - "reports/puzzle71_chain_status.json"
