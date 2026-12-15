@@ -24,6 +24,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - `scripts/classical_ecdlp_frontier.py` and `reports/classical_ecdlp_frontier.json`: reproduce the exact Lean-checked asymptotic ECDLP crossover arithmetic from the 2026 fast-ecdlp research artifact; this is not practical for 256-bit secp256k1 and does not attack HASH160.
 - `scripts/github_actions_audit.py` and `reports/github_actions_audit.json`: read-only snapshot of the 12 most recent Actions runs, job/step statuses, failed jobs, and artifact metadata; it never dispatches or changes workflows.
 - `scripts/puzzle71_analysis.py`: validates the published address, Base58Check checksum, HASH160, and exact 2^70 interval; writes reproducible analysis reports.
+- `scripts/verify_puzzle71_reports.py` and `tests/test_puzzle71_report_consistency.py`: independently check the exact interval, fixed public scalar=1 known-answer vector, raw benchmark rates against checks/elapsed time, best-rate projection, parallel speedup, and explicit no-search chain scope.
 - `docs/bitcoin-puzzle-71-research.md`: explains the address-only search class, why kangaroo/BSGS are not currently applicable, and realistic quantum limits.
 - `scripts/grover_query_estimator.py` and `scripts/grover_toy_simulator.py`: ideal query counts and small generic state-vector simulation (not a cryptographic oracle).
 - `scripts/puzzle71_grover_oracle_component_sensitivity.py` and `reports/puzzle71_grover_oracle_component_sensitivity.json`: updated literature-based point-addition and HASH160 component sensitivities, with correctness caveats.
@@ -48,7 +49,7 @@ Automated Bitcoin puzzle research and progress reports, plus a separate quantum 
 - `scripts/reversible_f17_composed_addition.py`, `tests/test_reversible_f17_composed_addition.py`, and `reports/reversible_f17_composed_addition.json`: complete composed reversible XOR-output point-addition oracle for the 14-element F17 group. Run 234 passed all 196 ordered point pairs × 3 arbitrary output patterns (588 cases), input preservation, clean workspace, and full inverse restoration. 158 qubits, 20,599,458 gates (13,832,090 CCX); no lookup table. This is a toy-curve circuit, not secp256k1 or a Bitcoin attack. See `docs/reversible-f17-composed-addition-2026-12-06.md`.
 - `docs/reversible-f17-variable-multiplication.md`: register map, gate counts, CI verification, and explicit limits of the F17 multiplication prototype.
 - `scripts/odd_signed_window_recode.py`, `tests/test_odd_signed_window_recode.py`, and `reports/odd_signed_window_recode.json`: exhaustively verify centered signed-half-table and odd-only recoding bijections/fixed-offset identities on all 65,536 16-bit windows using a toy cyclic group; no EC circuit or key search.
-- The scheduled workflow runs the metadata verifier and its unit tests. It does not generate or search private keys or sign transactions.
+- The scheduled workflow runs the metadata verifier and report-consistency verifier with unit tests. It does not generate or search private keys or sign transactions.
 
 ## External Bitcoin Puzzle #71 research audit
 
