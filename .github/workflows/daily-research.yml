@@ -161,6 +161,11 @@ jobs:
           python -m unittest discover -s tests -p 'test_puzzle71_benchmark.py' -v
           python scripts/puzzle71_benchmark.py --seconds 2 --max-workers 4
 
+      - name: Cross-check generated Puzzle #71 reports and projections
+        run: |
+          python -m unittest discover -s tests -p 'test_puzzle71_report_consistency.py' -v
+          python scripts/verify_puzzle71_reports.py
+
       - name: Calculate GPU feasibility scenarios
         run: |
           python -m unittest discover -s tests -p 'test_puzzle71_gpu_feasibility.py' -v
