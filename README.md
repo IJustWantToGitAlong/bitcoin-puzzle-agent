@@ -6,6 +6,7 @@ The scheduled research workflow passed on `agents/continuous-development` at 202
 
 - **On-chain snapshot (01:39 UTC):** mempool.space reported 7.10198116 BTC confirmed, 75 funded outputs, 0 spent outputs, and no mempool activity. No spend from this P2PKH address was seen at that timestamp; this does not rule out public-key disclosure elsewhere.
 - **CPU reference:** the fixed-public-vector benchmark measured 36,789.276 checks/s with one worker and 85,024.249 checks/s with four workers (2.311× measured speedup). At the best short-run rate, the arithmetic projection is about 440.0 million 365.25-day years for the full interval and 220.0 million 365.25-day years to the expected hit under the uniform-key assumption.
+- **GitHub capacity smoke test:** 20/20 parallel Actions shards independently verified 2,000,000 disjoint synthetic SHA-256 nonce checks at a slowest-shard aggregate rate of 24,640,859.473 hashes/s. This validates GitHub job fan-out and shard verification only; it is not secp256k1, HASH160, or Puzzle #71 candidate throughput.
 - **Exact expected work:** 590,295,810,358,705,651,712.5 candidate checks under the uniform-key assumption.
 - **Scope:** this benchmark repeats scalar=1 as a public known-answer vector. It does not enumerate Puzzle #71 candidates. The runtime figures are projections, not a search result or proof of feasibility.
 - **No solution found:** no candidate private keys were generated or searched, no transaction was constructed or signed, and no physical QPU/GPU throughput was measured.
