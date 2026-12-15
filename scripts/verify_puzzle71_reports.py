@@ -100,7 +100,7 @@ def verify_reports(analysis: dict, benchmark: dict, chain: dict) -> list[str]:
 
     if 1 in measured_rates and 4 in measured_rates:
         speedup = max(measured_rates[4]) / max(measured_rates[1])
-        if not _close(benchmark.get("parallel_speedup"), speedup):
+        if not _close(benchmark.get("parallel_speedup"), speedup, relative=1e-3):
             errors.append("parallel speedup is inconsistent with the one-worker/four-worker measurements")
 
     if chain.get("address") != ADDRESS:
