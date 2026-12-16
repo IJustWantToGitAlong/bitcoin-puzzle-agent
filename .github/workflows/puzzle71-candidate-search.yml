@@ -71,7 +71,7 @@ jobs:
           shard_start = start + index * count
           if start < PUZZLE_START or shard_start + count - 1 > PUZZLE_END:
               raise SystemExit("Checkpoint range is outside Puzzle #71")
-          Path("shard-args.txt").write_text(f"{shard_start} {count}")
+          Path("shard-args.txt").write_text(f"{shard_start} {count}" + chr(10))
           print(f"batch={state['completed_batches'] + 1} shard={index} start={hex(shard_start)} count={count}")
           PY
           read -r SHARD_START SHARD_COUNT < shard-args.txt
