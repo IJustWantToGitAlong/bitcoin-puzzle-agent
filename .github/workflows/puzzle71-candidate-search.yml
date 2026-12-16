@@ -71,7 +71,7 @@ jobs:
           shard_start = start + index * count
           if start < PUZZLE_START or shard_start + count - 1 > PUZZLE_END:
               raise SystemExit("Checkpoint range is outside Puzzle #71")
-          Path("shard-args.txt").write_text(f"{shard_start} {count}\n")
+          Path("shard-args.txt").write_text(f"{shard_start} {count}")
           print(f"batch={state['completed_batches'] + 1} shard={index} start={hex(shard_start)} count={count}")
           PY
           read -r SHARD_START SHARD_COUNT < shard-args.txt
@@ -114,12 +114,12 @@ jobs:
             const shardSize = BigInt(state.shard_size);
             const expectedCount = Number(state.shard_count);
             const reportsDir = 'reports';
-            const files = fs.readdirSync(reportsDir).filter(f => /^puzzle71-shard-\d+\.json$/.test(f));
+            const files = fs.readdirSync(reportsDir).filter(f => /^puzzle71-shard-[0-9]+[.]json$/.test(f));
             if (files.length !== expectedCount) throw new Error(`Expected ${expectedCount} shard reports, got ${files.length}`);
             const seen = new Set();
             let found = null;
             for (const file of files) {
-              const m = file.match(/^puzzle71-shard-(\d+)\.json$/);
+              const m = file.match(/^puzzle71-shard-([0-9]+)[.]json$/);
               const index = Number(m[1]);
               if (index < 0 || index >= expectedCount || seen.has(index)) throw new Error(`Invalid/duplicate shard index: ${file}`);
               seen.add(index);
@@ -162,7 +162,7 @@ jobs:
             const repo = context.repo.repo;
             const branch = context.ref.replace('refs/heads/', '');
             const current = await github.rest.repos.getContent({owner, repo, path: checkpointPath, ref: branch});
-            const content = Buffer.from(JSON.stringify(state, null, 2) + '\n').toString('base64');
+            const content = Buffer.from(JSON.stringify(state, null, 2) + String.fromCharCode(10)).toString('base64');
             await github.rest.repos.createOrUpdateFileContents({
               owner, repo, path: checkpointPath,
               message: found ? 'Record Puzzle #71 candidate match' : 'Advance Puzzle #71 search checkpoint',
