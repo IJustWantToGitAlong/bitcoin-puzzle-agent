@@ -2,7 +2,6 @@ name: Continuous Puzzle #71 HASH160 Candidate Search
 
 on:
   schedule:
-    # GitHub schedules can be delayed; each scheduled run gets a distinct bounded range.
     - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
@@ -12,9 +11,11 @@ on:
       - ".github/workflows/puzzle71-candidate-search.yml"
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
+# One active batch per branch. Queued runs must refresh the branch checkpoint
+# after acquiring this concurrency slot before calculating their ranges.
 concurrency:
   group: puzzle71-candidate-search-${{ github.ref }}
   cancel-in-progress: false
@@ -30,6 +31,14 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Refresh checkpoint from branch head
+        run: |
+          set -euo pipefail
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -38,53 +47,32 @@ jobs:
       - name: Run scanner unit tests
         if: matrix.shard == 0
         run: python -m unittest discover -s tests -p "test_puzzle71_candidate_search.py" -v
-      - name: Calculate unique bounded shard
+      - name: Calculate shard from durable checkpoint
+        id: range
         env:
-          RUN_NUMBER: ${{ github.run_number }}
           SHARD_INDEX: ${{ matrix.shard }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python - <<'PY'
-          import os
+          import json, os
           from pathlib import Path
+          from scripts.puzzle71_candidate_search import PUZZLE_END, PUZZLE_START
 
-          puzzle_start = 1 << 70
-          import json
-          import urllib.request
-
-          shard_count = 25000000
-          shard_total = 20
-          run_number = int(os.environ["RUN_NUMBER"])
-          shard_index = int(os.environ["SHARD_INDEX"])
-
-          # Runs 1-3 covered 2,020,000 candidates; run 4 is the active
-          # 200,000,000-candidate batch. Runs 5+ use 25M per worker.
-          if run_number < 5:
-              raise SystemExit(f"Unexpected run number {run_number}; refusing a possibly overlapping scan")
-
-          # Do not advance the search range unless the immediately preceding
-          # workflow run completed all 20 shards successfully.
-          headers = {"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
-          api = "https://api.github.com/repos/${{ github.repository }}"
-          req = urllib.request.Request(f"{api}/actions/runs?per_page=100", headers=headers)
-          with urllib.request.urlopen(req, timeout=30) as response:
-              runs = json.load(response)["workflow_runs"]
-          previous = next((r for r in runs if r["run_number"] == run_number - 1 and r["head_branch"] == os.environ.get("GITHUB_REF_NAME", "agents/continuous-development")), None)
-          if previous is None or previous["status"] != "completed" or previous["conclusion"] != "success":
-              raise SystemExit("Previous search batch is not fully successful; refusing to advance the candidate range")
-          req = urllib.request.Request(f"{api}/actions/runs/{previous['id']}/jobs?per_page=100", headers=headers)
-          with urllib.request.urlopen(req, timeout=30) as response:
-              jobs = json.load(response)["jobs"]
-          if len(jobs) != shard_total or any(j["status"] != "completed" or j["conclusion"] != "success" for j in jobs):
-              raise SystemExit("Previous batch does not have 20 successful shards; refusing to advance")
-
-          batch_offset = 202020000 + (run_number - 5) * shard_total * shard_count
-          shard_start = puzzle_start + batch_offset + shard_index * shard_count
-          if shard_start + shard_count - 1 > (1 << 71) - 1:
-              raise SystemExit("Puzzle #71 interval exhausted; refusing to scan outside the target range")
-          Path("shard-args.txt").write_text(f"{shard_start} {shard_count}\n")
-          print(f"run={run_number} shard={shard_index} start={shard_start} count={shard_count}")
+          state = json.loads(Path("state/puzzle71-checkpoint.json").read_text())
+          if state.get("schema_version") != 1 or state.get("status") != "searching":
+              raise SystemExit("Checkpoint schema/status invalid; refusing to scan")
+          if state.get("target_hash160") != "f6f5431d25bbf7b12e8add9af5e3475c44a0a5b8":
+              raise SystemExit("Checkpoint target mismatch")
+          if state.get("shard_count") != 20 or state.get("shard_size") != 25_000_000:
+              raise SystemExit("Checkpoint shard geometry mismatch")
+          start = int(state["next_start"])
+          index = int(os.environ["SHARD_INDEX"])
+          count = state["shard_size"]
+          shard_start = start + index * count
+          if start < PUZZLE_START or shard_start + count - 1 > PUZZLE_END:
+              raise SystemExit("Checkpoint range is outside Puzzle #71")
+          Path("shard-args.txt").write_text(f"{shard_start} {count}\\n")
+          print(f"batch={state['completed_batches'] + 1} shard={index} start={hex(shard_start)} count={count}")
           PY
           read -r SHARD_START SHARD_COUNT < shard-args.txt
           python scripts/puzzle71_candidate_search.py \
@@ -92,7 +80,92 @@ jobs:
             --output "puzzle71-shard-${{ matrix.shard }}.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: puzzle71-candidate-run-${{ github.run_number }}-shard-${{ matrix.shard }}
+          name: puzzle71-candidate-run-${{ github.run_id }}-shard-${{ matrix.shard }}
           path: puzzle71-shard-${{ matrix.shard }}.json
           if-no-files-found: error
           retention-days: 90
+
+  advance-checkpoint:
+    needs: candidate-search
+    if: ${{ needs.candidate-search.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Download all 20 shard reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: puzzle71-candidate-run-${{ github.run_id }}-shard-*
+          path: reports
+          merge-multiple: true
+      - name: Validate complete contiguous batch and advance checkpoint
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const checkpointPath = 'state/puzzle71-checkpoint.json';
+            const state = JSON.parse(fs.readFileSync(checkpointPath, 'utf8'));
+            const base = BigInt(state.next_start);
+            const shardSize = BigInt(state.shard_size);
+            const expectedCount = Number(state.shard_count);
+            const reportsDir = 'reports';
+            const files = fs.readdirSync(reportsDir).filter(f => /^puzzle71-shard-\\d+\\.json$/.test(f));
+            if (files.length !== expectedCount) throw new Error(`Expected ${expectedCount} shard reports, got ${files.length}`);
+            const seen = new Set();
+            let found = null;
+            for (const file of files) {
+              const m = file.match(/^puzzle71-shard-(\\d+)\\.json$/);
+              const index = Number(m[1]);
+              if (index < 0 || index >= expectedCount || seen.has(index)) throw new Error(`Invalid/duplicate shard index: ${file}`);
+              seen.add(index);
+              const report = JSON.parse(fs.readFileSync(path.join(reportsDir, file), 'utf8'));
+              const expectedStart = base + BigInt(index) * shardSize;
+              if (report.target_hash160 !== state.target_hash160) throw new Error(`Target mismatch in ${file}`);
+              if (BigInt(report.start_hex) !== expectedStart) throw new Error(`Start mismatch in ${file}`);
+              if (report.candidates_checked !== Number(shardSize)) throw new Error(`Incomplete shard ${file}: ${report.candidates_checked}`);
+              if (BigInt(report.end_hex) !== expectedStart + shardSize - 1n) throw new Error(`End mismatch in ${file}`);
+              if (report.compression_modes_checked.join(',') !== 'compressed,uncompressed') throw new Error(`Compression coverage mismatch in ${file}`);
+              if (report.match_found) {
+                if (!report.matched_scalar_hex) throw new Error('Match flag set without scalar');
+                found = { shard: index, scalar: report.matched_scalar_hex };
+              }
+            }
+            if (seen.size !== expectedCount) throw new Error('Missing shard index');
+            const batchEnd = base + shardSize * BigInt(expectedCount) - 1n;
+            if (found) {
+              state.status = 'match_found';
+              state.match = found;
+              state.last_completed_run_id = context.runId;
+              state.updated_utc = new Date().toISOString();
+            } else {
+              const next = batchEnd + 1n;
+              const puzzleEnd = (1n << 71n) - 1n;
+              if (next > puzzleEnd) {
+                state.status = 'interval_exhausted';
+              } else {
+                state.next_start = next.toString();
+                state.next_start_hex = '0x' + next.toString(16);
+                state.completed_batches += 1;
+                state.completed_candidates += Number(shardSize * BigInt(expectedCount));
+                state.last_completed_range_end = batchEnd.toString();
+                state.last_completed_run_id = context.runId;
+                state.last_completed_run_number = context.runNumber;
+                state.updated_utc = new Date().toISOString();
+              }
+            }
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const branch = context.ref.replace('refs/heads/', '');
+            const current = await github.rest.repos.getContent({owner, repo, path: checkpointPath, ref: branch});
+            const content = Buffer.from(JSON.stringify(state, null, 2) + '\\n').toString('base64');
+            await github.rest.repos.createOrUpdateFileContents({
+              owner, repo, path: checkpointPath,
+              message: found ? 'Record Puzzle #71 candidate match' : 'Advance Puzzle #71 search checkpoint',
+              content, sha: current.data.sha, branch
+            });
+            core.notice(found ? `Potential match recorded at ${found.scalar}; verify independently.` : `Checkpoint advanced to ${state.next_start_hex}; completed ${state.completed_candidates} candidates.`);
