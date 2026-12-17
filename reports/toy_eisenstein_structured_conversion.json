@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-17T04:01:58.119554+00:00",
+  "generated_utc": "2026-12-17T17:28:39.669347+00:00",
   "classification": "independent small-width port of the published in-place Eisenstein descriptor conversion; exact phase-aware toy checks and logical Toffoli counts; no QPU execution",
   "paper_reference": {
     "title": "How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1",
