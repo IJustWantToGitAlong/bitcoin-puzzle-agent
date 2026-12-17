@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-16T20:38:47.642690+00:00",
+  "generated_utc": "2026-12-17T04:01:54.611949+00:00",
   "classification": "reversible toy QROM lookup for a tiny GLV decomposition table; not a secp256k1 circuit, not a complete point multiplication, and not a QPU execution",
   "toy_curve": {
     "field_prime": 61,
