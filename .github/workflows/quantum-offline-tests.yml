@@ -157,6 +157,8 @@ on:
       - "docs/reversible-f13-branch-audit-2026-12-06.md"
       - "scripts/reversible_f13_distinct_x_addition.py"
       - "tests/test_reversible_f13_distinct_x_addition.py"
+      - "scripts/reversible_f13_point_doubling.py"
+      - "tests/test_reversible_f13_point_doubling.py"
       - "docs/reversible-f13-distinct-x-addition-2026-12-06.md"
       - "scripts/armory_ckd_reference.py"
       - "tests/test_armory_ckd_reference.py"
@@ -273,6 +275,10 @@ permissions:
 
 jobs:
   offline:
+    # Direct script execution sets sys.path to scripts/, so make the repo root
+    # explicit for scripts that import sibling modules as scripts.*.
+    env:
+      PYTHONPATH: ${{ github.workspace }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -423,6 +429,18 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_reversible_f13_branch_audit.py' -v
       - name: Test reversible F13 distinct-x affine addition
         run: python -m unittest discover -s tests -p 'test_reversible_f13_distinct_x_addition.py' -v
+      - name: Test reversible F13 finite-point doubling
+        run: |
+          python -m unittest discover -s tests -p 'test_reversible_f13_point_doubling.py' -v
+          python scripts/reversible_f13_point_doubling.py --output /tmp/reversible_f13_point_doubling.json
+      - name: Upload F13 finite-point doubling resource report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reversible-f13-point-doubling
+          path: /tmp/reversible_f13_point_doubling.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Test composed reversible F17 point addition across the complete toy group
         run: |
           python -m unittest discover -s tests -p 'test_reversible_f17_composed_addition.py' -v
