@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "F17 toy elliptic-curve subgroup lookup-oracle basis test",
+  "created_at": "2026-12-10T15:46:48.497761+00:00",
+  "curve": "y^2 = x^3 + x + 4 (mod 17)",
+  "generator": [
+    4,
+    2
+  ],
+  "public_point": [
+    16,
+    6
+  ],
+  "known_relation": "Q=3P; test f(1,1)=(1+3)P=4P",
+  "expected_output_register_integer": 4,
+  "expected_qiskit_classical_bitstring": "100",
+  "shots": 512,
+  "logical_circuit": {
+    "operation_counts": {
+      "ccx": 729,
+      "measure": 3,
+      "x": 488
+    },
+    "total_operations": 1220,
+    "two_qubit_operations": 0,
+    "qubits": 13
+  },
+  "oracle_gate_list": {
+    "x": 486,
+    "cx": 0,
+    "ccx": 729,
+    "total": 1215,
+    "standard_ccx_decomposition_cx_equivalent": 4374
+  },
+  "local_simulation": {
+    "backend": "qiskit_basic_simulator",
+    "shots": 512,
+    "counts": {
+      "100": 512
+    },
+    "expected_counts": {
+      "100": 512
+    },
+    "passed": true
+  },
+  "execution": {
+    "submitted": true,
+    "backend": "ionq_simulator",
+    "physical": false,
+    "job_id": "01a25e6d-519d-7209-b23c-728a58096215",
+    "status": "JobStatus.DONE",
+    "counts": {
+      "100": 512
+    },
+    "transpiled_circuit": {
+      "operation_counts": {
+        "csx": 2187,
+        "cx": 1458,
+        "measure": 3,
+        "sdg": 729,
+        "x": 108,
+        "z": 1458
+      },
+      "total_operations": 5943,
+      "two_qubit_operations": 3645,
+      "qubits": 29
+    }
+  },
+  "limitations": [
+    "The F17 function is a classically precomputed reversible lookup; it is not arithmetic point addition or scalar multiplication.",
+    "The known relation Q=3P is built into the lookup; this circuit does not discover a discrete logarithm.",
+    "This is a single basis-state oracle test, not a complete Shor algorithm: no superposition preparation, QFT, or classical post-processing.",
+    "F17 and subgroup order 7 are pedagogical only and do not estimate secp256k1 resources.",
+    "A physical QPU comparison would measure hardware noise and output error for this toy oracle only; it would not demonstrate cryptanalytic capability."
+  ],
+  "additional_simulator_run": {
+    "backend": "ionq_simulator",
+    "physical": false,
+    "job_id": "01a260a2-ce47-7157-9835-891803007129",
+    "submitted_at": "2026-12-10T15:46:48.497761+00:00",
+    "status": "JobStatus.DONE",
+    "shots": 512,
+    "counts": {
+      "100": 512
+    },
+    "matches_expected": true,
+    "transpiled_circuit": {
+      "operation_counts": {
+        "csx": 2187,
+        "cx": 1458,
+        "measure": 3,
+        "sdg": 729,
+        "x": 108,
+        "z": 1458
+      },
+      "total_operations": 5943,
+      "two_qubit_operations": 3645,
+      "qubits": 29
+    },
+    "warning_status": "Not captured in the saved report; do not infer that the transpiler warning was eliminated."
+  }
+}

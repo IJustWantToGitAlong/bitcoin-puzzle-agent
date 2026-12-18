@@ -1,0 +1,56 @@
+name: F17 IonQ benchmark circuit validation
+
+on:
+  pull_request:
+    paths:
+      - "scripts/ionq_f17_oracle_benchmark.py"
+      - "scripts/toy_elliptic_curve_oracle.py"
+      - ".github/workflows/f17-ionq-benchmark.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ionq_f17_oracle_benchmark.py"
+      - "scripts/toy_elliptic_curve_oracle.py"
+      - ".github/workflows/f17-ionq-benchmark.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-circuit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Qiskit
+        run: python -m pip install --upgrade pip "qiskit>=2,<3"
+      - name: Build circuit and write resource report (no cloud submission)
+        run: python scripts/ionq_f17_oracle_benchmark.py --output reports/ionq_f17_oracle_benchmark.json
+      - name: Assert logical resource inventory
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("reports/ionq_f17_oracle_benchmark.json").read_text())
+          assert report["logical_circuit"]["qubits"] == 13
+          assert report["oracle_gate_list"]["x"] == 486
+          assert report["oracle_gate_list"]["cx"] == 0
+          assert report["oracle_gate_list"]["ccx"] == 729
+          assert report["oracle_gate_list"]["total"] == 1215
+          assert report["oracle_gate_list"]["standard_ccx_decomposition_cx_equivalent"] == 4374
+          assert report["local_simulation"]["backend"] == "qiskit_basic_simulator"
+          assert report["local_simulation"]["counts"] == {"100": 512}
+          assert report["local_simulation"]["passed"] is True
+          assert report["execution"]["submitted"] is False
+          assert report["execution"]["physical"] is False
+          print("PASS: 13-qubit F17 circuit builds; resource inventory matches; no cloud job submitted.")
+          PY
+
+      - name: Upload offline resource report
+        uses: actions/upload-artifact@v4
+        with:
+          name: f17-oracle-resource-report
+          path: reports/ionq_f17_oracle_benchmark.json
+          if-no-files-found: error
