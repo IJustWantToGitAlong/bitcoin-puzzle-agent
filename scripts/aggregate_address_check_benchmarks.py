@@ -21,7 +21,7 @@ def aggregate(input_dir: Path, shards: int) -> dict:
         raise ValueError("shards must be a positive integer")
     results, rates = [], []
     for index in range(shards):
-        path = input_dir / f"shard-{index}.json"
+        path = input_dir / f"benchmark-shard-{index}.json"
         if not path.is_file():
             raise ValueError(f"missing benchmark shard: {path.name}")
         data = json.loads(path.read_text(encoding="utf-8"))
