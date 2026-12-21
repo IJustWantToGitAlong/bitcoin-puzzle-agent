@@ -24,7 +24,7 @@ def sample(rate=1000.0, checks=5000):
 
 
 class AggregateAddressCheckBenchmarkTests(unittest.TestCase):
-    def test_sums_valid_independent_runner_rates(self):
+    def test_sums_valid_independent_runner_rates_without_search_extrapolation(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             (folder / "benchmark-shard-0.json").write_text(json.dumps(sample(1000, 5000)))
@@ -35,6 +35,9 @@ class AggregateAddressCheckBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["total_fixed_vector_checks"], 12500)
         self.assertEqual(report["sum_of_independent_runner_rates_checks_per_second"], 2500)
         self.assertIn("not a key search", report["benchmark_scope"])
+        self.assertNotIn("candidate_count_for_puzzle71", report)
+        self.assertNotIn("illustrative_full_interval_years_365d", report)
+        self.assertNotIn("illustrative_expected_hit_years_365d", report)
 
     def test_missing_shard_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
