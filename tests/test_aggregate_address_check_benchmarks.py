@@ -27,8 +27,8 @@ class AggregateAddressCheckBenchmarkTests(unittest.TestCase):
     def test_sums_valid_independent_runner_rates(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
-            (folder / "shard-0.json").write_text(json.dumps(sample(1000, 5000)))
-            (folder / "shard-1.json").write_text(json.dumps(sample(1500, 7500)))
+            (folder / "benchmark-shard-0.json").write_text(json.dumps(sample(1000, 5000)))
+            (folder / "benchmark-shard-1.json").write_text(json.dumps(sample(1500, 7500)))
             report = aggregate(folder, 2)
         self.assertTrue(report["verification_passed"])
         self.assertEqual(report["shards_verified"], 2)
@@ -46,7 +46,7 @@ class AggregateAddressCheckBenchmarkTests(unittest.TestCase):
             folder = Path(tmp)
             data = sample()
             data["known_answer"]["hash160"] = "00" * 20
-            (folder / "shard-0.json").write_text(json.dumps(data))
+            (folder / "benchmark-shard-0.json").write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "known-answer validation failed"):
                 aggregate(folder, 1)
 
@@ -56,7 +56,7 @@ class AggregateAddressCheckBenchmarkTests(unittest.TestCase):
             data = sample()
             data["measurements"].append({"workers": 4, "checks": 1,
                                          "elapsed_seconds": 1, "checks_per_second": 1})
-            (folder / "shard-0.json").write_text(json.dumps(data))
+            (folder / "benchmark-shard-0.json").write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "single-worker measurement"):
                 aggregate(folder, 1)
 
