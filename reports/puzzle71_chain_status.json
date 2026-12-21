@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-21T03:20:37.495005+00:00",
+  "checked_utc": "2026-12-21T20:38:18.179387+00:00",
   "status": "ok",
   "source": "mempool.space public address API",
   "source_url": "https://mempool.space/api/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
@@ -14,15 +14,15 @@
     "tx_count": 75
   },
   "mempool_stats": {
-    "funded_txo_count": 0,
-    "funded_txo_sum": 0,
+    "funded_txo_count": 1,
+    "funded_txo_sum": 666,
     "spent_txo_count": 0,
     "spent_txo_sum": 0,
-    "tx_count": 0
+    "tx_count": 1
   },
   "confirmed_balance_sats": 710198116,
   "confirmed_balance_btc": "7.10198116",
-  "mempool_balance_delta_sats": 0,
+  "mempool_balance_delta_sats": 666,
   "address_spend_reveals_public_key": false,
   "address_spend_reveal_state": "no_spend_seen",
   "global_public_key_known": null,
