@@ -166,6 +166,8 @@ on:
       - "scripts/armory_ckd_reference.py"
       - "tests/test_armory_ckd_reference.py"
       - "tests/test_toy_eisenstein_point_accumulator.py"
+      - "scripts/aggregate_address_check_benchmarks.py"
+      - "tests/test_aggregate_address_check_benchmarks.py"
       - "scripts/reversible_f17_composed_addition.py"
       - "tests/test_reversible_f17_composed_addition.py"
       - "reports/toy_eisenstein_point_accumulator.json"
@@ -435,3 +437,5 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_toy_eisenstein_point_accumulator.py' -v
           python scripts/toy_eisenstein_point_accumulator.py --output /tmp/toy_eisenstein_point_accumulator.json
+      - name: Test distributed secp256k1 and HASH160 benchmark aggregation
+        run: python -m unittest discover -s tests -p 'test_aggregate_address_check_benchmarks.py' -v
