@@ -1,4 +1,4 @@
-"Aggregate fixed-vector secp256k1 + HASH160 benchmarks from independent runners.
+"""Aggregate fixed-vector secp256k1 + HASH160 benchmarks from independent runners.
 
 Workers repeat public scalar=1. This measures the real address-check pipeline,
 not Puzzle #71 candidate enumeration or private-key search.
@@ -77,7 +77,7 @@ def main() -> int:
     args = parser.parse_args()
     report = aggregate(args.input_dir, args.shards)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0
 
