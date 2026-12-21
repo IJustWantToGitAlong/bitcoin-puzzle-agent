@@ -1,4 +1,4 @@
-"""Aggregate fixed-vector secp256k1 + HASH160 benchmarks from independent runners.
+"Aggregate fixed-vector secp256k1 + HASH160 benchmarks from independent runners.
 
 Workers repeat public scalar=1. This measures the real address-check pipeline,
 not Puzzle #71 candidate enumeration or private-key search.
@@ -7,10 +7,8 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import datetime, timezone
-from fractions import Fraction
 from pathlib import Path
 
-PUZZLE71_CANDIDATES = 1 << 70
 EXPECTED_PUBKEY = "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
 EXPECTED_HASH160 = "751e76e8199196d454941c45d1b3a323f1433bd6"
 EXPECTED_SCOPE = "fixed scalar=1 known-answer repetition; not a key search"
@@ -47,10 +45,6 @@ def aggregate(input_dir: Path, shards: int) -> dict:
                         "checks_per_second": rate,
                         "host_cpu_count_reported": data.get("host_cpu_count_reported")})
 
-    combined_rate = sum(rates)
-    expected_checks = Fraction(PUZZLE71_CANDIDATES + 1, 2)
-    seconds_full = PUZZLE71_CANDIDATES / combined_rate
-    seconds_expected = float(expected_checks) / combined_rate
     return {
         "schema": "distributed-secp256k1-hash160-benchmark-v1",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
@@ -63,11 +57,7 @@ def aggregate(input_dir: Path, shards: int) -> dict:
                          "hash160": EXPECTED_HASH160,
                          "passed_on_every_shard": True},
         "total_fixed_vector_checks": sum(r["checks"] for r in results),
-        "sum_of_independent_runner_rates_checks_per_second": combined_rate,
-        "candidate_count_for_puzzle71": str(PUZZLE71_CANDIDATES),
-        "expected_checks_uniform_target_assumption": f"{PUZZLE71_CANDIDATES // 2}.5",
-        "illustrative_full_interval_years_365d": seconds_full / (365 * 86400),
-        "illustrative_expected_hit_years_365d": seconds_expected / (365 * 86400),
+        "sum_of_independent_runner_rates_checks_per_second": sum(rates),
         "shard_results": results,
         "limitations": [
             "Every worker repeats scalar=1; no Puzzle #71 candidate scalar is tested.",
@@ -87,7 +77,7 @@ def main() -> int:
     args = parser.parse_args()
     report = aggregate(args.input_dir, args.shards)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0
 
