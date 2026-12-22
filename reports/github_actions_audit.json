@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "snapshot_utc": "2026-12-21T20:39:03.425395+00:00",
+  "snapshot_utc": "2026-12-22T04:59:24.115152+00:00",
   "repository": "IJustWantToGitAlong/bitcoin-puzzle-agent",
   "runs_requested": 12,
   "runs_returned": 12,
   "runs": [
     {
-      "run_id": 50893737176,
-      "run_number": 271,
+      "run_id": 50976662768,
+      "run_number": 272,
       "run_attempt": 1,
       "workflow_id": 402120284,
       "workflow_name": "Bitcoin Puzzle Research",
@@ -15,22 +15,22 @@
       "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
-      "created_at": "2026-12-21T20:38:07Z",
-      "updated_at": "2026-12-21T20:38:14Z",
-      "run_started_at": "2026-12-21T20:38:07Z",
+      "created_at": "2026-12-22T04:58:14Z",
+      "updated_at": "2026-12-22T04:58:24Z",
+      "run_started_at": "2026-12-22T04:58:14Z",
       "head_branch": "agents/continuous-development",
-      "head_sha": "1bee13d6e9bd727ca9545787c983b559ab6fc02e",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176",
+      "head_sha": "96d4d0ce88dbc78d732bee2a6c3b124dc920fa26",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50976662768",
       "jobs": [
         {
-          "job_id": 157096293567,
+          "job_id": 157374685233,
           "name": "research",
           "status": "in_progress",
           "conclusion": null,
-          "started_at": "2026-12-21T20:38:14Z",
+          "started_at": "2026-12-22T04:58:23Z",
           "completed_at": null,
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157096293567",
-          "runner_name": "GitHub Actions 1000002811",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50976662768/job/157374685233",
+          "runner_name": "GitHub Actions 1000002855",
           "steps": [
             {
               "name": "Set up job",
@@ -236,6 +236,3142 @@
         }
       ],
       "artifacts": []
+    },
+    {
+      "run_id": 50951043153,
+      "run_number": 36,
+      "run_attempt": 1,
+      "workflow_id": 455248349,
+      "workflow_name": "Continuous Puzzle",
+      "display_title": "Continuous Puzzle",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-22T02:08:03Z",
+      "updated_at": "2026-12-22T02:32:26Z",
+      "run_started_at": "2026-12-22T02:08:03Z",
+      "head_branch": "agents/continuous-development",
+      "head_sha": "ee688aa9dab6f359433f2533964ce1e33a75f99d",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153",
+      "jobs": [
+        {
+          "job_id": 157290209044,
+          "name": "candidate-search (3)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:11Z",
+          "completed_at": "2026-12-22T02:27:20Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209044",
+          "runner_name": "GitHub Actions 1000002834",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209413,
+          "name": "candidate-search (16)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:12Z",
+          "completed_at": "2026-12-22T02:32:08Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209413",
+          "runner_name": "GitHub Actions 1000002836",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209467,
+          "name": "candidate-search (1)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:11Z",
+          "completed_at": "2026-12-22T02:21:45Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209467",
+          "runner_name": "GitHub Actions 1000002839",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209480,
+          "name": "candidate-search (19)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:12Z",
+          "completed_at": "2026-12-22T02:27:23Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209480",
+          "runner_name": "GitHub Actions 1000002840",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209481,
+          "name": "candidate-search (8)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:12Z",
+          "completed_at": "2026-12-22T02:32:03Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209481",
+          "runner_name": "GitHub Actions 1000002835",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209493,
+          "name": "candidate-search (11)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:10Z",
+          "completed_at": "2026-12-22T02:21:24Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209493",
+          "runner_name": "GitHub Actions 1000002838",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209495,
+          "name": "candidate-search (12)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:11Z",
+          "completed_at": "2026-12-22T02:22:41Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209495",
+          "runner_name": "GitHub Actions 1000002841",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209514,
+          "name": "candidate-search (14)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:11Z",
+          "completed_at": "2026-12-22T02:24:21Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209514",
+          "runner_name": "GitHub Actions 1000002837",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209552,
+          "name": "candidate-search (10)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:12Z",
+          "completed_at": "2026-12-22T02:30:01Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209552",
+          "runner_name": "GitHub Actions 1000002844",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209557,
+          "name": "candidate-search (2)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:11Z",
+          "completed_at": "2026-12-22T02:27:20Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209557",
+          "runner_name": "GitHub Actions 1000002842",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209559,
+          "name": "candidate-search (15)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:25Z",
+          "completed_at": "2026-12-22T02:23:24Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209559",
+          "runner_name": "GitHub Actions 1000002843",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209567,
+          "name": "candidate-search (6)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:10Z",
+          "completed_at": "2026-12-22T02:20:41Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209567",
+          "runner_name": "GitHub Actions 1000002845",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209570,
+          "name": "candidate-search (13)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:11Z",
+          "completed_at": "2026-12-22T02:27:19Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209570",
+          "runner_name": "GitHub Actions 1000002848",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209619,
+          "name": "candidate-search (7)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:19Z",
+          "completed_at": "2026-12-22T02:23:25Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209619",
+          "runner_name": "GitHub Actions 1000002846",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209642,
+          "name": "candidate-search (5)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:11Z",
+          "completed_at": "2026-12-22T02:27:19Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209642",
+          "runner_name": "GitHub Actions 1000002849",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209699,
+          "name": "candidate-search (17)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:11Z",
+          "completed_at": "2026-12-22T02:27:29Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209699",
+          "runner_name": "GitHub Actions 1000002847",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209761,
+          "name": "candidate-search (9)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:12Z",
+          "completed_at": "2026-12-22T02:32:12Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209761",
+          "runner_name": "GitHub Actions 1000002852",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209771,
+          "name": "candidate-search (18)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:10Z",
+          "completed_at": "2026-12-22T02:21:24Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209771",
+          "runner_name": "GitHub Actions 1000002850",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209849,
+          "name": "candidate-search (0)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:12Z",
+          "completed_at": "2026-12-22T02:29:57Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209849",
+          "runner_name": "GitHub Actions 1000002851",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157290209961,
+          "name": "candidate-search (4)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:08:12Z",
+          "completed_at": "2026-12-22T02:27:25Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157290209961",
+          "runner_name": "GitHub Actions 1000002853",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Refresh checkpoint from branch head",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install libsecp256k1 Python binding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run scanner unit tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Calculate shard from durable checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157302926732,
+          "name": "advance-checkpoint",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-22T02:32:18Z",
+          "completed_at": "2026-12-22T02:32:25Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50951043153/job/157302926732",
+          "runner_name": "GitHub Actions 1000002854",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download all 20 shard reports",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate complete contiguous batch and advance checkpoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 17504380436,
+          "name": "puzzle71-candidate-run-50951043153-shard-9",
+          "size_in_bytes": 470,
+          "expired": false,
+          "created_at": "2026-12-22T02:32:09Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17504110751,
+          "name": "puzzle71-candidate-run-50951043153-shard-16",
+          "size_in_bytes": 476,
+          "expired": false,
+          "created_at": "2026-12-22T02:32:07Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17504060564,
+          "name": "puzzle71-candidate-run-50951043153-shard-17",
+          "size_in_bytes": 475,
+          "expired": false,
+          "created_at": "2026-12-22T02:27:26Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503841881,
+          "name": "puzzle71-candidate-run-50951043153-shard-13",
+          "size_in_bytes": 473,
+          "expired": false,
+          "created_at": "2026-12-22T02:27:16Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503661656,
+          "name": "puzzle71-candidate-run-50951043153-shard-8",
+          "size_in_bytes": 474,
+          "expired": false,
+          "created_at": "2026-12-22T02:32:01Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503632447,
+          "name": "puzzle71-candidate-run-50951043153-shard-2",
+          "size_in_bytes": 474,
+          "expired": false,
+          "created_at": "2026-12-22T02:27:17Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503547930,
+          "name": "puzzle71-candidate-run-50951043153-shard-5",
+          "size_in_bytes": 474,
+          "expired": false,
+          "created_at": "2026-12-22T02:27:17Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503520717,
+          "name": "puzzle71-candidate-run-50951043153-shard-18",
+          "size_in_bytes": 476,
+          "expired": false,
+          "created_at": "2026-12-22T02:21:21Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503380742,
+          "name": "puzzle71-candidate-run-50951043153-shard-1",
+          "size_in_bytes": 473,
+          "expired": false,
+          "created_at": "2026-12-22T02:21:43Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503297766,
+          "name": "puzzle71-candidate-run-50951043153-shard-10",
+          "size_in_bytes": 473,
+          "expired": false,
+          "created_at": "2026-12-22T02:29:58Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503226297,
+          "name": "puzzle71-candidate-run-50951043153-shard-6",
+          "size_in_bytes": 471,
+          "expired": false,
+          "created_at": "2026-12-22T02:20:39Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503192544,
+          "name": "puzzle71-candidate-run-50951043153-shard-11",
+          "size_in_bytes": 475,
+          "expired": false,
+          "created_at": "2026-12-22T02:21:21Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503131880,
+          "name": "puzzle71-candidate-run-50951043153-shard-7",
+          "size_in_bytes": 472,
+          "expired": false,
+          "created_at": "2026-12-22T02:23:22Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17503057135,
+          "name": "puzzle71-candidate-run-50951043153-shard-19",
+          "size_in_bytes": 473,
+          "expired": false,
+          "created_at": "2026-12-22T02:27:20Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17502828363,
+          "name": "puzzle71-candidate-run-50951043153-shard-3",
+          "size_in_bytes": 474,
+          "expired": false,
+          "created_at": "2026-12-22T02:27:17Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17502812636,
+          "name": "puzzle71-candidate-run-50951043153-shard-4",
+          "size_in_bytes": 472,
+          "expired": false,
+          "created_at": "2026-12-22T02:27:22Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17502812130,
+          "name": "puzzle71-candidate-run-50951043153-shard-15",
+          "size_in_bytes": 476,
+          "expired": false,
+          "created_at": "2026-12-22T02:23:22Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17502787238,
+          "name": "puzzle71-candidate-run-50951043153-shard-14",
+          "size_in_bytes": 471,
+          "expired": false,
+          "created_at": "2026-12-22T02:24:19Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17502378122,
+          "name": "puzzle71-candidate-run-50951043153-shard-12",
+          "size_in_bytes": 474,
+          "expired": false,
+          "created_at": "2026-12-22T02:22:39Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        },
+        {
+          "artifact_id": 17501799929,
+          "name": "puzzle71-candidate-run-50951043153-shard-0",
+          "size_in_bytes": 473,
+          "expired": false,
+          "created_at": "2026-12-22T02:29:55Z",
+          "expires_at": "2027-03-22T02:08:04Z"
+        }
+      ]
+    },
+    {
+      "run_id": 50893737176,
+      "run_number": 271,
+      "run_attempt": 1,
+      "workflow_id": 402120284,
+      "workflow_name": "Bitcoin Puzzle Research",
+      "display_title": "Bitcoin Puzzle Research",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-21T20:38:07Z",
+      "updated_at": "2026-12-21T20:39:49Z",
+      "run_started_at": "2026-12-21T20:38:07Z",
+      "head_branch": "agents/continuous-development",
+      "head_sha": "1bee13d6e9bd727ca9545787c983b559ab6fc02e",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176",
+      "jobs": [
+        {
+          "job_id": 157096293567,
+          "name": "research",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:38:14Z",
+          "completed_at": "2026-12-21T20:39:06Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157096293567",
+          "runner_name": "GitHub Actions 1000002811",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check out the triggering development branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run research check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify CPython MT19937 seed and getrandbits compatibility",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test fail-closed IBM QPU budget and test-environment isolation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate public BitGo 100 BTC discussion address",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Bitcoin Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Monitor Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install benchmark dependency",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and benchmark fixed public test vector",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Cross-check generated Puzzle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Calculate GPU feasibility scenarios",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify local OpenCL hardware probe behavior",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate Grover oracle component sensitivity",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Estimate ideal Grover query counts (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate ideal toy Grover amplitude amplification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate exact toy Shor discrete-log Fourier sampling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Synthesize and exhaustively verify reversible toy Shor modular-exponentiation oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test and simulate odd signed-window recoding",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify six-unit window orbit structure and secp256k1 automorphisms",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify GLV decomposition on toy j=0 curves (no secp256k1 scalar enumeration)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify reversible toy GLV QROM",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify six-unit orbit QROM on toy j=0 curve",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify pre-expanded toy Eisenstein-ring unit-orbit QROM",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify pair-based Eisenstein unit selection and measurement-assisted uncompute",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce structured in-place Eisenstein conversion with phase-aware measurement feed-forward",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify reversible pair-based Eisenstein selection and controlled y-negation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Integrate paper-specific canonical-residue phase oracle with in-place conversion",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Integrate sequential x/y QROM reads and toy group accumulator",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build portable Bell QASM circuit bundle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify external full-Shor ECDLP benchmark snapshot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce multi-run Shor resource frontier (paper data only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce cat-qubit secp256k1 ECDLP resource and bit-flip accounting",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save progress and benchmark report",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Check out the triggering development branch",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157096923373,
+          "name": "Distributed synthetic benchmark",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:13Z",
+          "completed_at": "2026-12-21T20:39:19Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157096923373",
+          "runner_name": "GitHub Actions 1000002812",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test shard partitioning and independent verification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run one-shard baseline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload baseline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059576,
+          "name": "Distributed worker 2/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:26Z",
+          "completed_at": "2026-12-21T20:39:32Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059576",
+          "runner_name": "GitHub Actions 1000002817",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059653,
+          "name": "Distributed worker 1/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:26Z",
+          "completed_at": "2026-12-21T20:39:33Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059653",
+          "runner_name": "GitHub Actions 1000002826",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059654,
+          "name": "Distributed worker 7/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:28Z",
+          "completed_at": "2026-12-21T20:39:35Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059654",
+          "runner_name": "GitHub Actions 1000002827",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059666,
+          "name": "Distributed worker 4/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:26Z",
+          "completed_at": "2026-12-21T20:39:34Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059666",
+          "runner_name": "GitHub Actions 1000002819",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059676,
+          "name": "Distributed worker 19/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:34Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059676",
+          "runner_name": "GitHub Actions 1000002821",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059684,
+          "name": "Distributed worker 17/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:35Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059684",
+          "runner_name": "GitHub Actions 1000002813",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059685,
+          "name": "Distributed worker 0/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:34Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059685",
+          "runner_name": "GitHub Actions 1000002816",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059705,
+          "name": "Distributed worker 3/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:33Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059705",
+          "runner_name": "GitHub Actions 1000002818",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059709,
+          "name": "Distributed worker 9/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:34Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059709",
+          "runner_name": "GitHub Actions 1000002822",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059751,
+          "name": "Distributed worker 5/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:26Z",
+          "completed_at": "2026-12-21T20:39:32Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059751",
+          "runner_name": "GitHub Actions 1000002830",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059759,
+          "name": "Distributed worker 12/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:34Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059759",
+          "runner_name": "GitHub Actions 1000002814",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059774,
+          "name": "Distributed worker 13/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:28Z",
+          "completed_at": "2026-12-21T20:39:34Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059774",
+          "runner_name": "GitHub Actions 1000002831",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059800,
+          "name": "Distributed worker 15/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:26Z",
+          "completed_at": "2026-12-21T20:39:32Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059800",
+          "runner_name": "GitHub Actions 1000002815",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059809,
+          "name": "Distributed worker 16/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:25Z",
+          "completed_at": "2026-12-21T20:39:31Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059809",
+          "runner_name": "GitHub Actions 1000002823",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059811,
+          "name": "Distributed worker 11/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:34Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059811",
+          "runner_name": "GitHub Actions 1000002828",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059821,
+          "name": "Distributed worker 14/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:35Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059821",
+          "runner_name": "GitHub Actions 1000002820",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059823,
+          "name": "Distributed worker 6/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:32Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059823",
+          "runner_name": "GitHub Actions 1000002824",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059828,
+          "name": "Distributed worker 10/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:32Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059828",
+          "runner_name": "GitHub Actions 1000002825",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097059846,
+          "name": "Distributed worker 18/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:26Z",
+          "completed_at": "2026-12-21T20:39:31Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097059846",
+          "runner_name": "GitHub Actions 1000002829",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097060338,
+          "name": "Distributed worker 8/20",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:27Z",
+          "completed_at": "2026-12-21T20:39:34Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097060338",
+          "runner_name": "GitHub Actions 1000002832",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run disjoint deterministic shard",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload shard result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 157097239098,
+          "name": "Verify distributed benchmark results",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T20:39:41Z",
+          "completed_at": "2026-12-21T20:39:48Z",
+          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157097239098",
+          "runner_name": "GitHub Actions 1000002833",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download all twenty shard results",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Independently verify coverage and target",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Publish verified result",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload aggregate report",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 17479170104,
+          "name": "distributed-shard-6",
+          "size_in_bytes": 423,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:30Z",
+          "expires_at": "2026-12-28T20:39:30Z"
+        },
+        {
+          "artifact_id": 17478686764,
+          "name": "distributed-shard-10",
+          "size_in_bytes": 423,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:30Z",
+          "expires_at": "2026-12-28T20:39:30Z"
+        },
+        {
+          "artifact_id": 17478512074,
+          "name": "distributed-shard-4",
+          "size_in_bytes": 422,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:30Z",
+          "expires_at": "2026-12-28T20:39:29Z"
+        },
+        {
+          "artifact_id": 17478487073,
+          "name": "distributed-shard-18",
+          "size_in_bytes": 424,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:28Z",
+          "expires_at": "2026-12-28T20:39:28Z"
+        },
+        {
+          "artifact_id": 17478317729,
+          "name": "distributed-shard-17",
+          "size_in_bytes": 424,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:31Z",
+          "expires_at": "2026-12-28T20:39:30Z"
+        },
+        {
+          "artifact_id": 17478206687,
+          "name": "distributed-shard-3",
+          "size_in_bytes": 423,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:31Z",
+          "expires_at": "2026-12-28T20:39:30Z"
+        },
+        {
+          "artifact_id": 17477966640,
+          "name": "distributed-shard-7",
+          "size_in_bytes": 423,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:32Z",
+          "expires_at": "2026-12-28T20:39:31Z"
+        },
+        {
+          "artifact_id": 17477921779,
+          "name": "distributed-shard-19",
+          "size_in_bytes": 438,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:31Z",
+          "expires_at": "2026-12-28T20:39:30Z"
+        },
+        {
+          "artifact_id": 17477902462,
+          "name": "distributed-shard-1",
+          "size_in_bytes": 420,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:29Z",
+          "expires_at": "2026-12-28T20:39:28Z"
+        },
+        {
+          "artifact_id": 17477806966,
+          "name": "distributed-shard-11",
+          "size_in_bytes": 425,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:31Z",
+          "expires_at": "2026-12-28T20:39:31Z"
+        },
+        {
+          "artifact_id": 17477742041,
+          "name": "distributed-shard-15",
+          "size_in_bytes": 423,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:29Z",
+          "expires_at": "2026-12-28T20:39:29Z"
+        },
+        {
+          "artifact_id": 17477712150,
+          "name": "distributed-shard-9",
+          "size_in_bytes": 422,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:31Z",
+          "expires_at": "2026-12-28T20:39:30Z"
+        },
+        {
+          "artifact_id": 17477707162,
+          "name": "distributed-shard-16",
+          "size_in_bytes": 422,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:28Z",
+          "expires_at": "2026-12-28T20:39:28Z"
+        },
+        {
+          "artifact_id": 17477662769,
+          "name": "distributed-shard-5",
+          "size_in_bytes": 422,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:30Z",
+          "expires_at": "2026-12-28T20:39:29Z"
+        },
+        {
+          "artifact_id": 17477582383,
+          "name": "distributed-shard-13",
+          "size_in_bytes": 425,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:32Z",
+          "expires_at": "2026-12-28T20:39:31Z"
+        },
+        {
+          "artifact_id": 17477218396,
+          "name": "distributed-shard-8",
+          "size_in_bytes": 423,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:31Z",
+          "expires_at": "2026-12-28T20:39:30Z"
+        },
+        {
+          "artifact_id": 17477103680,
+          "name": "distributed-shard-0",
+          "size_in_bytes": 420,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:31Z",
+          "expires_at": "2026-12-28T20:39:30Z"
+        },
+        {
+          "artifact_id": 17476984042,
+          "name": "distributed-benchmark-aggregate",
+          "size_in_bytes": 2090,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:45Z",
+          "expires_at": "2027-01-04T20:39:45Z"
+        },
+        {
+          "artifact_id": 17476878349,
+          "name": "distributed-shard-14",
+          "size_in_bytes": 425,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:32Z",
+          "expires_at": "2026-12-28T20:39:31Z"
+        },
+        {
+          "artifact_id": 17476144715,
+          "name": "distributed-shard-12",
+          "size_in_bytes": 423,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:30Z",
+          "expires_at": "2026-12-28T20:39:29Z"
+        },
+        {
+          "artifact_id": 17476124748,
+          "name": "distributed-baseline",
+          "size_in_bytes": 435,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:17Z",
+          "expires_at": "2026-12-28T20:39:16Z"
+        },
+        {
+          "artifact_id": 17476089949,
+          "name": "distributed-shard-2",
+          "size_in_bytes": 421,
+          "expired": false,
+          "created_at": "2026-12-21T20:39:30Z",
+          "expires_at": "2026-12-28T20:39:29Z"
+        }
+      ]
     },
     {
       "run_id": 50884409933,
@@ -4789,1949 +7925,19 @@
         }
       ],
       "artifacts": []
-    },
-    {
-      "run_id": 50721968595,
-      "run_number": 262,
-      "run_attempt": 1,
-      "workflow_id": 424200410,
-      "workflow_name": "Quantum Offline Tests",
-      "display_title": "Add distributed real secp256k1 + HASH160 capacity benchmark",
-      "event": "pull_request",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-21T03:33:24Z",
-      "updated_at": "2026-12-21T03:35:11Z",
-      "run_started_at": "2026-12-21T03:33:24Z",
-      "head_branch": "distributed-real-hash160-capacity-benchmark",
-      "head_sha": "d956aa45d7fc81f84d27619170f872b60f763892",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50721968595",
-      "jobs": [
-        {
-          "job_id": 156516072669,
-          "name": "offline",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:33:31Z",
-          "completed_at": "2026-12-21T03:35:10Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50721968595/job/156516072669",
-          "runner_name": "GitHub Actions 1000002743",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install offline test dependencies",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Validate workflow YAML and shared QPU budget gates",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fail-closed IBM QPU budget ledger",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test multi-run Shor resource arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test cat-qubit ECDLP resource and bit-flip accounting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test read-only GitHub Actions run and artifact audit",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test classical ECDLP crossover arithmetic",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fixed-vector CPU benchmark math",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal Grover query estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Grover simulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test ideal toy Shor DLP Fourier sampling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy Shor modular-exponentiation oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test six-unit window orbit structure and curve automorphisms",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test toy GLV decomposition and joint multiplication",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy GLV QROM and row ordering",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible six-unit orbit QROM on toy j=0 curve",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test pre-expanded toy Eisenstein-ring unit-orbit QROM",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test pair-based Eisenstein unit selection and measurement-assisted uncompute",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test structured in-place Eisenstein conversion and measurement phase feed-forward",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible pair-based Eisenstein selection and controlled y-negation",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test paper-specific canonical-residue phase oracle integration",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral Bell QASM bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Open Quantum result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test physical MLE estimator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test bootstrap entanglement metrics",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test confidence intervals",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test provider-neutral result adapter",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test toy elliptic-curve arithmetic and F17 DLP reference",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Exhaustively test F17 elliptic-curve group law and exceptional cases",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit all F17 affine-addition exceptional branches",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy elliptic-curve subgroup lookup oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible toy affine-point output lookup oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 modular addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 variable multiplication",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 Fermat modular inversion",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 distinct-x affine addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test gate-level reversible F17 finite-y point doubling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 order-two point doubling to infinity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 equal-x inverse-pair exceptional branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F17 identity-input addition branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit exhaustive reversible F17 addition branch partition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test exact reversible controlled X/CX/CCX lifting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible arithmetic F17 branch selectors",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F13 arithmetic for W=2 Eisenstein curve",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F13 Fermat modular inverse",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit F13 affine-addition branch partition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test reversible F13 distinct-x affine addition",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test composed reversible F17 point addition across the complete toy group",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test Armory indexed CKD reference vectors",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test legacy Armory sequential chain reference",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test integrated toy Eisenstein QROM and group accumulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test distributed secp256k1 and HASH160 benchmark aggregation",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 50720460413,
-      "run_number": 270,
-      "run_attempt": 1,
-      "workflow_id": 402120284,
-      "workflow_name": "Bitcoin Puzzle Research",
-      "display_title": "Bitcoin Puzzle Research",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-21T03:20:21Z",
-      "updated_at": "2026-12-21T03:22:46Z",
-      "run_started_at": "2026-12-21T03:20:21Z",
-      "head_branch": "agents/continuous-development",
-      "head_sha": "37dd0b504b6222efe46f961c9b11a7e499885155",
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413",
-      "jobs": [
-        {
-          "job_id": 156511245020,
-          "name": "research",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:20:30Z",
-          "completed_at": "2026-12-21T03:21:48Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511245020",
-          "runner_name": "GitHub Actions 1000002720",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Check out the triggering development branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run research check",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify CPython MT19937 seed and getrandbits compatibility",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test fail-closed IBM QPU budget and test-environment isolation",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Validate public BitGo 100 BTC discussion address",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify Bitcoin Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Monitor Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Install benchmark dependency",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and benchmark fixed public test vector",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Cross-check generated Puzzle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Calculate GPU feasibility scenarios",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify local OpenCL hardware probe behavior",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate Grover oracle component sensitivity",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Estimate ideal Grover query counts (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Simulate ideal toy Grover amplitude amplification",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Simulate exact toy Shor discrete-log Fourier sampling",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Synthesize and exhaustively verify reversible toy Shor modular-exponentiation oracle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test and simulate odd signed-window recoding",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify six-unit window orbit structure and secp256k1 automorphisms",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify GLV decomposition on toy j=0 curves (no secp256k1 scalar enumeration)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build and verify reversible toy GLV QROM",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build and verify six-unit orbit QROM on toy j=0 curve",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build and verify faithful toy Eisenstein-ring unit-orbit QROM at W=2 and W=3",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build and verify pre-expanded toy Eisenstein-ring unit-orbit QROM",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build and verify pair-based Eisenstein unit selection and measurement-assisted uncompute",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Reproduce structured in-place Eisenstein conversion with phase-aware measurement feed-forward",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify reversible pair-based Eisenstein selection and controlled y-negation",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Integrate paper-specific canonical-residue phase oracle with in-place conversion",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Integrate sequential x/y QROM reads and toy group accumulator",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Build portable Bell QASM circuit bundle",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Verify external full-Shor ECDLP benchmark snapshot",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Evaluate classical ECDLP asymptotic crossover (theory only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Reproduce multi-run Shor resource frontier (paper data only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Reproduce cat-qubit secp256k1 ECDLP resource and bit-flip accounting",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Audit recent GitHub Actions runs, jobs, and artifacts (read-only)",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Save progress and benchmark report",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Set up Python",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Check out the triggering development branch",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511790746,
-          "name": "Distributed synthetic benchmark",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:21:54Z",
-          "completed_at": "2026-12-21T03:22:00Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511790746",
-          "runner_name": "GitHub Actions 1000002721",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Test shard partitioning and independent verification",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run one-shard baseline",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload baseline",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864207,
-          "name": "Distributed worker 5/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:08Z",
-          "completed_at": "2026-12-21T03:22:16Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864207",
-          "runner_name": "GitHub Actions 1000002726",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864218,
-          "name": "Distributed worker 9/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:21Z",
-          "completed_at": "2026-12-21T03:22:32Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864218",
-          "runner_name": "GitHub Actions 1000002722",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864233,
-          "name": "Distributed worker 15/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:06Z",
-          "completed_at": "2026-12-21T03:22:11Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864233",
-          "runner_name": "GitHub Actions 1000002728",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864237,
-          "name": "Distributed worker 0/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:06Z",
-          "completed_at": "2026-12-21T03:22:10Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864237",
-          "runner_name": "GitHub Actions 1000002737",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864239,
-          "name": "Distributed worker 13/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:07Z",
-          "completed_at": "2026-12-21T03:22:13Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864239",
-          "runner_name": "GitHub Actions 1000002725",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864240,
-          "name": "Distributed worker 6/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:08Z",
-          "completed_at": "2026-12-21T03:22:13Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864240",
-          "runner_name": "GitHub Actions 1000002727",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864244,
-          "name": "Distributed worker 3/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:18Z",
-          "completed_at": "2026-12-21T03:22:25Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864244",
-          "runner_name": "GitHub Actions 1000002730",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864246,
-          "name": "Distributed worker 10/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:07Z",
-          "completed_at": "2026-12-21T03:22:12Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864246",
-          "runner_name": "GitHub Actions 1000002724",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864250,
-          "name": "Distributed worker 2/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:06Z",
-          "completed_at": "2026-12-21T03:22:13Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864250",
-          "runner_name": "GitHub Actions 1000002734",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864254,
-          "name": "Distributed worker 1/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:17Z",
-          "completed_at": "2026-12-21T03:22:27Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864254",
-          "runner_name": "GitHub Actions 1000002723",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864259,
-          "name": "Distributed worker 7/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:15Z",
-          "completed_at": "2026-12-21T03:22:26Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864259",
-          "runner_name": "GitHub Actions 1000002731",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864263,
-          "name": "Distributed worker 4/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:07Z",
-          "completed_at": "2026-12-21T03:22:14Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864263",
-          "runner_name": "GitHub Actions 1000002729",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864286,
-          "name": "Distributed worker 16/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:22Z",
-          "completed_at": "2026-12-21T03:22:32Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864286",
-          "runner_name": "GitHub Actions 1000002741",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864295,
-          "name": "Distributed worker 19/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:22Z",
-          "completed_at": "2026-12-21T03:22:29Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864295",
-          "runner_name": "GitHub Actions 1000002736",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864308,
-          "name": "Distributed worker 17/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:06Z",
-          "completed_at": "2026-12-21T03:22:12Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864308",
-          "runner_name": "GitHub Actions 1000002733",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864310,
-          "name": "Distributed worker 18/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:08Z",
-          "completed_at": "2026-12-21T03:22:15Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864310",
-          "runner_name": "GitHub Actions 1000002732",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864320,
-          "name": "Distributed worker 14/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:08Z",
-          "completed_at": "2026-12-21T03:22:13Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864320",
-          "runner_name": "GitHub Actions 1000002739",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864338,
-          "name": "Distributed worker 11/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:06Z",
-          "completed_at": "2026-12-21T03:22:12Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864338",
-          "runner_name": "GitHub Actions 1000002740",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864354,
-          "name": "Distributed worker 12/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:06Z",
-          "completed_at": "2026-12-21T03:22:12Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864354",
-          "runner_name": "GitHub Actions 1000002735",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156511864653,
-          "name": "Distributed worker 8/20",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:10Z",
-          "completed_at": "2026-12-21T03:22:17Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156511864653",
-          "runner_name": "GitHub Actions 1000002738",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run disjoint deterministic shard",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload shard result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        },
-        {
-          "job_id": 156512063317,
-          "name": "Verify distributed benchmark results",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-12-21T03:22:38Z",
-          "completed_at": "2026-12-21T03:22:45Z",
-          "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50720460413/job/156512063317",
-          "runner_name": "GitHub Actions 1000002742",
-          "steps": [
-            {
-              "name": "Set up job",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Download all twenty shard results",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Independently verify coverage and target",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Publish verified result",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Upload aggregate report",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/setup-python@v5",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Post Run actions/checkout@v4",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "name": "Complete job",
-              "status": "completed",
-              "conclusion": "success"
-            }
-          ]
-        }
-      ],
-      "artifacts": [
-        {
-          "artifact_id": 17404620247,
-          "name": "distributed-shard-12",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:09Z",
-          "expires_at": "2026-12-28T03:22:09Z"
-        },
-        {
-          "artifact_id": 17404565752,
-          "name": "distributed-shard-8",
-          "size_in_bytes": 423,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:14Z",
-          "expires_at": "2026-12-28T03:22:14Z"
-        },
-        {
-          "artifact_id": 17404525899,
-          "name": "distributed-shard-13",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:10Z",
-          "expires_at": "2026-12-28T03:22:10Z"
-        },
-        {
-          "artifact_id": 17404435699,
-          "name": "distributed-shard-11",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:09Z",
-          "expires_at": "2026-12-28T03:22:08Z"
-        },
-        {
-          "artifact_id": 17404420830,
-          "name": "distributed-shard-14",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:11Z",
-          "expires_at": "2026-12-28T03:22:11Z"
-        },
-        {
-          "artifact_id": 17404351037,
-          "name": "distributed-shard-7",
-          "size_in_bytes": 423,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:23Z",
-          "expires_at": "2026-12-28T03:22:22Z"
-        },
-        {
-          "artifact_id": 17404157608,
-          "name": "distributed-shard-10",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:10Z",
-          "expires_at": "2026-12-28T03:22:09Z"
-        },
-        {
-          "artifact_id": 17403884852,
-          "name": "distributed-shard-4",
-          "size_in_bytes": 423,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:11Z",
-          "expires_at": "2026-12-28T03:22:11Z"
-        },
-        {
-          "artifact_id": 17403618430,
-          "name": "distributed-shard-18",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:12Z",
-          "expires_at": "2026-12-28T03:22:11Z"
-        },
-        {
-          "artifact_id": 17403584641,
-          "name": "distributed-shard-6",
-          "size_in_bytes": 423,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:11Z",
-          "expires_at": "2026-12-28T03:22:10Z"
-        },
-        {
-          "artifact_id": 17403513469,
-          "name": "distributed-baseline",
-          "size_in_bytes": 437,
-          "expired": false,
-          "created_at": "2026-12-21T03:21:58Z",
-          "expires_at": "2026-12-28T03:21:57Z"
-        },
-        {
-          "artifact_id": 17403444984,
-          "name": "distributed-benchmark-aggregate",
-          "size_in_bytes": 2110,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:42Z",
-          "expires_at": "2027-01-04T03:22:42Z"
-        },
-        {
-          "artifact_id": 17403434918,
-          "name": "distributed-shard-2",
-          "size_in_bytes": 421,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:10Z",
-          "expires_at": "2026-12-28T03:22:09Z"
-        },
-        {
-          "artifact_id": 17403334109,
-          "name": "distributed-shard-15",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:09Z",
-          "expires_at": "2026-12-28T03:22:08Z"
-        },
-        {
-          "artifact_id": 17403194327,
-          "name": "distributed-shard-1",
-          "size_in_bytes": 420,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:23Z",
-          "expires_at": "2026-12-28T03:22:22Z"
-        },
-        {
-          "artifact_id": 17403184397,
-          "name": "distributed-shard-0",
-          "size_in_bytes": 420,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:08Z",
-          "expires_at": "2026-12-28T03:22:08Z"
-        },
-        {
-          "artifact_id": 17403174520,
-          "name": "distributed-shard-19",
-          "size_in_bytes": 437,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:28Z",
-          "expires_at": "2026-12-28T03:22:27Z"
-        },
-        {
-          "artifact_id": 17403104690,
-          "name": "distributed-shard-5",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:13Z",
-          "expires_at": "2026-12-28T03:22:12Z"
-        },
-        {
-          "artifact_id": 17403079772,
-          "name": "distributed-shard-16",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:29Z",
-          "expires_at": "2026-12-28T03:22:28Z"
-        },
-        {
-          "artifact_id": 17403009630,
-          "name": "distributed-shard-9",
-          "size_in_bytes": 422,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:29Z",
-          "expires_at": "2026-12-28T03:22:28Z"
-        },
-        {
-          "artifact_id": 17402989613,
-          "name": "distributed-shard-3",
-          "size_in_bytes": 423,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:24Z",
-          "expires_at": "2026-12-28T03:22:23Z"
-        },
-        {
-          "artifact_id": 17402964795,
-          "name": "distributed-shard-17",
-          "size_in_bytes": 424,
-          "expired": false,
-          "created_at": "2026-12-21T03:22:10Z",
-          "expires_at": "2026-12-28T03:22:09Z"
-        }
-      ]
     }
   ],
   "active_jobs": [
     {
-      "run_id": 50893737176,
-      "job_id": 157096293567,
+      "run_id": 50976662768,
+      "job_id": 157374685233,
       "name": "research",
       "status": "in_progress",
       "conclusion": null,
-      "started_at": "2026-12-21T20:38:14Z",
+      "started_at": "2026-12-22T04:58:23Z",
       "completed_at": null,
-      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50893737176/job/157096293567",
-      "runner_name": "GitHub Actions 1000002811",
+      "html_url": "https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/50976662768/job/157374685233",
+      "runner_name": "GitHub Actions 1000002855",
       "steps": [
         {
           "name": "Set up job",
@@ -7712,6 +8918,384 @@
   ],
   "artifacts": [
     {
+      "run_id": 50951043153,
+      "artifact_id": 17504380436,
+      "name": "puzzle71-candidate-run-50951043153-shard-9",
+      "size_in_bytes": 470,
+      "expired": false,
+      "created_at": "2026-12-22T02:32:09Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17504110751,
+      "name": "puzzle71-candidate-run-50951043153-shard-16",
+      "size_in_bytes": 476,
+      "expired": false,
+      "created_at": "2026-12-22T02:32:07Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17504060564,
+      "name": "puzzle71-candidate-run-50951043153-shard-17",
+      "size_in_bytes": 475,
+      "expired": false,
+      "created_at": "2026-12-22T02:27:26Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503841881,
+      "name": "puzzle71-candidate-run-50951043153-shard-13",
+      "size_in_bytes": 473,
+      "expired": false,
+      "created_at": "2026-12-22T02:27:16Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503661656,
+      "name": "puzzle71-candidate-run-50951043153-shard-8",
+      "size_in_bytes": 474,
+      "expired": false,
+      "created_at": "2026-12-22T02:32:01Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503632447,
+      "name": "puzzle71-candidate-run-50951043153-shard-2",
+      "size_in_bytes": 474,
+      "expired": false,
+      "created_at": "2026-12-22T02:27:17Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503547930,
+      "name": "puzzle71-candidate-run-50951043153-shard-5",
+      "size_in_bytes": 474,
+      "expired": false,
+      "created_at": "2026-12-22T02:27:17Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503520717,
+      "name": "puzzle71-candidate-run-50951043153-shard-18",
+      "size_in_bytes": 476,
+      "expired": false,
+      "created_at": "2026-12-22T02:21:21Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503380742,
+      "name": "puzzle71-candidate-run-50951043153-shard-1",
+      "size_in_bytes": 473,
+      "expired": false,
+      "created_at": "2026-12-22T02:21:43Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503297766,
+      "name": "puzzle71-candidate-run-50951043153-shard-10",
+      "size_in_bytes": 473,
+      "expired": false,
+      "created_at": "2026-12-22T02:29:58Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503226297,
+      "name": "puzzle71-candidate-run-50951043153-shard-6",
+      "size_in_bytes": 471,
+      "expired": false,
+      "created_at": "2026-12-22T02:20:39Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503192544,
+      "name": "puzzle71-candidate-run-50951043153-shard-11",
+      "size_in_bytes": 475,
+      "expired": false,
+      "created_at": "2026-12-22T02:21:21Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503131880,
+      "name": "puzzle71-candidate-run-50951043153-shard-7",
+      "size_in_bytes": 472,
+      "expired": false,
+      "created_at": "2026-12-22T02:23:22Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17503057135,
+      "name": "puzzle71-candidate-run-50951043153-shard-19",
+      "size_in_bytes": 473,
+      "expired": false,
+      "created_at": "2026-12-22T02:27:20Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17502828363,
+      "name": "puzzle71-candidate-run-50951043153-shard-3",
+      "size_in_bytes": 474,
+      "expired": false,
+      "created_at": "2026-12-22T02:27:17Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17502812636,
+      "name": "puzzle71-candidate-run-50951043153-shard-4",
+      "size_in_bytes": 472,
+      "expired": false,
+      "created_at": "2026-12-22T02:27:22Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17502812130,
+      "name": "puzzle71-candidate-run-50951043153-shard-15",
+      "size_in_bytes": 476,
+      "expired": false,
+      "created_at": "2026-12-22T02:23:22Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17502787238,
+      "name": "puzzle71-candidate-run-50951043153-shard-14",
+      "size_in_bytes": 471,
+      "expired": false,
+      "created_at": "2026-12-22T02:24:19Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17502378122,
+      "name": "puzzle71-candidate-run-50951043153-shard-12",
+      "size_in_bytes": 474,
+      "expired": false,
+      "created_at": "2026-12-22T02:22:39Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50951043153,
+      "artifact_id": 17501799929,
+      "name": "puzzle71-candidate-run-50951043153-shard-0",
+      "size_in_bytes": 473,
+      "expired": false,
+      "created_at": "2026-12-22T02:29:55Z",
+      "expires_at": "2027-03-22T02:08:04Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17479170104,
+      "name": "distributed-shard-6",
+      "size_in_bytes": 423,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:30Z",
+      "expires_at": "2026-12-28T20:39:30Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17478686764,
+      "name": "distributed-shard-10",
+      "size_in_bytes": 423,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:30Z",
+      "expires_at": "2026-12-28T20:39:30Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17478512074,
+      "name": "distributed-shard-4",
+      "size_in_bytes": 422,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:30Z",
+      "expires_at": "2026-12-28T20:39:29Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17478487073,
+      "name": "distributed-shard-18",
+      "size_in_bytes": 424,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:28Z",
+      "expires_at": "2026-12-28T20:39:28Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17478317729,
+      "name": "distributed-shard-17",
+      "size_in_bytes": 424,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:31Z",
+      "expires_at": "2026-12-28T20:39:30Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17478206687,
+      "name": "distributed-shard-3",
+      "size_in_bytes": 423,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:31Z",
+      "expires_at": "2026-12-28T20:39:30Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477966640,
+      "name": "distributed-shard-7",
+      "size_in_bytes": 423,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:32Z",
+      "expires_at": "2026-12-28T20:39:31Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477921779,
+      "name": "distributed-shard-19",
+      "size_in_bytes": 438,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:31Z",
+      "expires_at": "2026-12-28T20:39:30Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477902462,
+      "name": "distributed-shard-1",
+      "size_in_bytes": 420,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:29Z",
+      "expires_at": "2026-12-28T20:39:28Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477806966,
+      "name": "distributed-shard-11",
+      "size_in_bytes": 425,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:31Z",
+      "expires_at": "2026-12-28T20:39:31Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477742041,
+      "name": "distributed-shard-15",
+      "size_in_bytes": 423,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:29Z",
+      "expires_at": "2026-12-28T20:39:29Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477712150,
+      "name": "distributed-shard-9",
+      "size_in_bytes": 422,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:31Z",
+      "expires_at": "2026-12-28T20:39:30Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477707162,
+      "name": "distributed-shard-16",
+      "size_in_bytes": 422,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:28Z",
+      "expires_at": "2026-12-28T20:39:28Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477662769,
+      "name": "distributed-shard-5",
+      "size_in_bytes": 422,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:30Z",
+      "expires_at": "2026-12-28T20:39:29Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477582383,
+      "name": "distributed-shard-13",
+      "size_in_bytes": 425,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:32Z",
+      "expires_at": "2026-12-28T20:39:31Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477218396,
+      "name": "distributed-shard-8",
+      "size_in_bytes": 423,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:31Z",
+      "expires_at": "2026-12-28T20:39:30Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17477103680,
+      "name": "distributed-shard-0",
+      "size_in_bytes": 420,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:31Z",
+      "expires_at": "2026-12-28T20:39:30Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17476984042,
+      "name": "distributed-benchmark-aggregate",
+      "size_in_bytes": 2090,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:45Z",
+      "expires_at": "2027-01-04T20:39:45Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17476878349,
+      "name": "distributed-shard-14",
+      "size_in_bytes": 425,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:32Z",
+      "expires_at": "2026-12-28T20:39:31Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17476144715,
+      "name": "distributed-shard-12",
+      "size_in_bytes": 423,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:30Z",
+      "expires_at": "2026-12-28T20:39:29Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17476124748,
+      "name": "distributed-baseline",
+      "size_in_bytes": 435,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:17Z",
+      "expires_at": "2026-12-28T20:39:16Z"
+    },
+    {
+      "run_id": 50893737176,
+      "artifact_id": 17476089949,
+      "name": "distributed-shard-2",
+      "size_in_bytes": 421,
+      "expired": false,
+      "created_at": "2026-12-21T20:39:30Z",
+      "expires_at": "2026-12-28T20:39:29Z"
+    },
+    {
       "run_id": 50884409933,
       "artifact_id": 17476945233,
       "name": "puzzle71-candidate-run-50884409933-shard-8",
@@ -8070,204 +9654,6 @@
       "expired": false,
       "created_at": "2026-12-21T10:04:21Z",
       "expires_at": "2027-03-21T09:45:06Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17404620247,
-      "name": "distributed-shard-12",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:09Z",
-      "expires_at": "2026-12-28T03:22:09Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17404565752,
-      "name": "distributed-shard-8",
-      "size_in_bytes": 423,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:14Z",
-      "expires_at": "2026-12-28T03:22:14Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17404525899,
-      "name": "distributed-shard-13",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:10Z",
-      "expires_at": "2026-12-28T03:22:10Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17404435699,
-      "name": "distributed-shard-11",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:09Z",
-      "expires_at": "2026-12-28T03:22:08Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17404420830,
-      "name": "distributed-shard-14",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:11Z",
-      "expires_at": "2026-12-28T03:22:11Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17404351037,
-      "name": "distributed-shard-7",
-      "size_in_bytes": 423,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:23Z",
-      "expires_at": "2026-12-28T03:22:22Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17404157608,
-      "name": "distributed-shard-10",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:10Z",
-      "expires_at": "2026-12-28T03:22:09Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403884852,
-      "name": "distributed-shard-4",
-      "size_in_bytes": 423,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:11Z",
-      "expires_at": "2026-12-28T03:22:11Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403618430,
-      "name": "distributed-shard-18",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:12Z",
-      "expires_at": "2026-12-28T03:22:11Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403584641,
-      "name": "distributed-shard-6",
-      "size_in_bytes": 423,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:11Z",
-      "expires_at": "2026-12-28T03:22:10Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403513469,
-      "name": "distributed-baseline",
-      "size_in_bytes": 437,
-      "expired": false,
-      "created_at": "2026-12-21T03:21:58Z",
-      "expires_at": "2026-12-28T03:21:57Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403444984,
-      "name": "distributed-benchmark-aggregate",
-      "size_in_bytes": 2110,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:42Z",
-      "expires_at": "2027-01-04T03:22:42Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403434918,
-      "name": "distributed-shard-2",
-      "size_in_bytes": 421,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:10Z",
-      "expires_at": "2026-12-28T03:22:09Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403334109,
-      "name": "distributed-shard-15",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:09Z",
-      "expires_at": "2026-12-28T03:22:08Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403194327,
-      "name": "distributed-shard-1",
-      "size_in_bytes": 420,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:23Z",
-      "expires_at": "2026-12-28T03:22:22Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403184397,
-      "name": "distributed-shard-0",
-      "size_in_bytes": 420,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:08Z",
-      "expires_at": "2026-12-28T03:22:08Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403174520,
-      "name": "distributed-shard-19",
-      "size_in_bytes": 437,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:28Z",
-      "expires_at": "2026-12-28T03:22:27Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403104690,
-      "name": "distributed-shard-5",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:13Z",
-      "expires_at": "2026-12-28T03:22:12Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403079772,
-      "name": "distributed-shard-16",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:29Z",
-      "expires_at": "2026-12-28T03:22:28Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17403009630,
-      "name": "distributed-shard-9",
-      "size_in_bytes": 422,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:29Z",
-      "expires_at": "2026-12-28T03:22:28Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17402989613,
-      "name": "distributed-shard-3",
-      "size_in_bytes": 423,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:24Z",
-      "expires_at": "2026-12-28T03:22:23Z"
-    },
-    {
-      "run_id": 50720460413,
-      "artifact_id": 17402964795,
-      "name": "distributed-shard-17",
-      "size_in_bytes": 424,
-      "expired": false,
-      "created_at": "2026-12-21T03:22:10Z",
-      "expires_at": "2026-12-28T03:22:09Z"
     }
   ],
   "api_errors": [],
