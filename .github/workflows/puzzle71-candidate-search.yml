@@ -1,6 +1,7 @@
 name: Continuous Puzzle #71 HASH160 Candidate Search
 
 on:
+  # Scheduled half-hourly batches on the repository default branch.
   schedule:
     - cron: "11,41 * * * *"
   workflow_dispatch:
