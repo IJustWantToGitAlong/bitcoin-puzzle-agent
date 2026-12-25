@@ -5,7 +5,7 @@
 - It reports its own-node check at block 981,516 and labels Puzzle #71 unclaimed.
 - It lists address 1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU and the range 2^70 through 2^71-1.
 - It lists three funding outputs as unspent: 7,100,000 sats, 0.639 BTC, and 6.39 BTC.
-- Important reconciliation note: those three listed amounts sum to 14.129 BTC, which does not equal the page's headline "7.1 BTC". Do not represent 7.1 BTC as the total current address balance until each transaction output is independently reconciled against raw chain data. The page's own wording says 7.1 BTC is the puzzle prize; the table lists further top-ups.
+- Important reconciliation note: those three listed amounts sum to exactly 7.1 BTC: 7,100,000 sats = 0.071 BTC, plus 0.639 BTC plus 6.39 BTC. This reconciles the table with the headline prize. The page labels all three outputs unspent at its stated snapshot. This remains a publisher-reported snapshot; raw transaction outputs were not independently retrieved in this run.
 
 Source: https://writteninbitcoin.com/en/puzzles/bitcoin-puzzle-transaction/71 (accessed 2026-12-25; page states block 981,516).
 
