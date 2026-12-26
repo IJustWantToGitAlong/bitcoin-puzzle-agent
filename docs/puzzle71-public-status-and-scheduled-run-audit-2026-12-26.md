@@ -42,3 +42,7 @@
 - OpenCL scalar multiplication remains unvalidated on a physical OpenCL device.
 - Next engineering work should specify field limbs, carry propagation, modular reduction, point-at-infinity handling, scalar range checks, and compressed SEC1 encoding before implementing a fixed-public-scalar kernel.
 - No puzzle-range scans, private-key enumeration, wallet access, or transaction signing are authorized by this project instruction.
+
+## Follow-up push CI for this evidence update
+- The documentation commit triggered push workflow run #17: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/51973022101
+- The CPU reference/syntax job completed successfully; its compile and fixed-vector test steps passed. The separate Copilot-publish job was skipped. This is not OpenCL device validation.
