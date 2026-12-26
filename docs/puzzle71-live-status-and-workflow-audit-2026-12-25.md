@@ -36,4 +36,4 @@ Source: https://writteninbitcoin.com/en/puzzles/bitcoin-puzzle-transaction/71 (a
 ## Limits / next safe milestone
 - No actual OpenCL device execution established.
 - Before any GPU scalar kernel, specify field representation, carry/overflow, modular reduction, infinity, scalar validity, and SEC1 compression; independently compare CPU vectors against a second implementation.
-- Raw transaction outputs for the three listed Puzzle #71 funding payments were not fetched in this run, so the 14.129 BTC sum is a publisher-table arithmetic observation, not an independently verified current balance.
+- Raw transaction outputs for the three listed Puzzle #71 funding payments were not fetched in this run, so the 7.1 BTC sum is a publisher-table arithmetic observation, not an independently verified current balance.
