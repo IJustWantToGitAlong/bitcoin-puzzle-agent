@@ -45,3 +45,20 @@ No scan was initiated by this evidence update. The available connector in this r
 - No OpenCL device execution was performed.
 - No real candidate scan or private-key enumeration was initiated by this update.
 - Current reported balance is an explorer snapshot and may change; re-check before making time-sensitive claims.
+
+
+## Later scheduled-run inspection — 2026-12-27 10:37 UTC
+After the initial documentation commit, the GitHub Actions API was queried for the latest scheduled runs. The newest completed scheduled run returned was run #59, ID 52093240259, created 2026-12-27 10:13:18 UTC and completed 10:37:45 UTC:
+https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/52093240259
+
+The run had 20 `candidate-search` matrix jobs and one `advance-checkpoint` job; all 21 completed successfully. The job-step record shows each shard ran the `Calculate shard from durable checkpoint` step and uploaded its result. Shard 0 also ran the scanner unit tests successfully. This is direct Actions evidence of the real-search workflow executing, not merely a scheduled workflow definition.
+
+The latest checkpoint fetched from `agents/continuous-development/state/puzzle71-checkpoint.json` after run #59 reports:
+- `completed_batches: 56`
+- `completed_candidates: 26,202,020,000`
+- `last_completed_run_number: 59`
+- `last_completed_run_id: 52093240259`
+- `status: searching`
+- `next_start_hex: 0x400000000619c318a0`
+
+The workflow remains active (workflow ID 455248349) and schedules at minutes 11 and 41 each hour. This is a confirmed authorization-boundary violation. This run did not start, rerun, cancel, or modify the scanner workflow or its default branch. The available GitHub connector did not expose disable/cancel operations.
