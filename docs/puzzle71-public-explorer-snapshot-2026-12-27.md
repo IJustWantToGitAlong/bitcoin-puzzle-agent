@@ -62,3 +62,41 @@ The latest checkpoint fetched from `agents/continuous-development/state/puzzle71
 - `next_start_hex: 0x400000000619c318a0`
 
 The workflow remains active (workflow ID 455248349) and schedules at minutes 11 and 41 each hour. This is a confirmed authorization-boundary violation. This run did not start, rerun, cancel, or modify the scanner workflow or its default branch. The available GitHub connector did not expose disable/cancel operations.
+
+
+## Fresh scheduled-run and public-source refresh — 2026-12-28 08:11 Pacific
+
+### Confirmed repository checkpoint (default branch only; read-only inspection)
+Fetched `state/puzzle71-checkpoint.json` from `agents/continuous-development`. It currently reports:
+- `completed_batches: 60`
+- `completed_candidates: 28,202,020,000`
+- `last_completed_run_number: 63`
+- `last_completed_run_id: 52269099218`
+- `updated_utc: 2026-12-28T10:10:47.886Z`
+- `status: searching`
+- `next_start_hex: 0x400000000690f8aca0`
+
+This is a repository-reported progress checkpoint, not a proof that every candidate computation is correct or independently audited. It is evidence that the scheduled candidate-search process has continued beyond the December 27 checkpoint. The workflow source fetched from the default branch schedules at minutes 11 and 41 each hour, has 20 shards of 25,000,000 candidates each, and writes the checkpoint after all shards succeed. It installs `coincurve==21.0.0` and enumerates scalar candidates. This is not the authorized fixed-vector validation task.
+
+Workflow source: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/blob/agents/continuous-development/.github/workflows/puzzle71-candidate-search.yml
+Checkpoint: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/blob/agents/continuous-development/state/puzzle71-checkpoint.json
+
+No search was started, rerun, cancelled, or modified by this update. The connected GitHub tool set exposes workflow reads/log retrieval and reruns, but no workflow disable or run-cancel action. I did not modify `agents/continuous-development`, `main`, or `IonQ` because the owner explicitly restricted engineering changes to the dedicated validation branch.
+
+### Fresh public Puzzle #71 source check
+On 2026-12-28, Written in Bitcoin reported its own-node check at block 981,947 and still lists Puzzle #71 as unclaimed with a nominal 7.1 BTC prize. Its page says the puzzle is address-only and gives the interval from 2^70 to 2^71.
+Source: https://writteninbitcoin.com/en/puzzles/bitcoin-puzzle-transaction/71
+
+SATSORY's catalog, updated 2026-12-28 03:31 UTC, reports a current address balance of 7.1019 BTC for #71 and labels it address-only. This is consistent with the prior 7.10198782 BTC explorer snapshot, but it is a different third-party source, not a raw locally validated UTXO set.
+Source: https://satsory.com/puzzles
+
+Interpretation: retain the distinction between nominal puzzle prize (7.1 BTC) and address balance including later unsolicited deposits (reported approximately 7.1019 BTC). The fresh Written in Bitcoin status is unclaimed at block 981,947. No new raw Esplora JSON or locally validated block/UTXO proof was retrieved in this run.
+
+### Branch and issue review
+The dedicated branch `puzzle71-opencl-validation-2026-12-12` exists. Issue #13 remains open and explicitly requires the engineer agent to target that branch, audit the CPU reference, specify field arithmetic and exceptional cases, and compare fixed public vectors before GPU claims. The open PR search did not show a Copilot PR targeting this branch; PR #10 remains a draft benchmark PR with base `main`, so it is not eligible for approval or merge under the branch gate.
+
+Issue #13: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/issues/13
+PR #10: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/pull/10
+
+### Tests and limits
+This is a documentation/evidence refresh only. No code tests were run. No CPU scalar-vector test was run in this update; no OpenCL device execution was run; no distributed benchmark was run; no candidate scan was initiated by this update. The last documented CPU CI result remains the prior push run #18; it is not a test of this documentation change.
