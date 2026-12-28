@@ -48,3 +48,31 @@ P2WSH commits to a SHA256 witnessScript hash. The address alone does not reveal 
 
 ## Test status
 This update is research/documentation only. No code tests or cryptographic exploit tests were run.
+
+
+## Fresh public-source refresh — 2026-12-28 08:11 Pacific
+
+### Current challenge-address status
+A fresh search on 2026-12-28 found no current raw UTXO response or current chain-tip-linked transaction list for the challenge address. The live tracking page still renders dashes for balance, USD value, withdrawals, and last-checked fields:
+https://hasthebitcoinmoved.com/
+
+The most recent dated detailed public transaction reconciliation located in this run remains the 2026-12-07 report. It lists five confirmed incoming outputs: 100 BTC in block 960,438 on July 31; then 2,900 sats (Aug 3), 10,998 sats (Aug 4), 600 sats (Aug 7), and 7,878 sats (Aug 8). These total 100.00022376 BTC. That report says zero spends as of its dated check, but it does not establish December 28 status.
+Source: https://pasqualepillitteri.it/en/news/40488/bitgo-ceo-100-bitcoin-dare-anthropic
+
+A December 10 TFTC report also stated 100.00022376 BTC and no movement as of its own dated snapshot:
+https://www.tftc.io/bitgo-ceo-100-btc-bounty-anthropic-challenge
+
+A December 11 Mempolitics article attributes to Mike Belshe's Dec 10 interview the statement that the 100 BTC remained there and reports an address observation at block 979,618. This is secondary reporting and not a fresh chain query:
+https://mempolitics.com/story/mike-belshe-bitgo-100-bitcoin-bounty-p2wsh-no-public-key-on-chain-occ-sec-treasury-found-no-briefing-2026-12-10/
+
+Conclusion: current balance and no-spend status remain unverified as of this run. Do not repeat 100.00022376 BTC as a current Dec 28 fact.
+
+### New official BitGo source
+BitGo's official press release dated 2026-12-21 says over 87% of bitcoin in BitGo custodial wallets is at addresses whose public keys remain unexposed onchain; BitGo targets 100% in Q1 2027 and post-quantum MPC production readiness by Q2 2027. It also reports a Dec 12 migration of more than 115,000 BTC with BiT Global. These are company statements and forward-looking targets, not independently audited facts about the challenge output.
+Official source: https://www.bitgo.com/press/bitgo-publishes-post-quantum-security-roadmap-and-sets-2027-milestones
+
+### Technical boundary
+The target remains a P2WSH address (v0, 32-byte witness program). The address commits to a SHA256 witnessScript hash; it does not reveal the script, signer identities, or threshold. No public spend has been verified in this run to reveal the witnessScript. Public invitation still does not establish formal safe-harbor authorization to access BitGo systems. Research remains restricted to public blockchain data, public sources, and local reproducible checks.
+
+### Tests and limits
+Research/documentation only. No code or cryptographic tests were run. No current raw UTXO JSON was retrieved, no signing infrastructure was accessed, and no key recovery or private-key enumeration was attempted.
