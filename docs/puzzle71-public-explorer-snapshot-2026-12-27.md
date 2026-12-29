@@ -100,3 +100,33 @@ PR #10: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/pull/10
 
 ### Tests and limits
 This is a documentation/evidence refresh only. No code tests were run. No CPU scalar-vector test was run in this update; no OpenCL device execution was run; no distributed benchmark was run; no candidate scan was initiated by this update. The last documented CPU CI result remains the prior push run #18; it is not a test of this documentation change.
+
+
+## Fresh scheduled-run and public-source check — 2026-12-29 08:45 America/Los_Angeles
+
+### Puzzle address observation
+SATSORY's live Puzzle #71 page was opened on 2026-12-29. It reports a balance read at 2026-12-29 03:30 UTC: 7.1019 BTC; 76 incoming transactions; 0 outgoing; total received and reported balance 7.10198782 BTC. Its page says the balance was last synced from mempool.space at that timestamp. This is an indexed explorer observation, not a raw locally validated UTXO snapshot. The page labels the puzzle unsolved and still gives the 7.1 BTC nominal prize and 2^70 interval.
+Source: https://satsory.com/puzzles/71 (accessed 2026-12-29; balance timestamp 03:30 UTC).
+
+### Default-branch scheduled candidate-search checkpoint (read-only inspection)
+Fetched `state/puzzle71-checkpoint.json` from `agents/continuous-development`. It reports:
+- `completed_batches: 63`
+- `completed_candidates: 29,702,020,000`
+- `last_completed_run_number: 66`
+- `last_completed_run_id: 52520679165`
+- `updated_utc: 2026-12-29T12:53:44.033Z`
+- `status: searching`
+- `next_start_hex: 0x4000000006ea60dba0`
+
+The corresponding GitHub Actions job listing for run 52520679165 shows 20 candidate-search shard jobs and one checkpoint-advance job, all completed successfully. Shard 0 ran the scanner unit tests successfully; the other shards skipped that test step and executed their shard calculation. The checkpoint-advance job validated the batch and advanced the checkpoint. This proves the workflow executed its configured candidate enumeration and checkpointing; it does not independently audit the correctness of every scalar computation or establish a hit.
+Run: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/52520679165
+Checkpoint: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/blob/agents/continuous-development/state/puzzle71-checkpoint.json
+Workflow source: https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/blob/agents/continuous-development/.github/workflows/puzzle71-candidate-search.yml
+
+This is outside the user's explicit no-candidate-scan scope. This research run did not start, rerun, or modify that workflow or its branch. The connected GitHub tools exposed read-only inspection and did not expose workflow disable/cancel operations. I did not modify `main`, `IonQ`, or `agents/continuous-development`.
+
+### Engineering branch and test boundary
+The dedicated branch name was confirmed to exist. Issue #13 remains open and specifies the fixed-public-scalar GPU milestone, CPU comparisons first, and no candidate scanning. The latest known push verification remains run #21 (ID 52334000552), completed successfully; this run did not rerun it. No new CPU test, OpenCL device execution, distributed benchmark, or candidate search was performed by this documentation update.
+
+### Limits
+The current explorer snapshot is timestamped 03:30 UTC, about 13 hours before this research check. Recheck before treating it as a real-time balance. The scheduled checkpoint is repository-reported workflow state, not independently verified cryptographic search output.
