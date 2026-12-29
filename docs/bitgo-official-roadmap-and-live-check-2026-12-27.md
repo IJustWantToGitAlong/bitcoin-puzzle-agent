@@ -76,3 +76,16 @@ The target remains a P2WSH address (v0, 32-byte witness program). The address co
 
 ### Tests and limits
 Research/documentation only. No code or cryptographic tests were run. No current raw UTXO JSON was retrieved, no signing infrastructure was accessed, and no key recovery or private-key enumeration was attempted.
+
+
+## Fresh official-source refresh — 2026-12-29
+
+BitGo's official roadmap article was opened again on 2026-12-29. The article is dated 2026-12-21 and reiterates that BitGo reports over 87% of bitcoin in its custodial wallets at addresses whose public keys remain unexposed, targets 100% in Q1 2027, and targets production readiness for lattice-based and hash-based post-quantum MPC signing across HSMs and SDK by end of Q2 2027. BitGo describes the December 12 migration of more than 115,000 BTC with BiT Global. These are BitGo company statements and forward-looking targets; they do not establish custody, signer policy, or the status of this particular challenge output.
+Primary source (opened 2026-12-29; article dated 2026-12-21): https://bitgo.com/resources/blog/bitgo-quantum-readiness-a-dated-roadmap-starting-with-over-115-000-btc-already-migrated/
+
+A fresh web search on 2026-12-29 again found the live challenge tracker displaying dashes for balance, withdrawals, and last-checked fields. The most recent detailed dated numerical reports surfaced remain the December 7 and December 10 reports of 100.00022376 BTC. No current raw UTXO JSON, chain-tip-linked Esplora response, or current transaction list was retrieved in this run. Therefore the current balance and no-spend status remain unverified; the historical amount must not be restated as a current December 29 balance.
+Tracker: https://hasthebitcoinmoved.com/
+December 7 report: https://pasqualepillitteri.it/en/news/40488/bitgo-ceo-100-bitcoin-dare-anthropic
+December 10 report: https://www.tftc.io/bitgo-ceo-100-btc-bounty-anthropic-challenge
+
+No BitGo system, credentials, signer, or signing infrastructure was accessed. No key recovery, private-key enumeration, or exploit testing was performed. This refresh was documentation only; no code tests were run.
