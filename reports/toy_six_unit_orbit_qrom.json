@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T04:47:53.648225+00:00",
+  "generated_utc": "2027-01-01T19:16:26.605936+00:00",
   "classification": "exact reversible toy six-unit orbit-QROM synthesis and exhaustive basis-state verification; not a secp256k1 circuit or QPU execution",
   "toy_curve": {
     "field_prime": 7,
