@@ -128,12 +128,17 @@ jobs:
               const expectedStart = base + BigInt(index) * shardSize;
               if (report.target_hash160 !== state.target_hash160) throw new Error(`Target mismatch in ${file}`);
               if (BigInt(report.start_hex) !== expectedStart) throw new Error(`Start mismatch in ${file}`);
-              if (report.candidates_checked !== Number(shardSize)) throw new Error(`Incomplete shard ${file}: ${report.candidates_checked}`);
-              if (BigInt(report.end_hex) !== expectedStart + shardSize - 1n) throw new Error(`End mismatch in ${file}`);
+              const checked = BigInt(report.candidates_checked);
+              if (checked < 1n || checked > shardSize) throw new Error(`Invalid candidate count in ${file}: ${report.candidates_checked}`);
+              const reportedEnd = BigInt(report.end_hex);
+              if (reportedEnd !== expectedStart + checked - 1n) throw new Error(`End mismatch in ${file}`);
               if (report.compression_modes_checked.join(',') !== 'compressed,uncompressed') throw new Error(`Compression coverage mismatch in ${file}`);
               if (report.match_found) {
                 if (!report.matched_scalar_hex) throw new Error('Match flag set without scalar');
+                if (BigInt(report.matched_scalar_hex) !== reportedEnd) throw new Error(`Matched scalar/end mismatch in ${file}`);
                 found = { shard: index, scalar: report.matched_scalar_hex };
+              } else if (checked !== shardSize) {
+                throw new Error(`Incomplete no-match shard ${file}: ${report.candidates_checked}`);
               }
             }
             if (seen.size !== expectedCount) throw new Error('Missing shard index');
