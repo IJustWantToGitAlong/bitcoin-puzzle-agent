@@ -42,6 +42,24 @@ class Puzzle71CandidateSearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             scan(PUZZLE_END, 2)
 
+    def test_uncompressed_test_vector_is_checked(self):
+        report = scan(PUZZLE_START, 1,
+                      target=derive_hashes(PUZZLE_START)["uncompressed"],
+                      modes=("uncompressed",))
+        self.assertTrue(report.match_found)
+        self.assertEqual(report.compression_modes_checked, ["uncompressed"])
+        self.assertEqual(report.matched_scalar_hex, hex(PUZZLE_START))
+
+    def test_rejects_malformed_target(self):
+        with self.assertRaises(ValueError):
+            scan(PUZZLE_START, 1, target="not-a-hash160")
+
+    def test_rejects_empty_or_unknown_compression_modes(self):
+        with self.assertRaises(ValueError):
+            scan(PUZZLE_START, 1, modes=())
+        with self.assertRaises(ValueError):
+            scan(PUZZLE_START, 1, modes=("hybrid",))
+
     def test_rejects_invalid_scalar(self):
         with self.assertRaises(ValueError):
             derive_hashes(0)
