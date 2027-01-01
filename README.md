@@ -1,18 +1,21 @@
 # bitcoin-puzzle-agent
 
-# Latest verified Puzzle #71 checkpoint — 15 December 2026
+# Latest verified Puzzle #71 checkpoint — 1 January 2027
 
-The public catalog still marks Puzzle #71 unsolved (160 unique records; 83 solved and 77 unsolved). This checkpoint includes the first verified bounded real-candidate search on the project worker fleet.
+The public puzzle catalog still marks Puzzle #71 unsolved. The latest bounded candidate-search batch is GitHub Actions run [#75 / 53062548342](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/53062548342), using source commit `d51a3d9aea8225de52f6a061edab265a407a3dbb`.
 
-- **Real candidate search, GitHub Actions run #5:** [run 49576172378](https://github.com/IJustWantToGitAlong/bitcoin-puzzle-agent/actions/runs/49576172378), commit `8398ef0cc5a28cd8756cc2544d0970a64906f5a7`, completed successfully with **20/20 worker shards**.
-- **Verified search work:** all 20 uploaded shard reports were downloaded and independently checked. Each shard checked 25,000,000 consecutive secp256k1 scalar candidates; total **500,000,000 distinct candidates**. The intervals were contiguous, with no gaps or overlaps.
-- **Target check:** every candidate was converted to a secp256k1 public key and checked against the target HASH160 using both compressed and uncompressed public-key serialization. **No match was found** in this bounded interval.
-- **Searched interval:** `0x40000000000c0a94a0` through `0x400000000029d7f99f`, inclusive. No candidate scalar was exported or retained in the reports.
-- **Measured worker rates:** approximately 17,445–32,441 candidates/second per worker in this run. The workers completed in approximately 12.8–23.9 minutes. These are actual candidate checks, not the earlier fixed-vector benchmark or synthetic SHA-256 capacity test.
-- **Scope and limits:** this is a tiny fraction of the 2^70-wide Puzzle #71 interval. It is not evidence that a solution is near, and it does not establish practical full-range feasibility. No solution was found, no transaction was constructed or signed, and no physical QPU/GPU search was performed.
-- **Earlier research checkpoint:** the 02:26 UTC metadata, chain, and CPU-reference results below remain historical evidence; their fixed-vector CPU rates are not candidate-search rates.
+- **Worker result:** all **20/20 candidate-search shards** completed successfully, and the `advance-checkpoint` job completed successfully.
+- **Verified batch size:** 20 shards × 25,000,000 candidates = **500,000,000 distinct candidates**. The checkpoint validator downloaded all 20 reports and checked the shard indices, target HASH160, exact start/end boundaries, full per-shard candidate counts, compressed and uncompressed public-key coverage, and absence of gaps or overlaps.
+- **Target result:** no matching candidate was found in this batch. The durable checkpoint remains in `searching` state; no candidate scalar was exported or retained, and no transaction was constructed or signed.
+- **Searched interval:** `0x4000000007d8cc03a0` through `0x4000000007f699689f`, inclusive.
+- **One directly inspected worker:** shard 0 checked 25,000,000 candidates in 1,138.12 seconds (about 21,966 candidates/second) and reported no match. This is a measured candidate-search rate, not the separate fixed-vector microbenchmark.
+- **Cumulative checkpoint:** 72 completed batches, **34,202,020,000 candidates** recorded. The next start is `0x4000000007f69968a0`.
+- **Tests:** the scanner's five unit tests passed in shard 0. The same test step was intentionally skipped in the other 19 shards; their scan and artifact steps succeeded.
+- **Cost boundary:** this run used standard GitHub-hosted Ubuntu 26.04 runners on this public repository. GitHub documents standard hosted runners in public repositories as free. No larger runners, AWS, paid QPU, or other paid compute were used. Artifact files were approximately 470–479 bytes each.
 
-The raw run evidence is preserved in the 20 GitHub Actions artifacts attached to run #49576172378. Earlier dated research sections remain historical records.
+This remains a tiny fraction of the 2^70-wide interval and does not make full-range recovery practical. The run is a bounded negative result only; it is not evidence that a solution is near.
+
+The raw shard reports are preserved in the 20 GitHub Actions artifacts attached to run #53062548342. Earlier dated research sections remain historical records.
 ---
 
 
