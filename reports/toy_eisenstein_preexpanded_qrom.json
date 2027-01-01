@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-31T19:18:34.458635+00:00",
+  "generated_utc": "2027-01-01T04:47:56.935333+00:00",
   "classification": "exact reversible toy Eisenstein-ring QROM with pre-expanded unit images; exhaustive basis and inverse verification; no QPU execution",
   "source": "https://arxiv.org/abs/2611.31585",
   "widths": {

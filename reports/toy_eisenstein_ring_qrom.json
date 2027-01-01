@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-31T19:18:33.404864+00:00",
+  "generated_utc": "2027-01-01T04:47:55.617720+00:00",
   "classification": "exact reversible toy Eisenstein-ring orbit QROM and minimum-norm digit verification; no cryptographic key search or QPU execution",
   "source": "https://arxiv.org/abs/2611.31585",
   "widths": {
