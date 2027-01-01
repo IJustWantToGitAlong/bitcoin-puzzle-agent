@@ -133,12 +133,15 @@ jobs:
               const reportedEnd = BigInt(report.end_hex);
               if (reportedEnd !== expectedStart + checked - 1n) throw new Error(`End mismatch in ${file}`);
               if (report.compression_modes_checked.join(',') !== 'compressed,uncompressed') throw new Error(`Compression coverage mismatch in ${file}`);
+              if (typeof report.match_found !== 'boolean') throw new Error(`Invalid match flag in ${file}`);
               if (report.match_found) {
                 if (!report.matched_scalar_hex) throw new Error('Match flag set without scalar');
                 if (BigInt(report.matched_scalar_hex) !== reportedEnd) throw new Error(`Matched scalar/end mismatch in ${file}`);
+                if (found !== null) throw new Error('Multiple shard reports claim a match; refusing ambiguous checkpoint');
                 found = { shard: index, scalar: report.matched_scalar_hex };
-              } else if (checked !== shardSize) {
-                throw new Error(`Incomplete no-match shard ${file}: ${report.candidates_checked}`);
+              } else {
+                if (report.matched_scalar_hex !== null) throw new Error(`No-match report contains a matched scalar in ${file}`);
+                if (checked !== shardSize) throw new Error(`Incomplete no-match shard ${file}: ${report.candidates_checked}`);
               }
             }
             if (seen.size !== expectedCount) throw new Error('Missing shard index');
