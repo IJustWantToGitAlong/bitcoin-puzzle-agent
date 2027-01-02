@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T19:16:22.925996+00:00",
+  "generated_utc": "2027-01-02T04:15:41.461929+00:00",
   "classification": "ideal exact Fourier-sampling simulation with a classically evaluated toy modular-exponentiation oracle; not a compiled Shor circuit or QPU result",
   "problem": {
     "group": "multiplicative subgroup of F_17^*",
